@@ -1,0 +1,8 @@
+﻿timestamp=2026-12-07T10:51:14.0326280+08:00
+llama_branch=course/qwen3-inference-optimization
+llama_commit=9a278b02b83d476d7c9758c8c91e32392f896e66
+visual_studio=D:\Program Files\Microsoft Visual Studio\18\Community
+cl=D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\bin\HostX64\x64\cl.exe
+cmake=cmake version 4.3.3
+free_memory_gib=1.15
+parallel_jobs=1

@@ -1,0 +1,9 @@
+case_id,model_id,build_type,requested_gpu_layers,actual_offloaded_layers,total_offloadable_layers,prompt_tokens,generated_tokens,prompt_eval_tokens_per_second,generation_tokens_per_second,status
+G1,qwen3-1.7b,cpu,0,,,26,49,120.68,25.88,success
+G2,qwen3-1.7b,cuda,0,0,29,26,49,90.82,27.15,success
+G3,qwen3-1.7b,cuda,8,8,29,26,70,105.14,34.61,success
+G4,qwen3-1.7b,cuda,99,29,29,26,63,502.78,58.19,success
+G5,qwen3-0.6b,cpu,0,,,26,40,409.5,66.35,success
+G6,qwen3-0.6b,cuda,99,29,29,26,34,518.99,109.06,success
+G1_zh,qwen3-1.7b,cpu,0,,,27,36,140.57,25.36,success
+G4_zh,qwen3-1.7b,cuda,99,29,29,27,38,471.45,58.19,success

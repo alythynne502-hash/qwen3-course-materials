@@ -1,0 +1,11 @@
+﻿timestamp=2026-12-07T12:22:12.2792621+08:00
+cuda_path=D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2
+nvcc=D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\bin\nvcc.exe
+nvcc_version:
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Thu_Mar_19_22:28:55_Pacific_Daylight_Time_2026
+Cuda compilation tools, release 13.2, V13.2.78
+Build cuda_13.2.r13.2/compiler.37668154_0
+gpu:
+NVIDIA GeForce RTX 4060 Laptop GPU, 610.91, 8188 MiB, 3161 MiB

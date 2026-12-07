@@ -1,0 +1,13 @@
+case_id,model_id,build_type,backend,requested_gpu_layers,reported_gpu_layers,actual_offloaded_layers,threads,test_type,mean_tokens_per_second,std_tokens_per_second,status
+H1,qwen3-1.7b,cpu,CPU,0,0,,6,prompt_processing,186.398945,4.736003,success
+H1,qwen3-1.7b,cpu,CPU,0,0,,6,token_generation,27.075237,0.750831,success
+H2,qwen3-1.7b,cuda,CUDA,0,0,,6,prompt_processing,415.166617,31.541191,success
+H2,qwen3-1.7b,cuda,CUDA,0,0,,6,token_generation,27.948514,0.532933,success
+H3,qwen3-1.7b,cuda,CUDA,8,8,,6,prompt_processing,492.294206,42.146754,success
+H3,qwen3-1.7b,cuda,CUDA,8,8,,6,token_generation,36.903789,0.879532,success
+H4,qwen3-1.7b,cuda,CUDA,99,99,,6,prompt_processing,2542.754254,117.676312,success
+H4,qwen3-1.7b,cuda,CUDA,99,99,,6,token_generation,59.130826,1.213951,success
+H5,qwen3-0.6b,cpu,CPU,0,0,,6,prompt_processing,505.61398,10.019818,success
+H5,qwen3-0.6b,cpu,CPU,0,0,,6,token_generation,68.89538,5.027793,success
+H6,qwen3-0.6b,cuda,CUDA,99,99,,6,prompt_processing,4881.890685,485.32542,success
+H6,qwen3-0.6b,cuda,CUDA,99,99,,6,token_generation,121.054899,0.813846,success

@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "model_id": "qwen3-1.7b",
+      "repo_id": "lmstudio-community/Qwen3-1.7B-GGUF",
+      "revision": "6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4",
+      "filename": "Qwen3-1.7B-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "local_path": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+      "file_size_bytes": 1282439328,
+      "download_status": "downloaded",
+      "license": "apache-2.0 (base model); GGUF repo metadata omits a separate license",
+      "source_url": "https://modelscope.cn/api/v1/models/lmstudio-community/Qwen3-1.7B-GGUF/repo?Revision=6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4&FilePath=Qwen3-1.7B-Q4_K_M.gguf",
+      "source_platform": "ModelScope",
+      "remote_size_bytes": 1282439328,
+      "remote_sha256": "e0801cbda7e2f3fd00bea4d73b53b422b14b13aa130e778f6414b6b641920b7e",
+      "exists": true,
+      "gguf_magic_ok": true,
+      "gguf_magic": "GGUF"
+    },
+    {
+      "model_id": "qwen3-0.6b",
+      "repo_id": "lmstudio-community/Qwen3-0.6B-GGUF",
+      "revision": "c9563381d1f8c417cbed52088e96fe687e75f20f",
+      "filename": "Qwen3-0.6B-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "local_path": "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+      "file_size_bytes": 484219808,
+      "download_status": "downloaded",
+      "license": "apache-2.0",
+      "source_url": "https://modelscope.cn/api/v1/models/lmstudio-community/Qwen3-0.6B-GGUF/repo?Revision=c9563381d1f8c417cbed52088e96fe687e75f20f&FilePath=Qwen3-0.6B-Q4_K_M.gguf",
+      "source_platform": "ModelScope",
+      "remote_size_bytes": 484219808,
+      "remote_sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+      "exists": true,
+      "gguf_magic_ok": true,
+      "gguf_magic": "GGUF"
+    }
+  ]
+}

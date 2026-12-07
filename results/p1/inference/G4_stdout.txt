@@ -1,0 +1,33 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain the difference between a CPU and a GPU in two sentences.
+A CPU (Central Processing Unit) is responsible for executing a wide variety of tasks, including general-purpose computing, and is designed for efficiency and versatility. A GPU (Graphics Processing Unit) is specialized for handling parallel tasks, such as rendering graphics and performing complex calculations, making it highly efficient for graphics-intensive applications.
+
+[ Prompt: 502.8 t/s | Generation: 58.2 t/s ]
+
+
+Exiting...

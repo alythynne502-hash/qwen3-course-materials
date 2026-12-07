@@ -1,0 +1,17 @@
+{
+  "prompt_tokens": 128,
+  "generation_tokens": 32,
+  "threads": 6,
+  "repetitions": 3,
+  "partial_gpu_layers": 8,
+  "max_gpu_layers": 99,
+  "timeout_seconds": 900,
+  "cases": [
+    { "id": "H1", "model_id": "qwen3-1.7b", "build": "cpu", "gpu_layers": 0 },
+    { "id": "H2", "model_id": "qwen3-1.7b", "build": "cuda", "gpu_layers": 0 },
+    { "id": "H3", "model_id": "qwen3-1.7b", "build": "cuda", "gpu_layers": 8 },
+    { "id": "H4", "model_id": "qwen3-1.7b", "build": "cuda", "gpu_layers": 99 },
+    { "id": "H5", "model_id": "qwen3-0.6b", "build": "cpu", "gpu_layers": 0 },
+    { "id": "H6", "model_id": "qwen3-0.6b", "build": "cuda", "gpu_layers": 99 }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "H5",
+  "model_id": "qwen3-0.6b",
+  "build_type": "cpu",
+  "requested_gpu_layers": 0,
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "32",
+    "-t",
+    "6",
+    "-ngl",
+    "0",
+    "-r",
+    "3",
+    "-o",
+    "json"
+  ],
+  "started_utc": "2026-12-07T04:30:01.986305+00:00",
+  "wall_time_s": 2.982,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "success",
+  "parse_error": null,
+  "record_count": 2,
+  "repetitions": 3
+}

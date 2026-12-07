@@ -1,0 +1,31 @@
+{
+  "case_id": "H3",
+  "model_id": "qwen3-1.7b",
+  "build_type": "cuda",
+  "requested_gpu_layers": 8,
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "32",
+    "-t",
+    "6",
+    "-ngl",
+    "8",
+    "-r",
+    "3",
+    "-o",
+    "json"
+  ],
+  "started_utc": "2026-12-07T04:29:54.008216+00:00",
+  "wall_time_s": 4.801,
+  "exit_code": 0,
+  "timed_out": false,
+  "status": "success",
+  "parse_error": null,
+  "record_count": 2,
+  "repetitions": 3
+}

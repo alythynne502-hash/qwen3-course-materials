@@ -1,0 +1,33 @@
+# Local model weights (never commit)
+*.gguf
+*.safetensors
+*.bin
+
+# Local llama.cpp builds if this repository is ever laid out beside the source
+build/
+build-cpu/
+build-cuda/
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+
+# Python environments and caches
+.venv/
+.venv-p1/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large profiler artifacts
+*.nsys-rep
+*.qdrep
+
+# Secrets and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.user

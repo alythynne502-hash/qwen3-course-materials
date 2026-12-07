@@ -1,0 +1,30 @@
+[
+  {
+    "t": 1796617697.595,
+    "memory_used_mib": 3161,
+    "memory_total_mib": 8188,
+    "utilization_percent": 100,
+    "temperature_c": 66
+  },
+  {
+    "t": 1796617698.657,
+    "memory_used_mib": 3161,
+    "memory_total_mib": 8188,
+    "utilization_percent": 95,
+    "temperature_c": 66
+  },
+  {
+    "t": 1796617699.713,
+    "memory_used_mib": 3161,
+    "memory_total_mib": 8188,
+    "utilization_percent": 90,
+    "temperature_c": 65
+  },
+  {
+    "t": 1796617700.807,
+    "memory_used_mib": 3161,
+    "memory_total_mib": 8188,
+    "utilization_percent": 95,
+    "temperature_c": 65
+  }
+]

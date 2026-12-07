@@ -1,0 +1,14 @@
+{
+  "prompts": [
+    {
+      "id": "p1_en_basic",
+      "language": "en",
+      "text": "Explain the difference between a CPU and a GPU in two sentences."
+    },
+    {
+      "id": "p1_zh_basic",
+      "language": "zh",
+      "text": "请用两句话解释CPU与GPU在并行计算方面的区别。"
+    }
+  ]
+}

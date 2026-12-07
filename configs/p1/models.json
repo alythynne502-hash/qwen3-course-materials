@@ -1,0 +1,31 @@
+{
+  "source_platform": "ModelScope",
+  "models": [
+    {
+      "model_id": "qwen3-1.7b",
+      "role": "primary",
+      "repo_id": "lmstudio-community/Qwen3-1.7B-GGUF",
+      "quantization": "Q4_K_M",
+      "filename": "Qwen3-1.7B-Q4_K_M.gguf",
+      "revision": "6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4",
+      "expected_size_bytes": 1282439328,
+      "local_dir": "models/Qwen3-1.7B",
+      "required": true,
+      "base_model": "Qwen/Qwen3-1.7B",
+      "license": "apache-2.0 (base model); GGUF repo metadata omits a separate license"
+    },
+    {
+      "model_id": "qwen3-0.6b",
+      "role": "secondary",
+      "repo_id": "lmstudio-community/Qwen3-0.6B-GGUF",
+      "quantization": "Q4_K_M",
+      "filename": "Qwen3-0.6B-Q4_K_M.gguf",
+      "revision": "c9563381d1f8c417cbed52088e96fe687e75f20f",
+      "expected_size_bytes": 484219808,
+      "local_dir": "models/Qwen3-0.6B",
+      "required": true,
+      "base_model": "Qwen/Qwen3-0.6B",
+      "license": "apache-2.0"
+    }
+  ]
+}

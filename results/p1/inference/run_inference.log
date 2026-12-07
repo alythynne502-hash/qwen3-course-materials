@@ -1,0 +1,17 @@
+== G1: qwen3-1.7b cpu ngl=0
+   status=success exit=0 offloaded=None/None tg=25.88
+== G2: qwen3-1.7b cuda ngl=0
+   status=success exit=0 offloaded=0/29 tg=27.15
+== G3: qwen3-1.7b cuda ngl=8
+   status=success exit=0 offloaded=8/29 tg=34.61
+== G4: qwen3-1.7b cuda ngl=99
+   status=success exit=0 offloaded=29/29 tg=58.19
+== G5: qwen3-0.6b cpu ngl=0
+   status=success exit=0 offloaded=None/None tg=66.35
+== G6: qwen3-0.6b cuda ngl=99
+   status=success exit=0 offloaded=29/29 tg=109.06
+== G1_zh: qwen3-1.7b cpu ngl=0
+   status=success exit=0 offloaded=None/None tg=25.36
+== G4_zh: qwen3-1.7b cuda ngl=99
+   status=success exit=0 offloaded=29/29 tg=58.19
+Completed 8 cases, 0 failed.

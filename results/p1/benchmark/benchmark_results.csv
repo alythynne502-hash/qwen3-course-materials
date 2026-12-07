@@ -1,0 +1,13 @@
+case_id,model_id,quantization,build_type,backend,requested_gpu_layers,reported_gpu_layers,actual_offloaded_layers,threads,test_type,prompt_tokens,generation_tokens,repetitions,mean_tokens_per_second,std_tokens_per_second,mean_time_ns,std_time_ns,wall_time_s,status,error_message,model_type,model_size,model_n_params
+H1,qwen3-1.7b,Q4_K_M,cpu,CPU,0,0,,6,prompt_processing,128,0,3,186.398945,4.736003,686994066,17411834,7.384,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H1,qwen3-1.7b,Q4_K_M,cpu,CPU,0,0,,6,token_generation,0,32,3,27.075237,0.750831,1182501400,32978756,7.384,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H2,qwen3-1.7b,Q4_K_M,cuda,CUDA,0,0,,6,prompt_processing,128,0,3,415.166617,31.541191,309458466,22682790,5.632,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H2,qwen3-1.7b,Q4_K_M,cuda,CUDA,0,0,,6,token_generation,0,32,3,27.948514,0.532933,1145237466,21630695,5.632,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H3,qwen3-1.7b,Q4_K_M,cuda,CUDA,8,8,,6,prompt_processing,128,0,3,492.294206,42.146754,261323233,23077194,4.801,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H3,qwen3-1.7b,Q4_K_M,cuda,CUDA,8,8,,6,token_generation,0,32,3,36.903789,0.879532,867449300,20750551,4.801,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H4,qwen3-1.7b,Q4_K_M,cuda,CUDA,99,99,,6,prompt_processing,128,0,3,2542.754254,117.676312,50411700,2353372,2.989,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H4,qwen3-1.7b,Q4_K_M,cuda,CUDA,99,99,,6,token_generation,0,32,3,59.130826,1.213951,541323466,11001837,2.989,success,,qwen3 1.7B Q4_K - Medium,1276487680,2031739904
+H5,qwen3-0.6b,Q4_K_M,cpu,CPU,0,0,,6,prompt_processing,128,0,3,505.61398,10.019818,253223266,4973865,2.982,success,,qwen3 0.6B Q4_K - Medium,478268416,751632384
+H5,qwen3-0.6b,Q4_K_M,cpu,CPU,0,0,,6,token_generation,0,32,3,68.89538,5.027793,466198466,35480504,2.982,success,,qwen3 0.6B Q4_K - Medium,478268416,751632384
+H6,qwen3-0.6b,Q4_K_M,cuda,CUDA,99,99,,6,prompt_processing,128,0,3,4881.890685,485.32542,26403833,2783646,1.699,success,,qwen3 0.6B Q4_K - Medium,478268416,751632384
+H6,qwen3-0.6b,Q4_K_M,cuda,CUDA,99,99,,6,token_generation,0,32,3,121.054899,0.813846,264350866,1783255,1.699,success,,qwen3 0.6B Q4_K - Medium,478268416,751632384

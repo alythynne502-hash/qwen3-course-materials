@@ -1,0 +1,13 @@
+== H1: qwen3-1.7b cpu ngl=0
+   status=success records=2
+== H2: qwen3-1.7b cuda ngl=0
+   status=success records=2
+== H3: qwen3-1.7b cuda ngl=8
+   status=success records=2
+== H4: qwen3-1.7b cuda ngl=99
+   status=success records=2
+== H5: qwen3-0.6b cpu ngl=0
+   status=success records=2
+== H6: qwen3-0.6b cuda ngl=99
+   status=success records=2
+Benchmark cases: 6, normalized rows: 12, failed rows: 0

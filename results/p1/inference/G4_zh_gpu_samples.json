@@ -1,0 +1,23 @@
+[
+  {
+    "t": 1796617701.107,
+    "memory_used_mib": 3161,
+    "memory_total_mib": 8188,
+    "utilization_percent": 95,
+    "temperature_c": 65
+  },
+  {
+    "t": 1796617702.163,
+    "memory_used_mib": 4596,
+    "memory_total_mib": 8188,
+    "utilization_percent": 98,
+    "temperature_c": 65
+  },
+  {
+    "t": 1796617703.229,
+    "memory_used_mib": 3233,
+    "memory_total_mib": 8188,
+    "utilization_percent": 99,
+    "temperature_c": 66
+  }
+]
