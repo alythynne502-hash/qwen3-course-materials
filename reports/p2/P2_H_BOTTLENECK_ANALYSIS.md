@@ -97,7 +97,7 @@
 ### 2.3 与微基准的关系
 
 - CPU triad 最优 20.09 GB/s（4 线程），6 线程为 16.41 GB/s；
-  decode 有效带宽估计（H4）为 21.18 GB/s，超过 triad 的 6 线程值。
+  decode 有效带宽估计（H4，depth0）为 20.25 GB/s，高于 triad 的 6 线程值。
   原因是 triad 是 3 流混合读写，而 decode 权重访问以读为主，
   且线程数与放置不同；因此 triad 不是 decode 的硬上限。
 - 不能仅凭线程曲线下降断言“带宽饱和”：没有 DRAM 计数器，
@@ -168,46 +168,54 @@
 
 ## 4. H4：理论性能与实测性能
 
-理论字节 = 权重（不含 token_embd）+ 上下文长度的理论 f16 KV。
-有效带宽 = 理论字节/ token × 实测 t/s。**这是模型估计，不是 DRAM 计数器。**
+理论字节按工作负载累计：Prefill 为“活跃权重读一次 + prompt KV 写一次”；
+Decode 为“每个生成 token 读活跃权重 + 全可见 KV + 写一个 KV token”的序列和。
+有效带宽 = **整个工作负载的估计字节 / 实测工作负载时间**。
+**这是模型估计，不是 DRAM 计数器。**
 
 1.7B 关键行（`theory_vs_measurement.csv`）：
 
-| 模式 | 负载 | 上下文 | 实测 t/s | 估计有效带宽 (GB/s) | 对照带宽 (GB/s) | 比值 | 内存上界 t/s |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| CPU | TG | 512 | 18.26 | 21.18 | 20.09（triad t4） | 105% | 17.3 |
-| CPU | TG | 4096 | 9.37 | 14.71 | 20.09 | 73% | 12.8 |
-| CUDA ngl99 | TG | 512 | 150.90 | 175.07 | 93.19（d2d_triad） | 188% | 80.3 |
-| CUDA ngl99 | TG | 4096 | 56.73 | 89.13 | 93.19 | 96% | 59.3 |
-| CPU | PP | 512 | 134.18 | 155.68 | 20.09 | 775% | — |
-| CUDA ngl99 | PP | 512 | 8058.35 | 9349.12 | 93.19 | 10032% | — |
+| 模式 | 负载 | 上下文深度 | 实测 t/s | 估计有效带宽 (GB/s) | 微基准参考 (GB/s) | 比值 | 说明 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| CPU | TG | 0 | 18.26 | 20.25 | 20.09（triad t4） | 101% | 参考行 |
+| CPU | TG | 512 | 20.73 | 24.21 | 20.09 | 121% | 比值 >1 |
+| CPU | TG | 4096 | 9.36 | 14.78 | 20.09 | 74% | KV 增长后下降 |
+| CUDA ngl99 | TG | 0 | 150.90 | 167.34 | 93.19（d2d_triad） | 180% | 微基准为下限 |
+| CUDA ngl99 | TG | 512 | 86.11 | 100.55 | 93.19 | 108% | 比值 >1 |
+| CUDA ngl99 | TG | 4096 | 56.73 | 89.56 | 93.19 | 96% | 接近参考值 |
+| CPU | PP | 512 | 134.18 | 0.304 | 20.09 | 1.5% | 模型不适用微基准比较 |
+| CUDA ngl99 | PP | 512 | 2868.65 | 6.50 | 93.19 | 7.0% | 模型不适用微基准比较 |
+
+PP 的 ngl99 行取 F1 prefill 长度曲线的 p512 条件（与 ngl0/ngl8 同批）；
+H1 主参考批次的 8058.35 t/s 来自另一时间段，绝对吞吐受共享 GPU 负载影响，
+不用于本表。两处均保留原始值，不相互替代。
 
 解释：
 
-- **PP 行不适用**：prefill 的同一组权重在 batch 内被复用，
-  “每 token 读一遍权重”的假设不成立；这些 >100% 的数字只说明
-  PP 是计算受限（或受 kernel 效率限制），不是带宽受限。
-  分析 CSV 的 `workload_note` 已逐行标注。
-- **CPU TG 105%**：decode 以权重读取为主，triad 是混合读写；
-  triad 的 t4/t6 差异与外部负载也影响对照值。105% 表示微基准
-  不是 decode 的硬上限，不能据此宣称“已达带宽极限”。
-- **GPU TG 188%（512）/96%（4096）**：175 GB/s 相对推导峰值
-  256.032 GB/s 为 68%，这个比例是自洽的；而 d2d_triad 93.19 GB/s
-  是在共享 GPU 上测得的**有效下限**，低于 decode 实际可用的读带宽。
-  因此“GPU decode 受显存带宽约束”只有**间接支持**：
-  有效带宽已达推导峰值的约 2/3，且随着上下文/KV 增长而下降；
-  但缺少 DRAM 计数器，无法确认剩余 32% 的损失构成。
-- 内存上界列（bytes / 实测带宽）只在“带宽是唯一约束”时成立；
-  CPU 512 的 17.3 t/s 略低于实测 18.26，进一步说明微基准值偏低，
-  该列只能作为数量级参考。
+- **PP 行不适用微基准比较**：prefill 的同一组权重在 batch 内被复用，
+  耗时主要来自并行矩阵乘而不是“逐 token 流式读权重”；
+  有效带宽低于微基准并不证明 PP 是带宽受限，也不能据此推断计算受限
+  （本机计算峰值仍为 `null`）。分析 CSV 的 `memory_model_assumptions`
+  已逐行标注“ideal reuse / not a DRAM counter”。
+- **CPU TG 101%/121%**：decode 以权重读取为主，triad 是 3 流混合读写；
+  ratio > 1 可能来自模型字节低估、缓存复用、访问模式或字节定义差异，
+  也可能是运行状态差异。它说明微基准不是硬上限，但**不能单独证明
+  计算受限**。
+- **GPU TG 180%（depth0）/96%（depth4096）**：167.34 GB/s 相对推导峰值
+  256.032 GB/s 为 65.4%；d2d_triad 93.19 GB/s 是共享 GPU 上的经验参考，
+  不是严格下界。因此“GPU decode 受显存带宽约束”只有**间接证据支持**：
+  有效带宽已达推导峰值的约 2/3，且随上下文/KV 增长而下降；
+  但缺少 DRAM 计数器，无法确认其余部分的损失构成。
+- 微基准反推的“吞吐参考值”只在“带宽是唯一约束”时才有意义；
+  本报告不再把它列为内存上界。
 
 Roofline（`roofline_cpu.png`、`roofline_gpu.png`）：
 
-- 计算峰值不可得（`compute_peak_flops = null`），因此只画带宽约束线，
-  标题明确写出 “compute peak unavailable”。
-- GPU 图上 PP 点远在带宽线之上（计算受限）；TG 点也在 93.2 GB/s
-  带宽线之上，原因同上：微基准低估了读带宽。该图用于展示量级关系，
-  不作为“距离峰值多少”的精确结论。
+- 计算峰值不可得（`compute_peak_flops = null`），因此只画
+  `y = AI × 微基准带宽` 的**经验参考线**，标题明确写出
+  “compute peak unavailable”。
+- 参考线不是硬件上界或下界；PP/TG 点偏离该线只说明量级与访问模式差异，
+  不能直接判定“计算受限”或“带宽受限”。
 - 算术强度由估计 FLOPs / 估计字节得到，不是硬件测量。
 
 理论模型误差来源：只计 Transformer 主导 FLOPs、忽略激活/KV 读写细节、
@@ -216,99 +224,90 @@ Roofline（`roofline_cpu.png`、`roofline_gpu.png`）：
 
 ## 5. H5：瓶颈证据分级
 
-| 瓶颈候选 | 实际证据 | 理论依据 | 证据强度 | 后续验证 |
+| 瓶颈候选（与 CSV 一致） | 实际证据 | 理论依据 | 证据强度 | 后续验证 |
 | --- | --- | --- | --- | --- |
-| CPU decode 访存 | TG 18.26 t/s，估计 21.2 GB/s；triad 20.1 GB/s | 每 token 读权重+KV | **有间接证据支持**（吞吐与微基准均为直接测量，归因是间接） | P3 量化权重对比；可用时 DRAM 计数器 |
-| GPU decode 访存 | TG 150.9 t/s，估计 175 GB/s ≈ 推导峰值 68%；G3 中 GPU util 97% | 每 token 读权重+KV | **有间接证据支持**（微基准为共享环境下限） | P3 量化；Nsight Compute DRAM 计数器 |
-| CPU 线程调度 / SMT | 默认 t6 PP 133.8 / TG 18.8；P-core 6 线程 PP 190.5；12 LP TG 23.5；E-core 单线程 4.75 | 核心异构 + 同步开销 | **已直接测量**（掩码验证生效） | P4 调度/亲和性方案 |
-| P-core / E-core 差异 | P1 8.83 vs E1 4.75 t/s（1.86×） | IPC/频率差异 | **已直接测量** | P4 混合调度 |
-| CPU-GPU 传输 | PCIe pinned 12.2 GB/s；同批次 PP 从 ngl8 的 1.23× 升到 ngl99 的 19.25× | 激活跨链路 | **有间接证据支持**（无传输计数器） | P4 调度器 + 传输计数 |
-| Kernel launch / 同步 | 无 profiler 数据 | 小 batch decode 多短 kernel | **当前无法确认** | P4 安装 Nsight Systems 后验证 |
-| KV Cache 增长 | depth 4096 相对 128 保留 37.8%（ngl0）；KV 预分配 448 MiB@4096（1.7B） | attention 随深度增长 | **已直接测量**（吞吐+buffer 日志） | P3 KV 量化 / P4 attention |
-| 系统内存容量 | G3 系统内存占用 92.7–94.7%；进程 RSS 1.57–2.09 GiB | 模型+KV+系统常驻 | **已直接测量**（单机环境） | P3 量化后复测 |
+| CPU Decode bandwidth / memory access | TG depth0 18.26 t/s，估计 20.25 GB/s；triad 20.09 GB/s（101%） | 每 token 读权重+KV | **间接证据支持**（吞吐与微基准为直接测量，归因是间接） | P3 量化权重对比；可用时 DRAM 计数器 |
+| GPU Decode bandwidth | TG depth0 150.9 t/s，估计 167.3 GB/s ≈ 推导峰值 65.4%；G3 GPU util 97% | 每 token 读权重+KV | **间接证据支持**（微基准为共享环境经验参考） | P3 量化；Nsight Compute DRAM 计数器 |
+| Prefill compute / weight reuse | PP512 CPU 134.2 / ngl99 2868.6 t/s；G3 最大 offload GPU util 100% | 权重在 batch 内复用；计算峰值缺失 | **间接证据支持**（不能确认“计算受限”） | FLOP 计数器或 batch 扫描 |
+| CPU thread scheduling / SMT / P-E cores | 默认 t6 PP 133.8 / TG 18.8；P-core 6 线程 PP 190.5；12 LP TG 23.5；E-core 单线程 4.75 | 核心异构 + 同步开销 | **直接测量支持**（掩码验证生效） | P4 调度/亲和性方案 |
+| GPU offload / CPU-GPU transfer | 同批次 PP 1.23×（ngl8）→ 19.25×（ngl99）；pinned H2D 12.2 GB/s | 部分 offload 需跨链路 | **间接证据支持**（无传输计数器） | P4 调度器 + 传输计数 |
+| KV cache growth with depth | depth 4096 相对 128 保留 37.8%（ngl0）；KV 预分配 448 MiB@4096 | attention 随深度增长 | **间接证据支持**（吞吐+buffer 日志直接，归因间接） | P3 KV 量化 / P4 attention |
+| PCIe transfer in partial offload | PCIe pinned H2D/D2H 微基准；部分 offload 吞吐形状 | 部分 offload 必须传输激活 | **间接证据支持**（无推理期传输计数） | P4 传输 tracing |
+| Kernel launch overhead | 无 profiler 数据 | 小 batch decode 多短 kernel | **当前无法确认**（仅理论推测） | 安装 Nsight Systems 后验证 |
 
-`bottleneck_analysis.csv` 输出 7 行（含 “Kernel launch: no profiler data”），
-本表补充了系统内存容量。任何一行都不写成“已确认的唯一瓶颈”。
+`bottleneck_analysis.csv` 输出 8 行；本表与之一一对应。
+另有系统内存容量的直接实测事实（G3：系统内存占用 92.7–94.7%，
+进程 RSS 1.57–2.09 GiB），但它不是本阶段单列的瓶颈候选。
+任何一行都不写成“已确认的唯一瓶颈”，也不把 ratio > 1 当作计算受限证据。
 
 ## 6. H6：后续优化候选方案
 
-### 候选一：量化与权重存储（P3）
+### 候选一：模型权重量化（P3，理论推测）
 
-- 目标：降低每 token 权重读取字节，提高 TG t/s。
-- 证据：CPU TG 估计 21.2 GB/s（triad 105%）、GPU TG 175 GB/s
-  （推导峰值 68%），两者都指向权重读取量是第一约束之一。
-- 候选源码位置：`ggml/src/ggml-quants.c`、`ggml/src/ggml-quants.cuh`、
-  `src/llama-model.cpp`（权重加载与类型选择）。
-- 可能方式：比较 Q4_K_M / Q5_K_M / Q8_0 / Q4_0 等；记录模型字节、
-  TG、PP 与精度。
-- 预期指标：TG t/s、模型字节数、有效带宽估计；不预设提升百分比。
-- 风险：低比特反量化开销上升、质量下降；部分 GPU kernel 对小类型
-  支持不完整。
-- 验证：同模型同参数，仅改量化文件；5 重复；PP/TG 分开；
-  精度用固定任务集评估（P3 设计）。
+- 观察问题：decode 每 token 读取活跃权重；目前只测了 Q4_K_M。
+- 支持证据：CPU/GPU decode 估计有效带宽分别为 20.25/167.34 GB/s，
+  权重字节来自真实 GGUF 清单。
+- 方向：同协议比较 Q4_K_M 与更低比特格式，并做精度评估。
+- 指标：TG/PP t/s、模型字节、质量差；**不预设提升百分比**。
+- 限制：没有实测量化变体；有效带宽是模型估计，微基准不是严格上界。
+- 验证：同批次 Q4 vs 低比特、5 重复、PP/TG 分开。
 
-### 候选二：CPU 异构核心调度（P4）
+### 候选二：KV Cache 量化（P3，间接证据支持）
 
-- 目标：让不同阶段使用合适的线程数与亲和性。
-- 证据：P-core 6 线程 PP 190.5 vs 默认 t6 133.8；12 LP TG 23.5 vs
-  默认 t6 18.8；E-core 单线程仅为 P-core 的 0.54×（TG）。
-- 候选源码位置：`ggml/src/ggml-cpu/ggml-cpu.c`（线程池）、
-  `src/llama-context.cpp` / `tools/llama-bench/llama-bench.cpp`（线程参数），
-  以及项目侧 `scripts/p2/thread_affinity.py`（实验工具，不是上游改动）。
-- 可能方式：PP 用全部逻辑处理器、TG 用 8 线程或 P-core 12 LP；
-  显式亲和性；按阶段切换线程数。
-- 预期指标：PP/TG t/s、并行效率、阶段延迟。
-- 风险：亲和性在不同机器不可移植；过度占用 P-core 可能影响系统响应。
-- 验证：与 D1/D3 同协议，新增调度策略作为唯一变量。
+- 观察问题：吞吐随上下文深度下降，1.7B 在 4096 token 预分配 448 MiB KV。
+- 支持证据：depth 保留率 0.378（ngl0），KV 理论与实际 buffer 一致。
+- 方向：KV 量化（q8_0/q4_0）与 GQA 感知 attention kernel。
+- 指标：depth 2048–4096 的 TG、KV MiB、质量。
+- 限制：KV **容量不是访存流量**，深度影响不能全部归因于 KV 读取。
+- 验证：同深度协议，仅改 `type_k/type_v`。
 
-### 候选三：CPU-GPU 异构调度（P4）
+### 候选三：PP/TG 分阶段线程配置（P4，直接测量支持）
 
-- 目标：减少部分 offload 的同步/传输损失，提高 TG。
-- 证据：TG 在 ngl24→28 非单调（95.29→91.81）；ngl8 时 CPU 仍占 5.8 核；
-  PCIe pinned 12.2 GB/s 为实测链路能力。
-- 候选源码位置：`ggml/src/ggml-backend.cpp`（scheduler）、
-  `src/llama-model.cpp`（层分配）、`ggml/src/ggml-cuda/`。
-- 可能方式：调整层分配（前后段放置）、减少每 token 的跨链路同步、
-  计算/传输重叠。
-- 预期指标：TG t/s、每 token 同步次数（需 profiler）、传输字节（需计数器）。
-- 风险：改动上游调度逻辑复杂、回归面大；无 profiler 时难以验证。
-- 验证：固定 offload 层数，只改调度策略；先用 Nsight Systems 建立基线。
+- 观察问题：PP 与 TG 的线程扩展最优不同（PP 到 16 线程仍有增益，TG 在 8 线程后下降）。
+- 支持证据：P2-D 线程曲线（5 重复、同批次比值）。
+- 方向：按阶段选择 `n_threads/n_threads_batch`，先核实上游是否已支持分别设置。
+- 指标：同设置下 PP/TG t/s。
+- 限制：最优值依赖模型、负载与外部环境；动态切换未必提升端到端。
+- 验证：D1 同协议 A/B，PP/TG 分开测量。
 
-### 候选四：KV Cache 与 Attention（P3/P4）
+### 候选四：P-core/E-core 调度（P4，直接测量支持）
 
-- 目标：降低长上下文 decode 的 KV 读取与显存占用。
-- 证据：depth 4096 保留 37.8%（ngl0）/32.4%（ngl8）/66.4%（ngl99）；
-  KV 预分配 1.7B@4096 为 448 MiB；G3 中 ngl99 显存比基线多约 1.6–1.7 GiB。
-- 候选源码位置：`src/llama-kv-cache.cpp`、`ggml/src/ggml-cuda/fattn-*.cu`。
-- 可能方式：KV 量化（q8_0/q4_0）、GQA 感知的 attention kernel、
-  按上下文长度分配。
-- 预期指标：长上下文 TG、KV MiB、显存峰值。
-- 风险：精度损失、kernel 支持限制；短上下文收益可能为负。
-- 验证：F2/F5 协议复测 depth 128–4096，比较 KV 字节与 TG。
+- 观察问题：默认调度未稳定落在 P-core；6 个 P-core 线程优于默认 6 线程。
+- 支持证据：经掩码验证的 P1/E1 单线程 PP 38.74 vs 13.30、TG 8.83 vs 4.75 t/s。
+- 方向：显式亲和性策略；优先使用上游已有 CPU mask 能力。
+- 指标：固定负载下 PP/TG t/s 与功耗。
+- 限制：Windows 调度行为不可完全观测，结果不一定可迁移到其他机器。
+- 验证：同热/同背景负载下做亲和性 A/B。
 
-### 候选五：Batch / Kernel 执行（P4）
+### 候选五：CPU-GPU 自适应 offload（P4，间接证据支持）
 
-- 目标：提高小 batch decode 的 GPU 执行效率。
-- 证据：**当前无法确认**（无 launch 数量/时间线）；PP 对长 prompt
-  明显更高效（F1 ngl99：2048/4096 的 PP 远高于 128），提示固定开销存在。
-- 候选源码位置：`tools/llama-bench/llama-bench.cpp`（batch 参数）、
-  `ggml/src/ggml-cuda/`（kernel launch）。
-- 可能方式：调整 batch/ubatch、融合小 kernel、CUDA Graph（若上游支持）。
-- 预期指标：TG t/s、launch 数、GPU 空闲间隙。
-- 风险：需要 profiler；盲目调参可能只对特定长度有效。
-- 验证：先安装 Nsight Systems 获取 launch/时间线，再做 A/B。
+- 观察问题：部分 offload 的 TG 非单调；推理期传输字节未追踪。
+- 支持证据：offload 曲线、PCIe 微基准、实际 CPU/GPU buffer 放置。
+- 方向：层分配、计算/传输重叠、阶段感知 offload。
+- 指标：ngl 4–24 的 PP/TG、GPU 利用率。
+- 限制：无推理期传输计数器；链路能力不等于每 token 流量。
+- 验证：先补 transfer tracing，再验证因果。
 
-以上候选在 P2 中**不实现**；P2 只给出证据、源码位置与验证设计。
-不承诺任何未经实验验证的百分比提升。
+### 候选六：Kernel 级优化（后续，当前无法确认）
+
+- 观察问题：小 batch decode 可能启动大量短 kernel，但 launch 数与间隙未测。
+- 支持证据：仅有 G3 资源时间线，无 kernel 计数器或 profiler。
+- 方向：batch/ubatch、kernel 融合、CUDA Graph（若上游支持）。
+- 指标：GPU decode t/s、launch 间隙。
+- 限制：无 profiler 时 kernel launch 只是假设，吞吐不能单独证明。
+- 验证：先安装 Nsight Systems 或等价计数器。
+
+以上候选在 P2 中**不实现**；P2 只给出观察、证据、方向与验证要求，
+不承诺任何未经实验验证的收益。
 
 ## 7. 分析产物核对
 
 | 文件 | 内容 |
 | --- | --- |
-| `performance_comparison.csv` | 178 行：参考加速比、CPU/offload/上下文、微基准、资源、KV |
-| `theory_vs_measurement.csv` | 14 行（2 模型 × 2 模式 × 2 上下文 × PP/TG），含 `workload_note` |
-| `bottleneck_analysis.csv` | 7 个候选及证据强度 |
-| `optimization_candidates.csv` | 5 个候选及目标/风险/验证 |
+| `performance_comparison.csv` | 206 行：参考加速比、CPU/offload/上下文、微基准、资源、KV |
+| `theory_vs_measurement.csv` | 32 行（2 模型 × 4 模式 × 4 工作负载），含测量状态与模型假设 |
+| `bottleneck_analysis.csv` | 8 个候选及证据强度 |
+| `optimization_candidates.csv` | 6 个候选，含观察问题/证据/方向/验证/限制 |
 | `context_kv_summary.csv` | depth 128 vs 4096 的吞吐保留率 |
 
 图表 17 张全部由 CSV 生成，未手工填数；PP/TG 分开；误差条使用
@@ -323,7 +322,7 @@ Roofline（`roofline_cpu.png`、`roofline_gpu.png`）：
 3. 部分 offload 存在真实非单调点；不能删除，也不能在无 profiler 时
    把它归因为单一机制。
 4. 有效带宽估计支持“decode 受权重/KV 读取约束”的方向性判断，
-   但微基准在共享 GPU 下是下限，且没有 DRAM 计数器；
-   因此该结论标为“有间接证据支持”，不是“已确认”。
+   但微基准只是共享环境下的经验参考，且没有 DRAM 计数器；
+   因此该结论标为“间接证据支持”，不是“已确认”。
 5. 后续 P3 优先量化与 KV，P4 优先调度与传输；Kernel 级结论需先补
    Nsight 数据。

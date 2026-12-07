@@ -1,0 +1,103 @@
+{
+  "generated_utc": "2026-12-07T09:31:02Z",
+  "definitions": {
+    "final_logical_condition": "one row in the final dataset CSVs listed under components; includes pp/tg rows plus evidence/resource/overhead summary rows; excludes repeat batches, probe runs, raw samples and theory rows",
+    "successful_process": "one retained operating-system process with a raw output or log; G4 is counted per OFF/ON process, not per condition pair",
+    "internal_repetition": "one llama-bench sample or one microbenchmark sample; this is not an independent process or a batch",
+    "discarded_run": "a run excluded before the final dataset because its monitor data or protocol was invalid; raw files may no longer be retained",
+    "reused_condition": "a condition whose complete raw output was reused after an outer command timeout instead of being re-executed"
+  },
+  "previously_reported": {
+    "final_logical_conditions": 176,
+    "successful_processes_in_dataset": 183,
+    "internal_repetition_measurements": 1327,
+    "discarded_runs": 14,
+    "timeout_attempts": 2,
+    "reused_conditions": 38,
+    "unhandled_unfinished_failures": 0
+  },
+  "reconstructed": {
+    "final_logical_conditions": 176,
+    "final_condition_components": {
+      "reference_primary": 14,
+      "cpu_thread": 32,
+      "cpu_affinity": 16,
+      "cpu_affinity_rerun": 4,
+      "offload_sweep": 28,
+      "context_prefill": 15,
+      "context_depth": 15,
+      "context_generation": 8,
+      "context_aux_06b": 12,
+      "kv_cache": 8,
+      "offload_evidence": 14,
+      "resource_summary": 8,
+      "monitor_overhead": 2
+    },
+    "successful_processes": 195,
+    "successful_process_components": {
+      "manifest_listed_processes": 122,
+      "g3_resource_runs": 24,
+      "g4_monitor_processes": 20,
+      "kv_cli_runs_retained": 8,
+      "evidence_logs": 14,
+      "microbench_process_groups": 4,
+      "environment_probes": 3
+    },
+    "internal_repetition_measurements": 1329,
+    "internal_repetition_components": {
+      "final_dataset_llama_bench_repetitions": 720,
+      "additional_reference_batches": 170,
+      "g3_single_sample_runs": 24,
+      "microbench_sample_rows": 415
+    },
+    "discarded_runs": 14,
+    "discarded_run_components": {
+      "g3_first_round": 8,
+      "g4_first_single_process_version": 6
+    },
+    "timeout_attempts": 2,
+    "timeout_components": {
+      "context_first_attempt_30_min_limit": 1,
+      "offload_first_sweep_10_min_limit": 1
+    },
+    "reused_conditions": 38,
+    "reused_condition_components": {
+      "context_F1_prefill": 15,
+      "context_F2_depth": 15,
+      "context_F3_generation": 8
+    },
+    "unhandled_unfinished_failures": 0
+  },
+  "discrepancies": [
+    {
+      "field": "successful_processes",
+      "reported": 183,
+      "reconstructed": 195,
+      "reason": "the reported 183 used 2 G4 condition groups and 14 KV runs; retained raw files show 20 G4 processes and 8 KV logs. A single consistent process definition gives 195; 183 mixes process and condition-group granularity.",
+      "action": "record both; do not rewrite the old report number"
+    },
+    {
+      "field": "internal_repetition_measurements",
+      "reported": 1327,
+      "reconstructed": 1329,
+      "reason": "720 final-dataset repetitions + 170 additional reference batch repetitions + 24 G3 single samples + 415 microbenchmark rows = 1329; the 2-sample difference is consistent with two discarded G3 runs but cannot be proven from retained files",
+      "action": "report the reconstruction and the 2-sample uncertainty"
+    },
+    {
+      "field": "discarded_runs",
+      "reported": 14,
+      "reconstructed": 14,
+      "reason": "the report documents the G4 first-version set (6) and the superseded G3 round; the per-run list is not retained, so the 8 G3 component is inferred from 4 conditions x 2 workloads",
+      "action": "mark the component split as inferred, not as raw evidence"
+    }
+  ],
+  "empty_failures_json": "all retained failures.json files are []; they record unhandled runner failures only. Documented discarded/invalid and timed-out runs live in the stage reports and manifests, not in these files.",
+  "evidence_sources": [
+    "results/p2/*/run_manifest.json",
+    "results/p2/reference/repeatability_summary.csv",
+    "results/p2/context/run_manifest.json note",
+    "results/p2/offload/run_manifest.json correction_note",
+    "reports/p2/P2_G_RESOURCE_ANALYSIS.md sections 5 and 9",
+    "results/p2/resource/raw (44 retained G3/G4 JSON files)"
+  ]
+}

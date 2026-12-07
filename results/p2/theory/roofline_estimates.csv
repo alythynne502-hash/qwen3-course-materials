@@ -1,21 +1,27 @@
-model_id,context,mode,flops,bytes,cpu_compute_peak_flops,cpu_bandwidth_bytes_s,gpu_compute_peak_flops,gpu_bandwidth_bytes_s,note
-qwen3-1.7b,128,prefill,363293310976.0,1116137472,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,128,decode,3470262272.0,1116137472,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,512,prefill,1473854832640.0,1160177664,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,512,decode,3558342656.0,1160177664,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,1024,prefill,3007216877568.0,1218897920,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,1024,decode,3675783168.0,1218897920,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,2048,prefill,6254329593856.0,1336338432,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,2048,decode,3910664192.0,1336338432,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,4096,prefill,13470109532160.0,1571219456,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-1.7b,4096,decode,4380426240.0,1571219456,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,128,prefill,114947784704.0,405433344,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,128,decode,1221328896.0,405433344,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,512,prefill,481406222336.0,449473536,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,512,decode,1309409280.0,449473536,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,1024,prefill,1022630821888.0,508193792,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,1024,decode,1426849792.0,508193792,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,2048,prefill,2285468647424.0,625634304,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,2048,decode,1661730816.0,625634304,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,4096,prefill,5532698804224.0,860515328,,,,,null peak keeps the bound parameterized; no value is fabricated
-qwen3-0.6b,4096,decode,2131492864.0,860515328,,,,,null peak keeps the bound parameterized; no value is fabricated
+model_id,workload,flops,bytes,arithmetic_intensity_flop_per_byte,cpu_compute_peak_flops,cpu_bandwidth_reference_bytes_s,gpu_compute_peak_flops,gpu_bandwidth_reference_bytes_s,note
+qwen3-1.7b,PP128,363293310976.0,1116137472,325.4915457009224,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG1@C128,3470262272.0,1116252160,3.1088515627150053,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,PP512,1473854832640.0,1160177664,1270.3699427883487,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG1@C512,3558342656.0,1160292352,3.066763863319854,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,PP1024,3007216877568.0,1218897920,2467.160562197038,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG1@C1024,3675783168.0,1219012608,3.0153774816412726,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,PP2048,6254329593856.0,1336338432,4680.198850897075,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG1@C2048,3910664192.0,1336453120,2.9261514178664196,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,PP4096,13470109532160.0,1571219456,8573.028726650391,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG1@C4096,4380426240.0,1571334144,2.787711484999081,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG128@depth0,442329202688.0,141948092416,3.1161334763956425,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG128@depth512,457361588224.0,149464285184,3.060005857994496,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-1.7b,TG128@depth4096,562588286976.0,202077634560,2.784020548345041,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,PP128,114947784704.0,405433344,283.51833021410295,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG1@C128,1221328896.0,405548032,3.0115517759435213,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,PP512,481406222336.0,449473536,1071.0446417383737,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG1@C512,1309409280.0,449588224,2.91246347235287,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,PP1024,1022630821888.0,508193792,2012.2851518186196,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG1@C1024,1426849792.0,508308480,2.807054865580838,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,PP2048,2285468647424.0,625634304,3653.0424128150107,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG1@C2048,1661730816.0,625748992,2.6555868842694035,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,PP4096,5532698804224.0,860515328,6429.518015772056,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG1@C4096,2131492864.0,860630016,2.476665726704099,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG128@depth0,154465730560.0,50977964032,3.03004903183341,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG128@depth512,169498116096.0,58494156800,2.897693126435494,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"
+qwen3-0.6b,TG128@depth4096,274724814848.0,111107506176,2.472603555810368,,20089000000,,93190000000,"compute peaks are null; bandwidth values are empirical microbenchmark references from a different access pattern, not strict bounds"

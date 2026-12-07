@@ -112,8 +112,8 @@ P2 使用 P1 构建的未修改官方 llama.cpp（b12855，commit 9a278b02），
 
 `scripts/p2/performance_model.py` 从 GGUF tensor inventory 计算
 Transformer projection/FFN/attention FLOPs、GQA、KV Cache 字节、
-权重字节、算术强度与带宽约束上界。计算峰值不可得，因此 Roofline
-只画带宽约束线并标注 “compute peak unavailable”。
+权重字节、算术强度与工作负载级有效带宽估计。计算峰值不可得，因此 Roofline
+只画微基准带宽经验参考线并标注 “compute peak unavailable”；该线不是严格上界或下界。
 理论推导值（CPU 51.2 GB/s、GPU 256.032 GB/s）与微基准实测值
 （triad 20.09 GB/s、d2d_triad 93.19 GB/s）在配置与报告中分开记录。
 
@@ -166,7 +166,7 @@ results/p2/figures/        17 张分析图、figure_manifest.json 与各阶段�
 - 本机为非隔离单机环境：WSL、浏览器、桌面程序会占用 CPU/GPU，
   同条件跨批次绝对吞吐存在差异；报告采用同批次内比较与多 pass 中位数。
 - Windows WDDM 下 GPU 显存与功耗读数受驱动管理影响；
-  GPU 微基准是共享负载下的有效下限，不是 GDDR6 峰值。
+  GPU 微基准是共享负载下的经验参考，不是 GDDR6 峰值，也不是严格下界。
 - 未安装 NVIDIA Nsight Systems/Compute，缺少 kernel 级时间线与
   DRAM 计数器；相关瓶颈只能标为“无法确认”或“间接证据”。
 - `nvidia-smi` 读不出实际 PCIe 链路宽度，报告只给实测带宽。
@@ -182,3 +182,43 @@ results/p2/figures/        17 张分析图、figure_manifest.json 与各阶段�
 
 P2 状态：`P2_COMPLETE`（主要实验、理论建模、分析、测试与报告均完成；
 可选 profiler 缺失已记录）。
+
+## P2-R 理论修正与复核
+
+P2-R 针对独立审查发现的理论与统计口径问题做最小修正，不重跑 P2 性能实验：
+
+- 参数量：区分 GGUF 存储元素、Tensor 存储字节与经 `tie_word_embeddings`
+  校正的逻辑参数量；旧 `parameter_count` 仅作存储元素兼容字段。
+- Offload：按 `llama-model.cpp` 的 29 个卸载单元（28 层 + 输出层）计算，
+  输入 embedding 始终在 CPU；同时报告 decode-active 与存储两种权重分母。
+- 工作负载：区分 PP512、独立 TG128、TG128@depth512、TG128@depth4096，
+  不再用 `requested_context - 128` 推断深度。
+- 带宽/Roofline：有效带宽按整个工作负载估计字节 / 实测时间计算；
+  微基准只作经验参考，比值 >1 不作为计算受限证据，计算峰值保持 `null`。
+- 重复性与统计：区分内部重复、独立进程与批次；补充跨批次统计与审查表。
+- 瓶颈/优化：按四类证据等级重述，优化候选补齐为六项及后续验证要求。
+
+修正报告：`reports/p2/P2_R_CORRECTION_REPORT.md`。
+派生数据与图表可重新生成：
+
+```powershell
+"D:\Program Files\Python311\python.exe" scripts\p2\inspect_model.py
+"D:\Program Files\Python311\python.exe" scripts\p2\performance_model.py
+"D:\Program Files\Python311\python.exe" scripts\p2\analyze_results.py
+"D:\Program Files\Python311\python.exe" scripts\p2\plot_results.py
+```
+
+测试：
+
+```powershell
+"D:\Program Files\Python311\python.exe" -m compileall -q scripts\p2 tests\p2
+"D:\Program Files\Python311\python.exe" -m pytest tests\p2 -q
+"D:\Program Files\Python311\python.exe" -m unittest discover -s tests\p1 -v
+```
+
+原始 llama-bench/llama-cli 输出、资源样本、微基准 CSV 与失败记录均未修改或覆盖；
+P2-R 未重新执行性能实验，也未修改 llama.cpp 上游文件。
+
+剩余限制：无 DRAM 计数器与 kernel profiler；理论模型忽略激活细节与 kernel 效率；
+跨批次绝对吞吐仍受共享 GPU/后台负载影响。P3 可先做量化与 KV，P4 再做调度与
+offload；具体依据见 `reports/p2/P2_H_BOTTLENECK_ANALYSIS.md` 第 6 节。

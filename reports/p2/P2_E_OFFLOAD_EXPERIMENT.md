@@ -61,7 +61,7 @@ llama-bench 本身不输出层分配日志，因此 E3 单独使用 llama-cli。
 `llama-cli -v` 加载日志解析（上下文 512、f16 KV）。GPU model buffer 是本轮真实分配值，
 理论值由 GGUF 张量清单按 `llama-model.cpp` 的分配规则计算，两者逐条件完全一致：
 
-| 模型 | 请求 ngl | 日志“offloaded” | 日志“repeating” | GPU 权重 MiB | 理论 GPU 权重 MiB | 相对误差 | GPU KV MiB | CPU KV MiB | GPU 占整模型权重 |
+| 模型 | 请求 ngl | 日志“offloaded” | 日志“repeating” | GPU 权重 MiB | 理论 GPU 权重 MiB | 相对误差 | GPU KV MiB | CPU KV MiB | GPU 占 GGUF 存储字节 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1.7B | 0 | 0/29 | 0 | 0.00 | 0.00 | — | 0 | 56 | 0.0% |
 | 1.7B | 4 | 4/29 | 3 | 335.31 | 335.31 | 0.00% | 6 | 50 | 27.5% |
@@ -84,9 +84,11 @@ llama-bench 本身不输出层分配日志，因此 E3 单独使用 llama-cli。
 
 1. **请求值与实际值分列**：`-ngl 99` 实际封顶为 29 个卸载单元（28 个重复层 + 输出层），
    与 `max_offloadable_layers = n_layer_all + 1` 一致。
-2. **GPU 权重的实际上限不是 100%**：token embedding（1.7B 166.92 MiB、0.6B 83.46 MiB）
-   始终留在 CPU（源码注释明确“输入层留在 CPU 收益很小”）。因此 `-ngl 99` 时
-   GPU 权重占整模型的比例仅为 86.3%（1.7B）和 81.7%（0.6B）。
+2. **按全部 GGUF 存储字节计，GPU 权重上限不是 100%**：token embedding
+   （1.7B 166.92 MiB、0.6B 83.46 MiB）始终留在 CPU（源码注释明确“输入层留在 CPU
+   收益很小”）。因此 `-ngl 99` 时 GPU 权重占存储字节的比例为 86.3%（1.7B）和
+   81.7%（0.6B）。若分母改为 **decode-active 权重**（不含 token embedding），则为
+   100%；两个比例含义不同，见 P2-B 与 `heterogeneous_estimates.csv`。
 3. **日志措辞存在一处显示层面的少计**：b12855 的日志先取
    `n_gpu = min(ngl, n_layer_all)`，再打印 `n_repeating = n_gpu - 1`，所以在
    `ngl ≥ 29` 时打印“27 repeating layers”，而实际分配是 28 个重复层 + 输出层。
@@ -99,7 +101,7 @@ llama-bench 本身不输出层分配日志，因此 E3 单独使用 llama-cli。
 
 ## 5. 分析
 
-### 5.1 PP：随卸载比例近似单调上升
+### 5.1 PP：随卸载单元数近似单调上升
 
 1.7B 的 PP 从 146.79（ngl0）升至 2825.61（ngl99，19.25×）；0.6B 从 418.47 升至 6515.77（15.57×）。
 PP 是大规模并行矩阵乘，迁移到 GPU 后受益最大。1.7B 在 ngl8 处出现平台
@@ -161,7 +163,8 @@ PP +51.7%，TG +2.4%。0.6B 从 ngl22 到 ngl99：PP +370%，TG +67%。
    0.6B PP 15.57×、TG 3.21×（相对 CUDA 构建 ngl=0）。
 2. 1.7B 的 TG 在约 24 层后饱和；0.6B 的 TG 直到输出层卸载仍有明显收益。
 3. `-ngl` 的请求值与实际值必须分开：最大实际卸载为 29 单元，且 token embedding
-   始终在 CPU，因此 GPU 权重占比上限约 86%（1.7B）/ 82%（0.6B）。
+   始终在 CPU，因此按 GGUF 存储字节计的 GPU 权重占比上限约 86%（1.7B）/ 82%（0.6B）；
+   按 decode-active 权重计则为 100%，引用时须标明分母。
 4. 实际 GPU buffer 与理论计算完全一致（0.00%），层分配规则与日志“repeating”行数的
    少计问题均已定位并记录。
 

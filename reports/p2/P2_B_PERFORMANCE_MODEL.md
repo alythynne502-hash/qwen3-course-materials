@@ -101,7 +101,7 @@
 结论（模型层面）：
 
 - Decode 的 AI 约 2.5–3.1 FLOP/B，远低于本机 CPU/GPU 的机器平衡点（FP32 算力/带宽通常 > 10），因此 decode 属于**访存受限**，上限由可达到的有效带宽决定。
-- Prefill 的 AI 随 S 线性增长（512 时已 > 1000 FLOP/B），属于**计算受限**，但本机 FP32 峰值未核实，P2-B 不给出计算时间上界。
+- Prefill 的 AI 随 S 线性增长（512 时已 > 1000 FLOP/B），理论上更可能落在计算侧；但本机 FP32 峰值未核实，**不能确认为计算受限**，P2-B 也不给出计算时间上界。
 
 Roofline 推导的 CPU/GPU 传输时间下界（仅内存项，使用推导带宽）：
 
@@ -111,11 +111,13 @@ Roofline 推导的 CPU/GPU 传输时间下界（仅内存项，使用推导带�
 
 这是理想上界，不含算力、启动开销、WDDM 拷贝与调度损失。`roofline_estimates.csv` 中算力峰值列全为 `null`，下界仅由带宽项给出。
 
-## 5. 异构 Offload 权重占比
+## 5. 异构 Offload 权重分布
 
 按 llama.cpp 实际语义（`src/llama-model.cpp:1923-1948`）：offload 单元 = 重复层 + 输出层，共 29 个；请求 `-ngl n` 时最后 `min(n,29)` 个单元放 GPU，输入层始终在 CPU。输出层含 Q6_K 的 `output.weight`（约 255 MiB）与 `output_norm`，因此**层数占比 ≠ 权重占比**。
 
-| `-ngl` | 1.7B GPU 权重占比 | 0.6B GPU 权重占比 |
+下表统一使用 **decode-active 权重** 作分母（全部张量减去始终留在 CPU 的 `token_embd.weight`），表示真实参与每 token 计算的权重中有多少字节在 GPU：
+
+| `-ngl` | 1.7B GPU 占 decode-active 权重 | 0.6B GPU 占 decode-active 权重 |
 | ---: | ---: | ---: |
 | 0 | 0.00% | 0.00% |
 | 4 | 31.92% | 40.29% |
@@ -127,7 +129,7 @@ Roofline 推导的 CPU/GPU 传输时间下界（仅内存项，使用推导带�
 | 28 | 97.08% | 97.46% |
 | 29 | 100.00% | 100.00% |
 
-说明：`-ngl 8` 并不代表 8/29 的权重在 GPU（实际 42.9%/49.9%），后续 P2-E 的相关性分析必须以权重占比或实测 offload 证据解释，不能用层数比例代替。该表未计入激活与 KV 的传输，串行 CPU+GPU 时间估计的传输项在 `heterogeneous_estimates.csv` 中保持空。
+说明：`-ngl 8` 并不代表 8/29 的权重在 GPU（按 decode-active 分母为 42.9%/49.9%）。`-ngl 29` 的 100% 只表示所有 **decode-active** 张量已上 GPU；若以 GGUF 全部存储字节为分母（含始终在 CPU 的 token embedding），上限是 86.3%（1.7B）/81.7%（0.6B）。两种分母都存在于 `heterogeneous_estimates.csv`（`estimated_gpu_decode_active_fraction` 与 `estimated_gpu_storage_fraction`），引用时必须写明。该表未计入激活与 KV 的传输，串行 CPU+GPU 时间估计的传输项在 `heterogeneous_estimates.csv` 中保持空。
 
 ## 6. 与 P1 实测的初步对照（合理性检查，非 P2 正式基线）
 
@@ -169,8 +171,8 @@ P1 冒烟配置为 `-p 128 -n 32 -r 3`，TG 从空上下文开始，平均上下
 | `results/p2/theory/kv_cache_estimates.csv` | KV 理论容量 |
 | `results/p2/theory/arithmetic_intensity.csv` | 算术强度 |
 | `results/p2/theory/roofline_estimates.csv` | Roofline 参数化结果（算力峰值 null） |
-| `results/p2/theory/heterogeneous_estimates.csv` | `-ngl` 权重占比与 CPU/GPU 权重字节 |
+| `results/p2/theory/heterogeneous_estimates.csv` | `-ngl` 的 decode-active/存储两种权重占比与 CPU/GPU 权重字节 |
 
 ## 9. 本阶段状态
 
-P2-B 完成：硬件模型、计算量模型、KV、算术强度、Roofline 参数化、offload 权重占比均已生成并与 P1 实测做了数量级对照。未知硬件参数未被填充为确定值；实测带宽与 PCIe 指标留待 P2-G。下一步进入 P2-C（实验执行工具与参考实验）。
+P2-B 完成：硬件模型、计算量模型、KV、算术强度、Roofline 参数化、offload 权重分布均已生成并与 P1 实测做了数量级对照。未知硬件参数未被填充为确定值；实测带宽与 PCIe 指标留待 P2-G。下一步进入 P2-C（实验执行工具与参考实验）。

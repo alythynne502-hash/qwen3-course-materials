@@ -253,7 +253,7 @@ llama-bench `avg_ns` 中位数（不是整个进程时间）。
 - `measured_memory_bandwidth_details`（操作/线程/容量/定义/pass 中位数）；
 - `pcie.measured_details`（四种传输的 event 与 wall）；
 - `measured_note`（共享 GPU、pageable 驱动开销、PCIe 宽度未读出）；
-- `compute_peak_flops = null`（没有可靠的理论计算峰值，Roofline 只做带宽约束）。
+- `compute_peak_flops = null`（没有可靠的理论计算峰值，Roofline 只画微基准带宽经验参考线）。
 
 ## 9. 数据质量与修正记录
 

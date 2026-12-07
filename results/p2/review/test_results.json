@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-12-07T09:34:23Z",
+  "commands": [
+    "python -m compileall -q scripts/p2 tests/p2",
+    "python -m pytest tests/p2 -q",
+    "python -m unittest discover -s tests/p1 -v"
+  ],
+  "compileall": {
+    "status": "passed"
+  },
+  "p2_tests": {
+    "total": 118,
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 7.94
+  },
+  "p1_regression": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "duration_s": 0.018
+  },
+  "notes": "P2 count includes new parameter-semantics, workload-selection, repeatability, roofline and memory-model tests. P1 tests were run with the existing unittest entry point. Durations are from the actual runs; this file is a test record, not a gate."
+}

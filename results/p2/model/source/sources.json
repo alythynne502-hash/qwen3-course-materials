@@ -1,0 +1,21 @@
+{
+  "retrieved_utc": "2026-12-07",
+  "platform": "ModelScope",
+  "note": "Only the small config.json files were downloaded; no model weights were fetched in P2-R.",
+  "files": {
+    "Qwen3-1.7B": {
+      "source_url": "https://modelscope.cn/api/v1/models/Qwen/Qwen3-1.7B/resolve/master/config.json",
+      "repository": "Qwen/Qwen3-1.7B",
+      "revision": "ba16748358494dc16019aa354b05b6a175b67ff5",
+      "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+      "size_bytes": 726
+    },
+    "Qwen3-0.6B": {
+      "source_url": "https://modelscope.cn/api/v1/models/Qwen/Qwen3-0.6B/resolve/master/config.json",
+      "repository": "Qwen/Qwen3-0.6B",
+      "revision": "0ce186d90797c4c5cfefb0d3695517b37d02dd3a",
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "size_bytes": 726
+    }
+  }
+}

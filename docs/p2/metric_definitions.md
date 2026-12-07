@@ -41,13 +41,16 @@ P2 不把 `allocated_kv_bytes` 描述为当前 token 的实际使用量。
 | 指标 | 定义 | 单位 |
 |---|---|---|
 | FLOPs | 一次乘加计 2 FLOPs | FLOPs |
-| Arithmetic intensity (AI) | FLOPs / Bytes | FLOP/byte |
-| Effective bandwidth | 模型估计的每 token 字节数 × 实测 tokens/s | GB/s |
-| Roofline bound | `min(P_compute, BW × AI)` | tokens/s 或 FLOP/s |
+| Arithmetic intensity (AI) | 同一工作负载的估计 FLOPs / 估计字节数 | FLOP/byte |
+| Effective bandwidth | 估计的**整个工作负载**字节数 / 实测工作负载时间 | GB/s |
+| Estimated-to-microbenchmark ratio | 有效带宽 / 同一设备的微基准参考带宽 | 无量纲 |
+| Roofline reference | 以微基准带宽画参考线 `FLOP/s = AI × BW`；计算峰值缺失时只画该线 | FLOP/s 或 tokens/s |
 | Transfer time | 传输字节 / 实测有效带宽 | s |
 
-- "Effective bandwidth" 是基于模型假设的估计值，不是硬件计数器实测 DRAM/GDDR 流量。
-- Q4_K_M 不等于所有 Tensor 都是 4 bit；权重字节以 GGUF Tensor 的实际 storage bytes 为准。
+- "Effective bandwidth" 是模型假设下的估计值，不是硬件计数器实测 DRAM/GDDR 流量。
+- 不能把"每 token 字节 × 实测 tokens/s"简单套到 prefill：prefill 在 batch 内复用权重，应按整个 prompt 的估计字节与耗时计算。
+- 微基准带宽是**经验参考**，不是严格上界或下界；比值 > 1 可能来自模型低估、缓存复用、访问模式/字节定义差异或运行状态差异，不能单独证明计算受限。
+- Q4_K_M 不等于所有 Tensor 都是 4 bit；权重字节以 GGUF Tensor 的实际 storage bytes 为准。逻辑参数量与 GGUF 存储元素数不同（`tie_word_embeddings` 时需扣除 output 权重）。
 - Roofline 使用适用的计算精度；缺少官方峰值时保留参数化形式，不编造峰值。
 
 ## 5. 硬件微基准

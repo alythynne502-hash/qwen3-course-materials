@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -48,6 +49,92 @@ def layer_index(name: str) -> int | None:
     return None
 
 
+def nominal_parameter_scale(model_id: str) -> str | None:
+    match = re.search(r"(\d+(?:\.\d+)?)b$", model_id.lower())
+    return f"{match.group(1).upper()}B" if match else None
+
+
+def _tensor_by_name(tensors: list[dict], name: str) -> dict | None:
+    return next((t for t in tensors if t["tensor_name"] == name), None)
+
+
+def parameter_statistics(tensors: list[dict],
+                         tie_word_embeddings: bool | None) -> dict:
+    """Separate GGUF stored elements from the source model logical parameters."""
+    stored = sum(int(t["parameter_count"]) for t in tensors)
+    embedding = _tensor_by_name(tensors, "token_embd.weight")
+    output = _tensor_by_name(tensors, "output.weight")
+    embedding_elements = int(embedding["parameter_count"]) if embedding else 0
+    output_elements = int(output["parameter_count"]) if output else 0
+
+    if tie_word_embeddings is None:
+        logical = None
+        basis = ("tie_word_embeddings is unknown; logical parameter count not "
+                 "reported")
+    elif output is None:
+        if tie_word_embeddings:
+            logical = stored
+            basis = ("source config ties embeddings; GGUF stores one embedding "
+                     "matrix and no separate output tensor")
+        else:
+            logical = stored + embedding_elements
+            basis = ("source config does not tie embeddings; GGUF has no "
+                     "output tensor, so one vocabulary projection matching "
+                     "token_embd shape is added to the stored elements")
+    elif tie_word_embeddings:
+        logical = stored - output_elements
+        basis = ("source config ties embeddings; GGUF stores token_embd and "
+                 "output separately (possibly with different quantization), "
+                 "so the shared vocabulary projection is counted once by "
+                 "subtracting output_tensor_elements; this does not imply the "
+                 "two quantized matrices share physical storage")
+    else:
+        logical = stored
+        basis = ("source config does not tie embeddings; token_embd and "
+                 "output are distinct parameters")
+
+    return {
+        "stored_tensor_elements": stored,
+        "embedding_tensor_elements": embedding_elements,
+        "output_tensor_elements": output_elements,
+        "logical_parameter_count": logical,
+        "logical_parameter_count_basis": basis,
+    }
+
+
+def load_source_config(model: dict) -> dict:
+    """Load the small upstream config.json used to verify architecture facts."""
+    base = (model.get("base_model") or "").rsplit("/", 1)[-1]
+    path = PROJECT_ROOT / "results/p2/model/source" / f"{base}_config.json"
+    provenance_path = PROJECT_ROOT / "results/p2/model/source/sources.json"
+    if not path.exists():
+        return {"config": None, "path": str(path), "provenance": None,
+                "reason": "source config.json not present"}
+    provenance = None
+    if provenance_path.exists():
+        data = json.loads(provenance_path.read_text(encoding="utf-8"))
+        provenance = data.get("files", {}).get(base)
+    return {"config": json.loads(path.read_text(encoding="utf-8")),
+            "path": str(path), "provenance": provenance, "reason": None}
+
+
+def validate_source_config(config: dict, params: dict,
+                           vocabulary_size: int | None) -> str | None:
+    """Return None if the source config matches GGUF architecture, else a reason."""
+    checks = {
+        "hidden_size": params.get("embedding_length"),
+        "vocab_size": vocabulary_size,
+        "num_hidden_layers": params.get("block_count"),
+        "num_attention_heads": params.get("attention_head_count"),
+        "num_key_value_heads": params.get("attention_head_count_kv"),
+        "intermediate_size": params.get("feed_forward_length"),
+    }
+    mismatches = [f"{key}={config.get(key)} vs GGUF {value}"
+                  for key, value in checks.items()
+                  if config.get(key) != value]
+    return None if not mismatches else "; ".join(mismatches)
+
+
 def inspect_model(model: dict) -> tuple[dict, list[dict]]:
     path = PROJECT_ROOT.parent / model["local_dir"] / model["filename"]
     with open(path, "rb") as handle:
@@ -73,6 +160,25 @@ def inspect_model(model: dict) -> tuple[dict, list[dict]]:
             "layer_index": layer_index(tensor.name),
         })
 
+    source = load_source_config(model)
+    tie = None
+    source_reason = source["reason"]
+    validation = None
+    if source["config"] is not None:
+        validation = validate_source_config(source["config"], params, vocab_size)
+        if validation is None:
+            tie = source["config"].get("tie_word_embeddings")
+            if not isinstance(tie, bool):
+                tie = None
+                source_reason = "source config has no boolean tie_word_embeddings"
+        else:
+            source_reason = f"source config does not match GGUF: {validation}"
+
+    stats = parameter_statistics(tensors, tie)
+    output_tensor = _tensor_by_name(tensors, "output.weight")
+    embedding_tensor = _tensor_by_name(tensors, "token_embd.weight")
+    provenance = source["provenance"] or {}
+
     metadata = {
         "model_id": model["model_id"],
         "revision": model.get("revision"),
@@ -80,9 +186,26 @@ def inspect_model(model: dict) -> tuple[dict, list[dict]]:
         "file_size_bytes": path.stat().st_size,
         "gguf_magic": magic.hex(),
         "gguf_tensor_count": len(tensors),
-        "parameter_count": sum(t["parameter_count"] for t in tensors),
+        # compatibility name; equals stored_tensor_elements, not the logical
+        # parameter count of the source model
+        "parameter_count": stats["stored_tensor_elements"],
+        "stored_tensor_elements": stats["stored_tensor_elements"],
         "tensor_storage_bytes": sum(t["storage_bytes"] for t in tensors),
-        "has_output_weight": any(t["tensor_name"] == "output.weight" for t in tensors),
+        "embedding_tensor_elements": stats["embedding_tensor_elements"],
+        "output_tensor_elements": stats["output_tensor_elements"],
+        "embedding_tensor_bytes": (int(embedding_tensor["storage_bytes"])
+                                   if embedding_tensor else 0),
+        "output_tensor_bytes": (int(output_tensor["storage_bytes"])
+                                if output_tensor else 0),
+        "nominal_parameter_scale": nominal_parameter_scale(model["model_id"]),
+        "logical_parameter_count": stats["logical_parameter_count"],
+        "tie_word_embeddings": tie,
+        "tie_word_embeddings_source": provenance.get("source_url"),
+        "tie_word_embeddings_revision": provenance.get("revision"),
+        "logical_parameter_count_basis": stats["logical_parameter_count_basis"],
+        "source_config_path": source["path"],
+        "source_config_reason": source_reason,
+        "has_output_weight": output_tensor is not None,
         "tensor_type_counts": dict(sorted(type_counter.items())),
         "vocabulary_size": vocab_size,
         **params,
@@ -109,7 +232,9 @@ def main(argv: list[str] | None = None) -> int:
         all_tensors.extend(tensors)
         summaries.append(metadata)
         print(f"{metadata['model_id']}: tensors={metadata['gguf_tensor_count']} "
-              f"params={metadata['parameter_count']} bytes={metadata['tensor_storage_bytes']}")
+              f"stored_elements={metadata['stored_tensor_elements']} "
+              f"logical_params={metadata['logical_parameter_count']} "
+              f"bytes={metadata['tensor_storage_bytes']}")
 
     with open(out_dir / "tensor_inventory.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=[

@@ -1,4 +1,6 @@
-model_id,n_gpu_layers,depth128_ts,depth4096_ts,retention_ratio,evidence_grade,notes
-qwen3-1.7b,0,24.765192,9.36489,0.3781,A,TG with 128 generated tokens from depth 128 vs 4096
-qwen3-1.7b,8,36.094421,11.700634,0.3242,A,TG with 128 generated tokens from depth 128 vs 4096
-qwen3-1.7b,99,85.480747,56.729207,0.6636,A,TG with 128 generated tokens from depth 128 vs 4096
+model_id,n_gpu_layers,depth128_ts,depth4096_ts,retention_ratio,evidence_grade,source_file,notes
+qwen3-1.7b,0,24.765192,9.36489,0.3781,A,context/decode_depth_results.csv,"TG128 from n_depth=128 vs 4096; requested_context is capacity, not depth"
+qwen3-1.7b,8,36.094421,11.700634,0.3242,A,context/decode_depth_results.csv,"TG128 from n_depth=128 vs 4096; requested_context is capacity, not depth"
+qwen3-1.7b,99,85.480747,56.729207,0.6636,A,context/decode_depth_results.csv,"TG128 from n_depth=128 vs 4096; requested_context is capacity, not depth"
+qwen3-0.6b,0,55.276215,12.75545,0.2308,A,context/aux_06b_results.csv,"TG128 from n_depth=128 vs 4096; requested_context is capacity, not depth"
+qwen3-0.6b,99,136.065469,107.722202,0.7917,A,context/aux_06b_results.csv,"TG128 from n_depth=128 vs 4096; requested_context is capacity, not depth"

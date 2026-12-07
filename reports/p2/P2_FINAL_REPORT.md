@@ -45,12 +45,16 @@ P2 在 P1 已完成的 Windows CPU/CUDA 部署基础上，回答四个问题：
 
 模型（参数全部由本地 GGUF 元数据直读，不采用网络二手规格）：
 
-| 模型 | 文件字节 | 参数量 | 层数 | hidden | FFN | Q/KV 头 | head_dim | 上下文上限 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen3-1.7B Q4_K_M | 1,282,439,328 | 2,031,739,904 | 28 | 2048 | 6144 | 16/8 | 128 | 32768 |
-| Qwen3-0.6B Q4_K_M | 484,219,808 | 751,632,384 | 28 | 1024 | 3072 | 16/8 | 128 | 40960 |
+| 模型 | 文件字节 | GGUF 存储元素 | 逻辑参数（tie 校正） | 层数 | hidden | FFN | Q/KV 头 | head_dim | 上下文上限 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-1.7B Q4_K_M | 1,282,439,328 | 2,031,739,904 | 1,720,574,976 | 28 | 2048 | 6144 | 16/8 | 128 | 32768 |
+| Qwen3-0.6B Q4_K_M | 484,219,808 | 751,632,384 | 596,049,920 | 28 | 1024 | 3072 | 16/8 | 128 | 40960 |
 
-两个 GGUF 均含独立 output 权重，张量计数 311（Q4_K 169、Q6_K 29、F32 113）。
+两个 GGUF 的源配置均为 `tie_word_embeddings=true`，但 GGUF 文件仍分别存储
+`token_embd.weight` 与 `output.weight`（量化类型可不同）。因此“逻辑参数”按
+`存储元素 − output 权重元素` 计算，不代表两块量化矩阵在物理上共享存储；
+旧的 `parameter_count` 字段是 GGUF 存储元素数，不能直接当作原模型参数量。
+张量计数 311（Q4_K 169、Q6_K 29、F32 113）。
 统一基准参数为 `-p 512 -n 128 -t 6 -b 2048 -ub 512 -r 5 -nopo 1`；
 `-nopo 1` 关闭 no-op offload，使 `-ngl` 成为唯一 offload 变量。
 
@@ -92,8 +96,10 @@ RMSNorm → SwiGLU FFN（gate/up/down）→ 残差。
 - 权重优先留在其所在后端；
 - `-ngl` 的分配单元是“输出层 + 28 个重复层”共 29 个：
   `llama-model.cpp:1923–1948` 先计算 `i_gpu_start`，再逐层选择 buffer；
-- 日志的 “offloaded N/29 layers” 来自同一逻辑，`token_embd` 始终在 CPU，
-  因此 1.7B 最大 GPU 权重占比为 86.3%，0.6B 为 81.7%，不是 100%。
+- 日志的 “offloaded N/29 layers” 来自同一逻辑，`token_embd` 始终在 CPU。
+  按 GGUF 全部存储字节计，1.7B 最大 GPU 权重占比 86.3%、0.6B 为 81.7%；
+  若分母改用 decode-active 权重（不含 token embedding），则为 100%。
+  两个比例分母不同，引用时必须写明。
 
 ### 3.4 KV Cache
 
@@ -111,7 +117,7 @@ RMSNorm → SwiGLU FFN（gate/up/down）→ 残差。
 - 每层 projection/FFN/attention FLOPs 与总 FLOPs；
 - 权重字节（不含 `token_embd`）与理论 KV 字节；
 - 算术强度（FLOP/Byte）；
-- 带宽约束上界 `throughput ≤ bandwidth / bytes_per_token`。
+- 工作负载级估计字节与“估计字节 / 实测时间”的有效带宽（不是硬件计数器）。
 
 关键输入与结果：
 
@@ -132,11 +138,13 @@ RMSNorm → SwiGLU FFN（gate/up/down）→ 残差。
 | Decode | 3.558e9 | 1.160e9 | 3.07 |
 
 context 4096 时，Prefill 强度升至 8573 FLOP/Byte，Decode 降至 2.79 FLOP/Byte：
-上下文越长，Decode 每 token 读入的 KV 越多，越偏向带宽受限。
+上下文越长，Decode 每 token 读入的 KV 越多，理论上更偏向访存侧；
+但在缺少计算峰值与 DRAM 计数器时，不能确认实际受限类型。
 
-由于算力峰值不可得，Roofline 只画带宽约束线并显式标注
-“compute peak unavailable”。`results/p2/theory/roofline_estimates.csv`
-中 `cpu/gpu_compute_peak_flops` 为空，没有用 0 或猜测值代替。
+由于算力峰值不可得，Roofline 只画 `y = AI × 微基准带宽` 的经验参考线，
+并显式标注 “compute peak unavailable”。`results/p2/theory/roofline_estimates.csv`
+中 `cpu/gpu_compute_peak_flops` 为空，没有用 0 或猜测值代替；
+参考线不是硬件上界或下界。
 
 ---
 
@@ -245,8 +253,8 @@ context 4096 时，Prefill 强度升至 8573 FLOP/Byte，Decode 降至 2.79 FLOP
 解释与证据：
 
 - offload 证据日志确认请求层数与实际放置层数一致：
-  1.7B ngl8 实际 8 单元，ngl99 实际 29 单元，GPU 权重占比 86.3%；
-  0.6B ngl22 实际 22 单元，ngl99 实际 29 单元，占比 81.7%；
+  1.7B ngl8 实际 8 单元，ngl99 实际 29 单元，GPU 占 GGUF 存储字节 86.3%；
+  0.6B ngl22 实际 22 单元，ngl99 实际 29 单元，占存储字节 81.7%；
 - 1.7B 在 ngl28 时 28 个重复层已上 GPU，但输出层仍在 CPU；
   ngl99 额外 offload 输出层，使 PP 从 1863 跃升到 2826 t/s，
   TG 基本持平（91.81 → 94.03），说明输出层对 PP 的矩阵乘更关键；
@@ -404,54 +412,60 @@ launch gap 与 DRAM 计数器。因此：
 
 ## 10. 理论与实测对比
 
-`results/p2/analysis/theory_vs_measurement.csv` 以
-“权重字节 + 理论 KV”除以实测吞吐得到有效带宽，再与微基准比较：
+`results/p2/analysis/theory_vs_measurement.csv` 用“整个工作负载的估计字节
+（权重 + KV）除以实测工作负载时间”得到有效带宽，再与同设备微基准比较：
 
-| 模型 | 模式 | 上下文 | 实测 (t/s) | 有效带宽 | 微基准 | 利用率 | 评价 |
+| 模型 | 模式 | 上下文深度 | 实测 (t/s) | 有效带宽 | 微基准参考 | 比值 | 评价 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1.7B | CPU PP | 512 | 134.18 | 155.7 GB/s | 20.09 | 775% | 模型不适用 |
-| 1.7B | CPU TG | 512 | 18.26 | 21.18 GB/s | 20.09 | 105% | TG 合理 |
-| 1.7B | CPU TG | 4096 | 9.36 | 14.71 GB/s | 20.09 | 73% | KV 增大后下降 |
-| 1.7B | CUDA PP | 512 | 8058.35 | 9349 GB/s | 93.19 | 10032% | 模型不适用 |
-| 1.7B | CUDA TG | 512 | 150.90 | 175.07 GB/s | 93.19 | 188% | 微基准为下限 |
-| 1.7B | CUDA TG | 4096 | 56.73 | 89.13 GB/s | 93.19 | 96% | 接近下限 |
+| 1.7B | CPU TG | 0 | 18.26 | 20.25 GB/s | 20.09 | 101% | 参考行 |
+| 1.7B | CPU TG | 512 | 20.73 | 24.21 GB/s | 20.09 | 121% | 比值 >1，不能证明计算受限 |
+| 1.7B | CPU TG | 4096 | 9.36 | 14.78 GB/s | 20.09 | 74% | KV 增大后下降 |
+| 1.7B | CUDA ngl99 TG | 0 | 150.90 | 167.34 GB/s | 93.19 | 180% | 微基准为经验参考 |
+| 1.7B | CUDA ngl99 TG | 512 | 86.11 | 100.55 GB/s | 93.19 | 108% | 比值 >1 |
+| 1.7B | CUDA ngl99 TG | 4096 | 56.73 | 89.56 GB/s | 93.19 | 96% | 接近参考值 |
+| 1.7B | CPU PP | 512 | 134.18 | 0.304 GB/s | 20.09 | 1.5% | 模型不适用微基准比较 |
+| 1.7B | CUDA ngl99 PP | 512 | 2868.65 | 6.50 GB/s | 93.19 | 7.0% | 模型不适用微基准比较 |
 
 解释：
 
-- Prefill 在 batch 内复用同一份权重，`bytes_per_token` 不构成上界，
-  利用率 >100% 表示该模型对 PP 无效，不是“超过硬件带宽”；
-- CPU TG 利用率 105% 说明微基准（3 流 triad）不是只读 decode 的严格上限；
-- GPU TG 利用率 188% 的主要原因是 d2d 微基准运行在共享 GPU 上，
-  是有效下限；上下文 4096 时利用率回落到 96%，KV 读取占比上升；
+- Prefill 在 batch 内复用同一份权重，耗时主要来自并行矩阵乘；
+  “逐 token 流式读权重”的模型不适用，有效带宽低于微基准并不代表
+  PP 是带宽受限，也不能据此判定为计算受限（计算峰值仍为 `null`）。
+- TG 的比值 >1 可能来自模型字节低估、缓存复用、访问模式/字节定义差异
+  或运行状态差异；它只说明微基准不是严格上/下界。
+- GPU TG depth0 的 167.34 GB/s 是推导峰值 256.032 GB/s 的 65.4%，
+  且随深度增加降至 89.56 GB/s；这是“GPU decode 受显存带宽约束”的
+  间接证据，但缺少 DRAM 计数器，不能确认其余损失构成。
 - 所有有效带宽均为“模型估计”，不是 DRAM 计数器读数。
 
 ### 10.1 证据分级
 
 | 结论 | 证据 | 等级 |
 | --- | --- | --- |
-| CPU 线程扩展与 TG 峰值在 8 线程 | 直接测量，5 重复 | A |
-| P-core 单线程显著快于 E-core（PP 2.91×） | 直接测量，掩码验证 | A |
-| 全 offload PP 加速远大于 TG | 直接测量，同批次比值 | A |
-| 部分 offload 受传输/同步限制 | 吞吐曲线 + PCIe 微基准，无 tracing | B（间接） |
-| CPU decode 受带宽约束 | 吞吐 + triad，归因为间接 | B |
-| GPU decode 受带宽约束 | 吞吐 + d2d 下限 | B（间接） |
-| KV 随深度增长拖慢 decode | 深度扫描 + KV 分配日志 | A |
-| kernel 启动是瓶颈 | 无 profiler | 无法确认 |
+| CPU 线程扩展与 TG 峰值在 8 线程 | 直接测量，5 重复 | 直接测量支持 |
+| P-core 单线程显著快于 E-core（PP 2.91×） | 直接测量，掩码验证 | 直接测量支持 |
+| 全 offload PP 加速远大于 TG | 直接测量，同批次比值 | 直接测量支持 |
+| 部分 offload 受传输/同步限制 | 吞吐曲线 + PCIe 微基准，无 tracing | 间接证据支持 |
+| CPU decode 受带宽约束 | 吞吐 + triad，归因为间接 | 间接证据支持 |
+| GPU decode 受带宽约束 | 吞吐 + d2d 经验参考 | 间接证据支持 |
+| KV 随深度增长拖慢 decode | 深度扫描 + KV 分配日志 | 直接测量支持（归因间接） |
+| kernel 启动是瓶颈 | 无 profiler | 当前无法确认 |
 
 ---
 
 ## 11. 优化方向
 
-`results/p2/analysis/optimization_candidates.csv` 给出五个候选，
-均包含目标、证据、源码位置、实现思路、预期指标、风险与验证方式。
+`results/p2/analysis/optimization_candidates.csv` 给出六个候选，
+每项包含观察问题、支持证据、方向、预期指标、后续验证与限制。
 
-| 候选 | 目标 | 证据 | 候选源码位置 | 验证指标 |
-| --- | --- | --- | --- | --- |
-| 量化与权重存储（P3） | 降低 decode 权重字节 | CPU 有效带宽 21.18、GPU 175.07 GB/s | `src/llama-quant.cpp`、`ggml-cpu/quants.c`、`ggml-cuda/dequantize.cuh`、`mmq*` | tokens/s、模型大小、质量差 |
-| CPU 混合核心调度（P4） | PP/TG 分阶段选线程与亲和性 | D1 线程曲线、D3 验证掩码 | `ggml-cpu/ggml-cpu.c`、`ggml-cpu.cpp` | 固定功耗下 TG、PP 不退化 |
-| CPU-GPU 调度与 offload（P4） | 降低部分 offload 停顿 | E1/E2 曲线、PCIe 带宽 | `ggml-backend.cpp`、`src/llama-model.cpp:1923-1948` | ngl 4–24 的 PP/TG、GPU 利用率 |
-| KV dtype 与 attention（P3/P4） | 降低长上下文 KV 与 attention 成本 | F2 深度保留 0.378、KV 理论与实测一致 | `src/llama-kv-cache.cpp`、`ggml-cuda/fattn.cu` | depth 2048/4096 的 tokens/s、KV MiB |
-| Batch 与 kernel 执行（P4） | 提升小矩阵 GPU 效率 | G3 资源时间线，无 kernel 计数 | `ggml-cuda/*.cu`、`tools/llama-bench/llama-bench.cpp` | GPU decode tokens/s、launch gap |
+| 候选 | 目标 | 主要证据 | 验证指标 |
+| --- | --- | --- | --- |
+| 模型权重量化（P3） | 降低 decode 权重字节 | CPU 20.25、GPU 167.34 GB/s（模型估计） | tokens/s、模型大小、质量差 |
+| KV Cache 量化（P3） | 降低长上下文 KV 与 attention 成本 | F2 深度保留 0.378、KV 理论与实测一致 | depth 2048/4096 的 tokens/s、KV MiB |
+| PP/TG 分阶段线程配置（P4） | 阶段化选择线程数 | D1 线程曲线（PP/TG 最优不同） | 同设置下 PP/TG t/s |
+| P-core/E-core 调度（P4） | 改善核心放置 | D3 经掩码验证的 P/E 差异 | 固定负载下 PP/TG 与功耗 |
+| CPU-GPU 自适应 offload（P4） | 降低部分 offload 停顿 | E1/E2 曲线、PCIe 微基准 | ngl 4–24 的 PP/TG、GPU 利用率 |
+| Kernel 级优化（后续） | 提升小矩阵 GPU 效率 | G3 资源时间线，无 kernel 计数 | GPU decode t/s、launch gap |
 
 优先级建议：P3 先做量化格式与 KV 量化（收益路径清晰、可独立验证）；
 P4 先做线程/亲和性策略（已有 A 级证据），再做 offload 调度；
@@ -556,7 +570,7 @@ logs/                        p2_analyze.log, p2_g3_resource.log,
 
 已完成的验收项：
 
-- P2-B 理论模型：FLOPs、字节、算术强度、KV、带宽上界，理论/实测分离；
+- P2-B 理论模型：FLOPs、字节、算术强度、KV、带宽参考，理论/实测分离；
 - P2-C 参考性能：两个模型 × CPU/CUDA × ngl0/8/99，含重复性与失败记录；
 - P2-D CPU：线程扩展、P/E 核、SMT、混合亲和性，掩码全部验证；
 - P2-E offload：1.7B 9 档 + 0.6B 5 档扫描，offload 证据日志；

@@ -47,6 +47,63 @@ class ContentsTests(unittest.TestCase):
         self.assertIsNone(im._contents(FakeReader({}), "missing"))
 
 
+class ParameterStatisticsTests(unittest.TestCase):
+    def tensors(self):
+        return [
+            {"tensor_name": "token_embd.weight", "parameter_count": 100,
+             "storage_bytes": 50},
+            {"tensor_name": "blk.0.attn_q.weight", "parameter_count": 20,
+             "storage_bytes": 10},
+            {"tensor_name": "output.weight", "parameter_count": 100,
+             "storage_bytes": 60},
+        ]
+
+    def test_tied_stored_minus_output(self):
+        stats = im.parameter_statistics(self.tensors(), True)
+        self.assertEqual(stats["stored_tensor_elements"], 220)
+        self.assertEqual(stats["logical_parameter_count"], 120)
+        self.assertIn("does not imply", stats["logical_parameter_count_basis"])
+
+    def test_untied_keeps_stored(self):
+        stats = im.parameter_statistics(self.tensors(), False)
+        self.assertEqual(stats["logical_parameter_count"], 220)
+
+    def test_unknown_tie_stays_null(self):
+        stats = im.parameter_statistics(self.tensors(), None)
+        self.assertIsNone(stats["logical_parameter_count"])
+
+    def test_missing_output_tied_keeps_stored(self):
+        tensors = [t for t in self.tensors()
+                   if t["tensor_name"] != "output.weight"]
+        stats = im.parameter_statistics(tensors, True)
+        self.assertEqual(stats["logical_parameter_count"], 120)
+
+    def test_missing_output_untied_adds_embedding(self):
+        tensors = [t for t in self.tensors()
+                   if t["tensor_name"] != "output.weight"]
+        stats = im.parameter_statistics(tensors, False)
+        self.assertEqual(stats["logical_parameter_count"], 220)
+
+    def test_nominal_scale(self):
+        self.assertEqual(im.nominal_parameter_scale("qwen3-1.7b"), "1.7B")
+        self.assertEqual(im.nominal_parameter_scale("qwen3-0.6b"), "0.6B")
+        self.assertIsNone(im.nominal_parameter_scale("qwen3"))
+
+    def test_same_shape_does_not_prove_weight_sharing(self):
+        # token_embd and output have identical element counts, but without the
+        # source tie flag the logical count must remain unknown.
+        stats = im.parameter_statistics(self.tensors(), None)
+        self.assertEqual(stats["embedding_tensor_elements"],
+                         stats["output_tensor_elements"])
+        self.assertIsNone(stats["logical_parameter_count"])
+
+    def test_storage_bytes_independent_of_logical_parameters(self):
+        stats = im.parameter_statistics(self.tensors(), True)
+        self.assertEqual(stats["logical_parameter_count"], 120)
+        self.assertEqual(
+            sum(t["storage_bytes"] for t in self.tensors()), 120)
+
+
 class RealModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -74,7 +131,31 @@ class RealModelTests(unittest.TestCase):
     def test_parameter_count_sums_tensors(self):
         total = sum(t["parameter_count"] for t in self.tensors)
         self.assertEqual(total, self.metadata["parameter_count"])
+        self.assertEqual(total, self.metadata["stored_tensor_elements"])
         self.assertGreater(total, 1_000_000_000)
+
+    def test_tied_original_model_parameter_count(self):
+        self.assertIs(self.metadata["tie_word_embeddings"], True)
+        self.assertEqual(self.metadata["embedding_tensor_elements"],
+                         self.metadata["output_tensor_elements"])
+        self.assertEqual(
+            self.metadata["logical_parameter_count"],
+            self.metadata["stored_tensor_elements"]
+            - self.metadata["output_tensor_elements"])
+        self.assertLess(self.metadata["logical_parameter_count"],
+                        self.metadata["stored_tensor_elements"])
+        self.assertIn("does not imply", self.metadata[
+            "logical_parameter_count_basis"])
+
+    def test_embedding_and_output_statistics(self):
+        self.assertGreater(self.metadata["embedding_tensor_elements"], 0)
+        self.assertGreater(self.metadata["embedding_tensor_bytes"], 0)
+        self.assertGreater(self.metadata["output_tensor_bytes"], 0)
+        self.assertTrue(self.metadata["has_output_weight"])
+        self.assertEqual(self.metadata["nominal_parameter_scale"], "1.7B")
+        self.assertTrue(self.metadata["source_config_path"].endswith(
+            "_config.json"))
+        self.assertIsNone(self.metadata["source_config_reason"])
 
     def test_storage_bytes_differ_from_file_size(self):
         self.assertNotEqual(self.metadata["tensor_storage_bytes"],

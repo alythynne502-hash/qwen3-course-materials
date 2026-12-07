@@ -1,15 +1,15 @@
-condition_id,test_type,pass1,repeat1,repeat2,final,n_passes,median_ts,min_ts,max_ts,range_pct
-ref_06b_cpu,pp,346.974104,344.914387,,430.339829,3,346.97,344.91,430.34,24.6
-ref_06b_cpu,tg,44.338222,45.937902,,60.150043,3,45.94,44.34,60.15,34.4
-ref_06b_cuda_ngl0,pp,299.613261,304.255151,,324.054585,3,304.26,299.61,324.05,8.0
-ref_06b_cuda_ngl0,tg,46.647964,48.458812,,57.045249,3,48.46,46.65,57.05,21.5
-ref_06b_cuda_ngl99,pp,18477.789704,18722.675451,,6869.748002,3,18477.79,6869.75,18722.68,64.1
-ref_06b_cuda_ngl99,tg,309.603905,316.486623,,135.856337,3,309.6,135.86,316.49,58.3
-ref_17b_cpu,pp,129.150564,134.184258,170.918597,157.007851,4,145.6,129.15,170.92,28.7
-ref_17b_cpu,tg,16.225959,18.256904,23.875161,16.067671,4,17.24,16.07,23.88,45.3
-ref_17b_cuda_ngl0,pp,112.320661,114.730844,,138.066008,3,114.73,112.32,138.07,22.4
-ref_17b_cuda_ngl0,tg,17.948385,18.793182,,21.024419,3,18.79,17.95,21.02,16.4
-ref_17b_cuda_ngl8,pp,137.804844,141.141588,184.278242,171.933765,4,156.54,137.8,184.28,29.7
-ref_17b_cuda_ngl8,tg,20.512578,22.728328,28.560043,32.098281,4,25.64,20.51,32.1,45.2
-ref_17b_cuda_ngl99,pp,6145.317497,8058.349355,2851.035399,2763.969372,4,4498.18,2763.97,8058.35,117.7
-ref_17b_cuda_ngl99,tg,104.381489,150.896614,76.448129,83.694956,4,94.04,76.45,150.9,79.2
+condition_id,test_type,pass1,repeat1,repeat2,final,n_passes,median_ts,min_ts,max_ts,range_pct,n_batches,minimum,maximum,median,mean,standard_deviation,coefficient_of_variation,max_min_ratio,relative_range,range_pct_definition,relative_range_definition,sample_definition
+ref_06b_cpu,pp,346.974104,344.914387,,430.339829,3,346.97,344.91,430.34,24.6,3,344.914,430.34,346.974,374.076,48.7367,0.1303,1.2477,0.2284,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_06b_cpu,tg,44.338222,45.937902,,60.150043,3,45.94,44.34,60.15,34.4,3,44.338,60.15,45.938,50.142,8.704,0.1736,1.3566,0.3153,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_06b_cuda_ngl0,pp,299.613261,304.255151,,324.054585,3,304.26,299.61,324.05,8.0,3,299.613,324.055,304.255,309.308,12.9804,0.042,1.0816,0.079,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_06b_cuda_ngl0,tg,46.647964,48.458812,,57.045249,3,48.46,46.65,57.05,21.5,3,46.648,57.045,48.459,50.717,5.5544,0.1095,1.2229,0.205,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_06b_cuda_ngl99,pp,18477.789704,18722.675451,,6869.748002,3,18477.79,6869.75,18722.68,64.1,3,6869.748,18722.675,18477.79,14690.071,6773.7052,0.4611,2.7254,0.8069,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_06b_cuda_ngl99,tg,309.603905,316.486623,,135.856337,3,309.6,135.86,316.49,58.3,3,135.856,316.487,309.604,253.982,102.3579,0.403,2.3296,0.7112,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cpu,pp,129.150564,134.184258,170.918597,157.007851,4,145.6,129.15,170.92,28.7,4,129.151,170.919,145.596,147.815,19.5997,0.1326,1.3234,0.2826,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cpu,tg,16.225959,18.256904,23.875161,16.067671,4,17.24,16.07,23.88,45.3,4,16.068,23.875,17.241,18.606,3.6512,0.1962,1.4859,0.4196,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl0,pp,112.320661,114.730844,,138.066008,3,114.73,112.32,138.07,22.4,3,112.321,138.066,114.731,121.706,14.2195,0.1168,1.2292,0.2115,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl0,tg,17.948385,18.793182,,21.024419,3,18.79,17.95,21.02,16.4,3,17.948,21.024,18.793,19.255,1.5892,0.0825,1.1714,0.1597,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl8,pp,137.804844,141.141588,184.278242,171.933765,4,156.54,137.8,184.28,29.7,4,137.805,184.278,156.538,158.79,22.9074,0.1443,1.3372,0.2927,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl8,tg,20.512578,22.728328,28.560043,32.098281,4,25.64,20.51,32.1,45.2,4,20.513,32.098,25.644,25.975,5.309,0.2044,1.5648,0.446,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl99,pp,6145.317497,8058.349355,2851.035399,2763.969372,4,4498.18,2763.97,8058.35,117.7,4,2763.969,8058.349,4498.176,4954.668,2599.674,0.5247,2.9155,1.0686,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions
+ref_17b_cuda_ngl99,tg,104.381489,150.896614,76.448129,83.694956,4,94.04,76.45,150.9,79.2,4,76.448,150.897,94.038,103.855,33.5199,0.3228,1.9738,0.7168,(max - min) / median_ts * 100 (original),(max - min) / mean,batch-level llama-bench avg_ts medians; not internal repetitions

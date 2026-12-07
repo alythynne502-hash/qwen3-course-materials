@@ -337,45 +337,38 @@ def plot_resource() -> list[str]:
 
 def plot_roofline(device: str, name: str) -> str | None:
     theory = load_csv(RESULTS / "analysis/theory_vs_measurement.csv")
-    compute = load_csv(RESULTS / "theory/model_compute.csv")
     if not theory:
         return None
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    bw = None
-    points = []
     mode = "cpu" if device == "cpu" else "cuda_ngl99"
+    points = []
+    bw = None
     for row in theory:
         if row["model_id"] != "qwen3-1.7b" or row["mode"] != mode:
             continue
-        context = int(row["context"])
-        workload = row["workload"]
-        comp = next((c for c in compute if c["model_id"] == "qwen3-1.7b"
-                     and int(c["context"]) == context), None)
-        if not comp:
+        if row["measurement_status"] != "measured":
             continue
-        flops = (num(comp["decode_total_flops"]) if workload == "tg"
-                 else num(comp["prefill_total_flops"]) / context)
-        bytes_ = num(row["bytes_per_token_assumed"])
-        ts = num(row["measured_ts"])
-        if not flops or not bytes_ or not ts:
+        ai = num(row["estimated_arithmetic_intensity"])
+        flops_s = num(row["estimated_compute_throughput_flops_s"])
+        if ai is None or flops_s is None:
             continue
-        ai = flops / bytes_
-        achieved = flops * ts
-        points.append((ai, achieved, f"{workload}@{context}"))
-        bw = bw or num(row["measured_hardware_bandwidth_gbps"])
+        points.append((ai, flops_s, row["workload_name"]))
+        bw = bw or num(row["microbenchmark_bandwidth_gbps"])
+    if not points:
+        return None
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
     if bw:
         xs = [10 ** (i / 20) for i in range(-20, 61)]
         ax.plot(xs, [x * bw * 1e9 for x in xs], "--", color="gray",
-                label=f"bandwidth roofline ({bw:.1f} GB/s)")
-    for ai, achieved, label in points:
-        ax.scatter([ai], [achieved], s=40)
-        ax.annotate(label, (ai, achieved), fontsize=7,
+                label=f"bandwidth reference ({bw:.1f} GB/s)")
+    for ai, flops_s, label in points:
+        ax.scatter([ai], [flops_s], s=40)
+        ax.annotate(label, (ai, flops_s), fontsize=7,
                     textcoords="offset points", xytext=(4, 4))
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("arithmetic intensity (FLOP/byte, estimated)")
-    ax.set_ylabel("throughput (FLOP/s)")
-    ax.set_title(f"Qwen3-1.7B bandwidth-only roofline ({device.upper()}); "
+    ax.set_xlabel("estimated arithmetic intensity (FLOP/byte, same workload)")
+    ax.set_ylabel("measured compute throughput (FLOP/s, estimated FLOPs)")
+    ax.set_title(f"Qwen3-1.7B bandwidth-reference roofline ({device.upper()}); "
                  "compute peak unavailable")
     ax.grid(alpha=0.3, which="both")
     ax.legend()
