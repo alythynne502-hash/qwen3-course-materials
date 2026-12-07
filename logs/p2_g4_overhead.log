@@ -1,0 +1,33 @@
+[
+  {
+    "condition_id": "g3_1_cpu6",
+    "mode": "CPU-only",
+    "workload": "decode 256 tokens from depth 512",
+    "pairs": 5,
+    "interleaved": "alternating order",
+    "monitor_off_median_ms": 15154.377,
+    "monitor_on_median_ms": 14297.639,
+    "monitor_off_ts": 16.893,
+    "monitor_on_ts": 17.905,
+    "off_values_ms": "15414.514;15260.868;13808.897;15154.377;13188.690",
+    "on_values_ms": "12745.099;14297.639;12431.102;14304.063;14309.154",
+    "overhead_pct_ns": -5.653,
+    "definition": "(T_on - T_off) / T_off using the median avg_ns (total time of the same 256-token timed section)"
+  },
+  {
+    "condition_id": "g3_4_cuda99",
+    "mode": "max offload",
+    "workload": "decode 256 tokens from depth 512",
+    "pairs": 5,
+    "interleaved": "alternating order",
+    "monitor_off_median_ms": 3882.358,
+    "monitor_on_median_ms": 3890.213,
+    "monitor_off_ts": 65.939,
+    "monitor_on_ts": 65.806,
+    "off_values_ms": "3954.800;3877.798;3882.358;3957.489;3877.791",
+    "on_values_ms": "3878.263;3873.616;3897.222;3890.213;3914.559",
+    "overhead_pct_ns": 0.202,
+    "definition": "(T_on - T_off) / T_off using the median avg_ns (total time of the same 256-token timed section)"
+  }
+]
+samples=107 summary=0 figures=4

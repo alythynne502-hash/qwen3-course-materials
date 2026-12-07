@@ -1,0 +1,209 @@
+{
+  "condition_id": "d3_d_m16",
+  "tag": "d3_d_m16",
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "512",
+    "-n",
+    "128",
+    "-t",
+    "16",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-r",
+    "5",
+    "-ngl",
+    "0",
+    "-o",
+    "json",
+    "-nopo",
+    "1",
+    "-C",
+    "0xFFFF",
+    "--cpu-strict",
+    "0"
+  ],
+  "started_utc": "2026-12-07T06:29:21Z",
+  "finished_utc": "2026-12-07T06:30:05Z",
+  "duration_s": 44.018,
+  "returncode": 0,
+  "stdout_file": "d3_d_m16.json",
+  "stderr_file": "d3_d_m16.stderr.txt",
+  "requested_affinity": {
+    "mask": "0xFFFF",
+    "logical_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "threads": 16
+  },
+  "process_affinity_observed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "process_affinity_error": "",
+  "thread_affinity_evidence": {
+    "samples": [
+      {
+        "at_s": 2.71,
+        "threads": [
+          {
+            "thread_id": 31672,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 19104,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 28624,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 17292,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 5572,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 14500,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 26744,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 13452,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 5908,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 2056,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 41888,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 30580,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 37536,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 2960,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 9476,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 2108,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 19968,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 36136,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          },
+          {
+            "thread_id": 40980,
+            "group": 0,
+            "mask": 65535,
+            "mask_hex": "0xFFFF"
+          }
+        ],
+        "thread_count": 19,
+        "distinct_masks": {
+          "0xFFFF": 19
+        }
+      }
+    ]
+  },
+  "effective_masks_observed": {
+    "0xFFFF": 19
+  },
+  "effective_affinity_verified": true
+}

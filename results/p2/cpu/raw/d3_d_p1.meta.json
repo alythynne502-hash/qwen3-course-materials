@@ -1,0 +1,83 @@
+{
+  "condition_id": "d3_d_p1",
+  "tag": "d3_d_p1",
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "512",
+    "-n",
+    "128",
+    "-t",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-r",
+    "5",
+    "-ngl",
+    "0",
+    "-o",
+    "json",
+    "-nopo",
+    "1",
+    "-C",
+    "0x1",
+    "--cpu-strict",
+    "0"
+  ],
+  "started_utc": "2026-12-07T06:12:00Z",
+  "finished_utc": "2026-12-07T06:14:37Z",
+  "duration_s": 156.738,
+  "returncode": 0,
+  "stdout_file": "d3_d_p1.json",
+  "stderr_file": "d3_d_p1.stderr.txt",
+  "requested_affinity": {
+    "mask": "0x1",
+    "logical_cpus": [
+      0
+    ],
+    "threads": 1
+  },
+  "process_affinity_observed": [
+    0
+  ],
+  "process_affinity_error": "",
+  "thread_affinity_evidence": {
+    "samples": [
+      {
+        "at_s": 2.74,
+        "threads": [
+          {
+            "thread_id": 33740,
+            "group": 0,
+            "mask": 1,
+            "mask_hex": "0x1"
+          },
+          {
+            "thread_id": 39020,
+            "group": 0,
+            "mask": 1,
+            "mask_hex": "0x1"
+          },
+          {
+            "thread_id": 39920,
+            "group": 0,
+            "mask": 1,
+            "mask_hex": "0x1"
+          }
+        ],
+        "thread_count": 3,
+        "distinct_masks": {
+          "0x1": 3
+        }
+      }
+    ]
+  },
+  "effective_masks_observed": {
+    "0x1": 3
+  },
+  "effective_affinity_verified": true
+}

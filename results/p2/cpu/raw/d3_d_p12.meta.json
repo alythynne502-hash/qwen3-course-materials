@@ -1,0 +1,177 @@
+{
+  "condition_id": "d3_d_p12",
+  "tag": "d3_d_p12",
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "512",
+    "-n",
+    "128",
+    "-t",
+    "12",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-r",
+    "5",
+    "-ngl",
+    "0",
+    "-o",
+    "json",
+    "-nopo",
+    "1",
+    "-C",
+    "0xFFF",
+    "--cpu-strict",
+    "0"
+  ],
+  "started_utc": "2026-12-07T06:27:46Z",
+  "finished_utc": "2026-12-07T06:28:30Z",
+  "duration_s": 44.386,
+  "returncode": 0,
+  "stdout_file": "d3_d_p12.json",
+  "stderr_file": "d3_d_p12.stderr.txt",
+  "requested_affinity": {
+    "mask": "0xFFF",
+    "logical_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "threads": 12
+  },
+  "process_affinity_observed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "process_affinity_error": "",
+  "thread_affinity_evidence": {
+    "samples": [
+      {
+        "at_s": 2.66,
+        "threads": [
+          {
+            "thread_id": 23304,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 39988,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 5208,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 28928,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 26392,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 23700,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 36792,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 35752,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 16244,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 6100,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 38052,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 32308,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 41672,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 12724,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          },
+          {
+            "thread_id": 24736,
+            "group": 0,
+            "mask": 4095,
+            "mask_hex": "0xFFF"
+          }
+        ],
+        "thread_count": 15,
+        "distinct_masks": {
+          "0xFFF": 15
+        }
+      }
+    ]
+  },
+  "effective_masks_observed": {
+    "0xFFF": 15
+  },
+  "effective_affinity_verified": true
+}

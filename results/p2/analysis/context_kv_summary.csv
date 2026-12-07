@@ -1,0 +1,4 @@
+model_id,n_gpu_layers,depth128_ts,depth4096_ts,retention_ratio,evidence_grade,notes
+qwen3-1.7b,0,24.765192,9.36489,0.3781,A,TG with 128 generated tokens from depth 128 vs 4096
+qwen3-1.7b,8,36.094421,11.700634,0.3242,A,TG with 128 generated tokens from depth 128 vs 4096
+qwen3-1.7b,99,85.480747,56.729207,0.6636,A,TG with 128 generated tokens from depth 128 vs 4096

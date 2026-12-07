@@ -1,0 +1,66 @@
+{
+  "finished_utc": "2026-12-07T07:42:46Z",
+  "build": {
+    "skipped": true
+  },
+  "cpu_openmp": {
+    "openmp_supported": "1",
+    "openmp_max_threads": "16",
+    "array_mib": "128.0",
+    "array_bytes": "134217728",
+    "elements": "16777216",
+    "reps": "5",
+    "checksum_sink": "1419.909502"
+  },
+  "cpu_rows": 100,
+  "gpu_rows": 315,
+  "figures": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\gpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\pcie_transfer_bandwidth.png"
+  ],
+  "gpu_passes": 3,
+  "gpu_verified": true,
+  "cpu_rows_with_checksum": 100,
+  "cpu_measured_gbps": {
+    "source": "results/p2/microbench/cpu_memory_bandwidth.csv",
+    "operation": "triad",
+    "threads": 4,
+    "median_gbps": 20.089,
+    "array_mib": 128.0,
+    "definition": "application-level effective bandwidth = 3 x array bytes / elapsed; not a hardware-counter DRAM total"
+  },
+  "gpu_measured_gbps": {
+    "source": "results/p2/microbench/gpu_memory_bandwidth.csv",
+    "test": "d2d_triad",
+    "size_mib": 256,
+    "median_gbps_event": 93.19,
+    "median_gbps_d2d_copy": 104.565,
+    "passes": 3,
+    "per_pass_median_gbps": [
+      63.741,
+      97.572,
+      94.534
+    ],
+    "definition": "effective device copy bandwidth (3 streams for triad); not the physical GDDR6 bus peak",
+    "aggregation": "median over all repetition samples of all passes; the GPU is shared with background desktop/WSL load, so per-pass medians are reported to show spread"
+  },
+  "pcie": {
+    "h2d_pageable": {
+      "event_gbps": 8.379,
+      "wall_gbps": 8.369
+    },
+    "h2d_pinned": {
+      "event_gbps": 12.219,
+      "wall_gbps": 12.182
+    },
+    "d2h_pageable": {
+      "event_gbps": 8.001,
+      "wall_gbps": 8.005
+    },
+    "d2h_pinned": {
+      "event_gbps": 12.365,
+      "wall_gbps": 12.385
+    }
+  }
+}

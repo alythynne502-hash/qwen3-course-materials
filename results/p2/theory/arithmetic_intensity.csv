@@ -1,0 +1,11 @@
+model_id,context,prefill_flops,prefill_bytes_assumed,prefill_arithmetic_intensity_flop_per_byte,decode_flops,decode_bytes_assumed,decode_arithmetic_intensity_flop_per_byte,bytes_definition
+qwen3-1.7b,128,363293310976.0,1116137472,325.4915457009224,3470262272.0,1116137472,3.1091710107910435,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-1.7b,512,1473854832640.0,1160177664,1270.3699427883487,3558342656.0,1160177664,3.0670670246587335,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-1.7b,1024,3007216877568.0,1218897920,2467.160562197038,3675783168.0,1218897920,3.0156612031957524,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-1.7b,2048,6254329593856.0,1336338432,4680.198850897075,3910664192.0,1336338432,2.9264025477043227,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-1.7b,4096,13470109532160.0,1571219456,8573.028726650391,4380426240.0,1571219456,2.787914968384913,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-0.6b,128,114947784704.0,405433344,283.51833021410295,1221328896.0,405433344,3.01240367639816,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-0.6b,512,481406222336.0,449473536,1071.0446417383737,1309409280.0,449473536,2.913206618687335,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-0.6b,1024,1022630821888.0,508193792,2012.2851518186196,1426849792.0,508193792,2.8076883552328007,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-0.6b,2048,2285468647424.0,625634304,3653.0424128150107,1661730816.0,625634304,2.6560736925320514,weight storage bytes (excluding token_embd) + theoretical KV bytes at context
+qwen3-0.6b,4096,5532698804224.0,860515328,6429.518015772056,2131492864.0,860515328,2.476995812444145,weight storage bytes (excluding token_embd) + theoretical KV bytes at context

@@ -1,0 +1,26 @@
+[g3] g3_1_cpu6 prefill r1 reps=2
+[g3] g3_1_cpu6 prefill r2 reps=2
+[g3] g3_1_cpu6 prefill r3 reps=2
+[g3] g3_1_cpu6 decode r1 reps=1
+[g3] g3_1_cpu6 decode r2 reps=1
+[g3] g3_1_cpu6 decode r3 reps=1
+[g3] g3_2_cpuopt prefill r1 reps=2
+[g3] g3_2_cpuopt prefill r2 reps=2
+[g3] g3_2_cpuopt prefill r3 reps=2
+[g3] g3_2_cpuopt decode r1 reps=1
+[g3] g3_2_cpuopt decode r2 reps=1
+[g3] g3_2_cpuopt decode r3 reps=1
+[g3] g3_3_cuda8 prefill r1 reps=2
+[g3] g3_3_cuda8 prefill r2 reps=2
+[g3] g3_3_cuda8 prefill r3 reps=2
+[g3] g3_3_cuda8 decode r1 reps=1
+[g3] g3_3_cuda8 decode r2 reps=1
+[g3] g3_3_cuda8 decode r3 reps=1
+[g3] g3_4_cuda99 prefill r1 reps=64
+[g3] g3_4_cuda99 prefill r2 reps=64
+[g3] g3_4_cuda99 prefill r3 reps=64
+[g3] g3_4_cuda99 decode r1 reps=5
+[g3] g3_4_cuda99 decode r2 reps=5
+[g3] g3_4_cuda99 decode r3 reps=5
+[]
+samples=752 summary=8 figures=4

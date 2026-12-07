@@ -1,0 +1,179 @@
+category,model_id,condition_id,test_type,metric,value,unit,source_file,evidence_grade,notes
+reference,qwen3-1.7b,cuda_ngl0_vs_cpu_17b_pp,pp,gpu_ngl0_speedup_vs_cpu,0.855,x,reference/repeat1/reference_results.csv,B,CPU 134.184258 vs CUDA ngl0 114.730844 t/s
+reference,qwen3-1.7b,cuda_ngl99_vs_ngl0_17b_pp,pp,max_offload_speedup_vs_ngl0,70.237,x,reference/repeat1/reference_results.csv,B,ngl0 114.730844 vs ngl99 8058.349355 t/s
+reference,qwen3-1.7b,cuda_ngl0_vs_cpu_17b_tg,tg,gpu_ngl0_speedup_vs_cpu,1.0294,x,reference/repeat1/reference_results.csv,B,CPU 18.256904 vs CUDA ngl0 18.793182 t/s
+reference,qwen3-1.7b,cuda_ngl99_vs_ngl0_17b_tg,tg,max_offload_speedup_vs_ngl0,8.0293,x,reference/repeat1/reference_results.csv,B,ngl0 18.793182 vs ngl99 150.896614 t/s
+reference,qwen3-0.6b,cuda_ngl0_vs_cpu_06b_pp,pp,gpu_ngl0_speedup_vs_cpu,0.8821,x,reference/repeat1/reference_results.csv,B,CPU 344.914387 vs CUDA ngl0 304.255151 t/s
+reference,qwen3-0.6b,cuda_ngl99_vs_ngl0_06b_pp,pp,max_offload_speedup_vs_ngl0,61.5361,x,reference/repeat1/reference_results.csv,B,ngl0 304.255151 vs ngl99 18722.675451 t/s
+reference,qwen3-0.6b,cuda_ngl0_vs_cpu_06b_tg,tg,gpu_ngl0_speedup_vs_cpu,1.0549,x,reference/repeat1/reference_results.csv,B,CPU 45.937902 vs CUDA ngl0 48.458812 t/s
+reference,qwen3-0.6b,cuda_ngl99_vs_ngl0_06b_tg,tg,max_offload_speedup_vs_ngl0,6.531,x,reference/repeat1/reference_results.csv,B,ngl0 48.458812 vs ngl99 316.486623 t/s
+cpu_scaling,qwen3-1.7b,d1_17b_t1,pp,throughput,38.558305,tokens/s,cpu/thread_scaling.csv,A,threads=1 speedup=1.0 efficiency=1.0
+cpu_scaling,qwen3-1.7b,d1_17b_t1,tg,throughput,8.50465,tokens/s,cpu/thread_scaling.csv,A,threads=1 speedup=1.0 efficiency=1.0
+cpu_scaling,qwen3-1.7b,d1_17b_t2,pp,throughput,76.135657,tokens/s,cpu/thread_scaling.csv,A,threads=2 speedup=1.9746 efficiency=0.9873
+cpu_scaling,qwen3-1.7b,d1_17b_t2,tg,throughput,12.959014,tokens/s,cpu/thread_scaling.csv,A,threads=2 speedup=1.5238 efficiency=0.7619
+cpu_scaling,qwen3-1.7b,d1_17b_t4,pp,throughput,111.706187,tokens/s,cpu/thread_scaling.csv,A,threads=4 speedup=2.8971 efficiency=0.7243
+cpu_scaling,qwen3-1.7b,d1_17b_t4,tg,throughput,18.328877,tokens/s,cpu/thread_scaling.csv,A,threads=4 speedup=2.1552 efficiency=0.5388
+cpu_scaling,qwen3-1.7b,d1_17b_t6,pp,throughput,133.794738,tokens/s,cpu/thread_scaling.csv,A,threads=6 speedup=3.4699 efficiency=0.5783
+cpu_scaling,qwen3-1.7b,d1_17b_t6,tg,throughput,18.80957,tokens/s,cpu/thread_scaling.csv,A,threads=6 speedup=2.2117 efficiency=0.3686
+cpu_scaling,qwen3-1.7b,d1_17b_t8,pp,throughput,142.430889,tokens/s,cpu/thread_scaling.csv,A,threads=8 speedup=3.6939 efficiency=0.4617
+cpu_scaling,qwen3-1.7b,d1_17b_t8,tg,throughput,19.598145,tokens/s,cpu/thread_scaling.csv,A,threads=8 speedup=2.3044 efficiency=0.2881
+cpu_scaling,qwen3-1.7b,d1_17b_t10,pp,throughput,143.34362,tokens/s,cpu/thread_scaling.csv,A,threads=10 speedup=3.7176 efficiency=0.3718
+cpu_scaling,qwen3-1.7b,d1_17b_t10,tg,throughput,16.894803,tokens/s,cpu/thread_scaling.csv,A,threads=10 speedup=1.9865 efficiency=0.1987
+cpu_scaling,qwen3-1.7b,d1_17b_t12,pp,throughput,139.173122,tokens/s,cpu/thread_scaling.csv,A,threads=12 speedup=3.6094 efficiency=0.3008
+cpu_scaling,qwen3-1.7b,d1_17b_t12,tg,throughput,13.910911,tokens/s,cpu/thread_scaling.csv,A,threads=12 speedup=1.6357 efficiency=0.1363
+cpu_scaling,qwen3-1.7b,d1_17b_t16,pp,throughput,159.038592,tokens/s,cpu/thread_scaling.csv,A,threads=16 speedup=4.1246 efficiency=0.2578
+cpu_scaling,qwen3-1.7b,d1_17b_t16,tg,throughput,15.018136,tokens/s,cpu/thread_scaling.csv,A,threads=16 speedup=1.7659 efficiency=0.1104
+cpu_scaling,qwen3-0.6b,d1_06b_t1,pp,throughput,113.365523,tokens/s,cpu/thread_scaling.csv,A,threads=1 speedup=1.0 efficiency=1.0
+cpu_scaling,qwen3-0.6b,d1_06b_t1,tg,throughput,19.206205,tokens/s,cpu/thread_scaling.csv,A,threads=1 speedup=1.0 efficiency=1.0
+cpu_scaling,qwen3-0.6b,d1_06b_t2,pp,throughput,194.994644,tokens/s,cpu/thread_scaling.csv,A,threads=2 speedup=1.7201 efficiency=0.86
+cpu_scaling,qwen3-0.6b,d1_06b_t2,tg,throughput,28.031178,tokens/s,cpu/thread_scaling.csv,A,threads=2 speedup=1.4595 efficiency=0.7297
+cpu_scaling,qwen3-0.6b,d1_06b_t4,pp,throughput,286.303376,tokens/s,cpu/thread_scaling.csv,A,threads=4 speedup=2.5255 efficiency=0.6314
+cpu_scaling,qwen3-0.6b,d1_06b_t4,tg,throughput,43.373581,tokens/s,cpu/thread_scaling.csv,A,threads=4 speedup=2.2583 efficiency=0.5646
+cpu_scaling,qwen3-0.6b,d1_06b_t6,pp,throughput,328.4685,tokens/s,cpu/thread_scaling.csv,A,threads=6 speedup=2.8974 efficiency=0.4829
+cpu_scaling,qwen3-0.6b,d1_06b_t6,tg,throughput,43.03519,tokens/s,cpu/thread_scaling.csv,A,threads=6 speedup=2.2407 efficiency=0.3734
+cpu_scaling,qwen3-0.6b,d1_06b_t8,pp,throughput,381.794912,tokens/s,cpu/thread_scaling.csv,A,threads=8 speedup=3.3678 efficiency=0.421
+cpu_scaling,qwen3-0.6b,d1_06b_t8,tg,throughput,42.034874,tokens/s,cpu/thread_scaling.csv,A,threads=8 speedup=2.1886 efficiency=0.2736
+cpu_scaling,qwen3-0.6b,d1_06b_t10,pp,throughput,461.696898,tokens/s,cpu/thread_scaling.csv,A,threads=10 speedup=4.0726 efficiency=0.4073
+cpu_scaling,qwen3-0.6b,d1_06b_t10,tg,throughput,66.249601,tokens/s,cpu/thread_scaling.csv,A,threads=10 speedup=3.4494 efficiency=0.3449
+cpu_scaling,qwen3-0.6b,d1_06b_t12,pp,throughput,506.65843,tokens/s,cpu/thread_scaling.csv,A,threads=12 speedup=4.4692 efficiency=0.3724
+cpu_scaling,qwen3-0.6b,d1_06b_t12,tg,throughput,51.078494,tokens/s,cpu/thread_scaling.csv,A,threads=12 speedup=2.6595 efficiency=0.2216
+cpu_scaling,qwen3-0.6b,d1_06b_t16,pp,throughput,453.242886,tokens/s,cpu/thread_scaling.csv,A,threads=16 speedup=3.9981 efficiency=0.2499
+cpu_scaling,qwen3-0.6b,d1_06b_t16,tg,throughput,46.141206,tokens/s,cpu/thread_scaling.csv,A,threads=16 speedup=2.4024 efficiency=0.1502
+core_affinity,qwen3-1.7b,d3_d_p1,pp,throughput,38.742046,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x1 verified=True speedup_vs_P1=1.0
+core_affinity,qwen3-1.7b,d3_d_p1,tg,throughput,8.830798,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x1 verified=True speedup_vs_P1=1.0
+core_affinity,qwen3-1.7b,d3_d_e1,pp,throughput,13.302415,tokens/s,cpu/core_type_comparison.csv,A,E-core mask=0x1000 verified=True speedup_vs_P1=0.3434
+core_affinity,qwen3-1.7b,d3_d_e1,tg,throughput,4.75385,tokens/s,cpu/core_type_comparison.csv,A,E-core mask=0x1000 verified=True speedup_vs_P1=0.5383
+core_affinity,qwen3-1.7b,d3_d_p4,pp,throughput,141.289725,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x55 verified=True speedup_vs_P1=3.6469
+core_affinity,qwen3-1.7b,d3_d_p4,tg,throughput,20.665522,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x55 verified=True speedup_vs_P1=2.3402
+core_affinity,qwen3-1.7b,d3_d_e4,pp,throughput,57.839418,tokens/s,cpu/core_type_comparison.csv,A,E-core mask=0xF000 verified=True speedup_vs_P1=1.4929
+core_affinity,qwen3-1.7b,d3_d_e4,tg,throughput,15.09019,tokens/s,cpu/core_type_comparison.csv,A,E-core mask=0xF000 verified=True speedup_vs_P1=1.7088
+core_affinity,qwen3-1.7b,d3_d_p6,pp,throughput,190.512317,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x555 verified=True speedup_vs_P1=4.9175
+core_affinity,qwen3-1.7b,d3_d_p6,tg,throughput,21.429032,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0x555 verified=True speedup_vs_P1=2.4266
+core_affinity,qwen3-1.7b,d3_d_p12,pp,throughput,199.996517,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0xFFF verified=True speedup_vs_P1=5.1623
+core_affinity,qwen3-1.7b,d3_d_p12,tg,throughput,23.480461,tokens/s,cpu/core_type_comparison.csv,A,P-core mask=0xFFF verified=True speedup_vs_P1=2.6589
+core_affinity,qwen3-1.7b,d3_d_m10,pp,throughput,178.434073,tokens/s,cpu/core_type_comparison.csv,A,Mixed mask=0xF555 verified=True speedup_vs_P1=4.6057
+core_affinity,qwen3-1.7b,d3_d_m10,tg,throughput,19.813116,tokens/s,cpu/core_type_comparison.csv,A,Mixed mask=0xF555 verified=True speedup_vs_P1=2.2436
+core_affinity,qwen3-1.7b,d3_d_m16,pp,throughput,195.578826,tokens/s,cpu/core_type_comparison.csv,A,Mixed mask=0xFFFF verified=True speedup_vs_P1=5.0482
+core_affinity,qwen3-1.7b,d3_d_m16,tg,throughput,23.665271,tokens/s,cpu/core_type_comparison.csv,A,Mixed mask=0xFFFF verified=True speedup_vs_P1=2.6799
+core_affinity,qwen3-1.7b,P1_vs_E1_tg,tg,p_core_vs_e_core_single_thread,1.8576,x,cpu/core_type_comparison.csv,B,P1 8.830798 vs E1 4.75385 t/s
+core_affinity,qwen3-1.7b,P12_vs_P6_tg,tg,smt_gain_at_fixed_6_cores,1.0957,x,cpu/core_type_comparison.csv,B,P12 23.480461 vs P6 21.429032 t/s
+offload,qwen3-1.7b,e1_17b_ngl0,pp,throughput,146.787255,tokens/s,offload/offload_results.csv,A,-ngl=0 speedup_vs_ngl0=1.0
+offload,qwen3-1.7b,e1_17b_ngl0,tg,throughput,23.042976,tokens/s,offload/offload_results.csv,A,-ngl=0 speedup_vs_ngl0=1.0
+offload,qwen3-1.7b,e1_17b_ngl4,pp,throughput,168.773538,tokens/s,offload/offload_results.csv,A,-ngl=4 speedup_vs_ngl0=1.1498
+offload,qwen3-1.7b,e1_17b_ngl4,tg,throughput,30.019039,tokens/s,offload/offload_results.csv,A,-ngl=4 speedup_vs_ngl0=1.3027
+offload,qwen3-1.7b,e1_17b_ngl8,pp,throughput,180.836997,tokens/s,offload/offload_results.csv,A,-ngl=8 speedup_vs_ngl0=1.232
+offload,qwen3-1.7b,e1_17b_ngl8,tg,throughput,35.031646,tokens/s,offload/offload_results.csv,A,-ngl=8 speedup_vs_ngl0=1.5203
+offload,qwen3-1.7b,e1_17b_ngl12,pp,throughput,243.882039,tokens/s,offload/offload_results.csv,A,-ngl=12 speedup_vs_ngl0=1.6615
+offload,qwen3-1.7b,e1_17b_ngl12,tg,throughput,41.420565,tokens/s,offload/offload_results.csv,A,-ngl=12 speedup_vs_ngl0=1.7975
+offload,qwen3-1.7b,e1_17b_ngl16,pp,throughput,301.599776,tokens/s,offload/offload_results.csv,A,-ngl=16 speedup_vs_ngl0=2.0547
+offload,qwen3-1.7b,e1_17b_ngl16,tg,throughput,47.928145,tokens/s,offload/offload_results.csv,A,-ngl=16 speedup_vs_ngl0=2.0799
+offload,qwen3-1.7b,e1_17b_ngl20,pp,throughput,421.506806,tokens/s,offload/offload_results.csv,A,-ngl=20 speedup_vs_ngl0=2.8715
+offload,qwen3-1.7b,e1_17b_ngl20,tg,throughput,75.514283,tokens/s,offload/offload_results.csv,A,-ngl=20 speedup_vs_ngl0=3.2771
+offload,qwen3-1.7b,e1_17b_ngl24,pp,throughput,772.433357,tokens/s,offload/offload_results.csv,A,-ngl=24 speedup_vs_ngl0=5.2623
+offload,qwen3-1.7b,e1_17b_ngl24,tg,throughput,95.292975,tokens/s,offload/offload_results.csv,A,-ngl=24 speedup_vs_ngl0=4.1354
+offload,qwen3-1.7b,e1_17b_ngl28,pp,throughput,1863.151355,tokens/s,offload/offload_results.csv,A,-ngl=28 speedup_vs_ngl0=12.6929
+offload,qwen3-1.7b,e1_17b_ngl28,tg,throughput,91.806207,tokens/s,offload/offload_results.csv,A,-ngl=28 speedup_vs_ngl0=3.9841
+offload,qwen3-1.7b,e1_17b_ngl99,pp,throughput,2825.606761,tokens/s,offload/offload_results.csv,A,-ngl=99 speedup_vs_ngl0=19.2497
+offload,qwen3-1.7b,e1_17b_ngl99,tg,throughput,94.02695,tokens/s,offload/offload_results.csv,A,-ngl=99 speedup_vs_ngl0=4.0805
+offload,qwen3-0.6b,e2_06b_ngl0,pp,throughput,418.467057,tokens/s,offload/offload_results.csv,A,-ngl=0 speedup_vs_ngl0=1.0
+offload,qwen3-0.6b,e2_06b_ngl0,tg,throughput,65.715074,tokens/s,offload/offload_results.csv,A,-ngl=0 speedup_vs_ngl0=1.0
+offload,qwen3-0.6b,e2_06b_ngl7,pp,throughput,470.955822,tokens/s,offload/offload_results.csv,A,-ngl=7 speedup_vs_ngl0=1.1254
+offload,qwen3-0.6b,e2_06b_ngl7,tg,throughput,87.905705,tokens/s,offload/offload_results.csv,A,-ngl=7 speedup_vs_ngl0=1.3377
+offload,qwen3-0.6b,e2_06b_ngl14,pp,throughput,637.282857,tokens/s,offload/offload_results.csv,A,-ngl=14 speedup_vs_ngl0=1.5229
+offload,qwen3-0.6b,e2_06b_ngl14,tg,throughput,96.429405,tokens/s,offload/offload_results.csv,A,-ngl=14 speedup_vs_ngl0=1.4674
+offload,qwen3-0.6b,e2_06b_ngl22,pp,throughput,1386.159429,tokens/s,offload/offload_results.csv,A,-ngl=22 speedup_vs_ngl0=3.3125
+offload,qwen3-0.6b,e2_06b_ngl22,tg,throughput,125.868652,tokens/s,offload/offload_results.csv,A,-ngl=22 speedup_vs_ngl0=1.9154
+offload,qwen3-0.6b,e2_06b_ngl99,pp,throughput,6515.770952,tokens/s,offload/offload_results.csv,A,-ngl=99 speedup_vs_ngl0=15.5706
+offload,qwen3-0.6b,e2_06b_ngl99,tg,throughput,210.657606,tokens/s,offload/offload_results.csv,A,-ngl=99 speedup_vs_ngl0=3.2056
+offload_evidence,qwen3-1.7b,evidence_ngl0,buffer,actual_gpu_weight_fraction,,fraction,offload/offload_evidence.csv,A,theory=0.0 requested=0 actual_units=0
+offload_evidence,qwen3-1.7b,evidence_ngl4,buffer,actual_gpu_weight_fraction,0.275443,fraction,offload/offload_evidence.csv,A,theory=0.31921494326179156 requested=4 actual_units=4
+offload_evidence,qwen3-1.7b,evidence_ngl8,buffer,actual_gpu_weight_fraction,0.370148,fraction,offload/offload_evidence.csv,A,theory=0.42896521333306065 requested=8 actual_units=8
+offload_evidence,qwen3-1.7b,evidence_ngl12,buffer,actual_gpu_weight_fraction,0.464846,fraction,offload/offload_evidence.csv,A,theory=0.5387154834043297 requested=12 actual_units=12
+offload_evidence,qwen3-1.7b,evidence_ngl16,buffer,actual_gpu_weight_fraction,0.556586,fraction,offload/offload_evidence.csv,A,theory=0.6450296660041166 requested=16 actual_units=16
+offload_evidence,qwen3-1.7b,evidence_ngl20,buffer,actual_gpu_weight_fraction,0.648321,fraction,offload/offload_evidence.csv,A,theory=0.7513438486039036 requested=20 actual_units=20
+offload_evidence,qwen3-1.7b,evidence_ngl24,buffer,actual_gpu_weight_fraction,0.743024,fraction,offload/offload_evidence.csv,A,theory=0.8610941186751726 requested=24 actual_units=24
+offload_evidence,qwen3-1.7b,evidence_ngl28,buffer,actual_gpu_weight_fraction,0.837723,fraction,offload/offload_evidence.csv,A,theory=0.9708443887464416 requested=28 actual_units=28
+offload_evidence,qwen3-1.7b,evidence_ngl99,buffer,actual_gpu_weight_fraction,0.862882,fraction,offload/offload_evidence.csv,A,theory=1.0 requested=99 actual_units=29
+offload_evidence,qwen3-0.6b,evidence_ngl0,buffer,actual_gpu_weight_fraction,,fraction,offload/offload_evidence.csv,A,theory=0.0 requested=0 actual_units=0
+offload_evidence,qwen3-0.6b,evidence_ngl7,buffer,actual_gpu_weight_fraction,0.38927,fraction,offload/offload_evidence.csv,A,theory=0.4764554042898885 requested=7 actual_units=7
+offload_evidence,qwen3-0.6b,evidence_ngl14,buffer,actual_gpu_weight_fraction,0.523426,fraction,offload/offload_evidence.csv,A,theory=0.6406478072301786 requested=14 actual_units=14
+offload_evidence,qwen3-0.6b,evidence_ngl22,buffer,actual_gpu_weight_fraction,0.678345,fraction,offload/offload_evidence.csv,A,theory=0.8302729333455627 requested=22 actual_units=22
+offload_evidence,qwen3-0.6b,evidence_ngl99,buffer,actual_gpu_weight_fraction,0.817018,fraction,offload/offload_evidence.csv,A,theory=1.0 requested=99 actual_units=29
+prefill_length,qwen3-1.7b,f1_17b_ngl0_p128,pp,throughput,83.440133,tokens/s,context/prefill_length_results.csv,A,prompt=128 ngl=0
+prefill_length,qwen3-1.7b,f1_17b_ngl0_p512,pp,throughput,145.314453,tokens/s,context/prefill_length_results.csv,A,prompt=512 ngl=0
+prefill_length,qwen3-1.7b,f1_17b_ngl0_p1024,pp,throughput,137.754957,tokens/s,context/prefill_length_results.csv,A,prompt=1024 ngl=0
+prefill_length,qwen3-1.7b,f1_17b_ngl0_p2048,pp,throughput,124.770423,tokens/s,context/prefill_length_results.csv,A,prompt=2048 ngl=0
+prefill_length,qwen3-1.7b,f1_17b_ngl0_p4096,pp,throughput,102.965245,tokens/s,context/prefill_length_results.csv,A,prompt=4096 ngl=0
+prefill_length,qwen3-1.7b,f1_17b_ngl8_p128,pp,throughput,205.711496,tokens/s,context/prefill_length_results.csv,A,prompt=128 ngl=8
+prefill_length,qwen3-1.7b,f1_17b_ngl8_p512,pp,throughput,207.2263,tokens/s,context/prefill_length_results.csv,A,prompt=512 ngl=8
+prefill_length,qwen3-1.7b,f1_17b_ngl8_p1024,pp,throughput,186.368738,tokens/s,context/prefill_length_results.csv,A,prompt=1024 ngl=8
+prefill_length,qwen3-1.7b,f1_17b_ngl8_p2048,pp,throughput,155.153999,tokens/s,context/prefill_length_results.csv,A,prompt=2048 ngl=8
+prefill_length,qwen3-1.7b,f1_17b_ngl8_p4096,pp,throughput,142.209609,tokens/s,context/prefill_length_results.csv,A,prompt=4096 ngl=8
+prefill_length,qwen3-1.7b,f1_17b_ngl99_p128,pp,throughput,2345.168906,tokens/s,context/prefill_length_results.csv,A,prompt=128 ngl=99
+prefill_length,qwen3-1.7b,f1_17b_ngl99_p512,pp,throughput,2868.647782,tokens/s,context/prefill_length_results.csv,A,prompt=512 ngl=99
+prefill_length,qwen3-1.7b,f1_17b_ngl99_p1024,pp,throughput,2846.585179,tokens/s,context/prefill_length_results.csv,A,prompt=1024 ngl=99
+prefill_length,qwen3-1.7b,f1_17b_ngl99_p2048,pp,throughput,6576.945629,tokens/s,context/prefill_length_results.csv,A,prompt=2048 ngl=99
+prefill_length,qwen3-1.7b,f1_17b_ngl99_p4096,pp,throughput,7223.660796,tokens/s,context/prefill_length_results.csv,A,prompt=4096 ngl=99
+decode_depth,qwen3-1.7b,f2_17b_cpu_ngl0_d128,tg,throughput,24.765192,tokens/s,context/decode_depth_results.csv,A,depth=128 ngl=0
+decode_depth,qwen3-1.7b,f2_17b_cpu_ngl0_d512,tg,throughput,20.731773,tokens/s,context/decode_depth_results.csv,A,depth=512 ngl=0
+decode_depth,qwen3-1.7b,f2_17b_cpu_ngl0_d1024,tg,throughput,18.263685,tokens/s,context/decode_depth_results.csv,A,depth=1024 ngl=0
+decode_depth,qwen3-1.7b,f2_17b_cpu_ngl0_d2048,tg,throughput,15.046083,tokens/s,context/decode_depth_results.csv,A,depth=2048 ngl=0
+decode_depth,qwen3-1.7b,f2_17b_cpu_ngl0_d4096,tg,throughput,9.36489,tokens/s,context/decode_depth_results.csv,A,depth=4096 ngl=0
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl8_d128,tg,throughput,36.094421,tokens/s,context/decode_depth_results.csv,A,depth=128 ngl=8
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl8_d512,tg,throughput,32.641627,tokens/s,context/decode_depth_results.csv,A,depth=512 ngl=8
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl8_d1024,tg,throughput,27.861475,tokens/s,context/decode_depth_results.csv,A,depth=1024 ngl=8
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl8_d2048,tg,throughput,14.338431,tokens/s,context/decode_depth_results.csv,A,depth=2048 ngl=8
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl8_d4096,tg,throughput,11.700634,tokens/s,context/decode_depth_results.csv,A,depth=4096 ngl=8
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl99_d128,tg,throughput,85.480747,tokens/s,context/decode_depth_results.csv,A,depth=128 ngl=99
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl99_d512,tg,throughput,86.111232,tokens/s,context/decode_depth_results.csv,A,depth=512 ngl=99
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl99_d1024,tg,throughput,60.158933,tokens/s,context/decode_depth_results.csv,A,depth=1024 ngl=99
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl99_d2048,tg,throughput,71.968692,tokens/s,context/decode_depth_results.csv,A,depth=2048 ngl=99
+decode_depth,qwen3-1.7b,f2_17b_cuda_ngl99_d4096,tg,throughput,56.729207,tokens/s,context/decode_depth_results.csv,A,depth=4096 ngl=99
+generation_length,qwen3-1.7b,f3_17b_ngl0_g32,tg,throughput,13.975023,tokens/s,context/generation_length_results.csv,A,gen=32 depth=512 ngl=0
+generation_length,qwen3-1.7b,f3_17b_ngl0_g64,tg,throughput,19.800806,tokens/s,context/generation_length_results.csv,A,gen=64 depth=512 ngl=0
+generation_length,qwen3-1.7b,f3_17b_ngl0_g128,tg,throughput,19.935122,tokens/s,context/generation_length_results.csv,A,gen=128 depth=512 ngl=0
+generation_length,qwen3-1.7b,f3_17b_ngl0_g256,tg,throughput,20.011003,tokens/s,context/generation_length_results.csv,A,gen=256 depth=512 ngl=0
+generation_length,qwen3-1.7b,f3_17b_ngl99_g32,tg,throughput,54.489498,tokens/s,context/generation_length_results.csv,A,gen=32 depth=512 ngl=99
+generation_length,qwen3-1.7b,f3_17b_ngl99_g64,tg,throughput,67.086101,tokens/s,context/generation_length_results.csv,A,gen=64 depth=512 ngl=99
+generation_length,qwen3-1.7b,f3_17b_ngl99_g128,tg,throughput,61.854947,tokens/s,context/generation_length_results.csv,A,gen=128 depth=512 ngl=99
+generation_length,qwen3-1.7b,f3_17b_ngl99_g256,tg,throughput,81.752852,tokens/s,context/generation_length_results.csv,A,gen=256 depth=512 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_p128,pp,throughput,492.458486,tokens/s,context/aux_06b_results.csv,A,prompt=128 gen=0 depth=0 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_d128,tg,throughput,55.276215,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=128 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_p1024,pp,throughput,290.614535,tokens/s,context/aux_06b_results.csv,A,prompt=1024 gen=0 depth=0 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_d1024,tg,throughput,36.523699,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=1024 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_p4096,pp,throughput,194.377929,tokens/s,context/aux_06b_results.csv,A,prompt=4096 gen=0 depth=0 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cpu_ngl0_d4096,tg,throughput,12.75545,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=4096 ngl=0
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_p128,pp,throughput,8816.678624,tokens/s,context/aux_06b_results.csv,A,prompt=128 gen=0 depth=0 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_d128,tg,throughput,136.065469,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=128 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_p1024,pp,throughput,6207.77227,tokens/s,context/aux_06b_results.csv,A,prompt=1024 gen=0 depth=0 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_d1024,tg,throughput,110.997995,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=1024 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_p4096,pp,throughput,10406.198018,tokens/s,context/aux_06b_results.csv,A,prompt=4096 gen=0 depth=0 ngl=99
+aux_06b,qwen3-0.6b,f4_06b_cuda_ngl99_d4096,tg,throughput,107.722202,tokens/s,context/aux_06b_results.csv,A,prompt=0 gen=128 depth=4096 ngl=99
+microbench_cpu,,triad_t1,bandwidth,effective_bandwidth,12.498,GB/s,microbench/cpu_memory_bandwidth.csv,A,"triad, 128 MiB arrays, not official STREAM"
+microbench_cpu,,triad_t4,bandwidth,effective_bandwidth,20.089,GB/s,microbench/cpu_memory_bandwidth.csv,A,"triad, 128 MiB arrays, not official STREAM"
+microbench_cpu,,triad_t6,bandwidth,effective_bandwidth,16.414,GB/s,microbench/cpu_memory_bandwidth.csv,A,"triad, 128 MiB arrays, not official STREAM"
+microbench_cpu,,triad_t10,bandwidth,effective_bandwidth,18.13,GB/s,microbench/cpu_memory_bandwidth.csv,A,"triad, 128 MiB arrays, not official STREAM"
+microbench_cpu,,triad_t16,bandwidth,effective_bandwidth,17.865,GB/s,microbench/cpu_memory_bandwidth.csv,A,"triad, 128 MiB arrays, not official STREAM"
+microbench_gpu,,d2d_triad_64mib,bandwidth,effective_bandwidth,55.32,GB/s,microbench/gpu_memory_bandwidth.csv,A,CUDA event time; effective device copy
+microbench_gpu,,d2d_triad_128mib,bandwidth,effective_bandwidth,65.113,GB/s,microbench/gpu_memory_bandwidth.csv,A,CUDA event time; effective device copy
+microbench_gpu,,d2d_triad_256mib,bandwidth,effective_bandwidth,93.19,GB/s,microbench/gpu_memory_bandwidth.csv,A,CUDA event time; effective device copy
+microbench_pcie,,d2h_pageable_256mib,transfer,effective_bandwidth_wall,8.005,GB/s,microbench/pcie_bandwidth.csv,A,host wall time incl. driver overhead
+microbench_pcie,,d2h_pinned_256mib,transfer,effective_bandwidth_wall,12.385,GB/s,microbench/pcie_bandwidth.csv,A,host wall time incl. driver overhead
+microbench_pcie,,h2d_pageable_256mib,transfer,effective_bandwidth_wall,8.369,GB/s,microbench/pcie_bandwidth.csv,A,host wall time incl. driver overhead
+microbench_pcie,,h2d_pinned_256mib,transfer,effective_bandwidth_wall,12.182,GB/s,microbench/pcie_bandwidth.csv,A,host wall time incl. driver overhead
+resource,qwen3-1.7b,g3_1_cpu6_decode,decode,cpu_process_percent_median,35.56697110566771,%,resource/resource_summary.csv,A,gpu_util_median=24.0 gpu_mem_median=3347.0 throughput_median=16.993
+resource,qwen3-1.7b,g3_1_cpu6_prefill,prefill,cpu_process_percent_median,36.42110458777998,%,resource/resource_summary.csv,A,gpu_util_median=51.0 gpu_mem_median=3346.0 throughput_median=117.68
+resource,qwen3-1.7b,g3_2_cpuopt_decode,decode,cpu_process_percent_median,47.57853620458554,%,resource/resource_summary.csv,A,gpu_util_median=22.0 gpu_mem_median=3347.0 throughput_median=15.847
+resource,qwen3-1.7b,g3_2_cpuopt_prefill,prefill,cpu_process_percent_median,48.45558127124913,%,resource/resource_summary.csv,A,gpu_util_median=25.0 gpu_mem_median=3347.0 throughput_median=126.017
+resource,qwen3-1.7b,g3_3_cuda8_decode,decode,cpu_process_percent_median,36.37686627152334,%,resource/resource_summary.csv,A,gpu_util_median=36.5 gpu_mem_median=4228.0 throughput_median=26.203
+resource,qwen3-1.7b,g3_3_cuda8_prefill,prefill,cpu_process_percent_median,36.24029040694215,%,resource/resource_summary.csv,A,gpu_util_median=19.0 gpu_mem_median=4256.0 throughput_median=139.389
+resource,qwen3-1.7b,g3_4_cuda99_decode,decode,cpu_process_percent_median,5.322886100574244,%,resource/resource_summary.csv,A,gpu_util_median=97.0 gpu_mem_median=4926.0 throughput_median=57.025
+resource,qwen3-1.7b,g3_4_cuda99_prefill,prefill,cpu_process_percent_median,25.825546190386188,%,resource/resource_summary.csv,A,gpu_util_median=100.0 gpu_mem_median=5046.0 throughput_median=6060.357
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cpu_ngl0_c1024,kv,preallocated_kv_mib,112.0,MiB,context/kv_cache_results.csv,A,theoretical=112.0 capacity=1024 type=f16/f16
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cpu_ngl0_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cuda_ngl0_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cuda_ngl8_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cuda_ngl99_c1024,kv,preallocated_kv_mib,112.0,MiB,context/kv_cache_results.csv,A,theoretical=112.0 capacity=1024 type=f16/f16
+kv_cache,qwen3-1.7b,kv_qwen3-1.7b_cuda_ngl99_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16
+kv_cache,qwen3-0.6b,kv_qwen3-0.6b_cpu_ngl0_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16
+kv_cache,qwen3-0.6b,kv_qwen3-0.6b_cuda_ngl99_c4096,kv,preallocated_kv_mib,448.0,MiB,context/kv_cache_results.csv,A,theoretical=448.0 capacity=4096 type=f16/f16

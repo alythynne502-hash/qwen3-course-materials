@@ -1,0 +1,62 @@
+{
+  "finished_utc": "2026-12-07T07:40:35Z",
+  "build": {
+    "vcvars": "D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat",
+    "cpu_exe": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\microbench\\build\\cpu_memory_bandwidth.exe",
+    "cuda_exe": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\microbench\\build\\cuda_memory_bandwidth.exe",
+    "cpu_compile_returncode": 0,
+    "cuda_compile_returncode": 0
+  },
+  "cpu_openmp": {
+    "openmp_supported": "1",
+    "openmp_max_threads": "16",
+    "array_mib": "128.0",
+    "array_bytes": "134217728",
+    "elements": "16777216",
+    "reps": "5",
+    "checksum_sink": "1419.909502"
+  },
+  "cpu_rows": 100,
+  "gpu_rows": 105,
+  "figures": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\gpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\pcie_transfer_bandwidth.png"
+  ],
+  "gpu_verified": true,
+  "cpu_rows_with_checksum": 100,
+  "cpu_measured_gbps": {
+    "source": "results/p2/microbench/cpu_memory_bandwidth.csv",
+    "operation": "triad",
+    "threads": 4,
+    "median_gbps": 17.727,
+    "array_mib": 128.0,
+    "definition": "application-level effective bandwidth = 3 x array bytes / elapsed; not a hardware-counter DRAM total"
+  },
+  "gpu_measured_gbps": {
+    "source": "results/p2/microbench/gpu_memory_bandwidth.csv",
+    "test": "d2d_triad",
+    "size_mib": 256,
+    "median_gbps_event": 121.72,
+    "median_gbps_d2d_copy": 112.653,
+    "definition": "effective device copy bandwidth (3 streams for triad); not the physical GDDR6 bus peak"
+  },
+  "pcie": {
+    "h2d_pageable": {
+      "event_gbps": 7.083,
+      "wall_gbps": 7.073
+    },
+    "h2d_pinned": {
+      "event_gbps": 11.044,
+      "wall_gbps": 11.001
+    },
+    "d2h_pageable": {
+      "event_gbps": 8.667,
+      "wall_gbps": 8.672
+    },
+    "d2h_pinned": {
+      "event_gbps": 10.152,
+      "wall_gbps": 10.162
+    }
+  }
+}

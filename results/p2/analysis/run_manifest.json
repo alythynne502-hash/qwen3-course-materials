@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-12-07T08:17:24Z",
+  "sources_present": {
+    "reference": 14,
+    "cpu": 32,
+    "affinity": 16,
+    "offload": 28,
+    "prefill": 15,
+    "depth": 15,
+    "generation": 8,
+    "kv": 8,
+    "cpu_microbench": 100,
+    "gpu_microbench": 135,
+    "pcie": 180,
+    "resource": 8
+  },
+  "theory_rows": 14,
+  "bottlenecks": 7,
+  "candidates": 5
+}

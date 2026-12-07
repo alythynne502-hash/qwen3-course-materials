@@ -1,0 +1,9 @@
+[kv] kv_qwen3-1.7b_cpu_ngl0_c1024 buffers={'CPU': 112.0} type=('f16', 'f16')
+[kv] kv_qwen3-1.7b_cpu_ngl0_c4096 buffers={'CPU': 448.0} type=('f16', 'f16')
+[kv] kv_qwen3-1.7b_cuda_ngl0_c4096 buffers={'CPU': 448.0} type=('f16', 'f16')
+[kv] kv_qwen3-1.7b_cuda_ngl8_c4096 buffers={'CPU': 336.0, 'CUDA0': 112.0} type=('f16', 'f16')
+[kv] kv_qwen3-1.7b_cuda_ngl99_c1024 buffers={'CUDA0': 112.0} type=('f16', 'f16')
+[kv] kv_qwen3-1.7b_cuda_ngl99_c4096 buffers={'CUDA0': 448.0} type=('f16', 'f16')
+[kv] kv_qwen3-0.6b_cpu_ngl0_c4096 buffers={'CPU': 448.0} type=('f16', 'f16')
+[kv] kv_qwen3-0.6b_cuda_ngl99_c4096 buffers={'CUDA0': 448.0} type=('f16', 'f16')
+failures=0 figures=1

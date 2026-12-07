@@ -1,0 +1,1938 @@
+{
+  "started_utc": "2026-12-07T05:57:21Z",
+  "finished_utc": "2026-12-07T06:30:07Z",
+  "suite": "all",
+  "conditions_requested": "all",
+  "runs": [
+    {
+      "condition_id": "d1_17b_t1",
+      "tag": "d1_17b_t1",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T05:57:21Z",
+      "finished_utc": "2026-12-07T06:00:00Z",
+      "duration_s": 159.243,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t1.json",
+      "stderr_file": "d1_17b_t1.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "4",
+        "mem_used_mib": "3302",
+        "power_w": "8.78",
+        "temp_c": "51",
+        "sm_clock_mhz": "690",
+        "mem_clock_mhz": "780"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "7.44",
+        "temp_c": "50",
+        "sm_clock_mhz": "435",
+        "mem_clock_mhz": "780"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t2",
+      "tag": "d1_17b_t2",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "2",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:00:00Z",
+      "finished_utc": "2026-12-07T06:01:35Z",
+      "duration_s": 94.702,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t2.json",
+      "stderr_file": "d1_17b_t2.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "7.44",
+        "temp_c": "50",
+        "sm_clock_mhz": "435",
+        "mem_clock_mhz": "780"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "4.29",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t4",
+      "tag": "d1_17b_t4",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "4",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:01:35Z",
+      "finished_utc": "2026-12-07T06:02:53Z",
+      "duration_s": 77.445,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t4.json",
+      "stderr_file": "d1_17b_t4.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "4.29",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "9.49",
+        "temp_c": "49",
+        "sm_clock_mhz": "435",
+        "mem_clock_mhz": "780"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t6",
+      "tag": "d1_17b_t6",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:02:53Z",
+      "finished_utc": "2026-12-07T06:03:51Z",
+      "duration_s": 58.305,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t6.json",
+      "stderr_file": "d1_17b_t6.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "9.49",
+        "temp_c": "49",
+        "sm_clock_mhz": "435",
+        "mem_clock_mhz": "780"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "12.26",
+        "temp_c": "51",
+        "sm_clock_mhz": "945",
+        "mem_clock_mhz": "7001"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t8",
+      "tag": "d1_17b_t8",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "8",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:03:51Z",
+      "finished_utc": "2026-12-07T06:04:47Z",
+      "duration_s": 55.833,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t8.json",
+      "stderr_file": "d1_17b_t8.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "12.26",
+        "temp_c": "51",
+        "sm_clock_mhz": "945",
+        "mem_clock_mhz": "7001"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "7.40",
+        "temp_c": "48",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "780"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t10",
+      "tag": "d1_17b_t10",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "10",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:04:48Z",
+      "finished_utc": "2026-12-07T06:05:49Z",
+      "duration_s": 61.499,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t10.json",
+      "stderr_file": "d1_17b_t10.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "4.84",
+        "temp_c": "48",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.89",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t12",
+      "tag": "d1_17b_t12",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "12",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:05:50Z",
+      "finished_utc": "2026-12-07T06:07:00Z",
+      "duration_s": 70.251,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t12.json",
+      "stderr_file": "d1_17b_t12.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.89",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.77",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_17b_t16",
+      "tag": "d1_17b_t16",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "16",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:07:00Z",
+      "finished_utc": "2026-12-07T06:08:05Z",
+      "duration_s": 64.52,
+      "returncode": 0,
+      "stdout_file": "d1_17b_t16.json",
+      "stderr_file": "d1_17b_t16.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.77",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.80",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t1",
+      "tag": "d1_06b_t1",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:08:05Z",
+      "finished_utc": "2026-12-07T06:09:06Z",
+      "duration_s": 61.627,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t1.json",
+      "stderr_file": "d1_06b_t1.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.92",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.89",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t2",
+      "tag": "d1_06b_t2",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "2",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:09:06Z",
+      "finished_utc": "2026-12-07T06:09:46Z",
+      "duration_s": 39.338,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t2.json",
+      "stderr_file": "d1_06b_t2.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.89",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.87",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t4",
+      "tag": "d1_06b_t4",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "4",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:09:46Z",
+      "finished_utc": "2026-12-07T06:10:12Z",
+      "duration_s": 26.384,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t4.json",
+      "stderr_file": "d1_06b_t4.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.87",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.84",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t6",
+      "tag": "d1_06b_t6",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:10:13Z",
+      "finished_utc": "2026-12-07T06:10:38Z",
+      "duration_s": 24.945,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t6.json",
+      "stderr_file": "d1_06b_t6.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.84",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.84",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t8",
+      "tag": "d1_06b_t8",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "8",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:10:38Z",
+      "finished_utc": "2026-12-07T06:11:02Z",
+      "duration_s": 23.927,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t8.json",
+      "stderr_file": "d1_06b_t8.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "3161",
+        "power_w": "2.82",
+        "temp_c": "46",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "0",
+        "power_w": "15.57",
+        "temp_c": "48",
+        "sm_clock_mhz": "2010",
+        "mem_clock_mhz": "7001"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t10",
+      "tag": "d1_06b_t10",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "10",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:11:02Z",
+      "finished_utc": "2026-12-07T06:11:19Z",
+      "duration_s": 17.265,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t10.json",
+      "stderr_file": "d1_06b_t10.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "0",
+        "power_w": "15.57",
+        "temp_c": "48",
+        "sm_clock_mhz": "2010",
+        "mem_clock_mhz": "7001"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "93",
+        "power_w": "15.48",
+        "temp_c": "49",
+        "sm_clock_mhz": "2010",
+        "mem_clock_mhz": "7001"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t12",
+      "tag": "d1_06b_t12",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "12",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:11:19Z",
+      "finished_utc": "2026-12-07T06:11:39Z",
+      "duration_s": 19.543,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t12.json",
+      "stderr_file": "d1_06b_t12.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "93",
+        "power_w": "15.48",
+        "temp_c": "49",
+        "sm_clock_mhz": "2010",
+        "mem_clock_mhz": "7001"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "93",
+        "power_w": "2.83",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d1_06b_t16",
+      "tag": "d1_06b_t16",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "16",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T06:11:39Z",
+      "finished_utc": "2026-12-07T06:12:00Z",
+      "duration_s": 21.309,
+      "returncode": 0,
+      "stdout_file": "d1_06b_t16.json",
+      "stderr_file": "d1_06b_t16.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "93",
+        "power_w": "2.83",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "0",
+        "mem_used_mib": "93",
+        "power_w": "2.81",
+        "temp_c": "47",
+        "sm_clock_mhz": "210",
+        "mem_clock_mhz": "375"
+      },
+      "records": 2
+    },
+    {
+      "condition_id": "d3_d_p1",
+      "tag": "d3_d_p1",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0x1",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:12:00Z",
+      "finished_utc": "2026-12-07T06:14:37Z",
+      "duration_s": 156.738,
+      "returncode": 0,
+      "stdout_file": "d3_d_p1.json",
+      "stderr_file": "d3_d_p1.stderr.txt",
+      "requested_affinity": {
+        "mask": "0x1",
+        "logical_cpus": [
+          0
+        ],
+        "threads": 1
+      },
+      "process_affinity_observed": [
+        0
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.74,
+            "threads": [
+              {
+                "thread_id": 33740,
+                "group": 0,
+                "mask": 1,
+                "mask_hex": "0x1"
+              },
+              {
+                "thread_id": 39020,
+                "group": 0,
+                "mask": 1,
+                "mask_hex": "0x1"
+              },
+              {
+                "thread_id": 39920,
+                "group": 0,
+                "mask": 1,
+                "mask_hex": "0x1"
+              }
+            ],
+            "thread_count": 3,
+            "distinct_masks": {
+              "0x1": 3
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0x1": 3
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_e1",
+      "tag": "d3_d_e1",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0x1000",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:14:37Z",
+      "finished_utc": "2026-12-07T06:20:49Z",
+      "duration_s": 372.316,
+      "returncode": 0,
+      "stdout_file": "d3_d_e1.json",
+      "stderr_file": "d3_d_e1.stderr.txt",
+      "requested_affinity": {
+        "mask": "0x1000",
+        "logical_cpus": [
+          12
+        ],
+        "threads": 1
+      },
+      "process_affinity_observed": [
+        12
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.59,
+            "threads": [
+              {
+                "thread_id": 42092,
+                "group": 0,
+                "mask": 4096,
+                "mask_hex": "0x1000"
+              },
+              {
+                "thread_id": 38372,
+                "group": 0,
+                "mask": 4096,
+                "mask_hex": "0x1000"
+              },
+              {
+                "thread_id": 38100,
+                "group": 0,
+                "mask": 4096,
+                "mask_hex": "0x1000"
+              }
+            ],
+            "thread_count": 3,
+            "distinct_masks": {
+              "0x1000": 3
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0x1000": 3
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_p4",
+      "tag": "d3_d_p4",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "4",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0x55",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:20:49Z",
+      "finished_utc": "2026-12-07T06:21:44Z",
+      "duration_s": 54.847,
+      "returncode": 0,
+      "stdout_file": "d3_d_p4.json",
+      "stderr_file": "d3_d_p4.stderr.txt",
+      "requested_affinity": {
+        "mask": "0x55",
+        "logical_cpus": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "threads": 4
+      },
+      "process_affinity_observed": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.65,
+            "threads": [
+              {
+                "thread_id": 16964,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 6452,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 42260,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 18352,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 25308,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 25832,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              },
+              {
+                "thread_id": 23800,
+                "group": 0,
+                "mask": 85,
+                "mask_hex": "0x55"
+              }
+            ],
+            "thread_count": 7,
+            "distinct_masks": {
+              "0x55": 7
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0x55": 7
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_p6",
+      "tag": "d3_d_p6",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0x555",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:26:58Z",
+      "finished_utc": "2026-12-07T06:27:46Z",
+      "duration_s": 48.007,
+      "returncode": 0,
+      "stdout_file": "d3_d_p6.json",
+      "stderr_file": "d3_d_p6.stderr.txt",
+      "requested_affinity": {
+        "mask": "0x555",
+        "logical_cpus": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "threads": 6
+      },
+      "process_affinity_observed": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.62,
+            "threads": [
+              {
+                "thread_id": 7092,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 7664,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 13732,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 35296,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 28440,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 38692,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 41324,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 42984,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              },
+              {
+                "thread_id": 32644,
+                "group": 0,
+                "mask": 1365,
+                "mask_hex": "0x555"
+              }
+            ],
+            "thread_count": 9,
+            "distinct_masks": {
+              "0x555": 9
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0x555": 9
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_p12",
+      "tag": "d3_d_p12",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "12",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0xFFF",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:27:46Z",
+      "finished_utc": "2026-12-07T06:28:30Z",
+      "duration_s": 44.386,
+      "returncode": 0,
+      "stdout_file": "d3_d_p12.json",
+      "stderr_file": "d3_d_p12.stderr.txt",
+      "requested_affinity": {
+        "mask": "0xFFF",
+        "logical_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "threads": 12
+      },
+      "process_affinity_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.66,
+            "threads": [
+              {
+                "thread_id": 23304,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 39988,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 5208,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 28928,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 26392,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 23700,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 36792,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 35752,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 16244,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 6100,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 38052,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 32308,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 41672,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 12724,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              },
+              {
+                "thread_id": 24736,
+                "group": 0,
+                "mask": 4095,
+                "mask_hex": "0xFFF"
+              }
+            ],
+            "thread_count": 15,
+            "distinct_masks": {
+              "0xFFF": 15
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0xFFF": 15
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_m16",
+      "tag": "d3_d_m16",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "16",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0xFFFF",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:29:21Z",
+      "finished_utc": "2026-12-07T06:30:05Z",
+      "duration_s": 44.018,
+      "returncode": 0,
+      "stdout_file": "d3_d_m16.json",
+      "stderr_file": "d3_d_m16.stderr.txt",
+      "requested_affinity": {
+        "mask": "0xFFFF",
+        "logical_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "threads": 16
+      },
+      "process_affinity_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.71,
+            "threads": [
+              {
+                "thread_id": 31672,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 19104,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 28624,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 17292,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 5572,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 14500,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 26744,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 13452,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 5908,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 2056,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 41888,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 30580,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 37536,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 2960,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 9476,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 2108,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 19968,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 36136,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              },
+              {
+                "thread_id": 40980,
+                "group": 0,
+                "mask": 65535,
+                "mask_hex": "0xFFFF"
+              }
+            ],
+            "thread_count": 19,
+            "distinct_masks": {
+              "0xFFFF": 19
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0xFFFF": 19
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_e4",
+      "tag": "d3_d_e4",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "4",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0xF000",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:32:01Z",
+      "finished_utc": "2026-12-07T06:33:40Z",
+      "duration_s": 99.49,
+      "returncode": 0,
+      "stdout_file": "d3_d_e4.json",
+      "stderr_file": "d3_d_e4.stderr.txt",
+      "requested_affinity": {
+        "mask": "0xF000",
+        "logical_cpus": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "threads": 4
+      },
+      "process_affinity_observed": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.58,
+            "threads": [
+              {
+                "thread_id": 27508,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 15584,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 27888,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 11712,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 27756,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 42288,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              },
+              {
+                "thread_id": 33004,
+                "group": 0,
+                "mask": 61440,
+                "mask_hex": "0xF000"
+              }
+            ],
+            "thread_count": 7,
+            "distinct_masks": {
+              "0xF000": 7
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0xF000": 7
+      },
+      "effective_affinity_verified": true
+    },
+    {
+      "condition_id": "d3_d_m10",
+      "tag": "d3_d_m10",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "10",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1",
+        "-C",
+        "0xF555",
+        "--cpu-strict",
+        "0"
+      ],
+      "started_utc": "2026-12-07T06:33:40Z",
+      "finished_utc": "2026-12-07T06:34:31Z",
+      "duration_s": 51.093,
+      "returncode": 0,
+      "stdout_file": "d3_d_m10.json",
+      "stderr_file": "d3_d_m10.stderr.txt",
+      "requested_affinity": {
+        "mask": "0xF555",
+        "logical_cpus": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          14,
+          15
+        ],
+        "threads": 10
+      },
+      "process_affinity_observed": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "process_affinity_error": "",
+      "thread_affinity_evidence": {
+        "samples": [
+          {
+            "at_s": 2.61,
+            "threads": [
+              {
+                "thread_id": 38340,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 11692,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 13208,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 30924,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 12120,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 10728,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 39876,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 32692,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 22496,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 42312,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 13032,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 14888,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              },
+              {
+                "thread_id": 40464,
+                "group": 0,
+                "mask": 62805,
+                "mask_hex": "0xF555"
+              }
+            ],
+            "thread_count": 13,
+            "distinct_masks": {
+              "0xF555": 13
+            }
+          }
+        ]
+      },
+      "effective_masks_observed": {
+        "0xF555": 13
+      },
+      "effective_affinity_verified": true
+    }
+  ],
+  "failures": [],
+  "monitor_summary": {
+    "cpu_percent_total": {
+      "count": 1729,
+      "mean": 45.629901677270105,
+      "max": 100.0,
+      "min": 0.0
+    },
+    "mem_percent": {
+      "count": 1729,
+      "mean": 92.14465008675535,
+      "max": 98.9,
+      "min": 65.8
+    },
+    "gpu_util_percent": {
+      "count": 1726,
+      "mean": 42.71263035921205,
+      "max": 100.0,
+      "min": 0.0
+    }
+  },
+  "figures": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_threads_pp.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_threads_tg.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_speedup.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_parallel_efficiency.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\pcore_ecore_comparison.png"
+  ],
+  "topology_file": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\environment\\cpu_topology.json",
+  "correction_note": "2026-12-07: d3_d_e4 was re-run with mask 0xF000 (4 E-cores); the first pass incorrectly restricted -t 4 to a single E-core (0x1000). d3_d_m10 was re-run so that physical_core_count is computed from the topology (10) instead of P-cores only (6). The first-pass rows are preserved in results/p2/cpu/rerun/."
+}

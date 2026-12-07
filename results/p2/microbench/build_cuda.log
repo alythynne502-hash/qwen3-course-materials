@@ -1,0 +1,85 @@
+$ call "D:\Qwen3-course-project\qwen3-course-materials\results\p2\microbench\build_cuda.bat"
+
+--- stdout ---
+cuda_memory_bandwidth.cu
+tmpxft_00009890_00000000-7_cuda_memory_bandwidth.cudafe1.cpp
+
+--- stderr ---
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(13772): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ
+D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\include\cuda_runtime_api.h(14259): warning C4819: ���ļ����������ڵ�ǰ����ҳ(936)�б�ʾ���ַ����뽫���ļ�����Ϊ Unicode ��ʽ�Է�ֹ���ݶ�ʧ

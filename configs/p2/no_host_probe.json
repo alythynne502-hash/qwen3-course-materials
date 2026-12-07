@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "description": "P2-C side probe: op-offload dependence on host buffers (--no-host), 1.7B ngl=0 pp512.",
+  "binaries": {
+    "cpu": "../llama.cpp/build-cpu/bin/Release/llama-bench.exe",
+    "cuda": "../llama.cpp/build-cuda/bin/Release/llama-bench.exe"
+  },
+  "models": {
+    "qwen3-1.7b": {
+      "path": "../models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf",
+      "expected_size_bytes": 1282439328,
+      "quantization": "Q4_K_M"
+    }
+  },
+  "defaults": {
+    "threads": 6,
+    "n_prompt": 512,
+    "n_gen": 0,
+    "n_depth": 0,
+    "batch_size": 2048,
+    "ubatch_size": 512,
+    "repetitions": 3,
+    "flash_attn": "auto"
+  },
+  "reference_conditions": [
+    {"id": "probe_nohost0_ngl0_nopo0", "model_id": "qwen3-1.7b", "backend": "cuda", "n_gpu_layers": 0, "extra_args": ["-nopo", "0", "--no-host", "0"]},
+    {"id": "probe_nohost1_ngl0_nopo0", "model_id": "qwen3-1.7b", "backend": "cuda", "n_gpu_layers": 0, "extra_args": ["-nopo", "0", "--no-host", "1"]}
+  ],
+  "timeout_seconds": 900
+}

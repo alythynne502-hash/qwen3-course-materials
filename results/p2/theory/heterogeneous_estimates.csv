@@ -1,0 +1,19 @@
+model_id,requested_gpu_layers,offload_units,gpu_start_layer,gpu_weight_bytes,cpu_weight_bytes,gpu_weight_fraction,total_weight_bytes,output_layer_bytes,transfer_time_estimate_s,assumption
+qwen3-1.7b,0,0,29,0,1101457408,0.0,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,4,4,25,351601664,749855744,0.31921494326179156,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,8,8,21,472486912,628970496,0.42896521333306065,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,12,12,17,593372160,508085248,0.5387154834043297,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,16,16,13,710472704,390984704,0.6450296660041166,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,20,20,9,827573248,273884160,0.7513438486039036,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,24,24,5,948458496,152998912,0.8610941186751726,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,28,28,1,1069343744,32113664,0.9708443887464416,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-1.7b,29,29,0,1101457408,0,1.0,1101457408,255260672,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,0,0,29,0,390753280,0.0,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,4,4,25,157444096,233309184,0.4029245666216801,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,8,8,21,195033088,195720192,0.4991207956079089,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,12,12,17,232622080,158131200,0.5953170245941377,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,16,16,13,269129728,121623552,0.6887459217232931,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,20,20,9,305637376,85115904,0.7821748188524483,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,24,24,5,343226368,47526912,0.8783710478386771,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,28,28,1,380815360,9937920,0.974567276824906,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2
+qwen3-0.6b,29,29,0,390753280,0,1.0,390753280,127630336,,serial CPU+GPU estimate; activation transfer bytes not traced in P2

@@ -1,0 +1,285 @@
+{
+  "finished_utc": "2026-12-07T08:04:27Z",
+  "g3_runs": [
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "prefill",
+      "repetition": 1,
+      "avg_ts": 117.680193,
+      "avg_ns": 17404778750,
+      "stddev_ts": 1.635184,
+      "samples": 43,
+      "tag": "g3_1_cpu6_prefill_r1"
+    },
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "prefill",
+      "repetition": 2,
+      "avg_ts": 118.173152,
+      "avg_ns": 17352272650,
+      "stddev_ts": 5.919644,
+      "samples": 28,
+      "tag": "g3_1_cpu6_prefill_r2"
+    },
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "prefill",
+      "repetition": 3,
+      "avg_ts": 107.010777,
+      "avg_ns": 19482131950,
+      "stddev_ts": 20.105879,
+      "samples": 46,
+      "tag": "g3_1_cpu6_prefill_r3"
+    },
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "decode",
+      "repetition": 1,
+      "avg_ts": 17.04087,
+      "avg_ns": 30045413600,
+      "stddev_ts": 0.0,
+      "samples": 29,
+      "tag": "g3_1_cpu6_decode_r1"
+    },
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "decode",
+      "repetition": 2,
+      "avg_ts": 16.993385,
+      "avg_ns": 30129370900,
+      "stddev_ts": 0.0,
+      "samples": 30,
+      "tag": "g3_1_cpu6_decode_r2"
+    },
+    {
+      "condition_id": "g3_1_cpu6",
+      "workload": "decode",
+      "repetition": 3,
+      "avg_ts": 12.917786,
+      "avg_ns": 39635276200,
+      "stddev_ts": 0.0,
+      "samples": 26,
+      "tag": "g3_1_cpu6_decode_r3"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "prefill",
+      "repetition": 1,
+      "avg_ts": 133.582581,
+      "avg_ns": 15333189750,
+      "stddev_ts": 2.074818,
+      "samples": 38,
+      "tag": "g3_2_cpuopt_prefill_r1"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "prefill",
+      "repetition": 2,
+      "avg_ts": 117.092719,
+      "avg_ns": 17506983300,
+      "stddev_ts": 5.094558,
+      "samples": 39,
+      "tag": "g3_2_cpuopt_prefill_r2"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "prefill",
+      "repetition": 3,
+      "avg_ts": 126.01746,
+      "avg_ns": 16260570550,
+      "stddev_ts": 4.158683,
+      "samples": 39,
+      "tag": "g3_2_cpuopt_prefill_r3"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "decode",
+      "repetition": 1,
+      "avg_ts": 15.847194,
+      "avg_ns": 32308557900,
+      "stddev_ts": 0.0,
+      "samples": 21,
+      "tag": "g3_2_cpuopt_decode_r1"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "decode",
+      "repetition": 2,
+      "avg_ts": 14.638805,
+      "avg_ns": 34975533500,
+      "stddev_ts": 0.0,
+      "samples": 21,
+      "tag": "g3_2_cpuopt_decode_r2"
+    },
+    {
+      "condition_id": "g3_2_cpuopt",
+      "workload": "decode",
+      "repetition": 3,
+      "avg_ts": 18.876227,
+      "avg_ns": 27124064700,
+      "stddev_ts": 0.0,
+      "samples": 27,
+      "tag": "g3_2_cpuopt_decode_r3"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "prefill",
+      "repetition": 1,
+      "avg_ts": 133.556049,
+      "avg_ns": 15346110300,
+      "stddev_ts": 5.220642,
+      "samples": 43,
+      "tag": "g3_3_cuda8_prefill_r1"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "prefill",
+      "repetition": 2,
+      "avg_ts": 150.565558,
+      "avg_ns": 13626931400,
+      "stddev_ts": 9.098997,
+      "samples": 43,
+      "tag": "g3_3_cuda8_prefill_r2"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "prefill",
+      "repetition": 3,
+      "avg_ts": 139.388721,
+      "avg_ns": 14707165350,
+      "stddev_ts": 6.177081,
+      "samples": 34,
+      "tag": "g3_3_cuda8_prefill_r3"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "decode",
+      "repetition": 1,
+      "avg_ts": 28.481272,
+      "avg_ns": 17976725400,
+      "stddev_ts": 0.0,
+      "samples": 25,
+      "tag": "g3_3_cuda8_decode_r1"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "decode",
+      "repetition": 2,
+      "avg_ts": 26.203036,
+      "avg_ns": 19539720500,
+      "stddev_ts": 0.0,
+      "samples": 19,
+      "tag": "g3_3_cuda8_decode_r2"
+    },
+    {
+      "condition_id": "g3_3_cuda8",
+      "workload": "decode",
+      "repetition": 3,
+      "avg_ts": 19.878407,
+      "avg_ns": 25756591700,
+      "stddev_ts": 0.0,
+      "samples": 13,
+      "tag": "g3_3_cuda8_decode_r3"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "prefill",
+      "repetition": 1,
+      "avg_ts": 6198.532527,
+      "avg_ns": 338893639,
+      "stddev_ts": 689.869126,
+      "samples": 12,
+      "tag": "g3_4_cuda99_prefill_r1"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "prefill",
+      "repetition": 2,
+      "avg_ts": 6060.356613,
+      "avg_ns": 359797904,
+      "stddev_ts": 1089.578586,
+      "samples": 13,
+      "tag": "g3_4_cuda99_prefill_r2"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "prefill",
+      "repetition": 3,
+      "avg_ts": 5814.083783,
+      "avg_ns": 391501764,
+      "stddev_ts": 1494.0211,
+      "samples": 24,
+      "tag": "g3_4_cuda99_prefill_r3"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "decode",
+      "repetition": 1,
+      "avg_ts": 46.808728,
+      "avg_ns": 11673688420,
+      "stddev_ts": 14.101305,
+      "samples": 51,
+      "tag": "g3_4_cuda99_decode_r1"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "decode",
+      "repetition": 2,
+      "avg_ts": 69.10844,
+      "avg_ns": 7557580980,
+      "stddev_ts": 10.246428,
+      "samples": 37,
+      "tag": "g3_4_cuda99_decode_r2"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "workload": "decode",
+      "repetition": 3,
+      "avg_ts": 57.025089,
+      "avg_ns": 9558942360,
+      "stddev_ts": 18.248986,
+      "samples": 51,
+      "tag": "g3_4_cuda99_decode_r3"
+    }
+  ],
+  "g4_overhead": [
+    {
+      "condition_id": "g3_1_cpu6",
+      "mode": "CPU-only",
+      "workload": "decode 256 tokens from depth 512",
+      "pairs": 5,
+      "interleaved": "alternating order",
+      "monitor_off_median_ms": 15154.377,
+      "monitor_on_median_ms": 14297.639,
+      "monitor_off_ts": 16.893,
+      "monitor_on_ts": 17.905,
+      "off_values_ms": "15414.514;15260.868;13808.897;15154.377;13188.690",
+      "on_values_ms": "12745.099;14297.639;12431.102;14304.063;14309.154",
+      "overhead_pct_ns": -5.653,
+      "definition": "(T_on - T_off) / T_off using the median avg_ns (total time of the same 256-token timed section)"
+    },
+    {
+      "condition_id": "g3_4_cuda99",
+      "mode": "max offload",
+      "workload": "decode 256 tokens from depth 512",
+      "pairs": 5,
+      "interleaved": "alternating order",
+      "monitor_off_median_ms": 3882.358,
+      "monitor_on_median_ms": 3890.213,
+      "monitor_off_ts": 65.939,
+      "monitor_on_ts": 65.806,
+      "off_values_ms": "3954.800;3877.798;3882.358;3957.489;3877.791",
+      "on_values_ms": "3878.263;3873.616;3897.222;3890.213;3914.559",
+      "overhead_pct_ns": 0.202,
+      "definition": "(T_on - T_off) / T_off using the median avg_ns (total time of the same 256-token timed section)"
+    }
+  ],
+  "figures": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_utilization_timeline.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\gpu_utilization_timeline.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\memory_usage_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\gpu_memory_usage_comparison.png"
+  ],
+  "note": "monitor covers the whole process including model load; GPU utilization includes unrelated resident workloads",
+  "g4_finished_utc": "2026-12-07T08:15:03Z"
+}

@@ -1,0 +1,22 @@
+{
+  "figures": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\reference_pp_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\reference_tg_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_thread_scaling.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_thread_scaling_tg.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_parallel_efficiency.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\pcore_ecore_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\offload_pp_curve.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\offload_tg_curve.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\prefill_length_curve.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\decode_depth_curve.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\kv_cache_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\cpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\gpu_memory_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\pcie_bandwidth.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\resource_comparison.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\roofline_cpu.png",
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p2\\figures\\roofline_gpu.png"
+  ],
+  "count": 17
+}

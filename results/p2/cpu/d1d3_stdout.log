@@ -1,0 +1,26 @@
+topology -> D:\Qwen3-course-project\qwen3-course-materials\results\p2\environment\cpu_topology.json
+[ok] d1_17b_t1 pp=38.56 tg=8.50
+[ok] d1_17b_t2 pp=76.14 tg=12.96
+[ok] d1_17b_t4 pp=111.71 tg=18.33
+[ok] d1_17b_t6 pp=133.79 tg=18.81
+[ok] d1_17b_t8 pp=142.43 tg=19.60
+[ok] d1_17b_t10 pp=143.34 tg=16.89
+[ok] d1_17b_t12 pp=139.17 tg=13.91
+[ok] d1_17b_t16 pp=159.04 tg=15.02
+[ok] d1_06b_t1 pp=113.37 tg=19.21
+[ok] d1_06b_t2 pp=194.99 tg=28.03
+[ok] d1_06b_t4 pp=286.30 tg=43.37
+[ok] d1_06b_t6 pp=328.47 tg=43.04
+[ok] d1_06b_t8 pp=381.79 tg=42.03
+[ok] d1_06b_t10 pp=461.70 tg=66.25
+[ok] d1_06b_t12 pp=506.66 tg=51.08
+[ok] d1_06b_t16 pp=453.24 tg=46.14
+[ok] D-P1 pp=38.74 tg=8.83 masks={'0x1': 3} verified=True
+[ok] D-E1 pp=13.30 tg=4.75 masks={'0x1000': 3} verified=True
+[ok] D-P4 pp=141.29 tg=20.67 masks={'0x55': 7} verified=True
+[ok] D-E4 pp=15.48 tg=5.72 masks={'0x1000': 7} verified=True
+[ok] D-P6 pp=190.51 tg=21.43 masks={'0x555': 9} verified=True
+[ok] D-P12 pp=200.00 tg=23.48 masks={'0xFFF': 15} verified=True
+[ok] D-M10 pp=175.80 tg=20.05 masks={'0xF555': 13} verified=True
+[ok] D-M16 pp=195.58 tg=23.67 masks={'0xFFFF': 19} verified=True
+thread_rows=32 affinity_rows=16 failures=0 figures=5

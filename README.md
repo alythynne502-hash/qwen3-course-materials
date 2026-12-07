@@ -85,3 +85,100 @@ cd qwen3-course-materials
 ## P1 状态
 
 `P1_PARTIAL_COMPLETE`：CPU/CUDA 构建、双模型部署、8 例推理、12 条基准记录、27 个测试均完成；Git 提交与推送待用户配置身份并授权。详见 `reports/p1/P1_FINAL_REPORT.md`。
+
+## P2 体系结构性能分析
+
+P2 使用 P1 构建的未修改官方 llama.cpp（b12855，commit 9a278b02），
+对 Qwen3-1.7B（主）与 Qwen3-0.6B（辅）做 CPU/CUDA 推理性能测量，
+覆盖参考性能、线程扩展、核心类型、offload、上下文/KV、硬件微基准与资源监测。
+理论模型与实测值严格分开存储：理论峰值在 `configs/p2/hardware_model.json`
+的 `theoretical_*` 字段，实测值在 `measured_*` 字段。
+
+报告：`reports/p2/P2_C_MEASUREMENT_TOOLS.md`、`P2_D_CPU_EXPERIMENT.md`、
+`P2_E_OFFLOAD_EXPERIMENT.md`、`P2_F_CONTEXT_EXPERIMENT.md`、
+`P2_G_RESOURCE_ANALYSIS.md`、`P2_H_BOTTLENECK_ANALYSIS.md`、
+`P2_FINAL_REPORT.md`。
+
+## P2 实验配置
+
+- 环境：i7-13620H（6 P-core + SMT + 4 E-core，16 逻辑处理器）、
+  RTX 4060 Laptop 8 GB（驱动 610.91）、15.65 GiB DDR4、Windows x64。
+- 模型：两个 Q4_K_M GGUF，来源与修订号见 `results/p1/environment/model_sources.json`。
+- 统一基准参数：`-p 512 -n 128 -t 6 -b 2048 -ub 512 -r 5 -nopo 1`
+  （`-nopo 1` 关闭默认的 no-op offload，使 `-ngl` 成为唯一 offload 变量）。
+- 配置文件：`configs/p2/experiment_config.json`、`configs/p2/hardware_model.json`。
+
+## P2 理论性能模型
+
+`scripts/p2/performance_model.py` 从 GGUF tensor inventory 计算
+Transformer projection/FFN/attention FLOPs、GQA、KV Cache 字节、
+权重字节、算术强度与带宽约束上界。计算峰值不可得，因此 Roofline
+只画带宽约束线并标注 “compute peak unavailable”。
+理论推导值（CPU 51.2 GB/s、GPU 256.032 GB/s）与微基准实测值
+（triad 20.09 GB/s、d2d_triad 93.19 GB/s）在配置与报告中分开记录。
+
+## P2 实验运行方法
+
+```powershell
+# 分阶段
+"D:\Program Files\Python311\python.exe" scripts\p2\inspect_model.py
+"D:\Program Files\Python311\python.exe" scripts\p2\inspect_hardware.py
+"D:\Program Files\Python311\python.exe" scripts\p2\performance_model.py
+"D:\Program Files\Python311\python.exe" scripts\p2\run_reference_experiment.py
+"D:\Program Files\Python311\python.exe" scripts\p2\run_cpu_experiment.py
+"D:\Program Files\Python311\python.exe" scripts\p2\run_offload_experiment.py
+"D:\Program Files\Python311\python.exe" scripts\p2\run_context_experiment.py
+"D:\Program Files\Python311\python.exe" scripts\p2\run_hardware_microbench.py --gpu-passes 3
+"D:\Program Files\Python311\python.exe" scripts\p2\run_resource_experiment.py --suite g3
+"D:\Program Files\Python311\python.exe" scripts\p2\run_resource_experiment.py --suite g4
+"D:\Program Files\Python311\python.exe" scripts\p2\analyze_results.py
+"D:\Program Files\Python311\python.exe" scripts\p2\plot_results.py
+
+# 统一入口（默认拒绝覆盖已有原始结果）
+"D:\Program Files\Python311\python.exe" scripts\p2\run_p2.py --stage all --resume
+
+# 测试
+"D:\Program Files\Python311\python.exe" -m pytest tests/p2 -q
+"D:\Program Files\Python311\python.exe" -m pytest tests/p1 -q
+```
+
+`run_p2.py --resume` 跳过已有主输出的阶段；`--force` 才允许覆盖原始数据。
+
+## P2 原始数据与图表
+
+```text
+results/p2/model/          GGUF 元数据、tensor inventory、模型摘要
+results/p2/theory/         FLOPs、KV、算术强度、roofline 估计
+results/p2/reference/      7 个参考条件（含 repeat1/repeat2/final_pass）
+results/p2/cpu/            线程扩展、核心类型比较与拓扑
+results/p2/offload/        E1/E2 扫描、E3 offload 证据日志
+results/p2/context/        prefill/decode/generation/0.6B/KV
+results/p2/microbench/     CPU/GPU/PCIe 微基准原始与 CSV
+results/p2/resource/       G3 资源样本/汇总、G4 监测开销
+results/p2/analysis/       H1–H6 对照表
+results/p2/figures/        17 张分析图、figure_manifest.json 与各阶段脚本图
+```
+
+表图为 CSV/JSON 驱动（`plot_results.py`），未手工填写数据。
+
+## P2 已知限制
+
+- 本机为非隔离单机环境：WSL、浏览器、桌面程序会占用 CPU/GPU，
+  同条件跨批次绝对吞吐存在差异；报告采用同批次内比较与多 pass 中位数。
+- Windows WDDM 下 GPU 显存与功耗读数受驱动管理影响；
+  GPU 微基准是共享负载下的有效下限，不是 GDDR6 峰值。
+- 未安装 NVIDIA Nsight Systems/Compute，缺少 kernel 级时间线与
+  DRAM 计数器；相关瓶颈只能标为“无法确认”或“间接证据”。
+- `nvidia-smi` 读不出实际 PCIe 链路宽度，报告只给实测带宽。
+- 理论模型忽略激活读写细节、反量化与 kernel 效率，绝对百分比有误差。
+
+## 后续优化方向
+
+- P3：量化与权重存储（Q4_K_M 对比其他格式）、KV Cache 量化/容量。
+- P4：CPU 异构核心调度（P/E 核、SMT、亲和性）、CPU-GPU 层分配与
+  传输重叠、batch/kernel 执行；Kernel 级结论需先补 Nsight 数据。
+- 优化目标、候选源码位置、预期指标与验证设计见
+  `reports/p2/P2_H_BOTTLENECK_ANALYSIS.md` 第 6 节。
+
+P2 状态：`P2_COMPLETE`（主要实验、理论建模、分析、测试与报告均完成；
+可选 profiler 缺失已记录）。

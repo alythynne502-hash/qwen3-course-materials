@@ -1,0 +1,222 @@
+{
+  "generated_utc": "2026-12-07T06:32:01Z",
+  "source": "GetSystemCpuSetInformation via results/p2/environment/hardware_actual.json",
+  "processor_group": 0,
+  "logical_processor_count": 16,
+  "physical_core_count": 10,
+  "efficiency_classes": [
+    0,
+    1
+  ],
+  "classification_method": "Windows EfficiencyClass from GetSystemCpuSetInformation; class 1 has 6 cores x 2 threads, class 0 has 4 cores x 1 thread. P/E labels are confirmed by D-P1 vs D-E1 throughput, not assumed from index ranges.",
+  "high_class_logical_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "low_class_logical_indices": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "p_physical_logical_indices": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "e_logical_indices": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "smt_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "affinity_parameter": "llama-bench -C <hex mask> (requested); effective per-thread masks read with GetThreadGroupAffinity",
+  "affinity_cases": [
+    {
+      "case_id": "D-P1",
+      "label": "P-core x1, single logical thread",
+      "core_type": "P-core",
+      "threads": 1,
+      "logical_cpus": [
+        0
+      ],
+      "mask": "0x1",
+      "physical_core_count": 1,
+      "logical_thread_count": 1
+    },
+    {
+      "case_id": "D-E1",
+      "label": "E-core x1",
+      "core_type": "E-core",
+      "threads": 1,
+      "logical_cpus": [
+        12
+      ],
+      "mask": "0x1000",
+      "physical_core_count": 1,
+      "logical_thread_count": 1
+    },
+    {
+      "case_id": "D-P4",
+      "label": "4 distinct P-cores, one thread each",
+      "core_type": "P-core",
+      "threads": 4,
+      "logical_cpus": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "mask": "0x55",
+      "physical_core_count": 4,
+      "logical_thread_count": 4
+    },
+    {
+      "case_id": "D-E4",
+      "label": "4 E-cores",
+      "core_type": "E-core",
+      "threads": 4,
+      "logical_cpus": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "mask": "0xF000",
+      "physical_core_count": 4,
+      "logical_thread_count": 4
+    },
+    {
+      "case_id": "D-P6",
+      "label": "6 P-cores, one thread each",
+      "core_type": "P-core",
+      "threads": 6,
+      "logical_cpus": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "mask": "0x555",
+      "physical_core_count": 6,
+      "logical_thread_count": 6
+    },
+    {
+      "case_id": "D-P12",
+      "label": "6 P-cores with SMT",
+      "core_type": "P-core",
+      "threads": 12,
+      "logical_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "mask": "0xFFF",
+      "physical_core_count": 6,
+      "logical_thread_count": 12
+    },
+    {
+      "case_id": "D-M10",
+      "label": "10 physical cores, one thread each",
+      "core_type": "Mixed",
+      "threads": 10,
+      "logical_cpus": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "mask": "0xF555",
+      "physical_core_count": 10,
+      "logical_thread_count": 10
+    },
+    {
+      "case_id": "D-M16",
+      "label": "all 16 logical processors",
+      "core_type": "Mixed",
+      "threads": 16,
+      "logical_cpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "mask": "0xFFFF",
+      "physical_core_count": 10,
+      "logical_thread_count": 16
+    }
+  ],
+  "notes": [
+    "Mask bit i corresponds to logical processor i in processor group 0.",
+    "The process affinity is additionally restricted right after launch; timed sections run after warmup.",
+    "Effective affinity is sampled at several times during the run, not only at startup."
+  ]
+}

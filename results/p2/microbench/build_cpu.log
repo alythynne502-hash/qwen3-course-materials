@@ -1,0 +1,6 @@
+$ call "D:\Qwen3-course-project\qwen3-course-materials\results\p2\microbench\build_cpu.bat"
+
+--- stdout ---
+cpu_memory_bandwidth.cpp
+
+--- stderr ---

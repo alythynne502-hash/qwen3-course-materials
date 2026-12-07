@@ -1,0 +1,52 @@
+{
+  "condition_id": "f1_17b_ngl0_p128",
+  "tag": "f1_17b_ngl0_p128",
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "128",
+    "-n",
+    "0",
+    "-t",
+    "6",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-r",
+    "5",
+    "-ngl",
+    "0",
+    "-o",
+    "json",
+    "-nopo",
+    "1"
+  ],
+  "started_utc": "2026-12-07T06:52:24Z",
+  "finished_utc": "2026-12-07T06:52:53Z",
+  "duration_s": 28.902,
+  "returncode": 0,
+  "stdout_file": "f1_17b_ngl0_p128.json",
+  "stderr_file": "f1_17b_ngl0_p128.stderr.txt",
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "util_percent": "0",
+    "mem_used_mib": "3161",
+    "power_w": "3.19",
+    "temp_c": "52",
+    "sm_clock_mhz": "210",
+    "mem_clock_mhz": "375"
+  },
+  "gpu_after": {
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "util_percent": "91",
+    "mem_used_mib": "3161",
+    "power_w": "50.00",
+    "temp_c": "59",
+    "sm_clock_mhz": "1350",
+    "mem_clock_mhz": "8001"
+  },
+  "records": 1
+}

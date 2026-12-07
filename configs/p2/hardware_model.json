@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-07T05:25:00Z",
+  "scope": "P2 theory model inputs. Measured fields are filled only by P2-G microbenchmarks.",
+  "cpu": {
+    "model": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "performance_cores": 6,
+    "efficiency_cores": 4,
+    "physical_cores": 10,
+    "logical_processors": 16,
+    "p_core_max_turbo_hz": 4900000000,
+    "e_core_max_turbo_hz": 3600000000,
+    "isa_verified_ggml": [
+      "SSE3",
+      "SSSE3",
+      "AVX",
+      "AVX2",
+      "F16C",
+      "FMA"
+    ],
+    "memory_type": "DDR4-3200 (SMBIOS type 26)",
+    "memory_modules": 2,
+    "memory_module_part": "Samsung M471A1G44CB0-CWE 8 GiB",
+    "memory_channels": 2,
+    "memory_channels_basis": "Intel ARK lists max 2 memory channels; 2 SO-DIMM slots occupied (SMBIOS). Channel interleaving not directly verified.",
+    "theoretical_memory_bandwidth_bytes_s": 51200000000,
+    "theoretical_memory_bandwidth_basis": "2 channels x 3200 MT/s x 8 B/transfer = 51.2 GB/s (derived, not measured)",
+    "measured_memory_bandwidth_bytes_s": 20089000000,
+    "compute_peak_flops": null,
+    "compute_peak_note": "Intel ARK does not publish FP32 FLOPS; no architectural assumption is made in P2-B.",
+    "source_urls": [
+      "https://www.intel.com/content/www/us/en/products/sku/232130/intel-core-i713620h-processor-24m-cache-up-to-4-90-ghz/specifications.html"
+    ],
+    "measured_memory_bandwidth_details": {
+      "source": "results/p2/microbench/cpu_memory_bandwidth.csv",
+      "operation": "triad",
+      "threads": 4,
+      "median_gbps": 20.089,
+      "array_mib": 128.0,
+      "definition": "application-level effective bandwidth = 3 x array bytes / elapsed; not a hardware-counter DRAM total"
+    }
+  },
+  "gpu": {
+    "model": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "vram_mib": 8188,
+    "compute_capability": "8.9",
+    "cuda_cores": 3072,
+    "memory_type": "GDDR6",
+    "memory_bus_bits": 128,
+    "memory_clock_mhz_nvidia_smi": 8001,
+    "driver_version": "610.91",
+    "cuda_toolkit": "13.2",
+    "theoretical_memory_bandwidth_bytes_s": 256032000000,
+    "theoretical_memory_bandwidth_basis": "8001 MHz (nvidia-smi clocks.mem) x 2 (GDDR6 DDR) x 128 bit / 8 = 256.03 GB/s (derived, not measured); bus width from NVIDIA laptop spec table",
+    "measured_memory_bandwidth_bytes_s": 93190000000,
+    "pcie": {
+      "generation_listed": 4,
+      "width": null,
+      "measured_h2d_bytes_s": 12182000000,
+      "measured_d2h_bytes_s": 12385000000,
+      "measured_d2d_bytes_s": 104565000000,
+      "note": "GPU lists PCIe Gen 4; actual link width/rate and copy bandwidth are measured in P2-G, not assumed.",
+      "measured_details": {
+        "h2d_pageable": {
+          "event_gbps": 8.379,
+          "wall_gbps": 8.369
+        },
+        "h2d_pinned": {
+          "event_gbps": 12.219,
+          "wall_gbps": 12.182
+        },
+        "d2h_pageable": {
+          "event_gbps": 8.001,
+          "wall_gbps": 8.005
+        },
+        "d2h_pinned": {
+          "event_gbps": 12.365,
+          "wall_gbps": 12.385
+        }
+      },
+      "measured_note": "Pinned values use end-to-end host wall time at 256 MiB; pageable copies include driver staging. CUDA event time alone underestimates pageable cost. The PCIe link width was not readable from nvidia-smi; bandwidth is measured, generation/width is not asserted."
+    },
+    "compute_peak_flops": null,
+    "compute_peak_note": "Peak FP32 TFLOPS not published on the NVIDIA laptop spec table; left null instead of inferring from clocks.",
+    "source_urls": [
+      "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    ],
+    "measured_memory_bandwidth_details": {
+      "source": "results/p2/microbench/gpu_memory_bandwidth.csv",
+      "test": "d2d_triad",
+      "size_mib": 256,
+      "median_gbps_event": 93.19,
+      "median_gbps_d2d_copy": 104.565,
+      "passes": 3,
+      "per_pass_median_gbps": [
+        63.741,
+        97.572,
+        94.534
+      ],
+      "definition": "effective device copy bandwidth (3 streams for triad); not the physical GDDR6 bus peak",
+      "aggregation": "median over all repetition samples of all passes; the GPU is shared with background desktop/WSL load, so per-pass medians are reported to show spread"
+    }
+  },
+  "measured_fields_owner": "P2-G microbenchmarks, updated 2026-12-07T07:42:43Z",
+  "notes": [
+    "No field is filled from the marketing model name alone.",
+    "Theoretical bandwidth entries are arithmetic derivations with an explicit basis and are not treated as achievable bandwidth.",
+    "Measured values stay null until P2-G produces them."
+  ]
+}

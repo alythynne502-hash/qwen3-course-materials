@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "description": "P2 experiment configuration. Paths are relative to the materials repository root.",
+  "binaries": {
+    "cpu": "../llama.cpp/build-cpu/bin/Release/llama-bench.exe",
+    "cuda": "../llama.cpp/build-cuda/bin/Release/llama-bench.exe",
+    "cuda_cli": "../llama.cpp/build-cuda/bin/Release/llama-cli.exe"
+  },
+  "models": {
+    "qwen3-1.7b": {
+      "path": "../models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf",
+      "expected_size_bytes": 1282439328,
+      "quantization": "Q4_K_M"
+    },
+    "qwen3-0.6b": {
+      "path": "../models/Qwen3-0.6B/Qwen3-0.6B-Q4_K_M.gguf",
+      "expected_size_bytes": 484219808,
+      "quantization": "Q4_K_M"
+    }
+  },
+  "defaults": {
+    "threads": 6,
+    "n_prompt": 512,
+    "n_gen": 128,
+    "n_depth": 0,
+    "batch_size": 2048,
+    "ubatch_size": 512,
+    "repetitions": 5,
+    "flash_attn": "auto",
+    "no_op_offload": 1
+  },
+  "reference_conditions": [
+    {
+      "id": "ref_17b_cpu",
+      "model_id": "qwen3-1.7b",
+      "backend": "cpu",
+      "n_gpu_layers": 0
+    },
+    {
+      "id": "ref_17b_cuda_ngl0",
+      "model_id": "qwen3-1.7b",
+      "backend": "cuda",
+      "n_gpu_layers": 0
+    },
+    {
+      "id": "ref_17b_cuda_ngl8",
+      "model_id": "qwen3-1.7b",
+      "backend": "cuda",
+      "n_gpu_layers": 8
+    },
+    {
+      "id": "ref_17b_cuda_ngl99",
+      "model_id": "qwen3-1.7b",
+      "backend": "cuda",
+      "n_gpu_layers": 99
+    },
+    {
+      "id": "ref_06b_cpu",
+      "model_id": "qwen3-0.6b",
+      "backend": "cpu",
+      "n_gpu_layers": 0
+    },
+    {
+      "id": "ref_06b_cuda_ngl0",
+      "model_id": "qwen3-0.6b",
+      "backend": "cuda",
+      "n_gpu_layers": 0
+    },
+    {
+      "id": "ref_06b_cuda_ngl99",
+      "model_id": "qwen3-0.6b",
+      "backend": "cuda",
+      "n_gpu_layers": 99
+    }
+  ],
+  "timeout_seconds": 1800
+}

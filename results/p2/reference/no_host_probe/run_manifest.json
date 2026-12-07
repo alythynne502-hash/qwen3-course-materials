@@ -1,0 +1,132 @@
+{
+  "started_utc": "2026-12-07T05:51:36Z",
+  "finished_utc": "2026-12-07T05:52:01Z",
+  "config_file": "D:\\Qwen3-course-project\\qwen3-course-materials\\configs\\p2\\no_host_probe.json",
+  "conditions_requested": [
+    "probe_nohost0_ngl0_nopo0",
+    "probe_nohost1_ngl0_nopo0"
+  ],
+  "runs": [
+    {
+      "condition_id": "probe_nohost0_ngl0_nopo0",
+      "tag": "probe_nohost0_ngl0_nopo0",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "0",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "3",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "0",
+        "--no-host",
+        "0"
+      ],
+      "started_utc": "2026-12-07T05:51:36Z",
+      "finished_utc": "2026-12-07T05:51:39Z",
+      "duration_s": 3.212,
+      "returncode": 0,
+      "stdout_file": "probe_nohost0_ngl0_nopo0.json",
+      "stderr_file": "probe_nohost0_ngl0_nopo0.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "3",
+        "mem_used_mib": "3302",
+        "power_w": "25.33",
+        "temp_c": "59",
+        "sm_clock_mhz": "2475",
+        "mem_clock_mhz": "8001"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "2",
+        "mem_used_mib": "3302",
+        "power_w": "25.31",
+        "temp_c": "60",
+        "sm_clock_mhz": "2475",
+        "mem_clock_mhz": "8001"
+      },
+      "records": 1
+    },
+    {
+      "condition_id": "probe_nohost1_ngl0_nopo0",
+      "tag": "probe_nohost1_ngl0_nopo0",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "0",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "3",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "0",
+        "--no-host",
+        "1"
+      ],
+      "started_utc": "2026-12-07T05:51:39Z",
+      "finished_utc": "2026-12-07T05:52:01Z",
+      "duration_s": 21.811,
+      "returncode": 0,
+      "stdout_file": "probe_nohost1_ngl0_nopo0.json",
+      "stderr_file": "probe_nohost1_ngl0_nopo0.stderr.txt",
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "2",
+        "mem_used_mib": "3302",
+        "power_w": "25.31",
+        "temp_c": "60",
+        "sm_clock_mhz": "2475",
+        "mem_clock_mhz": "8001"
+      },
+      "gpu_after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "util_percent": "94",
+        "mem_used_mib": "3302",
+        "power_w": "58.14",
+        "temp_c": "61",
+        "sm_clock_mhz": "2115",
+        "mem_clock_mhz": "8001"
+      },
+      "records": 1
+    }
+  ],
+  "failures": [],
+  "monitor_summary": null,
+  "gpu_after": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 94, 3302, 8188, 58.14, 61",
+    "stderr": ""
+  },
+  "note": "Each run yields one PP record and one TG record; samples_ts holds per-rep throughput."
+}

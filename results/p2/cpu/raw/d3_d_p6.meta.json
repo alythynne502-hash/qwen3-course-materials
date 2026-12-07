@@ -1,0 +1,129 @@
+{
+  "condition_id": "d3_d_p6",
+  "tag": "d3_d_p6",
+  "command": [
+    "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "-m",
+    "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "-p",
+    "512",
+    "-n",
+    "128",
+    "-t",
+    "6",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-r",
+    "5",
+    "-ngl",
+    "0",
+    "-o",
+    "json",
+    "-nopo",
+    "1",
+    "-C",
+    "0x555",
+    "--cpu-strict",
+    "0"
+  ],
+  "started_utc": "2026-12-07T06:26:58Z",
+  "finished_utc": "2026-12-07T06:27:46Z",
+  "duration_s": 48.007,
+  "returncode": 0,
+  "stdout_file": "d3_d_p6.json",
+  "stderr_file": "d3_d_p6.stderr.txt",
+  "requested_affinity": {
+    "mask": "0x555",
+    "logical_cpus": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "threads": 6
+  },
+  "process_affinity_observed": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "process_affinity_error": "",
+  "thread_affinity_evidence": {
+    "samples": [
+      {
+        "at_s": 2.62,
+        "threads": [
+          {
+            "thread_id": 7092,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 7664,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 13732,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 35296,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 28440,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 38692,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 41324,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 42984,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          },
+          {
+            "thread_id": 32644,
+            "group": 0,
+            "mask": 1365,
+            "mask_hex": "0x555"
+          }
+        ],
+        "thread_count": 9,
+        "distinct_masks": {
+          "0x555": 9
+        }
+      }
+    ]
+  },
+  "effective_masks_observed": {
+    "0x555": 9
+  },
+  "effective_affinity_verified": true
+}

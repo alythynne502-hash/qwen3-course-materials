@@ -1,0 +1,13 @@
+[ok] f4_06b_cpu_ngl0_p128 ts=492.46
+[ok] f4_06b_cpu_ngl0_d128 ts=55.28
+[ok] f4_06b_cpu_ngl0_p1024 ts=290.61
+[ok] f4_06b_cpu_ngl0_d1024 ts=36.52
+[ok] f4_06b_cpu_ngl0_p4096 ts=194.38
+[ok] f4_06b_cpu_ngl0_d4096 ts=12.76
+[ok] f4_06b_cuda_ngl99_p128 ts=8816.68
+[ok] f4_06b_cuda_ngl99_d128 ts=136.07
+[ok] f4_06b_cuda_ngl99_p1024 ts=6207.77
+[ok] f4_06b_cuda_ngl99_d1024 ts=111.00
+[ok] f4_06b_cuda_ngl99_p4096 ts=10406.20
+[ok] f4_06b_cuda_ngl99_d4096 ts=107.72
+failures=0 figures=0

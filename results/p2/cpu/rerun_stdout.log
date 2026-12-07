@@ -1,0 +1,4 @@
+topology -> D:\Qwen3-course-project\qwen3-course-materials\results\p2\environment\cpu_topology.json
+[ok] D-E4 pp=57.84 tg=15.09 masks={'0xF000': 7} verified=True
+[ok] D-M10 pp=178.43 tg=19.81 masks={'0xF555': 13} verified=True
+thread_rows=0 affinity_rows=4 failures=0 figures=0

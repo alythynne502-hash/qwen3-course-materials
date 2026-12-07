@@ -1,0 +1,165 @@
+{
+  "started_utc": "2026-12-07T05:44:14Z",
+  "finished_utc": "2026-12-07T05:45:53Z",
+  "config_file": "D:\\Qwen3-course-project\\qwen3-course-materials\\configs\\p2\\experiment_config.json",
+  "conditions_requested": [
+    "ref_17b_cpu",
+    "ref_17b_cuda_ngl8",
+    "ref_17b_cuda_ngl99"
+  ],
+  "runs": [
+    {
+      "condition_id": "ref_17b_cpu",
+      "tag": "ref_17b_cpu",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "0",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T05:44:14Z",
+      "finished_utc": "2026-12-07T05:45:00Z",
+      "duration_s": 45.952,
+      "returncode": 0,
+      "stdout_file": "ref_17b_cpu.json",
+      "stderr_file": "ref_17b_cpu.stderr.txt",
+      "records": 2
+    },
+    {
+      "condition_id": "ref_17b_cuda_ngl8",
+      "tag": "ref_17b_cuda_ngl8",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "8",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T05:45:00Z",
+      "finished_utc": "2026-12-07T05:45:42Z",
+      "duration_s": 41.33,
+      "returncode": 0,
+      "stdout_file": "ref_17b_cuda_ngl8.json",
+      "stderr_file": "ref_17b_cuda_ngl8.stderr.txt",
+      "records": 2
+    },
+    {
+      "condition_id": "ref_17b_cuda_ngl99",
+      "tag": "ref_17b_cuda_ngl99",
+      "command": [
+        "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+        "-m",
+        "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+        "-p",
+        "512",
+        "-n",
+        "128",
+        "-t",
+        "6",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-r",
+        "5",
+        "-ngl",
+        "99",
+        "-o",
+        "json",
+        "-nopo",
+        "1"
+      ],
+      "started_utc": "2026-12-07T05:45:42Z",
+      "finished_utc": "2026-12-07T05:45:53Z",
+      "duration_s": 10.984,
+      "returncode": 0,
+      "stdout_file": "ref_17b_cuda_ngl99.json",
+      "stderr_file": "ref_17b_cuda_ngl99.stderr.txt",
+      "records": 2
+    }
+  ],
+  "failures": [],
+  "monitor_summary": {
+    "samples": 90,
+    "cpu_percent_total": {
+      "count": 90,
+      "mean": 52.583333333333336,
+      "max": 76.9,
+      "min": 0.0
+    },
+    "mem_percent": {
+      "count": 90,
+      "mean": 91.58333333333333,
+      "max": 97.3,
+      "min": 86.6
+    },
+    "gpu_util_percent": {
+      "count": 90,
+      "mean": 40.422222222222224,
+      "max": 100.0,
+      "min": 0.0
+    },
+    "gpu_mem_used_mib": {
+      "count": 90,
+      "mean": 2506.9777777777776,
+      "max": 4690.0,
+      "min": 93.0
+    },
+    "gpu_power_w": {
+      "count": 90,
+      "mean": 27.43311111111111,
+      "max": 69.93,
+      "min": 2.79
+    },
+    "gpu_clock_sm_mhz": {
+      "count": 90,
+      "mean": 1279.6666666666667,
+      "max": 2490.0,
+      "min": 210.0
+    }
+  },
+  "gpu_after": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 98, 3161, 8188, 70.24, 68",
+    "stderr": ""
+  },
+  "note": "Each run yields one PP record and one TG record; samples_ts holds per-rep throughput."
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "model_id": "qwen3-1.7b",
+    "revision": "6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4",
+    "local_path": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+    "file_size_bytes": 1282439328,
+    "gguf_magic": "47475546",
+    "gguf_tensor_count": 311,
+    "parameter_count": 2031739904,
+    "tensor_storage_bytes": 1276487680,
+    "has_output_weight": true,
+    "tensor_type_counts": {
+      "F32": 113,
+      "Q4_K": 169,
+      "Q6_K": 29
+    },
+    "vocabulary_size": 151936,
+    "architecture": "qwen3",
+    "model_name": "Qwen3 1.7B",
+    "file_type": 15,
+    "block_count": 28,
+    "embedding_length": 2048,
+    "feed_forward_length": 6144,
+    "attention_head_count": 16,
+    "attention_head_count_kv": 8,
+    "key_head_dimension": 128,
+    "value_head_dimension": 128,
+    "context_length": 32768
+  },
+  {
+    "model_id": "qwen3-0.6b",
+    "revision": "c9563381d1f8c417cbed52088e96fe687e75f20f",
+    "local_path": "D:\\Qwen3-course-project\\models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+    "file_size_bytes": 484219808,
+    "gguf_magic": "47475546",
+    "gguf_tensor_count": 311,
+    "parameter_count": 751632384,
+    "tensor_storage_bytes": 478268416,
+    "has_output_weight": true,
+    "tensor_type_counts": {
+      "F32": 113,
+      "Q4_K": 169,
+      "Q6_K": 29
+    },
+    "vocabulary_size": 151936,
+    "architecture": "qwen3",
+    "model_name": "Qwen_Qwen3 0.6B",
+    "file_type": 15,
+    "block_count": 28,
+    "embedding_length": 1024,
+    "feed_forward_length": 3072,
+    "attention_head_count": 16,
+    "attention_head_count_kv": 8,
+    "key_head_dimension": 128,
+    "value_head_dimension": 128,
+    "context_length": 40960
+  }
+]
