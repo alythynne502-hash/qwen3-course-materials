@@ -5,6 +5,8 @@
 
 # Local llama.cpp builds if this repository is ever laid out beside the source
 build/
+# P1 build evidence is archived on purpose (see reports/p1/P1_FINAL_REPORT.md)
+!results/p1/build/
 build-cpu/
 build-cuda/
 *.exe

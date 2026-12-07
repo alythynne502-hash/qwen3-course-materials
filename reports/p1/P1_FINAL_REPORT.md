@@ -11,7 +11,7 @@
 | P1-F | Qwen3-1.7B / 0.6B Q4_K_M 下载与核验 | 完成 |
 | P1-G | CPU/CUDA 推理矩阵（8 例，含中文） | 完成，8/8 成功 |
 | P1-H | llama-bench 冒烟矩阵（6 例 × PP/TG） | 完成，12/12 记录成功 |
-| P1-I | 测试、汇总、文档、Git | 测试与汇总完成；Git 提交因身份未配置而待人工处理 |
+| P1-I | 测试、汇总、文档、Git | 测试与汇总完成；Git 提交/推送已由用户在 P2-0 前完成（见 §12 补记） |
 
 总体结论：CPU/CUDA 双构建、双模型部署、真实推理与冒烟基准均已跑通，全部数据来自本机真实日志。未修改任何上游跟踪文件，未使用 `-allow-unsupported-compiler`，未执行 P2。
 
@@ -145,8 +145,12 @@ git push -u origin main
 
 llama.cpp 仓库本身无需提交（保持在上游 b12855，零改动）。
 
+补记（2026-12-07，P2-0 期间核实）：以上待办已由用户完成。资料仓库本地提交为 `c0c31fe feat: complete P1 Windows CPU CUDA inference deployment`，remote `origin` 已配置为 `ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git`，工作区在 P2-0 开始时干净。保留上述历史记录不改写。
+
 ## 13. P1 状态与后续边界
 
 **P1_STATUS: P1_PARTIAL_COMPLETE**
+
+补记：Git 提交与推送在 P1 报告定稿后由用户补齐；本报告的"部分完成"结论指 P1 执行当时的状态，保留原文以保持记录连续性。
 
 除 Git 提交/推送外，P1-D ~ P1-I 的技术目标全部完成并有可复现证据。Git 操作属于需要用户身份与授权的环节，未擅自处理。P1 到此停止，未进入 P2；正式性能基线、体系结构分析、量化与 KV Cache/batching 对比等留待后续阶段。

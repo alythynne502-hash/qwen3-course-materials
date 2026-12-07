@@ -1,0 +1,109 @@
+COMMAND: "D:\Program Files\Cmake\bin\cmake.exe" -S D:\Qwen3-course-project\llama.cpp -B D:\Qwen3-course-project\llama.cpp\build-cpu -G Visual Studio 18 2026 -A x64 -DGGML_CUDA=OFF -DLLAMA_BUILD_TOOLS=ON
+----- stdout -----
+----- stderr -----
+CMake Error: Could not create named generator Visual
+
+Generators
+* Visual Studio 18 2026        = Generates Visual Studio 2026 project files.
+                                 Use -A option to specify architecture.
+  Visual Studio 17 2022        = Generates Visual Studio 2022 project files.
+                                 Use -A option to specify architecture.
+  Visual Studio 16 2019        = Generates Visual Studio 2019 project files.
+                                 Use -A option to specify architecture.
+  Visual Studio 15 2017        = Generates Visual Studio 2017 project files.
+                                 Use -A option to specify architecture.
+  Visual Studio 14 2015        = Deprecated.  Generates Visual Studio 2015
+                                 project files.  Use -A option to specify
+                                 architecture.
+  Borland Makefiles            = Generates Borland makefiles.
+  NMake Makefiles              = Generates NMake makefiles.
+  NMake Makefiles JOM          = Generates JOM makefiles.
+  MSYS Makefiles               = Generates MSYS makefiles.
+  MinGW Makefiles              = Generates a make file for use with
+                                 mingw32-make.
+  Green Hills MULTI            = Generates Green Hills MULTI files
+                                 (experimental, work-in-progress).
+  Unix Makefiles               = Generates standard UNIX makefiles.
+  Ninja                        = Generates build.ninja files.
+  Ninja Multi-Config           = Generates build-<Config>.ninja files.
+  FASTBuild                    = Generates fbuild.bff files.
+  Watcom WMake                 = Generates Watcom WMake makefiles.
+  CodeBlocks - MinGW Makefiles = Generates CodeBlocks project files
+                                 (deprecated).
+  CodeBlocks - NMake Makefiles = Generates CodeBlocks project files
+                                 (deprecated).
+  CodeBlocks - NMake Makefiles JOM
+                               = Generates CodeBlocks project files
+                                 (deprecated).
+  CodeBlocks - Ninja           = Generates CodeBlocks project files
+                                 (deprecated).
+  CodeBlocks - Unix Makefiles  = Generates CodeBlocks project files
+                                 (deprecated).
+  CodeLite - MinGW Makefiles   = Generates CodeLite project files
+                                 (deprecated).
+  CodeLite - NMake Makefiles   = Generates CodeLite project files
+                                 (deprecated).
+  CodeLite - Ninja             = Generates CodeLite project files
+                                 (deprecated).
+  CodeLite - Unix Makefiles    = Generates CodeLite project files
+                                 (deprecated).
+  Eclipse CDT4 - NMake Makefiles
+                               = Generates Eclipse CDT 4.0 project files
+                                 (deprecated).
+  Eclipse CDT4 - MinGW Makefiles
+                               = Generates Eclipse CDT 4.0 project files
+                                 (deprecated).
+  Eclipse CDT4 - Ninja         = Generates Eclipse CDT 4.0 project files
+                                 (deprecated).
+  Eclipse CDT4 - Unix Makefiles= Generates Eclipse CDT 4.0 project files
+                                 (deprecated).
+  Kate - MinGW Makefiles       = Generates Kate project files (deprecated).
+  Kate - NMake Makefiles       = Generates Kate project files (deprecated).
+  Kate - Ninja                 = Generates Kate project files (deprecated).
+  Kate - Ninja Multi-Config    = Generates Kate project files (deprecated).
+  Kate - Unix Makefiles        = Generates Kate project files (deprecated).
+  Sublime Text 2 - MinGW Makefiles
+                               = Generates Sublime Text 2 project files
+                                 (deprecated).
+  Sublime Text 2 - NMake Makefiles
+                               = Generates Sublime Text 2 project files
+                                 (deprecated).
+  Sublime Text 2 - Ninja       = Generates Sublime Text 2 project files
+                                 (deprecated).
+  Sublime Text 2 - Unix Makefiles
+                               = Generates Sublime Text 2 project files
+                                 (deprecated).
+
+CMake Warning:
+  Ignoring extra path from command line:
+
+   "2026"
+
+
+EXIT CODE: 1
+COMMAND: "D:\Program Files\Cmake\bin\cmake.exe" -S D:\Qwen3-course-project\llama.cpp -B D:\Qwen3-course-project\llama.cpp\build-cpu -G "Visual Studio 18 2026" -A x64 -DGGML_CUDA=OFF -DLLAMA_BUILD_TOOLS=ON
+----- stdout -----
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26300.
+-- llama.cpp version: 1.1.0-dev
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: AMD64
+-- CMAKE_GENERATOR_PLATFORM: x64
+-- GGML_SYSTEM_ARCH: x86
+-- Found OpenMP_CXX: -openmp (found version "2.0")
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: /arch:AVX2 GGML_AVX2;GGML_FMA;GGML_F16C
+-- ggml version: 1.1.1
+-- ggml commit:  9a278b02b
+-- Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY OPENSSL_INCLUDE_DIR) 
+-- Generating embedded license file for target: llama-app
+-- Configuring done (6.8s)
+-- Generating done (9.9s)
+-- Build files have been written to: D:/Qwen3-course-project/llama.cpp/build-cpu
+----- stderr -----
+CMAKE_BUILD_TYPE=
+CMake Warning at vendor/cpp-httplib/CMakeLists.txt:154 (message):
+  OpenSSL not found, HTTPS support disabled
+
+
+EXIT CODE: 0
