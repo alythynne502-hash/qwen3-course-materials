@@ -28,7 +28,7 @@ P3 在 P1/P2 建立的未修改官方 llama.cpp（b12855，commit `9a278b02b`）
 
 报告 P3_A–P3_H 与本报告；配置 `configs/p3/`；脚本 `scripts/p3/`；原始与派生数据 `results/p3/`（重量化、存储、KV、质量、联合、理论、分析、17 张图与 manifest）；测试 53 项（pytest tests/p3），并回归 P2 118 项与 P1 27 项。所有图表由 CSV/JSON 驱动生成，未手工填数。
 
-主要限制：共享机 GPU 时钟爬坡与常驻负载使 CUDA 条件轮间 CV 最高达 59.4%，GPU 排序只作方向参考；PPL 未开启 `-v`，KV/FA 字段由 E1 证据替代；无 Nsight 级 profiler，不给出 kernel 级归因。P3 状态：`P3_COMPLETE`。
+主要限制：共享机 GPU 时钟爬坡与常驻负载使 CUDA 条件轮间 CV 最高达 59.4%，GPU 排序只作方向参考；PPL 未开启 `-v`，KV/FA 字段由 E1 证据替代；无 Nsight 级 profiler，不给出 kernel 级归因。未完成事项：无核心项；可选 profiler（Nsight）缺失已记录为限制，不影响 P3 结论成立。P3 状态：`P3_COMPLETE`。
 
 ## 第二章：实验环境
 
@@ -328,52 +328,61 @@ F2 原始日志未开启 `-v`，未逐行捕获 KV/FA 日志字段；同组合�
 
 ## 第十二章：P4 优化建议
 
-以下建议只基于 P3 已测数据与已验证源码路径，均为待验证方案，不宣称已实现的性能。
+以下建议只基于 P3 已测数据与已验证源码路径，均为待验证方案，不宣称已实现的性能；没有 profiler 证据时不指向具体 CUDA kernel。
 
-### 12.1 按量化格式选择 offload 层数
+### 12.1 PP/TG 分阶段线程配置
 
-- 已观察问题：部分 offload（ngl 8）对 Q4_K_M 无收益（PP512 159.40 对 ngl0 的 160.75 t/s，TG 19.43 对 23.36），而 Q8_0/Q3_K_M 有收益（Q8_0 TG 13.52→18.23）。
-- 实验依据：P3-D §4.3 的 D3 表（18 条件 × 3 轮，CV 多数 <10%）。
-- 源码位置：`src/llama-model.cpp` 的层切分（`i_gpu_start`）与 `ggml/src/ggml-cpu/`、`ggml/src/ggml-cuda/` 的量化 dot 实现。
-- 预期指标：对 Q4_K_M 在 ngl 8 档 TG 提升 ≥15%，同时不降低 PP；对 Q8_0/Q3_K_M 保持现有收益。
-- 假设：Q4_K_M 在 CPU 上的量化 dot 效率已接近 GPU 分摊后的水平，跨 PCIe 同步成为净成本。
-- 证据限制：单一机型、单一 PCIe 配置；ngl 不能当作 GPU 权重比例（embedding 常驻 CPU）。
+- 已观察问题：P3 统一使用 `-t 6`，但 CPU 上 Prefill 与 Decode 的最优量化档位不同（PP512 最快 Q4_K_M 161.05 t/s，TG d0 最快 Q2_K 33.15 t/s），Q8_0 的 PP512 仅 77.38 t/s 而 Q4_K_M 为 161.05 t/s；同一线程数无法同时服务两种工作负载。
+- 实验依据：P3-D §4.1 的 D1 表（CPU/CUDA 各 44 条件 × 3 轮）；P2-D 的线程扩展曲线（6P+4E，16 逻辑处理器）。
+- 候选源码位置：`common/common.cpp` 的 `n_threads`/`n_threads_batch` 解析、`tools/llama-bench/llama-bench.cpp` 的测试线程设置、`ggml/src/ggml-cpu/ggml-cpu.c` 的线程池。
+- 预期改善指标：在 CPU 上分别设置 PP 与 TG 线程数后，PP512 提升 ≥5% 且 TG d0 不下降；两项指标同批测量、CV <10%。
+- 需进一步验证的假设：Prefill 受线程并行度限制、Decode 受内存带宽与线程同步开销限制，因此两者最优线程数不同。
+- 当前证据限制：P3 未做线程数扫描，固定 `-t 6` 是 P2 的延续；该建议必须先补 PP/TG 独立线程扫描才能验证。
 
-### 12.2 权重位宽与 KV 位宽的联合预算
+### 12.2 P-core/E-core 异构调度
 
-- 已观察问题：Q4_0/Q4_0 KV 的 PPL 代价随权重变弱放大（Q8_0 权重 +30.2%、Q4_K_M +30.9%、Q3_K_M +78.9%），而 Q8_0/Q4_0 KV 在 <0.2% PPL 下节省 59% KV 容量。
-- 实验依据：P3-F §5.2、P3-G §4.3（同语料同 chunks 的确定性复测）。
-- 源码位置：`src/llama-kv-cache.cpp` 的类型与容量、`src/llama-context.cpp` 的“量化 V 需 Flash Attention”校验。
-- 预期指标：在 PPL 相对变化 ≤1% 的约束下，4096 以上上下文 Decode 提升 ≥20%（CPU）。
-- 假设：WikiText-2 PPL 的相对变化可近似迁移到目标任务；KV 量化收益随深度增长。
-- 证据限制：F2 只覆盖 1.7B Q4_K_M；生成任务未做自动质量评分，只有 72 条定性样例。
+- 已观察问题：本机为 6 P-core（SMT）+ 4 E-core 的 i7-13620H；P3 CPU 条件多数轮间 CV <15%，但个别条件达 30.6%（Q4_K_M PP128），量化档位间的差异在部分条件下与后台负载噪声同量级，线程如何在 P/E 核间分布未被控制。
+- 实验依据：P2-D 的核心类型与拓扑实验；P3-D §4.1 与 `results/p3/environment/environment.json` 的 CPU 拓扑记录；P3 全程未终止用户训练进程。
+- 候选源码位置：`ggml/src/ggml-cpu/ggml-cpu.c` 的线程创建与亲和性、`common/common.cpp` 的 CPU 参数；Windows 侧需调用系统亲和性 API。
+- 预期改善指标：P 核运行 PP、E 核承担后台或反之的受控实验中，CPU PP512/TG 的轮间 CV 降至 <10%，且中位吞吐不低于当前 `-t 6`。
+- 需进一步验证的假设：Windows 调度器在共享负载下把量化 dot 线程迁移到 E-core，造成吞吐抖动。
+- 当前证据限制：P3 没有核心类型对照实验，不能把波动归因于 P/E 迁移；需要 P4 用亲和性掩码做对照。
 
-### 12.3 长 prompt Prefill 的调度与 batch 粒度
+### 12.3 CPU/GPU 自适应 offload
 
-- 已观察问题：P2 与本项目均见到全 offload Prefill 随长度上升（D2：CUDA PP512 3,852.62 → PP2048 4,723.32 t/s），短测量又受 GPU 时钟影响；E4 的 CUDA 结果 CV 15.7%–47.2%，无法稳定复现长度趋势。
-- 实验依据：P3-D §4.2、P3-E §3.3、P2-H 第 6 节。
-- 源码位置：`tools/llama-bench/llama-bench.cpp` 的 pp 测试路径、CUDA 后端 launch 配置。
-- 预期指标：固定前缀下 PP 长序列吞吐提升 ≥10%，且轮间 CV 降至 <10%。
-- 假设：短 prompt 的 kernel 粒度与 launch 开销是主因；提高 batch/ubatch 或合并调度可摊薄。
-- 证据限制：需要独占 GPU 或更长的预热与重复轮次才能把设备波动与算法差异分开。
+- 已观察问题：部分 offload（ngl 8）对 Q4_K_M 无收益（PP512 159.40 对 ngl0 的 160.75 t/s，TG 19.43 对 23.36），而 Q8_0/Q3_K_M 有收益（Q8_0 TG 13.52→18.23，Q3_K_M TG 25.85→33.08）；固定 offload 策略会对部分量化档位造成回退。
+- 实验依据：P3-D §4.3 的 D3 表（18 条件 × 3 轮，CV 多数 <10%）；P2-E 的 offload 扫描。
+- 候选源码位置：`src/llama-model.cpp` 的层切分（`i_gpu_start`）、`src/llama-context.cpp` 的缓冲分配、`tools/llama-bench/llama-bench.cpp` 的 `-ngl` 传递。
+- 预期改善指标：按量化格式与模型大小选择 ngl 后，Q4_K_M 在 ngl 8 档 TG 提升 ≥15% 且 PP 不降；Q8_0/Q3_K_M 保持现有收益。
+- 需进一步验证的假设：Q4_K_M 在 CPU 上的量化 dot 已接近 GPU 分摊后的水平，跨 PCIe 同步与 kernel launch 成为净成本。
+- 当前证据限制：单一机型与单一 PCIe 配置；`-ngl` 不是 GPU 权重比例（输入 embedding 常驻 CPU），不能外推到其他总线。
 
-### 12.4 按后端分派权重格式
+### 12.4 量化矩阵乘法与反量化路径优化
 
-- 已观察问题：CPU PP512 最快是 Q4_K_M（161.05 t/s），GPU PP512 最快是 Q8_0（4,251.08 t/s）；同一格式在两端的最优性不一致。
-- 实验依据：P3-D §4.1 的 D1 表。
-- 源码位置：CPU 侧量化 dot/vec_dot 与 GPU 侧反量化+MMQ 路径。
-- 预期指标：相比统一使用 Q4_K_M 或 Q8_0，按后端分派使 CPU PP 与 GPU PP 同时取各自实测最优。
-- 假设：部署时可按设备选择 GGUF 文件或缓存两份权重。
-- 证据限制：Q8_0 在 CPU PP 上的偏低（77.38）为本机实测，未做跨 CPU 微架构验证。
+- 已观察问题：CPU 上 Q8_0 的 PP512（77.38 t/s）低于 Q6_K（152.26）与 Q4_K_M（161.05），位宽更高反而更慢；CUDA 上 Q4_K_M 的 PP512（3,852.62）与 F16（3,852.27）不可区分，说明 Prefill 已不受权重流量限制，量化收益被反量化/矩阵乘路径抵消。
+- 实验依据：P3-D §4.1 的 D1 表；P2-H 的 Roofline 与带宽估计（计算峰值不可得，只作经验参考）。
+- 候选源码位置：`ggml/src/ggml-cpu/ggml-quants.c` 的 `vec_dot_q8_0_q8_0`/`vec_dot_q4_K` 等量化点积、`ggml/src/ggml-cpu/ggml-cpu.c` 的 kernel 选择；CUDA 侧 `ggml/src/ggml-cuda/mmq.cu`、`ggml/src/ggml-cuda/dequantize.cuh`。
+- 预期改善指标：CPU Q8_0 的 PP512 至少达到 Q6_K 水平（≥152 t/s）；CUDA Q4_K_M Prefill 相对 F16 提升 ≥5%，且不增加 Decode 回退。
+- 需进一步验证的假设：Q8_0 在本 CPU 上落入低效 dot 路径或缺少 AVX-512 优化；CUDA Prefill 受 MMQ 调度与反量化开销限制。
+- 当前证据限制：无 Nsight Systems/Compute 与 DRAM 计数器，不能断言具体 kernel 是瓶颈；上述指标是待验证目标，不是已实现结果。
 
-### 12.5 质量预算驱动的部署配置
+### 12.5 KV Cache 数据布局与访问优化
 
-- 已观察问题：1%/3%/5% PPL 预算下最快配置均为 Q5_K_M（1.7B）或 Q8_0（0.6B）；Q4_K_M 的 +11.35% 超出 5% 预算，Q3_K_M/Q2_K 质量代价过大。
-- 实验依据：`results/p3/analysis/quality_budget_sensitivity.csv`、`recommended_configurations.csv`。
-- 源码位置：无需修改 llama.cpp；属于部署层配置选择。
-- 预期指标：在给定 PPL 预算内最大化 Decode 吞吐，且不依赖未测条件。
-- 假设：PPL 预算能代表应用可接受的质量损失。
-- 证据限制：预算阈值是描述性场景，不是任务书规定的门禁；跨任务质量偏差未测。
+- 已观察问题：量化 KV 在长上下文 Decode 有明确收益（1.7B CPU d8192 为 F16 的 1.30–1.48×），但 Prefill 明显变慢（PP2048 时 72–76 对 F16 141.95 t/s，PP512 时 119.71–135.95 对 151.65），每 token 的 KV 写入/反量化在 Prefill 阶段成为净开销。
+- 实验依据：P3-E §3.2/§3.3 的 E2/E4 表；E1 的 16/16 容量与 FA 生效日志；P3-G 的联合表。
+- 候选源码位置：`src/llama-kv-cache.cpp` 的 KV 类型与写入、`src/llama-context.cpp` 的量化 V + Flash Attention 校验、`ggml/src/ggml-cpu/` 的 FA 路径与 `ggml/src/ggml-cuda/fattn-*.cu` 的 KV 读取布局。
+- 预期改善指标：量化 KV 的 PP2048 恢复到 F16 的 90% 以上，同时保持 d8192 Decode 的 ≥1.3× 收益；c4096 KV 容量维持 59% 节省（Q8_0/Q4_0）。
+- 需进一步验证的假设：Prefill 回退来自逐 token 的量化写入与 FA 内反量化，而非 KV 容量本身；改变布局或批量写入可摊薄。
+- 当前证据限制：无 kernel 级时间线；CPU FA 路径的实现在 b12855 较新，结论只覆盖本机与本次参数。
+
+### 12.6 部署层：质量预算与后端格式分派
+
+- 已观察问题：1%/3%/5% PPL 预算下最快配置均为 Q5_K_M（1.7B）或 Q8_0（0.6B）；Q4_K_M 的 +11.35% 超出 5% 预算；CPU PP512 最快是 Q4_K_M，GPU PP512 最快是 Q8_0，同一格式在两端最优性不一致。
+- 实验依据：`results/p3/analysis/quality_budget_sensitivity.csv`、`recommended_configurations.csv`、P3-D §4.1。
+- 候选源码位置：无需修改 llama.cpp；属于部署层配置选择（模型文件与 ngl/线程组合）。
+- 预期改善指标：在给定 PPL 预算内最大化 Decode 吞吐；按后端分派格式使 CPU 与 GPU 同时取各自实测最优。
+- 需进一步验证的假设：WikiText-2 PPL 的相对变化可近似迁移到目标任务；双份权重缓存的部署成本可接受。
+- 当前证据限制：预算阈值是描述性场景，不是门禁；未做跨任务质量验证，也未做跨 CPU 微架构验证。
 
 ## 第十三章：测试与回归
 
@@ -444,6 +453,6 @@ P3 测试覆盖：量化命令标志与 PPL 日志解析（含半上下文计分
 5. **联合量化在 CPU 上可乘性良好，在质量上存在负交互。** CPU 交互比 0.97–1.16，F16/F16 到 Q3_K_M+Q4_0 共 2.13×；GPU 交互比 0.71–1.19 被设备波动主导，不作因果解释。Q4_0 KV 的质量代价随权重位宽降低而放大（+30.2% → +78.9%），部署时必须成对选择。
 6. **推荐配置以实测行给出。** CPU 长上下文：Q4_K_M + Q8_0 或 Q4_0 KV；GPU：Q8_0/Q4_K_M + Q8_0 KV；质量优先：Q5_K_M（1.7B）/Q8_0（0.6B）；纯吞吐上限：Q2_K，但不推荐用于质量敏感任务。推荐为本机同批次口径，不构成跨机器保证。
 7. **结论的证据等级已分级。** CPU 条件多数 CV <15%，排序可陈述；CUDA 条件 CV 6.9%–59.4%，只给方向性结论；无 DRAM 计数器与 kernel profiler，因此“计算受限/带宽受限”的判断基于工作负载级字节估计与跨后端对照，不宣称 kernel 级归因。理论模型忽略激活读写、反量化与 kernel 效率，绝对百分比有误差。
-8. **后续工作明确。** P4 应优先验证：按量化格式的 offload 层数分配（12.1）、权重与 KV 位宽的联合预算（12.2）、长 prompt Prefill 的 batch/调度（12.3）、按后端分派格式（12.4）与质量预算驱动部署（12.5）；每项均已在第十二章给出问题、证据、候选源码位置、预期指标、假设与所需补充证据。
+8. **后续工作明确。** P4 应优先验证：PP/TG 分阶段线程配置（12.1）、P-core/E-core 异构调度（12.2）、CPU/GPU 自适应 offload（12.3）、量化矩阵乘法与反量化路径（12.4）、KV Cache 布局与访问（12.5），以及部署层的质量预算与后端格式分派（12.6）；每项均已在第十二章给出问题、证据、候选源码位置、预期指标、假设与所需补充证据。
 
 综上，P3 完成了同源量化、双后端性能、长上下文 KV、PPL、生成、联合与 Pareto 分析的闭环，所有原始数据、派生数据、图表、测试与报告可复现；未修改 llama.cpp 上游文件，未覆盖 P1/P2 原始结果。P3 状态：`P3_COMPLETE`。
