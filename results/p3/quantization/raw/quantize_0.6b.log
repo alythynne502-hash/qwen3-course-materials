@@ -1,0 +1,9 @@
+== qwen3-0.6b F16
+  source_f16 1509347168 B None s
+== qwen3-0.6b Q8_0
+  ok 804753248 B 3.171 s
+== qwen3-0.6b Q4_K_M
+  ok 484219744 B 36.181 s
+== qwen3-0.6b Q3_K_M
+  ok 413978464 B 9.958 s
+4 variants, 0 failed

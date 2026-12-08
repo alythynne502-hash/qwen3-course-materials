@@ -1,0 +1,549 @@
+{
+  "generated_utc": "2026-12-07T11:05:55Z",
+  "build": {
+    "llama_root": "D:\\Qwen3-course-project\\llama.cpp",
+    "commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+    "tag": "b12855",
+    "branch": "course/qwen3-inference-optimization",
+    "worktree_dirty_tracked": false,
+    "version_output": "version: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+  },
+  "binaries": {
+    "cpu": {
+      "bench": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T02:58:07Z",
+          "version_probe_returncode": 0,
+          "version_probe_output": "version: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+        },
+        "help_returncode": 0,
+        "supports_kv_types": true,
+        "kv_types": [],
+        "supports_flash_attn": true,
+        "supports_n_depth": true,
+        "supports_n_gpu_layers": true,
+        "supports_no_op_offload": true,
+        "supports_batch": true,
+        "supports_ubatch": true,
+        "supports_repetitions": true,
+        "supports_json_output": true
+      },
+      "quantize": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-quantize.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T09:48:04Z",
+          "version_probe_returncode": 1,
+          "version_probe_output": "usage: D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-quantize.exe [--help] [--allow-requantize] [--leave-output-tensor] [--pure] [--imatrix] [--include-weights]\n       [--exclude-weights] [--output-tensor-type] [--token-embedding-type] [--tensor-type] [--tensor-type-file] [--prune-layers]\n       [--keep-split] [--override-kv] [--dry-run] [--max-buffer-size] [--target-bpw] [--target-size] [--target-exclude] [--state-file]\n       model-f32.gguf [model-quant.gguf] type [nthreads]\n\n "
+        },
+        "help_returncode": 1,
+        "quantization_types": {
+          "Q1_0": {
+            "ordinal": 40,
+            "description": "1.125 bpw quantization"
+          },
+          "Q2_0": {
+            "ordinal": 41,
+            "description": "2.25 bpw quantization (group 64)"
+          },
+          "Q4_0": {
+            "ordinal": 2,
+            "description": "4.34G, +0.4685 ppl @ Llama-3-8B"
+          },
+          "Q4_1": {
+            "ordinal": 3,
+            "description": "4.78G, +0.4511 ppl @ Llama-3-8B"
+          },
+          "MXFP4_MOE": {
+            "ordinal": 38,
+            "description": "MXFP4 MoE"
+          },
+          "Q5_0": {
+            "ordinal": 8,
+            "description": "5.21G, +0.1316 ppl @ Llama-3-8B"
+          },
+          "Q5_1": {
+            "ordinal": 9,
+            "description": "5.65G, +0.1062 ppl @ Llama-3-8B"
+          },
+          "IQ2_XXS": {
+            "ordinal": 19,
+            "description": "2.06 bpw quantization"
+          },
+          "IQ2_XS": {
+            "ordinal": 20,
+            "description": "2.31 bpw quantization"
+          },
+          "IQ2_S": {
+            "ordinal": 28,
+            "description": "2.5  bpw quantization"
+          },
+          "IQ2_M": {
+            "ordinal": 29,
+            "description": "2.7  bpw quantization"
+          },
+          "IQ1_S": {
+            "ordinal": 24,
+            "description": "1.56 bpw quantization"
+          },
+          "IQ1_M": {
+            "ordinal": 31,
+            "description": "1.75 bpw quantization"
+          },
+          "TQ1_0": {
+            "ordinal": 36,
+            "description": "1.69 bpw ternarization"
+          },
+          "TQ2_0": {
+            "ordinal": 37,
+            "description": "2.06 bpw ternarization"
+          },
+          "Q2_K": {
+            "ordinal": 10,
+            "description": "2.96G, +3.5199 ppl @ Llama-3-8B"
+          },
+          "Q2_K_S": {
+            "ordinal": 21,
+            "description": "2.96G, +3.1836 ppl @ Llama-3-8B"
+          },
+          "IQ3_XXS": {
+            "ordinal": 23,
+            "description": "3.06 bpw quantization"
+          },
+          "IQ3_S": {
+            "ordinal": 26,
+            "description": "3.44 bpw quantization"
+          },
+          "IQ3_M": {
+            "ordinal": 27,
+            "description": "3.66 bpw quantization mix"
+          },
+          "Q3_K": {
+            "ordinal": 12,
+            "description": "alias for Q3_K_M"
+          },
+          "IQ3_XS": {
+            "ordinal": 22,
+            "description": "3.3 bpw quantization"
+          },
+          "Q3_K_S": {
+            "ordinal": 11,
+            "description": "3.41G, +1.6321 ppl @ Llama-3-8B"
+          },
+          "Q3_K_M": {
+            "ordinal": 12,
+            "description": "3.74G, +0.6569 ppl @ Llama-3-8B"
+          },
+          "Q3_K_L": {
+            "ordinal": 13,
+            "description": "4.03G, +0.5562 ppl @ Llama-3-8B"
+          },
+          "IQ4_NL": {
+            "ordinal": 25,
+            "description": "4.50 bpw non-linear quantization"
+          },
+          "IQ4_XS": {
+            "ordinal": 30,
+            "description": "4.25 bpw non-linear quantization"
+          },
+          "Q4_K": {
+            "ordinal": 15,
+            "description": "alias for Q4_K_M"
+          },
+          "Q4_K_S": {
+            "ordinal": 14,
+            "description": "4.37G, +0.2689 ppl @ Llama-3-8B"
+          },
+          "Q4_K_M": {
+            "ordinal": 15,
+            "description": "4.58G, +0.1754 ppl @ Llama-3-8B"
+          },
+          "Q5_K": {
+            "ordinal": 17,
+            "description": "alias for Q5_K_M"
+          },
+          "Q5_K_S": {
+            "ordinal": 16,
+            "description": "5.21G, +0.1049 ppl @ Llama-3-8B"
+          },
+          "Q5_K_M": {
+            "ordinal": 17,
+            "description": "5.33G, +0.0569 ppl @ Llama-3-8B"
+          },
+          "Q6_K": {
+            "ordinal": 18,
+            "description": "6.14G, +0.0217 ppl @ Llama-3-8B"
+          },
+          "Q8_0": {
+            "ordinal": 7,
+            "description": "7.96G, +0.0026 ppl @ Llama-3-8B"
+          },
+          "F16": {
+            "ordinal": 1,
+            "description": "14.00G, +0.0020 ppl @ Mistral-7B"
+          },
+          "BF16": {
+            "ordinal": 32,
+            "description": "14.00G, -0.0050 ppl @ Mistral-7B"
+          },
+          "F32": {
+            "ordinal": 0,
+            "description": "26.00G              @ 7B"
+          },
+          "COPY": {
+            "ordinal": null,
+            "description": "only copy tensors, no quantizing"
+          }
+        },
+        "supports_pure": true,
+        "supports_requantize": true,
+        "supports_imatrix": true,
+        "supports_dry_run": true,
+        "supports_max_buffer_size": true,
+        "supports_keep_split": true,
+        "supports_leave_output_tensor": true
+      },
+      "perplexity": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-perplexity.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T09:48:08Z",
+          "version_probe_returncode": 0,
+          "version_probe_output": "version: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+        },
+        "help_returncode": 0,
+        "supports_kv_types": true,
+        "kv_types": [
+          "f32",
+          "f16",
+          "bf16",
+          "f8_e4m3",
+          "q8_0",
+          "q4_0",
+          "q4_1",
+          "iq4_nl"
+        ],
+        "supports_flash_attn": true,
+        "supports_chunks": true,
+        "supports_ctx_size": true,
+        "supports_gpu_layers": true,
+        "supports_file_input": true,
+        "supports_ppl_stride": true,
+        "supports_kl_divergence": true,
+        "supports_batch": true,
+        "supports_threads": true
+      }
+    },
+    "cuda": {
+      "bench": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T04:25:55Z",
+          "version_probe_returncode": 0,
+          "version_probe_output": "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 8187 MiB):\n  Device 0: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB\nversion: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+        },
+        "help_returncode": 0,
+        "supports_kv_types": true,
+        "kv_types": [],
+        "supports_flash_attn": true,
+        "supports_n_depth": true,
+        "supports_n_gpu_layers": true,
+        "supports_no_op_offload": true,
+        "supports_batch": true,
+        "supports_ubatch": true,
+        "supports_repetitions": true,
+        "supports_json_output": true
+      },
+      "quantize": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-quantize.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T09:48:19Z",
+          "version_probe_returncode": 1,
+          "version_probe_output": "usage: D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-quantize.exe [--help] [--allow-requantize] [--leave-output-tensor] [--pure] [--imatrix] [--include-weights]\n       [--exclude-weights] [--output-tensor-type] [--token-embedding-type] [--tensor-type] [--tensor-type-file] [--prune-layers]\n       [--keep-split] [--override-kv] [--dry-run] [--max-buffer-size] [--target-bpw] [--target-size] [--target-exclude] [--state-file]\n       model-f32.gguf [model-quant.gguf] type [nthreads]\n\n"
+        },
+        "help_returncode": 1,
+        "quantization_types": {
+          "Q1_0": {
+            "ordinal": 40,
+            "description": "1.125 bpw quantization"
+          },
+          "Q2_0": {
+            "ordinal": 41,
+            "description": "2.25 bpw quantization (group 64)"
+          },
+          "Q4_0": {
+            "ordinal": 2,
+            "description": "4.34G, +0.4685 ppl @ Llama-3-8B"
+          },
+          "Q4_1": {
+            "ordinal": 3,
+            "description": "4.78G, +0.4511 ppl @ Llama-3-8B"
+          },
+          "MXFP4_MOE": {
+            "ordinal": 38,
+            "description": "MXFP4 MoE"
+          },
+          "Q5_0": {
+            "ordinal": 8,
+            "description": "5.21G, +0.1316 ppl @ Llama-3-8B"
+          },
+          "Q5_1": {
+            "ordinal": 9,
+            "description": "5.65G, +0.1062 ppl @ Llama-3-8B"
+          },
+          "IQ2_XXS": {
+            "ordinal": 19,
+            "description": "2.06 bpw quantization"
+          },
+          "IQ2_XS": {
+            "ordinal": 20,
+            "description": "2.31 bpw quantization"
+          },
+          "IQ2_S": {
+            "ordinal": 28,
+            "description": "2.5  bpw quantization"
+          },
+          "IQ2_M": {
+            "ordinal": 29,
+            "description": "2.7  bpw quantization"
+          },
+          "IQ1_S": {
+            "ordinal": 24,
+            "description": "1.56 bpw quantization"
+          },
+          "IQ1_M": {
+            "ordinal": 31,
+            "description": "1.75 bpw quantization"
+          },
+          "TQ1_0": {
+            "ordinal": 36,
+            "description": "1.69 bpw ternarization"
+          },
+          "TQ2_0": {
+            "ordinal": 37,
+            "description": "2.06 bpw ternarization"
+          },
+          "Q2_K": {
+            "ordinal": 10,
+            "description": "2.96G, +3.5199 ppl @ Llama-3-8B"
+          },
+          "Q2_K_S": {
+            "ordinal": 21,
+            "description": "2.96G, +3.1836 ppl @ Llama-3-8B"
+          },
+          "IQ3_XXS": {
+            "ordinal": 23,
+            "description": "3.06 bpw quantization"
+          },
+          "IQ3_S": {
+            "ordinal": 26,
+            "description": "3.44 bpw quantization"
+          },
+          "IQ3_M": {
+            "ordinal": 27,
+            "description": "3.66 bpw quantization mix"
+          },
+          "Q3_K": {
+            "ordinal": 12,
+            "description": "alias for Q3_K_M"
+          },
+          "IQ3_XS": {
+            "ordinal": 22,
+            "description": "3.3 bpw quantization"
+          },
+          "Q3_K_S": {
+            "ordinal": 11,
+            "description": "3.41G, +1.6321 ppl @ Llama-3-8B"
+          },
+          "Q3_K_M": {
+            "ordinal": 12,
+            "description": "3.74G, +0.6569 ppl @ Llama-3-8B"
+          },
+          "Q3_K_L": {
+            "ordinal": 13,
+            "description": "4.03G, +0.5562 ppl @ Llama-3-8B"
+          },
+          "IQ4_NL": {
+            "ordinal": 25,
+            "description": "4.50 bpw non-linear quantization"
+          },
+          "IQ4_XS": {
+            "ordinal": 30,
+            "description": "4.25 bpw non-linear quantization"
+          },
+          "Q4_K": {
+            "ordinal": 15,
+            "description": "alias for Q4_K_M"
+          },
+          "Q4_K_S": {
+            "ordinal": 14,
+            "description": "4.37G, +0.2689 ppl @ Llama-3-8B"
+          },
+          "Q4_K_M": {
+            "ordinal": 15,
+            "description": "4.58G, +0.1754 ppl @ Llama-3-8B"
+          },
+          "Q5_K": {
+            "ordinal": 17,
+            "description": "alias for Q5_K_M"
+          },
+          "Q5_K_S": {
+            "ordinal": 16,
+            "description": "5.21G, +0.1049 ppl @ Llama-3-8B"
+          },
+          "Q5_K_M": {
+            "ordinal": 17,
+            "description": "5.33G, +0.0569 ppl @ Llama-3-8B"
+          },
+          "Q6_K": {
+            "ordinal": 18,
+            "description": "6.14G, +0.0217 ppl @ Llama-3-8B"
+          },
+          "Q8_0": {
+            "ordinal": 7,
+            "description": "7.96G, +0.0026 ppl @ Llama-3-8B"
+          },
+          "F16": {
+            "ordinal": 1,
+            "description": "14.00G, +0.0020 ppl @ Mistral-7B"
+          },
+          "BF16": {
+            "ordinal": 32,
+            "description": "14.00G, -0.0050 ppl @ Mistral-7B"
+          },
+          "F32": {
+            "ordinal": 0,
+            "description": "26.00G              @ 7B"
+          },
+          "COPY": {
+            "ordinal": null,
+            "description": "only copy tensors, no quantizing"
+          }
+        },
+        "supports_pure": true,
+        "supports_requantize": true,
+        "supports_imatrix": true,
+        "supports_dry_run": true,
+        "supports_max_buffer_size": true,
+        "supports_keep_split": true,
+        "supports_leave_output_tensor": true
+      },
+      "perplexity": {
+        "executable": {
+          "path": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-perplexity.exe",
+          "exists": true,
+          "file_size_bytes": 10752,
+          "mtime_utc": "2026-12-07T09:48:26Z",
+          "version_probe_returncode": 0,
+          "version_probe_output": "version: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+        },
+        "help_returncode": 0,
+        "supports_kv_types": true,
+        "kv_types": [
+          "f32",
+          "f16",
+          "bf16",
+          "f8_e4m3",
+          "q8_0",
+          "q4_0",
+          "q4_1",
+          "iq4_nl"
+        ],
+        "supports_flash_attn": true,
+        "supports_chunks": true,
+        "supports_ctx_size": true,
+        "supports_gpu_layers": true,
+        "supports_file_input": true,
+        "supports_ppl_stride": true,
+        "supports_kl_divergence": true,
+        "supports_batch": true,
+        "supports_threads": true
+      }
+    }
+  },
+  "kv_cache_type_source": "llama-bench help omits the allowed-value list; the same common KV options are taken from llama-perplexity --help",
+  "kv_cache": {
+    "allowed_k_types": [
+      "f32",
+      "f16",
+      "bf16",
+      "f8_e4m3",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl"
+    ],
+    "allowed_v_types": [
+      "f32",
+      "f16",
+      "bf16",
+      "f8_e4m3",
+      "q8_0",
+      "q4_0",
+      "q4_1",
+      "iq4_nl"
+    ],
+    "quantized_v_requires_flash_attn": true,
+    "source_evidence": [
+      {
+        "claim": "quantized V requires Flash Attention",
+        "file": "llama.cpp/src/llama-context.cpp",
+        "line": 633
+      },
+      {
+        "claim": "explicit FA off is rejected for quantized V",
+        "file": "llama.cpp/src/llama-context.cpp",
+        "line": 4541
+      },
+      {
+        "claim": "auto mode enables FA for quantized V",
+        "file": "llama.cpp/src/llama-context.cpp",
+        "line": 4537
+      }
+    ],
+    "allocation_evidence": [
+      {
+        "claim": "K cache tensor allocation",
+        "file": "llama.cpp/src/llama-kv-cache.cpp",
+        "line": 233
+      },
+      {
+        "claim": "V cache tensor allocation",
+        "file": "llama.cpp/src/llama-kv-cache.cpp",
+        "line": 234
+      },
+      {
+        "claim": "KV backend buffer log",
+        "file": "llama.cpp/src/llama-kv-cache.cpp",
+        "line": 280
+      }
+    ]
+  },
+  "p3_quantization_targets": {
+    "primary": [
+      "F16",
+      "Q8_0",
+      "Q6_K",
+      "Q5_K_M",
+      "Q4_K_M",
+      "Q3_K_M",
+      "Q2_K"
+    ],
+    "secondary": [
+      "F16",
+      "Q8_0",
+      "Q4_K_M",
+      "Q3_K_M"
+    ]
+  },
+  "missing_cpu_tools": []
+}

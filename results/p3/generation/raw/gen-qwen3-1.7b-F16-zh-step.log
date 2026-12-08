@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-F16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 一个模型文件从 3.4GB 压缩到 1.9GB，压缩率是多少？请写出计算步骤并保留两位小数。
+
+[Start thinking]
+
+好的，我现在要解决这个问题：一个模型文件从3.4GB压缩到1.9GB，压缩率是多少？需要计算步骤并保留两位小数。让我仔细想想怎么一步步来。
+
+首先，我需要明确什么是压缩率。通常，压缩率指的是压缩后的大小与原大小的比值，或者说是压缩的百分比。不过，这里可能需要确认一下具体的计算方式。一般来说，压缩率可以有两种计算方式：一种
+
+[ Prompt: 428.4 t/s | Generation: 50.4 t/s ]
+
+
+Exiting...
+

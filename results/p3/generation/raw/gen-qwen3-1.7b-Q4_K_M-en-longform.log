@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in one paragraph why measuring perplexity alone is insufficient when evaluating a quantized model.
+
+[Start thinking]
+
+Okay, the user is asking why measuring perplexity alone isn't enough when evaluating a quantized model. Let me start by recalling what perplexity is. Perplexity is a measure of how well a model predicts a sample. Lower perplexity means better performance. But in the context of quantized models, which are models that quantize their parameters, there might be some issues.
+
+First, perplexity is based on the log-likelihood of the training data, which
+
+[ Prompt: 630.1 t/s | Generation: 91.9 t/s ]
+
+
+Exiting...
+

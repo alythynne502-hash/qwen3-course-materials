@@ -1,0 +1,12 @@
+== qwen3-1.7b Qwen/Qwen3-1.7B@980712f5
+  downloaded: added_tokens.json (707 B)
+  downloaded: config.json (726 B)
+  downloaded: configuration.json (73 B)
+  downloaded: generation_config.json (239 B)
+  downloaded: merges.txt (1671853 B)
+  downloaded: special_tokens_map.json (613 B)
+  downloaded: tokenizer.json (11422654 B)
+  downloaded: tokenizer_config.json (9675 B)
+  downloaded: vocab.json (2776833 B)
+  FAILED: TimeoutError: The read operation timed out
+wrote D:\Qwen3-course-project\qwen3-course-materials\results\p3\model_sources\model_sources.json

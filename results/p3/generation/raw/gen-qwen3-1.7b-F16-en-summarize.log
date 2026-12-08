@@ -1,0 +1,43 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-F16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Summarize the following in two sentences: Quantization stores model weights in fewer bits. It reduces memory bandwidth and storage, but may lower numerical accuracy. KV cache quantization applies the same idea to attention state during generation.
+
+[Start thinking]
+
+Okay, the user wants a two-sentence summary of the given text. Let me read the original again. 
+
+First sentence: Quantization stores model weights in fewer bits. It reduces memory bandwidth and storage, but may lower numerical accuracy. 
+
+Second part: KV cache quantization applies the same idea to attention state during generation.
+
+So, the main points are that quantization uses fewer bits, saves memory, but affects accuracy. Then KV cache quantization is a specific
+
+[ Prompt: 630.9 t/s | Generation: 51.4 t/s ]
+
+
+Exiting...
+

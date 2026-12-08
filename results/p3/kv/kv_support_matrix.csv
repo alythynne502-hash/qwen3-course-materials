@@ -1,0 +1,17 @@
+model_id,backend,key_type,value_type,flash_attn_requested,flash_attn_logged,capacity_conditions,ok_conditions,status,actual_k,actual_v,evidence_file,note
+qwen3-0.6b,cpu,f16,f16,on,enabled,3,3,supported,f16,f16,kvcap-qwen3-0.6b-Q4_K_M-cpu-kv_f16-c1024.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cpu,q4_0,q4_0,on,enabled,3,3,supported,q4_0,q4_0,kvcap-qwen3-0.6b-Q4_K_M-cpu-kv_q4-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cpu,q8_0,q4_0,on,enabled,3,3,supported,q8_0,q4_0,kvcap-qwen3-0.6b-Q4_K_M-cpu-kv_mixed-c4096.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cpu,q8_0,q8_0,on,enabled,3,3,supported,q8_0,q8_0,kvcap-qwen3-0.6b-Q4_K_M-cpu-kv_q8-c4096.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cuda_ngl99,f16,f16,on,enabled,3,3,supported,f16,f16,kvcap-qwen3-0.6b-Q4_K_M-cuda_ngl99-kv_f16-c1024.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cuda_ngl99,q4_0,q4_0,on,enabled,3,3,supported,q4_0,q4_0,kvcap-qwen3-0.6b-Q4_K_M-cuda_ngl99-kv_q4-c1024.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cuda_ngl99,q8_0,q4_0,on,enabled,3,3,supported,q8_0,q4_0,kvcap-qwen3-0.6b-Q4_K_M-cuda_ngl99-kv_mixed-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-0.6b,cuda_ngl99,q8_0,q8_0,on,enabled,3,3,supported,q8_0,q8_0,kvcap-qwen3-0.6b-Q4_K_M-cuda_ngl99-kv_q8-c4096.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cpu,f16,f16,on,enabled,3,3,supported,f16,f16,kvcap-qwen3-1.7b-Q4_K_M-cpu-kv_f16-c4096.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cpu,q4_0,q4_0,on,enabled,3,3,supported,q4_0,q4_0,kvcap-qwen3-1.7b-Q4_K_M-cpu-kv_q4-c1024.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cpu,q8_0,q4_0,on,enabled,3,3,supported,q8_0,q4_0,kvcap-qwen3-1.7b-Q4_K_M-cpu-kv_mixed-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cpu,q8_0,q8_0,on,enabled,3,3,supported,q8_0,q8_0,kvcap-qwen3-1.7b-Q4_K_M-cpu-kv_q8-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cuda_ngl99,f16,f16,on,enabled,3,3,supported,f16,f16,kvcap-qwen3-1.7b-Q4_K_M-cuda_ngl99-kv_f16-c1024.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cuda_ngl99,q4_0,q4_0,on,enabled,3,3,supported,q4_0,q4_0,kvcap-qwen3-1.7b-Q4_K_M-cuda_ngl99-kv_q4-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cuda_ngl99,q8_0,q4_0,on,enabled,3,3,supported,q8_0,q4_0,kvcap-qwen3-1.7b-Q4_K_M-cuda_ngl99-kv_mixed-c4096.log,real llama-cli context initialization; quantized V cache requires Flash Attention
+qwen3-1.7b,cuda_ngl99,q8_0,q8_0,on,enabled,3,3,supported,q8_0,q8_0,kvcap-qwen3-1.7b-Q4_K_M-cuda_ngl99-kv_q8-c8192.log,real llama-cli context initialization; quantized V cache requires Flash Attention

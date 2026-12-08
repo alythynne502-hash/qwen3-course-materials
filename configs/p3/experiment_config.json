@@ -1,0 +1,72 @@
+{
+  "threads": 6,
+  "repetitions": 5,
+  "process_passes": 3,
+  "seed": 42,
+  "batch_size": 2048,
+  "ubatch_size": 512,
+  "flash_attn": "on",
+  "no_op_offload": 1,
+  "timeout_seconds": 3600,
+  "prefill_lengths": [128, 512, 2048],
+  "generation_tokens": 128,
+  "decode_depths": [0, 512, 2048, 4096],
+  "kv_reference": {
+    "type_k": "f16",
+    "type_v": "f16"
+  },
+  "kv_variants": [
+    {"id": "kv_f16", "type_k": "f16", "type_v": "f16"},
+    {"id": "kv_q8", "type_k": "q8_0", "type_v": "q8_0"},
+    {"id": "kv_mixed", "type_k": "q8_0", "type_v": "q4_0"},
+    {"id": "kv_q4", "type_k": "q4_0", "type_v": "q4_0"}
+  ],
+  "binaries": {
+    "cpu": "llama.cpp/build-cpu/bin/Release/llama-bench.exe",
+    "cuda": "llama.cpp/build-cuda/bin/Release/llama-bench.exe"
+  },
+  "perplexity_binaries": {
+    "cpu": "llama.cpp/build-cpu/bin/Release/llama-perplexity.exe",
+    "cuda": "llama.cpp/build-cuda/bin/Release/llama-perplexity.exe"
+  },
+  "quantize_binaries": {
+    "cpu": "llama.cpp/build-cpu/bin/Release/llama-quantize.exe",
+    "cuda": "llama.cpp/build-cuda/bin/Release/llama-quantize.exe"
+  },
+  "backends": [
+    {"id": "cpu", "build": "cpu", "gpu_layers": 0},
+    {"id": "cuda_ngl99", "build": "cuda", "gpu_layers": 99}
+  ],
+  "weight_experiment": {
+    "primary_quantizations": ["F16", "Q8_0", "Q6_K", "Q5_K_M", "Q4_K_M", "Q3_K_M", "Q2_K"],
+    "secondary_quantizations": ["F16", "Q8_0", "Q4_K_M", "Q3_K_M"],
+    "workloads": [
+      {"id": "pp512", "n_prompt": 512, "n_gen": 0, "n_depth": 0},
+      {"id": "tg128_d0", "n_prompt": 0, "n_gen": 128, "n_depth": 0}
+    ],
+    "context_quantizations": ["Q8_0", "Q4_K_M", "Q3_K_M"],
+    "context_prefills": [128, 512, 2048],
+    "context_depths": [512, 2048, 4096],
+    "offload_quantizations": ["Q8_0", "Q4_K_M", "Q3_K_M"],
+    "offload_ngl": [0, 8, 99]
+  },
+  "kv_experiment": {
+    "capacity_model_quantization": "Q4_K_M",
+    "capacity_contexts": [1024, 4096, 8192],
+    "capacity_variants": ["kv_f16", "kv_q8", "kv_mixed", "kv_q4"],
+    "performance_depths": [512, 2048, 4096, 8192],
+    "supplementary_model_quantization": "Q4_K_M",
+    "supplementary_variants": ["kv_f16", "kv_q8", "kv_q4"],
+    "supplementary_depths": [2048, 8192],
+    "prefill_prompts": [512, 2048]
+  },
+  "joint_experiment": {
+    "primary_quantizations": ["Q8_0", "Q4_K_M", "Q3_K_M"],
+    "kv_variants": ["kv_f16", "kv_q8", "kv_q4"],
+    "depths": [512, 4096]
+  },
+  "quality": {
+    "config": "configs/p3/quality_config.json",
+    "prompt_set": "experiments/p3/quality_prompts.json"
+  }
+}

@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Name the exact release date of the next Qwen model. If you do not know, say so instead of guessing.
+
+[Start thinking]
+
+Okay, the user is asking for the exact release date of the next Qwen model. If I don't know, I should say instead of guessing. Let me check my knowledge base.
+
+First, I need to recall Qwen's history. Qwen is a large language model developed by Alibaba Group. The previous models were Qwen, Qwen2, and Qwen3. The latest one is Qwen3, which was released in 2024
+
+[ Prompt: 684.9 t/s | Generation: 79.9 t/s ]
+
+
+Exiting...
+

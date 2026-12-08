@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 列出三条在 16GB 内存的笔记本上运行 1.7B 参数模型的实用建议，每条不超过二十个字。
+
+[Start thinking]
+
+嗯，用户需要三条在16GB内存的笔记本上运行1.7B参数的模型的建议，每条不超过二十字。首先得考虑内存的限制，16GB可能不够，因为1.7B参数的模型需要较大的内存，比如每个参数可能需要几十GB的显存，但这里可能是指GPU的显存？或者是指系统内存？不过通常参数模型的大小和内存有关，但用户可能指的是
+
+[ Prompt: 795.0 t/s | Generation: 80.2 t/s ]
+
+
+Exiting...
+

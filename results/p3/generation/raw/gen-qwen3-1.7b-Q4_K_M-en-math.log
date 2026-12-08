@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> A cache stores 24 layers, 8 KV heads, and 128 dimensions per head. If each K and V element uses 2 bytes, how many bytes does one token occupy? Show the arithmetic.
+
+[Start thinking]
+
+Okay, let's see. I need to figure out how many bytes one token occupies in this cache. The problem says the cache has 24 layers, 8 KV heads, and 128 dimensions per head. Each K and V element uses 2 bytes. Hmm, so I need to calculate the total size of one token, considering all these parameters.
+
+First, let me recall what a token is in the context of a cache. In machine learning
+
+[ Prompt: 1082.4 t/s | Generation: 90.8 t/s ]
+
+
+Exiting...
+

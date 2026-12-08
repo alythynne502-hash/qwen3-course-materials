@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Name the exact release date of the next Qwen model. If you do not know, say so instead of guessing.
+
+[Start thinking]
+
+Okay, the user is asking for the exact release date of the next Qwen model. But wait, I need to check if I have that information. Let me think. I know that Qwen is a large language model developed by Alibaba Group. They usually announce their next major release in early 2024. But I should verify that. Let me recall the timeline. Qwen's first major release was in 2021, and then there
+
+[ Prompt: 906.4 t/s | Generation: 156.4 t/s ]
+
+
+Exiting...
+

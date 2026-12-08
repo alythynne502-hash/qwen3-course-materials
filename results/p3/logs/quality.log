@@ -1,0 +1,21 @@
+== quality: 19 conditions
+  [ok 1/19] f1-qwen3-1.7b-F16-c512 ppl=14.8069
+  [ok 2/19] f1-qwen3-1.7b-Q8_0-c512 ppl=14.7999
+  [ok 3/19] f1-qwen3-1.7b-Q6_K-c512 ppl=14.7906
+  [ok 4/19] f1-qwen3-1.7b-Q5_K_M-c512 ppl=14.9155
+  [ok 5/19] f1-qwen3-1.7b-Q4_K_M-c512 ppl=16.4878
+  [ok 6/19] f1-qwen3-1.7b-Q3_K_M-c512 ppl=19.3372
+  [ok 7/19] f1-qwen3-1.7b-Q2_K-c512 ppl=122.23
+  [ok 8/19] f1-qwen3-0.6b-F16-c512 ppl=18.7432
+  [ok 9/19] f1-qwen3-0.6b-Q8_0-c512 ppl=18.6988
+  [ok 10/19] f1-qwen3-0.6b-Q4_K_M-c512 ppl=20.2162
+  [ok 11/19] f1-qwen3-0.6b-Q3_K_M-c512 ppl=26.2945
+  [ok 12/19] f2-qwen3-1.7b-Q4_K_M-kv_f16-c2048 ppl=16.0005
+  [ok 13/19] f2-qwen3-1.7b-Q4_K_M-kv_q8-c2048 ppl=16.0125
+  [ok 14/19] f2-qwen3-1.7b-Q4_K_M-kv_mixed-c2048 ppl=15.9764
+  [ok 15/19] f2-qwen3-1.7b-Q4_K_M-kv_q4-c2048 ppl=20.8381
+  [ok 16/19] f2-qwen3-1.7b-Q4_K_M-kv_f16-c4096 ppl=15.2961
+  [ok 17/19] f2-qwen3-1.7b-Q4_K_M-kv_q8-c4096 ppl=15.3004
+  [ok 18/19] f2-qwen3-1.7b-Q4_K_M-kv_mixed-c4096 ppl=15.2678
+  [ok 19/19] f2-qwen3-1.7b-Q4_K_M-kv_q4-c4096 ppl=20.0289
+19 conditions, 0 failed

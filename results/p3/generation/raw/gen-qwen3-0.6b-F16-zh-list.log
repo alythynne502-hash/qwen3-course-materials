@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-F16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 列出三条在 16GB 内存的笔记本上运行 1.7B 参数模型的实用建议，每条不超过二十个字。
+
+[Start thinking]
+
+好的，用户让我列出三条在16GB内存的笔记本上运行1.7B参数模型的实用建议，每条不超过二十个字。首先，我需要明确用户的需求。他们可能是在使用笔记本电脑时，遇到了内存不足的问题，或者想优化模型训练的效率，因为1.7B的参数量可能比较大，而笔记本的内存可能有限。
+
+接下来，我得考虑如何将1.7B的参数模型与
+
+[ Prompt: 484.2 t/s | Generation: 82.5 t/s ]
+
+
+Exiting...
+

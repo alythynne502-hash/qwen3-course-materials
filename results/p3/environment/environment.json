@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-12-07T11:05:57Z",
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "os_version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "physical_cpus": 10,
+    "ram_total_bytes": 16802746368,
+    "ram_available_bytes": 4116709376,
+    "disk": {
+      "C:\\": {
+        "total_bytes": 385102114816,
+        "used_bytes": 337926049792,
+        "free_bytes": 47176065024
+      },
+      "D:\\": {
+        "total_bytes": 636865212416,
+        "used_bytes": 549946408960,
+        "free_bytes": 86918803456
+      }
+    },
+    "gpu": [
+      {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "memory_total_mib": "8188",
+        "memory_free_mib": "7763",
+        "driver": "610.91",
+        "compute_capability": "8.9",
+        "utilization_percent": "21",
+        "power_w": "4.97",
+        "temperature_c": "50"
+      }
+    ],
+    "python": "3.11.7"
+  },
+  "build": {
+    "llama_root": "D:\\Qwen3-course-project\\llama.cpp",
+    "commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+    "tag": "b12855",
+    "branch": "course/qwen3-inference-optimization",
+    "worktree_dirty_tracked": false,
+    "version_output": "version: 1.1.0-dev (build 12855, commit 9a278b02b)\nbuilt with MSVC 19.51.36246.0 for x64"
+  },
+  "tool_paths": {
+    "cpu_bench": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-bench.exe",
+    "cuda_bench": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-bench.exe",
+    "cpu_quantize": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-quantize.exe",
+    "cuda_quantize": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-quantize.exe",
+    "cpu_perplexity": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-perplexity.exe",
+    "cuda_perplexity": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-perplexity.exe"
+  }
+}

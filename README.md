@@ -222,3 +222,45 @@ P2-R 未重新执行性能实验，也未修改 llama.cpp 上游文件。
 剩余限制：无 DRAM 计数器与 kernel profiler；理论模型忽略激活细节与 kernel 效率；
 跨批次绝对吞吐仍受共享 GPU/后台负载影响。P3 可先做量化与 KV，P4 再做调度与
 offload；具体依据见 `reports/p2/P2_H_BOTTLENECK_ANALYSIS.md` 第 6 节。
+
+## P3 权重量化与 KV Cache 量化
+
+P3 使用同一 F16 GGUF 生成全部量化版本（无二次量化、无 imatrix），并在 CPU/CUDA
+两个后端上测量 Prefill/Decode、长上下文、KV 类型、PPL 与联合量化效果。
+
+```powershell
+# 模型来源与 F16 转换（已缓存的下载/转换会复用）
+"D:\Program Files\Python311\python.exe" scripts\p3\prepare_models.py
+# 从 F16 生成全部量化并冒烟加载
+"D:\Program Files\Python311\python.exe" scripts\p3\quantize_models.py
+# 存储、Tensor 分布与工具能力
+"D:\Program Files\Python311\python.exe" scripts\p3\inspect_quantized_models.py
+"D:\Program Files\Python311\python.exe" scripts\p3\inspect_quantization_support.py
+# 实验；--stages 可只跑子集
+"D:\Program Files\Python311\python.exe" scripts\p3\run_p3.py --stages weight,kv,theory,quality,joint,generation,aux,analyze,plot
+# 或单阶段
+"D:\Program Files\Python311\python.exe" scripts\p3\run_p3.py --stage weight
+```
+
+- 配置：`configs/p3/experiment_config.json`、`model_variants.json`、`quality_config.json`。
+- 原始输出：`results/p3/{weight,kv,quality,joint}/raw/`；容量日志在 `results/p3/kv/capacity_raw/`。
+- 分析结果：`results/p3/analysis/`；图表：`results/p3/figures/`。
+- 报告：`reports/p3/P3_A_…` 至 `P3_H_…` 与 `P3_FINAL_REPORT.md`。
+
+测试：
+
+```powershell
+"D:\Program Files\Python311\python.exe" -m compileall -q scripts\p3 tests\p3
+"D:\Program Files\Python311\python.exe" -m pytest tests\p3 -q
+"D:\Program Files\Python311\python.exe" -m pytest tests\p2 -q
+"D:\Program Files\Python311\python.exe" -m unittest discover -s tests\p1 -v
+```
+
+P3 不修改 `llama.cpp` 上游文件，不覆盖 P1/P2 原始结果；失败与不支持条件保留为失败行。
+
+P3 状态：`P3_COMPLETE`。11 个同源 GGUF、4 种 KV 类型、CPU/CUDA 双后端、
+权重/KV/质量/联合四组实验、17 张图与 P3_A–P3_H 及最终报告均完成；
+`pytest tests/p3` 53 项、`tests/p2` 118 项、`tests/p1` 27 项测试通过。
+主要限制：共享 GPU 轮间波动（CV 最高 59.4%）、无 kernel profiler、
+PPL 未开 `-v`（KV/FA 字段以 E1 日志为证据）。详见
+`reports/p3/P3_FINAL_REPORT.md`。

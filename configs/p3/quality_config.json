@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "platform": "ModelScope",
+    "repo_id": "Salesforce/wikitext",
+    "subset": "wikitext-2-raw-v1",
+    "split": "test",
+    "revision": "49eb824fa289f9af1597ce71d505a9c21a1e1a63",
+    "file_path": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "expected_size_bytes": 732610,
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://modelscope.cn/api/v1/datasets/Salesforce/wikitext/repo?Revision=49eb824fa289f9af1597ce71d505a9c21a1e1a63&FilePath=wikitext-2-raw-v1%2Ftest-00000-of-00001.parquet"
+  },
+  "tokenizer_dir": "models/p3/Qwen3-0.6B/source",
+  "context_length": 512,
+  "max_chunks": 32,
+  "threads": 6,
+  "primary_backend": "cuda",
+  "gpu_layers": 99,
+  "flash_attn": "on",
+  "long_context_lengths": [2048, 4096],
+  "reference_quantization": "F16",
+  "reference_kv": {
+    "type_k": "f16",
+    "type_v": "f16"
+  },
+  "note": "PPL is evaluated on the same text and token range for every model variant. PPL-derived NLL is an average NLL, not token-level uncertainty."
+}

@@ -1,0 +1,41 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> A cache stores 24 layers, 8 KV heads, and 128 dimensions per head. If each K and V element uses 2 bytes, how many bytes does one token occupy? Show the arithmetic.
+
+[Start thinking]
+
+Okay, let's see. The problem is about calculating how many bytes one token occupies based on the given parameters. Let me break it down step by step.
+
+First, the cache stores 24 layers. Each layer has 8 KV heads, and each KV head has 128 dimensions. Then, each K and V element uses 2 bytes. The question is asking for the total number of bytes one token occupies.
+
+Hmm, so I need to figure
+
+[ Prompt: 1393.7 t/s | Generation: 158.9 t/s ]
+
+
+Exiting...
+

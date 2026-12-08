@@ -1,0 +1,25 @@
+weight_quantization,kv_variant,backend,n_depth,T00_f16_weight_f16_kv_ts,T10_quant_weight_f16_kv_ts,T01_f16_weight_quant_kv_ts,T11_quant_weight_quant_kv_ts,interaction_ratio,status,note
+Q8_0,kv_q8,cpu,512,8.61252,15.183839,8.591898,16.299364,1.0760444189690967,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q8,cpu,4096,6.355563,8.220079,6.822844,10.219148,1.1580499283870203,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q8,cuda_ngl99,512,62.099734,108.977291,61.22369,110.054073,1.024331081419574,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q8,cuda_ngl99,4096,55.443342,77.50774,57.46562,94.632041,1.177970561491069,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q4,cpu,512,8.61252,15.183839,8.960207,16.176805,1.0240551849560062,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q4,cpu,4096,6.355563,8.220079,6.975707,10.214541,1.1321622290693272,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q4,cuda_ngl99,512,62.099734,108.977291,61.520418,111.707482,1.0347054031379368,ok,descriptive only; throughput medians from three paired process passes
+Q8_0,kv_q4,cuda_ngl99,4096,55.443342,77.50774,58.570242,97.649362,1.192605254923086,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q8,cpu,512,8.61252,18.737852,8.591898,18.295745,0.9787492112000665,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q8,cpu,4096,6.355563,8.578841,6.822844,10.011641,1.0870893373246135,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q8,cuda_ngl99,512,62.099734,78.274253,61.22369,61.519903,0.7971993738969458,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q8,cuda_ngl99,4096,55.443342,62.932681,57.46562,46.891707,0.7188877994861848,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q4,cpu,512,8.61252,18.737852,8.960207,18.977863,0.9735084002173311,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q4,cpu,4096,6.355563,8.578841,6.975707,9.290092,0.9866365355499621,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q4,cuda_ngl99,512,62.099734,78.274253,61.520418,70.217593,0.9055187945191474,ok,descriptive only; throughput medians from three paired process passes
+Q4_K_M,kv_q4,cuda_ngl99,4096,55.443342,62.932681,58.570242,47.23005,0.7104189770878006,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q8,cpu,512,8.61252,24.678596,8.591898,25.049932,1.0174831683762322,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q8,cpu,4096,6.355563,11.095491,6.822844,13.713028,1.151265323654998,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q8,cuda_ngl99,512,62.099734,143.714102,61.22369,144.740367,1.0215521038170106,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q8,cuda_ngl99,4096,55.443342,111.495474,57.46562,119.791733,1.0365993056985157,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q4,cpu,512,8.61252,24.678596,8.960207,25.090675,0.9772464402447306,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q4,cpu,4096,6.355563,11.095491,6.975707,13.539279,1.1117696384064,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q4,cuda_ngl99,512,62.099734,143.714102,61.520418,104.714786,0.7354939188500735,ok,descriptive only; throughput medians from three paired process passes
+Q3_K_M,kv_q4,cuda_ngl99,4096,55.443342,111.495474,58.570242,116.421179,0.9884327740950959,ok,descriptive only; throughput medians from three paired process passes

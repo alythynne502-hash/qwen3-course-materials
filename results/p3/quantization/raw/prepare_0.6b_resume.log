@@ -1,0 +1,12 @@
+== qwen3-0.6b Qwen/Qwen3-0.6B@d033240f
+  reused: added_tokens.json (707 B)
+  reused: config.json (726 B)
+  reused: configuration.json (73 B)
+  reused: generation_config.json (239 B)
+  reused: merges.txt (1671853 B)
+  reused: special_tokens_map.json (613 B)
+  reused: tokenizer.json (11422654 B)
+  reused: tokenizer_config.json (9676 B)
+  reused: vocab.json (2776833 B)
+  downloaded: model.safetensors (1503300328 B)
+wrote D:\Qwen3-course-project\qwen3-course-materials\results\p3\model_sources\model_sources.json

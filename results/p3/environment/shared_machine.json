@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-07T10:47:03.870212+00:00",
+  "note": "P3 does not terminate, pause or preempt the user training process; benchmarks may share CPU/GPU/RAM with it.",
+  "host": "LAPTOP-O5BVKQAV",
+  "cpu_logical": 16,
+  "cpu_physical": 10,
+  "ram_total_bytes": 16802746368,
+  "ram_available_bytes": 2473828352,
+  "training_processes": [
+    {
+      "pid": 31804,
+      "name": "python.exe",
+      "cmdline": "python scripts/train_fiov_masac.py --config configs/fiov_masac_r7e_formal.yaml --device cuda --seed 42 --num-episodes 300 --checkpoint-every 50",
+      "rss_bytes": 191995904,
+      "create_time_utc": "2026-12-07T09:40:46.317220+00:00"
+    }
+  ],
+  "gpu": [
+    "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 194, 7763, 0, 45, 5.39"
+  ]
+}

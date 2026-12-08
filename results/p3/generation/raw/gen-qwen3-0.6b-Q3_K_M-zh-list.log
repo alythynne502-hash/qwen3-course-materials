@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 列出三条在 16GB 内存的笔记本上运行 1.7B 参数模型的实用建议，每条不超过二十个字。
+
+[Start thinking]
+
+好的，用户让我列出三条在16GB内存的笔记本上运行1.7B参数模型的实用建议，每条不超过二十个字。首先，我需要确保我的建议符合当前的计算需求，同时保持简洁。用户可能是在做数据处理或者机器学习任务，所以建议需要实用性强。
+
+第一条建议可能是优化内存使用，比如减少内存缓存，这样可以提高效率。第二条可能建议使用更高效的算法，比如
+
+[ Prompt: 946.9 t/s | Generation: 131.4 t/s ]
+
+
+Exiting...
+

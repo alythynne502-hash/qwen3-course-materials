@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> A cache stores 24 layers, 8 KV heads, and 128 dimensions per head. If each K and V element uses 2 bytes, how many bytes does one token occupy? Show the arithmetic.
+
+[Start thinking]
+
+Okay, let's see. The question is about how many bytes one token (probably referring to a neural network layer) would occupy in terms of memory. The problem mentions a cache that stores 24 layers, 8 KV heads, and 128 dimensions per head. Each K and V element uses 2 bytes. 
+
+First, I need to figure out how many bytes each token (layer) would take. The tokens here are probably referring to the
+
+[ Prompt: 1284.6 t/s | Generation: 131.7 t/s ]
+
+
+Exiting...
+

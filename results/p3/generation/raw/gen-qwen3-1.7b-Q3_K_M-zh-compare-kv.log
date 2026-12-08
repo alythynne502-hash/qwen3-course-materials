@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 比较权重量化与 KV Cache 量化的区别，分别说明它们影响推理的哪个环节。
+
+[Start thinking]
+
+嗯，用户问的是比较权重量化和KV Cache量化的区别，以及它们影响推理的哪个环节。首先，我需要明确这两个概念分别指的是什么。权重量化通常指的是在深度学习模型中，对权重进行量化，比如使用整数或低精度的整数来减少计算量和内存占用。而KV Cache（Key-Value Cache）是用于生成式模型中的缓存技术，用来存储中间结果，以
+
+[ Prompt: 610.4 t/s | Generation: 78.1 t/s ]
+
+
+Exiting...
+

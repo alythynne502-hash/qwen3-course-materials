@@ -1,0 +1,13 @@
+budget,model_id,backend,best_quantization,decode_ts,ppl_relative_change,note
+0.01,qwen3-1.7b,cpu,Q5_K_M,20.128532,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.01,qwen3-1.7b,cuda_ngl99,Q5_K_M,110.375978,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.01,qwen3-0.6b,cpu,Q8_0,44.114682,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.01,qwen3-0.6b,cuda_ngl99,Q8_0,155.186786,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.03,qwen3-1.7b,cpu,Q5_K_M,20.128532,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.03,qwen3-1.7b,cuda_ngl99,Q5_K_M,110.375978,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.03,qwen3-0.6b,cpu,Q8_0,44.114682,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.03,qwen3-0.6b,cuda_ngl99,Q8_0,155.186786,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.05,qwen3-1.7b,cpu,Q5_K_M,20.128532,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.05,qwen3-1.7b,cuda_ngl99,Q5_K_M,110.375978,0.007334418413037107,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.05,qwen3-0.6b,cpu,Q8_0,44.114682,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"
+0.05,qwen3-0.6b,cuda_ngl99,Q8_0,155.186786,-0.002368859106236027,"descriptive scenario, not a gate; fastest measured configuration meeting the budget"

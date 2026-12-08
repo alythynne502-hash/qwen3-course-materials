@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Name the exact release date of the next Qwen model. If you do not know, say so instead of guessing.
+
+[Start thinking]
+
+Okay, the user is asking for the exact release date of the next Qwen model. I need to check if I have that information. The Qwen model was developed by Alibaba Group and was released in 2023. The user might be interested in knowing the date, so I should confirm that. If I don't have the date, I should say so instead of guessing. Let me make sure I'm not missing anything here. The release date is
+
+[ Prompt: 772.5 t/s | Generation: 130.6 t/s ]
+
+
+Exiting...
+

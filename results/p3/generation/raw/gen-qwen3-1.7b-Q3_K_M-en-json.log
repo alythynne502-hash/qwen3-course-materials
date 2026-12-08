@@ -1,0 +1,37 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Extract the model name, file size, and quantization type from this text as a JSON object: Qwen3-1.7B-Q4_K_M.gguf is 1.1 GB and uses 4-bit K-quantization. Return JSON only.
+
+[Start thinking]
+
+Okay, the user wants me to extract specific details from a text and present them in a JSON format. Let me see. The text mentions "Qwen3-1.7B-Q4_K_M.gguf is 1.1 GB and uses 4-bit K-quantization." So the model name is Qwen3-1.7B-Q4_K_M.gguf. The file size is 1.1 GB. The quantization type is
+
+[ Prompt: 1114.8 t/s | Generation: 79.8 t/s ]
+
+
+Exiting...
+

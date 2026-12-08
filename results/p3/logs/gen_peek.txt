@@ -1,0 +1,9 @@
+gen-qwen3-1.7b-F16-zh-explain-quant
+'[Start thinking]\n\n嗯，用户让我用三句话解释大语言模型的量化，以及它为什么能降低显存占用。首先，我需要回忆一下量化的基本概念。量化是将模型的权重和激活值从浮点数转换为整数，比如8位或16位。这样可以减少存储空间的需求，对吧？\n\n然后，为什么量化能降低显存占用呢？可能是因为整数的存储更高效，比如8位整数'
+
+gen-qwen3-1.7b-F16-zh-compare-kv
+'[Start thinking]\n\n嗯，用户问的是比较权重量化和KV Cache量化的区别，以及它们影响推理的哪个环节。首先，我需要明确这两个概念分别指的是什么。权重量化应该是指在模型中对权重进行量化，比如将权重从32位浮点数转换为8位整数，这样可以减少存储和计算量，提高推理速度。而KV Cache量化可能是指在处理序列模型时，比如Transformer，对键'
+
+gen-qwen3-0.6b-Q3_K_M-en-uncertain
+"[Start thinking]\n\nOkay, the user is asking for the exact release date of the next Qwen model. I need to check if I have that information. The Qwen model was developed by Alibaba Group and was released in 2023. The user might be interested in knowing the date, so I should confirm that. If I don't have the date, I should say so instead of guessing. Let me make sure I'm not missing anything here. The"
+

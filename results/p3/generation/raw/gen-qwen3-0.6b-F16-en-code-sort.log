@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-F16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Write a Python function that returns the two largest distinct values in a list, or None if fewer than two distinct values exist. Include a docstring.
+
+[Start thinking]
+
+Okay, I need to write a Python function that returns the two largest distinct values in a list. If there are fewer than two distinct values, return None. Let me think about how to approach this.
+
+First, I need to process the list to find all distinct values. So, maybe I can use a set to get the unique elements. Then, sort them in descending order. Once I have the sorted list, the first two elements would be the two largest.
+
+[ Prompt: 489.9 t/s | Generation: 82.3 t/s ]
+
+
+Exiting...
+

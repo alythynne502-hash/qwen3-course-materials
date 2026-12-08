@@ -1,0 +1,10 @@
+{
+  "weight_conditions": 86,
+  "kv_conditions": 60,
+  "quality_conditions": 19,
+  "capacity_conditions": 48,
+  "context_fit_conditions": 8,
+  "context_fit_all_sufficient": true,
+  "pareto_rows": 28,
+  "pareto_optimal": 24
+}

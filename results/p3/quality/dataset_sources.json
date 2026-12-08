@@ -1,0 +1,51 @@
+{
+  "generated_utc": "2026-12-07T10:03:25Z",
+  "dataset": {
+    "repo_id": "Salesforce/wikitext",
+    "subset": "wikitext-2-raw-v1",
+    "split": "test",
+    "revision": "49eb824fa289f9af1597ce71d505a9c21a1e1a63",
+    "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "license": "CC BY-SA 3.0",
+    "source_url": "https://modelscope.cn/datasets/Salesforce/wikitext",
+    "download": {
+      "status": "downloaded",
+      "path": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p3\\quality\\data\\wikitext-2-raw-v1-test.parquet",
+      "bytes": 732610,
+      "url": "https://modelscope.cn/datasets/Salesforce/wikitext/resolve/49eb824fa289f9af1597ce71d505a9c21a1e1a63/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+    }
+  },
+  "preparation": {
+    "lines_total": 4358,
+    "lines_empty": 1467,
+    "lines_kept": 2891,
+    "article_headers": "kept as text",
+    "article_header_examples": [
+      " = Robert Boulter = \n",
+      " = = Career = = \n",
+      " = = = 2000 – 2005 = = = \n",
+      " = = = 2006 – present = = = \n",
+      " = = Filmography = = \n"
+    ],
+    "context_length": 512,
+    "max_chunks": 32,
+    "planned_context_tokens": 16384,
+    "order": "original parquet row order",
+    "empty_lines": "removed",
+    "selection": "none; the complete split is used"
+  },
+  "corpus": {
+    "path": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p3\\quality\\data\\wikitext-2-raw-v1-test.txt",
+    "file_bytes": 1296329,
+    "sha256": "2cc6a574c21fea118954560cbad4006c3fe996bae4521ddb8c6e1c721c0e7e30",
+    "characters": 1288513,
+    "bytes_utf8": 1290547,
+    "tokenizer_dir": "D:\\Qwen3-course-project\\models\\p3\\Qwen3-0.6B\\source",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "token_count_no_special_tokens": 298938,
+    "context_length": 512,
+    "max_chunks": 32,
+    "planned_context_tokens": 16384,
+    "sufficient_for_long_context": true
+  }
+}

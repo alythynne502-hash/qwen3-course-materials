@@ -1,0 +1,13 @@
+1.07 minutes
+[1]18.3801,[2]18.7679,[3]15.3485,[4]15.1953,[5]15.8040,[6]15.7891,[7]16.2738,[8]16.4745,[9]16.4163,[10]15.5385,[11]16.1077,[12]16.2141,[13]16.4609,[14]17.0676,[15]16.8429,[16]16.5671,[17]16.5712,[18]16.3019,[19]15.7936,[20]15.1881,[21]15.1501,[22]15.6311,[23]16.0530,[24]16.2683,[25]16.0928,[26]15.9163,[27]15.7556,[28]15.5132,[29]15.0747,[30]14.9076,[31]15.0961,[32]15.2678,
+
+
+0.00.388.760 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.907.733 I cmn          init: llama threadpool init, n_threads = 6
+0.00.945.701 W ggml_cuda_flash_attn_ext_vec: no FlashAttention vector kernel compiled for K/V types q8_0-q4_0, converting K and V to f16 instead (slow). Add "q8_0-q4_0" to GGML_CUDA_FA_QUANTS to compile it.
+0.00.978.038 I 
+0.00.978.086 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CUDA : ARCHS = 890 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | NATIVE_FP8 = 1 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.978.093 I perplexity: tokenizing the input ..
+0.01.201.946 I perplexity: tokenization took 223.846 ms
+0.01.202.629 I perplexity: calculating perplexity over 32 chunks, n_ctx=4096, batch_size=2048, n_seq=1
+0.03.215.053 I perplexity: 2.01 seconds per pass - ETA 0.53.902.694 I Final estimate: PPL = 15.2678 +/- 0.21132

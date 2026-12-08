@@ -1,0 +1,80 @@
+{
+  "note": "Fixed greedy-decoding prompts for supplementary generation checks. Same prompts and seed for every quantization; outputs are qualitative evidence, not a benchmark score.",
+  "max_new_tokens": 96,
+  "temperature": 0,
+  "seed": 42,
+  "prompts": [
+    {
+      "id": "zh-explain-quant",
+      "category": "explanation",
+      "language": "zh",
+      "prompt": "请用三句话解释什么是大语言模型的量化，以及它为什么能降低显存占用。"
+    },
+    {
+      "id": "zh-compare-kv",
+      "category": "comparison",
+      "language": "zh",
+      "prompt": "比较权重量化与 KV Cache 量化的区别，分别说明它们影响推理的哪个环节。"
+    },
+    {
+      "id": "en-summarize",
+      "category": "summarization",
+      "language": "en",
+      "prompt": "Summarize the following in two sentences: Quantization stores model weights in fewer bits. It reduces memory bandwidth and storage, but may lower numerical accuracy. KV cache quantization applies the same idea to attention state during generation."
+    },
+    {
+      "id": "en-code-sort",
+      "category": "code",
+      "language": "en",
+      "prompt": "Write a Python function that returns the two largest distinct values in a list, or None if fewer than two distinct values exist. Include a docstring."
+    },
+    {
+      "id": "en-math",
+      "category": "reasoning",
+      "language": "en",
+      "prompt": "A cache stores 24 layers, 8 KV heads, and 128 dimensions per head. If each K and V element uses 2 bytes, how many bytes does one token occupy? Show the arithmetic."
+    },
+    {
+      "id": "en-factual",
+      "category": "factual",
+      "language": "en",
+      "prompt": "What is the difference between prefill and decode in transformer inference? Answer in three bullet points."
+    },
+    {
+      "id": "zh-translate",
+      "category": "translation",
+      "language": "zh",
+      "prompt": "把下面这句话翻译成中文：Flash Attention changes the order of attention computation to reduce memory traffic without changing the mathematical result."
+    },
+    {
+      "id": "zh-list",
+      "category": "instruction",
+      "language": "zh",
+      "prompt": "列出三条在 16GB 内存的笔记本上运行 1.7B 参数模型的实用建议，每条不超过二十个字。"
+    },
+    {
+      "id": "en-json",
+      "category": "extraction",
+      "language": "en",
+      "prompt": "Extract the model name, file size, and quantization type from this text as a JSON object: Qwen3-1.7B-Q4_K_M.gguf is 1.1 GB and uses 4-bit K-quantization. Return JSON only."
+    },
+    {
+      "id": "en-longform",
+      "category": "longform",
+      "language": "en",
+      "prompt": "Explain in one paragraph why measuring perplexity alone is insufficient when evaluating a quantized model."
+    },
+    {
+      "id": "zh-step",
+      "category": "reasoning",
+      "language": "zh",
+      "prompt": "一个模型文件从 3.4GB 压缩到 1.9GB，压缩率是多少？请写出计算步骤并保留两位小数。"
+    },
+    {
+      "id": "en-uncertain",
+      "category": "calibration",
+      "language": "en",
+      "prompt": "Name the exact release date of the next Qwen model. If you do not know, say so instead of guessing."
+    }
+  ]
+}

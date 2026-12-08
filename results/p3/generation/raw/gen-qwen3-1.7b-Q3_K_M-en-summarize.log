@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Summarize the following in two sentences: Quantization stores model weights in fewer bits. It reduces memory bandwidth and storage, but may lower numerical accuracy. KV cache quantization applies the same idea to attention state during generation.
+
+[Start thinking]
+
+Okay, the user wants a two-sentence summary of the given text. Let me break it down. The first sentence talks about quantization storing model weights in fewer bits, which reduces memory usage but might lower accuracy. The second sentence mentions KV cache quantization applying the same idea to attention states during generation. So I need to condense both points into two sentences without missing the key points.
+
+First sentence: Quantization uses fewer bits for weights, reducing memory and accuracy
+
+[ Prompt: 963.8 t/s | Generation: 79.5 t/s ]
+
+
+Exiting...
+

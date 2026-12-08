@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 请用三句话解释什么是大语言模型的量化，以及它为什么能降低显存占用。
+
+[Start thinking]
+
+嗯，用户让我用三句话解释大语言模型的量化，以及它为什么能降低显存占用。首先，我需要明确大语言模型量化是什么。量化指的是在模型训练或推理过程中，将模型的权重和激活值进行量化，比如用整数或低精度的浮点数来代替高精度的浮点数。这样可以减少模型的存储和计算开销，同时可能提升推理速度。
+
+接下来，为什么量化
+
+[ Prompt: 481.4 t/s | Generation: 79.2 t/s ]
+
+
+Exiting...
+

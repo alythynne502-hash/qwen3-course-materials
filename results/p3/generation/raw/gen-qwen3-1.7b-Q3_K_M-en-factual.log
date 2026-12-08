@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q3_K_M.gguf
+ftype      : Q3_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> What is the difference between prefill and decode in transformer inference? Answer in three bullet points.
+
+[Start thinking]
+
+Okay, the user is asking about the difference between prefill and decode in transformer inference, and they want the answer in three bullet points. Let me start by recalling what I know about transformer models.
+
+First, I remember that transformers use multiple stages for inference. Prefill and decode are two different stages. Prefill is probably the initial stage where the model is filled with the initial tokens, like the start of the sequence. Then, during decoding, the model generates the
+
+[ Prompt: 602.2 t/s | Generation: 79.7 t/s ]
+
+
+Exiting...
+

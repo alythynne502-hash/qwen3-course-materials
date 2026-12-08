@@ -1,0 +1,141 @@
+{
+  "planned_condition_instances_taskbook": 270,
+  "groups": {
+    "D1": {
+      "planned": 44,
+      "passes": 3,
+      "rows": 132,
+      "new_processes": 132,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "D2": {
+      "planned": 36,
+      "passes": 3,
+      "rows": 108,
+      "new_processes": 90,
+      "reused_rows": 18,
+      "failed": 0
+    },
+    "D3": {
+      "planned": 18,
+      "passes": 3,
+      "rows": 54,
+      "new_processes": 36,
+      "reused_rows": 18,
+      "failed": 0
+    },
+    "E1": {
+      "planned": 48,
+      "passes": 1,
+      "rows": 48,
+      "new_processes": 48,
+      "reused_rows": 0,
+      "failed": 0,
+      "note": "collection has no reuse; rerun once after pause, identical results"
+    },
+    "E1_fit_check": {
+      "planned": 8,
+      "passes": 1,
+      "rows": 8,
+      "new_processes": 8,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "E2": {
+      "planned": 32,
+      "passes": 3,
+      "rows": 96,
+      "new_processes": 96,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "E3": {
+      "planned": 12,
+      "passes": 3,
+      "rows": 36,
+      "new_processes": 36,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "E4": {
+      "planned": 16,
+      "passes": 3,
+      "rows": 48,
+      "new_processes": 48,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "F1": {
+      "planned": 11,
+      "passes": 1,
+      "rows": 11,
+      "new_processes": 11,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "F2": {
+      "planned": 8,
+      "passes": 1,
+      "rows": 8,
+      "new_processes": 8,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "G_performance": {
+      "planned": 36,
+      "passes": 3,
+      "rows": 144,
+      "new_processes": 108,
+      "reused_rows": 36,
+      "failed": 0,
+      "note": "per pass 36 logical conditions + 12 F16 controls; Q4_K_M 12/pass reuse E2"
+    },
+    "G_quality": {
+      "planned": 9,
+      "passes": 1,
+      "rows": 9,
+      "new_processes": 9,
+      "reused_rows": 0,
+      "failed": 0
+    },
+    "generation": {
+      "planned": 72,
+      "passes": 1,
+      "rows": 72,
+      "new_processes": 72,
+      "reused_rows": 0,
+      "failed": 0,
+      "note": "first attempt 72/72 failed on removed -no-cnv flag; rerun after fix"
+    }
+  },
+  "totals": {
+    "performance_new_processes": 546,
+    "capacity_processes": 56,
+    "quality_processes": 28,
+    "generation_processes": 72,
+    "all_new_processes": 702,
+    "reused_rows": 72,
+    "failed_rows_preserved": 0,
+    "oom": 0,
+    "unsupported": 0,
+    "timeouts": 0,
+    "internal_llama_bench_repetitions": 2730
+  },
+  "deduped_logical_conditions": {
+    "weight_performance": 86,
+    "kv_performance": 60,
+    "kv_capacity": 56,
+    "weight_ppl": 11,
+    "kv_ppl": 8,
+    "joint_performance": 36,
+    "joint_f16_controls": 12,
+    "joint_quality": 9,
+    "generation": 72
+  },
+  "notes": [
+    "D2/D3 overlap with D1 reuses identical raw process files; G Q4_K_M overlaps E2.",
+    "Q4_K_M joint quality rows equal F2 c4096 values to four decimals (determinism check).",
+    "Generation first attempt failed 72/72 because -no-cnv was removed in b12855; failures preserved in log, condition rerun with -st."
+  ]
+}

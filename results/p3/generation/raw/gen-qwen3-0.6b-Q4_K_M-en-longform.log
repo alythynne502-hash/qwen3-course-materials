@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-0.6B\gguf\Qwen3-0.6B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in one paragraph why measuring perplexity alone is insufficient when evaluating a quantized model.
+
+[Start thinking]
+
+Okay, so the user wants me to explain why measuring perplexity alone isn't sufficient when evaluating a quantized model. Let me start by recalling what perplexity is. Perplexity is a measure used in machine learning, especially in classification models, to assess how well the model is performing. It's calculated by taking the logarithm of the probabilities of each class and then averaging those probabilities. 
+
+Now, the question is about quantized models. Quantization is a
+
+[ Prompt: 790.1 t/s | Generation: 157.8 t/s ]
+
+
+Exiting...
+

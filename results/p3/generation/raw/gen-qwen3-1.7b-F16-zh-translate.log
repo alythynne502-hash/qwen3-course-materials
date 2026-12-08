@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-F16.gguf
+ftype      : F16
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> 把下面这句话翻译成中文：Flash Attention changes the order of attention computation to reduce memory traffic without changing the mathematical result.
+
+[Start thinking]
+
+好的，用户让我把这句话翻译成中文。首先，我需要仔细理解原句的意思。原句是关于Flash Attention技术的，它改变了注意力计算的顺序，以减少内存流量，而不会改变数学结果。
+
+首先，处理专业术语。“Flash Attention”应该翻译成“闪注意力”或者“Flash Attention”，可能需要保留英文名称，因为这是技术术语。接下来，“changes the order of attention computation”这里，“attention computation”指的是
+
+[ Prompt: 416.9 t/s | Generation: 52.3 t/s ]
+
+
+Exiting...
+

@@ -1,0 +1,106 @@
+{
+  "figures": [
+    {
+      "figure": "01_model_file_size.png",
+      "source": "storage/model_storage.csv",
+      "note": "file bytes divided by 2^20 for display",
+      "bytes": 33759
+    },
+    {
+      "figure": "02_effective_bpw.png",
+      "source": "storage/model_storage.csv",
+      "note": "file bytes divided by 2^20 for display",
+      "bytes": 35425
+    },
+    {
+      "figure": "03_tensor_type_distribution.png",
+      "source": "storage/tensor_type_distribution.csv",
+      "note": "",
+      "bytes": 52795
+    },
+    {
+      "figure": "04_cpu_prefill_by_quantization.png",
+      "source": "analysis/weight_summary.csv",
+      "note": "error-free median; no zero filling",
+      "bytes": 39885
+    },
+    {
+      "figure": "05_cpu_decode_by_quantization.png",
+      "source": "analysis/weight_summary.csv",
+      "note": "error-free median; no zero filling",
+      "bytes": 43571
+    },
+    {
+      "figure": "06_gpu_prefill_by_quantization.png",
+      "source": "analysis/weight_summary.csv",
+      "note": "error-free median; no zero filling",
+      "bytes": 40296
+    },
+    {
+      "figure": "07_gpu_decode_by_quantization.png",
+      "source": "analysis/weight_summary.csv",
+      "note": "error-free median; no zero filling",
+      "bytes": 45028
+    },
+    {
+      "figure": "08_weight_quantization_context_scaling.png",
+      "source": "analysis/weight_summary.csv",
+      "note": "CUDA maximum offload, measured points only",
+      "bytes": 121207
+    },
+    {
+      "figure": "09_kv_theory_vs_actual.png",
+      "source": "kv/kv_capacity_results.csv",
+      "note": "first 24 capacity rows in file order; no zero filling",
+      "bytes": 77651
+    },
+    {
+      "figure": "10_kv_decode_depth_scaling.png",
+      "source": "analysis/kv_summary.csv",
+      "note": "",
+      "bytes": 98928
+    },
+    {
+      "figure": "11_weight_quantization_perplexity.png",
+      "source": "analysis/quality_summary.csv",
+      "note": "",
+      "bytes": 45769
+    },
+    {
+      "figure": "12_kv_quantization_perplexity.png",
+      "source": "analysis/quality_summary.csv",
+      "note": "",
+      "bytes": 51810
+    },
+    {
+      "figure": "13_joint_quantization_heatmap.png",
+      "source": "joint/joint_performance.csv",
+      "note": "",
+      "bytes": 48290
+    },
+    {
+      "figure": "14_performance_quality_pareto.png",
+      "source": "analysis/pareto_front.csv",
+      "note": "",
+      "bytes": 104610
+    },
+    {
+      "figure": "15_memory_usage_comparison.png",
+      "source": "kv/kv_capacity_results.csv",
+      "note": "logged actual_kv_bytes at 4096/8192 contexts",
+      "bytes": 45230
+    },
+    {
+      "figure": "16_repeatability_comparison.png",
+      "source": "analysis/repeatability_summary.csv",
+      "note": "",
+      "bytes": 225621
+    },
+    {
+      "figure": "17_joint_interaction_analysis.png",
+      "source": "joint/interaction_analysis.csv",
+      "note": "",
+      "bytes": 68059
+    }
+  ]
+}

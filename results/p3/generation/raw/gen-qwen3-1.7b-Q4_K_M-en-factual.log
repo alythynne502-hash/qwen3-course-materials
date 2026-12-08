@@ -1,0 +1,39 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> What is the difference between prefill and decode in transformer inference? Answer in three bullet points.
+
+[Start thinking]
+
+Okay, so I need to figure out the difference between prefill and decode in transformer inference. Let me start by recalling what I know about transformers. Transformers are used in models like BERT or GPT. They have two main phases: prefill and decode. 
+
+First, I remember that during prefill, the model is processing the input sequence in a batched way. So, when you have a batch of inputs, the model is building up the attention matrix
+
+[ Prompt: 665.2 t/s | Generation: 91.2 t/s ]
+
+
+Exiting...
+

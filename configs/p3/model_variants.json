@@ -1,0 +1,40 @@
+{
+  "source_platform": "ModelScope",
+  "models": [
+    {
+      "model_id": "qwen3-1.7b",
+      "role": "primary",
+      "source_repo": "Qwen/Qwen3-1.7B",
+      "source_revision": "980712f58bdf09497308d37d0e30b535064cde04",
+      "source_dtype": "bfloat16",
+      "license": "Apache-2.0",
+      "source_dir": "models/p3/Qwen3-1.7B/source",
+      "source_gguf": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-F16.gguf",
+      "output_dir": "models/p3/Qwen3-1.7B/gguf",
+      "p1_reference_gguf": "models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf",
+      "target_quantizations": ["F16", "Q8_0", "Q6_K", "Q5_K_M", "Q4_K_M", "Q3_K_M", "Q2_K"],
+      "secondary_quantizations": ["Q4_0", "Q8_0"],
+      "secondary_note": "Q4_0/Q8_0 are generated only for KV cache block-size cross-checks, not as primary weight variants"
+    },
+    {
+      "model_id": "qwen3-0.6b",
+      "role": "secondary",
+      "source_repo": "Qwen/Qwen3-0.6B",
+      "source_revision": "d033240f3f8fbdda767f6c43ba6d856b6871eaa6",
+      "source_dtype": "bfloat16",
+      "license": "Apache-2.0",
+      "source_dir": "models/p3/Qwen3-0.6B/source",
+      "source_gguf": "models/p3/Qwen3-0.6B/gguf/Qwen3-0.6B-F16.gguf",
+      "output_dir": "models/p3/Qwen3-0.6B/gguf",
+      "p1_reference_gguf": "models/Qwen3-0.6B/Qwen3-0.6B-Q4_K_M.gguf",
+      "target_quantizations": ["F16", "Q8_0", "Q4_K_M", "Q3_K_M"],
+      "secondary_quantizations": [],
+      "secondary_note": ""
+    }
+  ],
+  "conversion": {
+    "script": "llama.cpp/convert_hf_to_gguf.py",
+    "outtype": "f16",
+    "note": "Source checkpoints are BF16; F16 GGUF is the common high-precision reference, not a lossless copy of BF16."
+  }
+}

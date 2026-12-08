@@ -1,0 +1,7 @@
+category,model_id,quantization,kv_variant,backend,evidence
+CPU high throughput,qwen3-1.7b,Q2_K,f16/f16,cpu,fastest measured decode at depth 0: 33.15 t/s
+CPU high quality,qwen3-1.7b,Q5_K_M,f16/f16,cpu,fastest measured decode at depth 0 under a 1% PPL budget
+CPU performance-quality tradeoff,qwen3-1.7b,Q5_K_M,f16/f16,cpu,fastest measured decode at depth 0 under a 3% PPL budget
+GPU high throughput,qwen3-1.7b,Q2_K,f16/f16,cuda_ngl99,fastest measured decode at depth 0: 126.72 t/s
+GPU high quality,qwen3-1.7b,Q5_K_M,f16/f16,cuda_ngl99,fastest measured decode at depth 0 under a 1% PPL budget
+GPU performance-quality tradeoff,qwen3-1.7b,Q5_K_M,f16/f16,cuda_ngl99,fastest measured decode at depth 0 under a 3% PPL budget

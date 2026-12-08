@@ -1,0 +1,62 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-base.dll
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-cpu.dll
+  ggml-cuda.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-cuda.dll
+  ggml.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml.dll
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama.cpp\src\llama.cpp, D:\Qwen3-course-project\llama.cpp\src\models\llama.cpp。 [D:\Qwen3-course-project\llama.cpp\build-cuda\src\llama.vcxproj]
+  llama.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama.dll
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\vendor\cpp-httplib\Release\cpp-httplib.lib
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\common\Release\llama-common-base.lib
+  Auto build dll exports
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-common.dll
+  Building Custom Rule D:/Qwen3-course-project/llama.cpp/tools/quantize/CMakeLists.txt
+  quantize.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244: “初始化”: 从“_Ty”转换到“_Ty1”，可能丢失数据 [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         with [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         [ [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:             _Ty=double [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         ] [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         and [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         [ [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:             _Ty1=const float [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         ] [D:\Qwen3-course-project\llama.cpp\build-cuda\tools\quantize\llama-quantize-impl.vcxproj]
+  (编译源文件“../../../tools/quantize/quantize.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama.cpp\tools\quantize\quantize.cpp(573,9):
+          查看对正在编译的函数 模板 实例化“std::pair<const float,const char *>::pair<double,const char(&)[6],0>(_Other1 &&,_Other2) noexcept”的引用
+          with
+          [
+              _Other1=double,
+              _Other2=const char (&)[6]
+          ]
+              D:\Qwen3-course-project\llama.cpp\tools\quantize\quantize.cpp(572,53):
+              请参阅 "get_ftype" 中对 "std::pair<const float,const char *>::pair" 的第一个引用
+  
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama.cpp/build-cuda/tools/quantize/Release/llama-quantize-impl.lib 和对象 D:/Qwen3-course-project/llama.cpp/build-cuda/tools/quantize/Release/llama-quantize-impl.exp
+  llama-quantize-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-quantize-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama.cpp/tools/quantize/CMakeLists.txt
+  main.cpp
+  llama-quantize.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-quantize.exe
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-base.dll
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-cpu.dll
+  ggml-cuda.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml-cuda.dll
+  ggml.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\ggml.dll
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama.cpp\src\llama.cpp, D:\Qwen3-course-project\llama.cpp\src\models\llama.cpp。 [D:\Qwen3-course-project\llama.cpp\build-cuda\src\llama.vcxproj]
+  llama.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama.dll
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\vendor\cpp-httplib\Release\cpp-httplib.lib
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\common\Release\llama-common-base.lib
+  Auto build dll exports
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-common.dll
+  Building Custom Rule D:/Qwen3-course-project/llama.cpp/tools/perplexity/CMakeLists.txt
+  perplexity.cpp
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama.cpp/build-cuda/tools/perplexity/Release/llama-perplexity-impl.lib 和对象 D:/Qwen3-course-project/llama.cpp/build-cuda/tools/perplexity/Release/llama-perplexity-impl.exp
+  llama-perplexity-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-perplexity-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama.cpp/tools/perplexity/CMakeLists.txt
+  main.cpp
+  llama-perplexity.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-perplexity.exe
