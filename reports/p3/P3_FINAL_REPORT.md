@@ -430,7 +430,10 @@ P3 测试覆盖：量化命令标志与 PPL 日志解析（含半上下文计分
 - 上游：`D:\Qwen3-course-project\llama.cpp` 位于 commit `9a278b02b`（b12855），`git status --porcelain` 为空，P3 未修改任何上游跟踪文件。
 - P1/P2 原始结果未修改、未覆盖。
 
-提交记录：（待提交后写入）
+提交记录：
+
+- `6099ab2` feat: complete P3 weight and KV cache quantization experiments —— 2029 个文件，P3 配置、脚本、测试、原始/派生数据、17 图与报告一次性入库（本地，未推送）。
+- 本报告第十四章的哈希回填为后续 docs 提交，只修改本文件。
 
 ## 第十五章：最终结论
 
