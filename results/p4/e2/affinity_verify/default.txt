@@ -1,0 +1,3 @@
+pid=31308 args=['-t', '10']
+  threads with affinity 0xFFFF: 32
+distinct masks: ['0xFFFF']

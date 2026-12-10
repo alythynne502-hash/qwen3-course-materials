@@ -1,0 +1,16 @@
+id,feature,flags_or_api,source_evidence,status_in_b12855,p4_implication
+F01,Decode thread count,-t/--threads,common/arg.cpp:1508; src/llama-context.cpp:1391,Exists,P4-A1/A3 baseline knob; not an innovation
+F02,Prefill/batch thread count,-tb/--threads-batch,common/arg.cpp:1515; common/common.cpp:1748,Exists,Prefill/Decode thread separation already implemented
+F03,Two threadpools switched per ubatch,internal,common/common.cpp:1813-1855; src/llama-context.cpp:3106-3140,Exists,Stage rule is ubatch.n_tokens>1; multi-seq decode also takes batch path (candidate C1)
+F04,CPU affinity masks/ranges + strict/prio/poll (decode and batch),-C/-Cb/-Cr/-Crb/--cpu-strict(-batch)/--prio(-batch)/--poll(-batch),common/arg.cpp:1528-1620; ggml-cpu.c:2683-2716,Exists,P4-A2 can reuse; separate prefill/decode affinity already supported
+F05,Windows affinity via SetThreadAffinityMask (64-bit mask),internal,ggml-cpu.c:2683-2716,"Exists, 64-CPU limit",16-CPU host unaffected; >64 CPUs unsupported
+F06,OpenMP parallel compute (threadpools act as mask holders),build option GGML_OPENMP=ON,ggml-cpu.c:3555+; build-cpu/CMakeCache.txt,Exists,Persistent-worker optimizations do not apply as-is; affinity applied per OpenMP thread
+F07,Batch sizing -b / -ub (2048/512 defaults),-b/-ub,common/common.h:480-481; src/llama-context.cpp:351,Exists,P4-A4/E5 tuning axis; defaults may be revisited only with evidence
+F08,Multi-sequence ubatch split (concurrency),internal,src/llama-batch.cpp:665; src/llama-kv-cache.cpp:738-770,Exists,E5 real concurrency path; split_equal
+F09,Server parallel slots + continuous batching,-np/--parallel,common/arg.cpp:2531; tools/server/server-context.cpp:3953+,Exists (server exe not built in current build dirs),"E5 main tool; only llama-server-impl.dll exists, exe target must be built"
+F10,"Per-request timings (prompt/gen ms, per-token, tps)",timings / timings_per_token,tools/server/server-common.h:440-537; server-task.h:102,Exists,E5 TTFT/TPOT/throughput metrics available without source changes
+F11,GPU offload -ngl incl. output layer; input layer CPU,-ngl,"common/arg.cpp:2795; src/llama-model.cpp:1923,2594",Exists,P4-A/B offload axis; ngl not a weight fraction
+F12,Multi-GPU/device split by free memory or tensor_split,--device/-ts,common/common.cpp:1694; src/llama-model.cpp:1836,Exists,Single GPU host; not a P4 target
+F13,llama-bench PP/TG benchmarking with one pool and one mask,-t/-C only,"tools/llama-bench/llama-bench.cpp:2139,2169,2381",Exists with limitation,Cannot test A3 PP/TG combos or separate batch affinity
+F14,Synthetic multi-sequence batched-bench,n_pl,tools/batched-bench/batched-bench.cpp:79-96,Exists,Cross-check tool; no threadpool attach/affinity
+F15,Windows P/E-core classification,none,common/common.cpp:206-248 (falls back to physical cores),Missing in llama.cpp,P2 external topology script provides masks; no source-level P/E scheduling

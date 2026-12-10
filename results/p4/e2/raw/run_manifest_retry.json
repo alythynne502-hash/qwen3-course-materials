@@ -1,0 +1,67 @@
+{
+ "started": "2026-12-10T14:45:45+0800",
+ "reps": 5,
+ "warmups": 2,
+ "shuffle_seed": 20261208,
+ "order": [
+  "Q8_A1_t2",
+  "A1_t2",
+  "A3_pp8_tg6",
+  "A1_t12"
+ ],
+ "conditions": [
+  {
+   "condition_id": "Q8_A1_t2",
+   "suite": "Q8-A1",
+   "model": "D:\\Qwen3-course-project\\models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q8_0.gguf",
+   "extra_args": [
+    "-t",
+    "2"
+   ],
+   "prompt_len": 512,
+   "n_predict": 128,
+   "ctx": 4608
+  },
+  {
+   "condition_id": "A1_t2",
+   "suite": "A1",
+   "model": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+   "extra_args": [
+    "-t",
+    "2"
+   ],
+   "prompt_len": 512,
+   "n_predict": 128,
+   "ctx": 4608
+  },
+  {
+   "condition_id": "A3_pp8_tg6",
+   "suite": "A3",
+   "model": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+   "extra_args": [
+    "-tb",
+    "8",
+    "-t",
+    "6"
+   ],
+   "prompt_len": 512,
+   "n_predict": 128,
+   "ctx": 4608
+  },
+  {
+   "condition_id": "A1_t12",
+   "suite": "A1",
+   "model": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+   "extra_args": [
+    "-t",
+    "12"
+   ],
+   "prompt_len": 512,
+   "n_predict": 128,
+   "ctx": 4608
+  }
+ ],
+ "base_text_chars": 465,
+ "completed": "2026-12-10T14:52:49+0800",
+ "rows": 20
+}

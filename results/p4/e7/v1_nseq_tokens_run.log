@@ -1,0 +1,122 @@
+[1/8] cpu_np1_l512
+    warmup orig0 wall=3.67s
+    warmup orig1 wall=3.82s
+    warmup opt0 wall=4.76s
+    warmup opt1 wall=4.44s
+    rep0 orig ok=1/1 wall=10.27s total_tps=12.46
+    rep0 opt ok=1/1 wall=10.29s total_tps=12.44
+    rep1 opt ok=1/1 wall=9.78s total_tps=13.09
+    rep1 orig ok=1/1 wall=9.27s total_tps=13.81
+    rep2 orig ok=1/1 wall=9.23s total_tps=13.87
+    rep2 opt ok=1/1 wall=9.75s total_tps=13.12
+    rep3 opt ok=1/1 wall=9.99s total_tps=12.81
+    rep3 orig ok=1/1 wall=9.51s total_tps=13.46
+    rep4 orig ok=1/1 wall=9.50s total_tps=13.48
+    rep4 opt ok=1/1 wall=9.59s total_tps=13.35
+[2/8] cpu_np4_l512
+    warmup orig0 wall=13.06s
+    warmup orig1 wall=13.22s
+    warmup opt0 wall=12.24s
+    warmup opt1 wall=12.36s
+    rep0 orig ok=4/4 wall=25.55s total_tps=20.04
+    rep0 opt ok=4/4 wall=22.24s total_tps=23.02
+    rep1 opt ok=4/4 wall=21.85s total_tps=23.43
+    rep1 orig ok=4/4 wall=25.12s total_tps=20.39
+    rep2 orig ok=4/4 wall=26.80s total_tps=19.10
+    rep2 opt ok=4/4 wall=22.26s total_tps=23.00
+    rep3 opt ok=4/4 wall=21.78s total_tps=23.50
+    rep3 orig ok=4/4 wall=27.69s total_tps=18.49
+    rep4 orig ok=4/4 wall=31.62s total_tps=16.19
+    rep4 opt ok=4/4 wall=26.10s total_tps=19.61
+[3/8] cpu_np1_l4096
+    warmup orig0 wall=35.76s
+    warmup orig1 wall=36.30s
+    warmup opt0 wall=41.83s
+    warmup opt1 wall=41.51s
+    rep0 orig ok=1/1 wall=47.76s total_tps=2.68
+    rep0 opt ok=1/1 wall=55.04s total_tps=2.33
+    rep1 opt ok=1/1 wall=55.32s total_tps=2.31
+    rep1 orig ok=1/1 wall=50.03s total_tps=2.56
+    rep2 orig ok=1/1 wall=45.01s total_tps=2.84
+    rep2 opt ok=1/1 wall=50.54s total_tps=2.53
+    rep3 opt ok=1/1 wall=49.93s total_tps=2.56
+    rep3 orig ok=1/1 wall=45.27s total_tps=2.83
+    rep4 orig ok=1/1 wall=44.87s total_tps=2.85
+    rep4 opt ok=1/1 wall=49.56s total_tps=2.58
+[4/8] cpu_np1_l512_q8
+    warmup orig0 wall=7.88s
+    warmup orig1 wall=7.84s
+    warmup opt0 wall=8.38s
+    warmup opt1 wall=8.33s
+    rep0 orig ok=1/1 wall=15.58s total_tps=8.22
+    rep0 opt ok=1/1 wall=16.10s total_tps=7.95
+    rep1 opt ok=1/1 wall=15.88s total_tps=8.06
+    rep1 orig ok=1/1 wall=15.51s total_tps=8.25
+    rep2 orig ok=1/1 wall=16.00s total_tps=8.00
+    rep2 opt ok=1/1 wall=16.54s total_tps=7.74
+    rep3 opt ok=1/1 wall=16.03s total_tps=7.99
+    rep3 orig ok=1/1 wall=15.99s total_tps=8.01
+    rep4 orig ok=1/1 wall=16.24s total_tps=7.88
+    rep4 opt ok=1/1 wall=16.60s total_tps=7.71
+[5/8] cuda_np1_l512
+    warmup orig0 wall=0.52s
+    warmup orig1 wall=0.41s
+    warmup opt0 wall=0.31s
+    warmup opt1 wall=0.38s
+    rep0 orig ok=1/1 wall=1.44s total_tps=88.95
+    rep0 opt ok=1/1 wall=1.24s total_tps=102.92
+    rep1 opt ok=1/1 wall=1.23s total_tps=103.77
+    rep1 orig ok=1/1 wall=1.28s total_tps=100.16
+    rep2 orig ok=1/1 wall=1.22s total_tps=104.99
+    rep2 opt ok=1/1 wall=1.20s total_tps=106.42
+    rep3 opt ok=1/1 wall=1.20s total_tps=106.38
+    rep3 orig ok=1/1 wall=1.21s total_tps=105.70
+    rep4 orig ok=1/1 wall=1.24s total_tps=102.86
+    rep4 opt ok=1/1 wall=1.25s total_tps=102.79
+[6/8] cuda_np4_l512
+    warmup orig0 wall=0.51s
+    warmup orig1 wall=0.68s
+    warmup opt0 wall=0.50s
+    warmup opt1 wall=0.55s
+    rep0 orig ok=4/4 wall=2.26s total_tps=226.41
+    rep0 opt ok=4/4 wall=2.15s total_tps=238.31
+    rep1 opt ok=4/4 wall=2.16s total_tps=237.06
+    rep1 orig ok=4/4 wall=2.39s total_tps=214.00
+    rep2 orig ok=4/4 wall=2.08s total_tps=245.59
+    rep2 opt ok=4/4 wall=2.16s total_tps=237.30
+    rep3 opt ok=4/4 wall=2.15s total_tps=238.02
+    rep3 orig ok=4/4 wall=2.24s total_tps=228.17
+    rep4 orig ok=4/4 wall=2.25s total_tps=227.50
+    rep4 opt ok=4/4 wall=2.32s total_tps=220.75
+[7/8] cuda_np1_l4096
+    warmup orig0 wall=0.85s
+    warmup orig1 wall=1.51s
+    warmup opt0 wall=0.84s
+    warmup opt1 wall=1.40s
+    rep0 orig ok=1/1 wall=3.12s total_tps=41.09
+    rep0 opt ok=1/1 wall=2.70s total_tps=47.37
+    rep1 opt ok=1/1 wall=2.58s total_tps=49.53
+    rep1 orig ok=1/1 wall=2.95s total_tps=43.39
+    rep2 orig ok=1/1 wall=2.67s total_tps=48.00
+    rep2 opt ok=1/1 wall=2.75s total_tps=46.61
+    rep3 opt ok=1/1 wall=2.98s total_tps=42.98
+    rep3 orig ok=1/1 wall=2.67s total_tps=48.02
+    rep4 orig ok=1/1 wall=3.23s total_tps=39.63
+    rep4 opt ok=1/1 wall=2.64s total_tps=48.55
+[8/8] cuda_np1_l512_q8
+    warmup orig0 wall=0.33s
+    warmup orig1 wall=0.30s
+    warmup opt0 wall=0.31s
+    warmup opt1 wall=0.29s
+    rep0 orig ok=1/1 wall=2.71s total_tps=47.20
+    rep0 opt ok=1/1 wall=2.38s total_tps=53.84
+    rep1 opt ok=1/1 wall=2.59s total_tps=49.49
+    rep1 orig ok=1/1 wall=2.36s total_tps=54.32
+    rep2 orig ok=1/1 wall=2.42s total_tps=52.98
+    rep2 opt ok=1/1 wall=2.25s total_tps=56.87
+    rep3 opt ok=1/1 wall=2.44s total_tps=52.43
+    rep3 orig ok=1/1 wall=2.46s total_tps=52.10
+    rep4 orig ok=1/1 wall=2.18s total_tps=58.63
+    rep4 opt ok=1/1 wall=2.49s total_tps=51.39
+done scenarios=8 requests=140
+EXIT=0

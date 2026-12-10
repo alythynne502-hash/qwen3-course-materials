@@ -1,0 +1,28 @@
+{
+ "started": "2026-12-08T20:18:53+0800",
+ "reps": 1,
+ "warmups": 1,
+ "shuffle_seed": 20261208,
+ "order": [
+  "A3_pp8_tg6"
+ ],
+ "conditions": [
+  {
+   "condition_id": "A3_pp8_tg6",
+   "suite": "A3",
+   "model": "D:\\Qwen3-course-project\\models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+   "extra_args": [
+    "-tb",
+    "8",
+    "-t",
+    "6"
+   ],
+   "prompt_len": 512,
+   "n_predict": 128,
+   "ctx": 4608
+  }
+ ],
+ "base_text_chars": 465,
+ "completed": "2026-12-08T20:19:13+0800",
+ "rows": 1
+}

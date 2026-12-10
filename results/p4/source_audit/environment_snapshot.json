@@ -1,0 +1,14 @@
+{
+  "timestamp_local": "2026-12-08T20:08:32.054385+08:00",
+  "host": "LAPTOP-O5BVKQAV",
+  "os": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.7",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H (6P x2 SMT + 4E x1, 10 physical / 16 logical)",
+  "ram_gb": 15.65,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 610.91",
+  "gpu_idle_state": "73 MiB, 0 %, 44, 2.62 W, 210 MHz",
+  "power_plan": "Balanced (GUID 381b4222-f694-41f0-9685-ff5bb260df2e)",
+  "active_processes": "none",
+  "cpu_total_percent_at_capture": "14.7763411571359",
+  "notes": "Shared desktop machine; Qoder/Node background processes present; no llama.cpp or python experiment processes at capture time."
+}

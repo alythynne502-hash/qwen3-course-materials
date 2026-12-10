@@ -1,0 +1,9 @@
+# llama.cpp repo
+HEAD=9a278b02b83d476d7c9758c8c91e32392f896e66
+BRANCH=course/qwen3-inference-optimization
+TAG=b12855
+
+# materials repo
+?? results/p4/
+HEAD=cd5eb0b2cc4db23b49b05a4bcc9d19f590170702
+BRANCH=main

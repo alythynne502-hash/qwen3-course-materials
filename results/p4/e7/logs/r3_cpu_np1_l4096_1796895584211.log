@@ -1,0 +1,22 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.003.864 I srv  llama_server: initializing ...
+0.00.003.889 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.004.077 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.012.491 I srv    load_model: loading model 'D:\Qwen3-course-project\models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.359.432 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.435.539 I cmn          init: llama threadpool init, n_threads = 8
+0.02.012.455 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.02.018.974 I srv  server_run_i: model loaded
+0.02.019.054 I srv  server_on_li: listening on http://127.0.0.1:18752
+0.02.565.558 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.565.593 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.16.318.921 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   2048, progress = 0.50, t =  13.75 s / 148.91 tokens per second
+0.44.459.824 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =   9.42 t/s, tg_3s =   9.52 t/s
+0.47.547.329 I slot print_timing: id  0 | task 0 | prompt eval time =   31386.94 ms /  4096 tokens (    7.66 ms per token,   130.50 tokens per second)
+0.47.547.340 I slot print_timing: id  0 | task 0 |        eval time =   13594.76 ms /   128 tokens (  107.05 ms per token,     9.34 tokens per second)
+0.47.547.342 I slot print_timing: id  0 | task 0 |       total time =   44981.70 ms /  4224 tokens
+0.47.547.343 I slot print_timing: id  0 | task 0 |    graphs reused =        126
+0.47.547.344 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.47.547.512 I slot      release: id  0 | task 0 | stop processing: n_tokens = 4223, truncated = 0

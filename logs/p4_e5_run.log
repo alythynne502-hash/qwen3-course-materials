@@ -1,0 +1,161 @@
+[1/20] core_cpu_c4_l512 port=18400
+    warmup0 wall=14.67s
+    warmup1 wall=13.71s
+    rep0 ok=4/4 wall=24.96s total_tps=20.51
+    rep1 ok=4/4 wall=24.22s total_tps=21.14
+    rep2 ok=4/4 wall=26.39s total_tps=19.40
+    rep3 ok=4/4 wall=22.31s total_tps=22.95
+    rep4 ok=4/4 wall=23.94s total_tps=21.38
+[2/20] C1_Y_t16_tb8_c4_l512 port=18401
+    warmup0 wall=14.71s
+    warmup1 wall=12.72s
+    rep0 ok=4/4 wall=21.60s total_tps=23.70
+    rep1 ok=4/4 wall=21.77s total_tps=23.52
+    rep2 ok=4/4 wall=21.08s total_tps=24.29
+    rep3 ok=4/4 wall=20.24s total_tps=25.30
+    rep4 ok=4/4 wall=20.55s total_tps=24.91
+[3/20] core_cpu_c4_l4096 port=18402
+    warmup0 wall=115.28s
+    warmup1 wall=112.75s
+    rep0 ok=4/4 wall=141.18s total_tps=3.63
+    rep1 ok=4/4 wall=139.21s total_tps=3.68
+    rep2 ok=4/4 wall=136.17s total_tps=3.76
+    rep3 ok=4/4 wall=137.81s total_tps=3.72
+    rep4 ok=4/4 wall=139.63s total_tps=3.67
+[4/20] core_cuda_c1_l4096 port=18403
+    warmup0 wall=1.36s
+    warmup1 wall=1.47s
+    rep0 ok=1/1 wall=2.78s total_tps=46.01
+    rep1 ok=1/1 wall=2.72s total_tps=47.10
+    rep2 ok=1/1 wall=2.69s total_tps=47.54
+    rep3 ok=1/1 wall=2.69s total_tps=47.56
+    rep4 ok=1/1 wall=3.23s total_tps=39.68
+[5/20] core_cuda_c1_l512 port=18404
+    warmup0 wall=0.52s
+    warmup1 wall=0.56s
+    rep0 ok=1/1 wall=2.68s total_tps=47.85
+    rep1 ok=1/1 wall=2.72s total_tps=47.09
+    rep2 ok=1/1 wall=2.79s total_tps=45.80
+    rep3 ok=1/1 wall=2.61s total_tps=49.03
+    rep4 ok=1/1 wall=2.64s total_tps=48.47
+[6/20] core_cpu_c2_l512 port=18405
+    warmup0 wall=7.13s
+    warmup1 wall=7.00s
+    rep0 ok=2/2 wall=14.19s total_tps=18.05
+    rep1 ok=2/2 wall=13.76s total_tps=18.61
+    rep2 ok=2/2 wall=13.90s total_tps=18.42
+    rep3 ok=2/2 wall=14.26s total_tps=17.95
+    rep4 ok=2/2 wall=13.76s total_tps=18.61
+[7/20] core_cpu_c1_l4096 port=18406
+    warmup0 wall=29.30s
+    warmup1 wall=29.65s
+    rep0 ok=1/1 wall=39.80s total_tps=3.22
+    rep1 ok=1/1 wall=39.41s total_tps=3.25
+    rep2 ok=1/1 wall=40.34s total_tps=3.17
+    rep3 ok=1/1 wall=41.71s total_tps=3.07
+    rep4 ok=1/1 wall=40.71s total_tps=3.14
+[8/20] C1_X_t8_tb16_c4_l512 port=18407
+    warmup0 wall=12.33s
+    warmup1 wall=12.15s
+    rep0 ok=4/4 wall=21.27s total_tps=24.08
+    rep1 ok=4/4 wall=21.12s total_tps=24.25
+    rep2 ok=4/4 wall=20.24s total_tps=25.30
+    rep3 ok=4/4 wall=21.01s total_tps=24.37
+    rep4 ok=4/4 wall=20.47s total_tps=25.02
+[9/20] C1_BOTH16_c4_l512 port=18408
+    warmup0 wall=11.98s
+    warmup1 wall=11.97s
+    rep0 ok=4/4 wall=19.95s total_tps=25.67
+    rep1 ok=4/4 wall=20.75s total_tps=24.67
+    rep2 ok=4/4 wall=21.00s total_tps=24.38
+    rep3 ok=4/4 wall=21.22s total_tps=24.13
+    rep4 ok=4/4 wall=20.88s total_tps=24.53
+[10/20] batch_cuda_b2048_ub1024_c4_l512 port=18409
+    warmup0 wall=1.12s
+    warmup1 wall=1.39s
+    rep0 ok=4/4 wall=3.72s total_tps=137.79
+    rep1 ok=4/4 wall=3.77s total_tps=135.86
+    rep2 ok=4/4 wall=3.77s total_tps=135.70
+    rep3 ok=4/4 wall=3.75s total_tps=136.41
+    rep4 ok=4/4 wall=3.66s total_tps=139.85
+[11/20] C1_NONE_t8_c4_l512 port=18410
+    warmup0 wall=14.08s
+    warmup1 wall=13.92s
+    rep0 ok=4/4 wall=22.79s total_tps=22.46
+    rep1 ok=4/4 wall=28.81s total_tps=17.77
+    rep2 ok=4/4 wall=30.37s total_tps=16.86
+    rep3 ok=4/4 wall=29.39s total_tps=17.42
+    rep4 ok=4/4 wall=30.65s total_tps=16.70
+[12/20] core_cpu_c2_l4096 port=18411
+    warmup0 wall=99.45s
+    warmup1 wall=97.43s
+    rep0 ok=2/2 wall=142.19s total_tps=1.80
+    rep1 ok=2/2 wall=123.68s total_tps=2.07
+    rep2 ok=2/2 wall=118.18s total_tps=2.17
+    rep3 ok=2/2 wall=131.96s total_tps=1.94
+    rep4 ok=2/2 wall=148.77s total_tps=1.72
+[13/20] core_cpu_c1_l512 port=18412
+    warmup0 wall=5.82s
+    warmup1 wall=5.06s
+    rep0 ok=1/1 wall=14.29s total_tps=8.95
+    rep1 ok=1/1 wall=12.77s total_tps=10.02
+    rep2 ok=1/1 wall=12.28s total_tps=10.42
+    rep3 ok=1/1 wall=12.51s total_tps=10.23
+    rep4 ok=1/1 wall=12.32s total_tps=10.39
+[14/20] batch_cpu_b2048_ub1024_c4_l512 port=18413
+    warmup0 wall=16.73s
+    warmup1 wall=14.73s
+    rep0 ok=4/4 wall=28.08s total_tps=18.23
+    rep1 ok=4/4 wall=29.22s total_tps=17.52
+    rep2 ok=4/4 wall=30.16s total_tps=16.97
+    rep3 ok=4/4 wall=29.50s total_tps=17.36
+    rep4 ok=4/4 wall=31.81s total_tps=16.10
+[15/20] batch_cuda_b512_ub128_c4_l512 port=18414
+    warmup0 wall=1.44s
+    warmup1 wall=1.54s
+    rep0 ok=4/4 wall=4.96s total_tps=103.32
+    rep1 ok=4/4 wall=4.77s total_tps=107.42
+    rep2 ok=4/4 wall=5.02s total_tps=102.03
+    rep3 ok=4/4 wall=5.01s total_tps=102.23
+    rep4 ok=4/4 wall=4.95s total_tps=103.42
+[16/20] core_cuda_c4_l512 port=18415
+    warmup0 wall=0.60s
+    warmup1 wall=1.10s
+    rep0 ok=4/4 wall=4.49s total_tps=113.93
+    rep1 ok=4/4 wall=4.54s total_tps=112.78
+    rep2 ok=4/4 wall=4.54s total_tps=112.68
+    rep3 ok=4/4 wall=4.54s total_tps=112.77
+    rep4 ok=4/4 wall=4.49s total_tps=113.93
+[17/20] core_cuda_c2_l512 port=18416
+    warmup0 wall=0.45s
+    warmup1 wall=0.73s
+    rep0 ok=2/2 wall=3.64s total_tps=70.31
+    rep1 ok=2/2 wall=3.58s total_tps=71.55
+    rep2 ok=2/2 wall=3.74s total_tps=68.51
+    rep3 ok=2/2 wall=3.67s total_tps=69.84
+    rep4 ok=2/2 wall=3.63s total_tps=70.51
+[18/20] batch_cpu_b512_ub128_c4_l512 port=18417
+    warmup0 wall=19.31s
+    warmup1 wall=19.62s
+    rep0 ok=4/4 wall=33.81s total_tps=15.14
+    rep1 ok=4/4 wall=35.78s total_tps=14.31
+    rep2 ok=4/4 wall=36.48s total_tps=14.03
+    rep3 ok=4/4 wall=31.37s total_tps=16.32
+    rep4 ok=4/4 wall=33.05s total_tps=15.49
+[19/20] core_cuda_c4_l4096 port=18418
+    warmup0 wall=6.57s
+    warmup1 wall=6.80s
+    rep0 ok=4/4 wall=13.64s total_tps=37.52
+    rep1 ok=4/4 wall=13.50s total_tps=37.91
+    rep2 ok=4/4 wall=13.26s total_tps=38.62
+    rep3 ok=4/4 wall=13.35s total_tps=38.34
+    rep4 ok=4/4 wall=13.27s total_tps=38.57
+[20/20] core_cuda_c2_l4096 port=18419
+    warmup0 wall=3.05s
+    warmup1 wall=3.62s
+    rep0 ok=2/2 wall=8.15s total_tps=31.41
+    rep1 ok=2/2 wall=8.20s total_tps=31.22
+    rep2 ok=2/2 wall=8.03s total_tps=31.88
+    rep3 ok=2/2 wall=8.02s total_tps=31.94
+    rep4 ok=2/2 wall=8.14s total_tps=31.43
+done configs=20 requests=300

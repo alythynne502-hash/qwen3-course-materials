@@ -1,0 +1,64 @@
+{
+ "configs": {
+  "C1_BOTH16_c4_l512": {
+   "config_id": "C1_BOTH16_c4_l512",
+   "reps": 5,
+   "total_throughput_tps_mean": 24.67598399486775,
+   "total_throughput_tps_std": 0.5896817805373935,
+   "total_throughput_tps_cv": 0.02389699153071419,
+   "tpot_ms_mean": 80.05629566929134,
+   "ttft_ms_mean": 10553.1713,
+   "e2e_ms_mean": 20756.37896000044,
+   "threads": 16,
+   "threads_batch": 16
+  },
+  "C1_NONE_t8_c4_l512": {
+   "config_id": "C1_NONE_t8_c4_l512",
+   "reps": 5,
+   "total_throughput_tps_mean": 18.243565340398256,
+   "total_throughput_tps_std": 2.3969863728835175,
+   "total_throughput_tps_cv": 0.13138804439588733,
+   "tpot_ms_mean": 105.0863688976378,
+   "ttft_ms_mean": 15005.18105,
+   "e2e_ms_mean": 28400.411444999736,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  "C1_X_t8_tb16_c4_l512": {
+   "config_id": "C1_X_t8_tb16_c4_l512",
+   "reps": 5,
+   "total_throughput_tps_mean": 24.600499050991413,
+   "total_throughput_tps_std": 0.5286477935072842,
+   "total_throughput_tps_cv": 0.021489311757924658,
+   "tpot_ms_mean": 78.70912401574803,
+   "ttft_ms_mean": 10781.482750000001,
+   "e2e_ms_mean": 20817.79194999999,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  "C1_Y_t16_tb8_c4_l512": {
+   "config_id": "C1_Y_t16_tb8_c4_l512",
+   "reps": 5,
+   "total_throughput_tps_mean": 24.344705800906183,
+   "total_throughput_tps_std": 0.7621742434389497,
+   "total_throughput_tps_cv": 0.031307597211159534,
+   "tpot_ms_mean": 74.70584330708661,
+   "ttft_ms_mean": 11529.77175,
+   "e2e_ms_mean": 21045.979174999775,
+   "threads": 16,
+   "threads_batch": 8
+  }
+ },
+ "x_t8_tb16_tps": 24.600499050991413,
+ "y_t16_tb8_tps": 24.344705800906183,
+ "none_8_8_tps": 18.243565340398256,
+ "both_16_16_tps": 24.67598399486775,
+ "y_gt_x_pct": -1.03978886588856,
+ "max_cv": 0.031307597211159534,
+ "x_matches_both16": true,
+ "x_matches_none8": false,
+ "y_matches_both16": true,
+ "y_matches_none8": false,
+ "verdict": "INCONCLUSIVE",
+ "rule": "TG follows tb => X(t8,tb16)~BOTH16 and Y(t16,tb8)~NONE(8/8), so Y>X"
+}

@@ -1,0 +1,17 @@
+artifact,stage,type,rows_or_scope,reuse_for_p4
+llama.cpp/build-cpu,P1,build,Build with GGML_CUDA=OFF / GGML_OPENMP=ON,Reusable for CPU-only E2/E5 after llama-server.exe is built
+llama.cpp/build-cuda,P1,build,Build with GGML_CUDA=ON / GGML_OPENMP=ON,Reusable for CUDA E2/E5; llama-server.exe missing
+reports/p1/P1_FINAL_REPORT.md,P1,report,Environment and validation,Reference only
+results/p2/cpu/thread_scaling.csv,P2,result,32 rows = 2 models x 8 thread counts x PP/TG,E2-A1 reference only (single thread setting, no per-core metrics)
+results/p2/cpu/core_type_comparison.csv,P2,result,16 rows = 8 masks x PP/TG,E2-A2 masks/topology reusable; throughput reference only
+results/p2/environment/cpu_topology.json,P2,environment,6P+4E topology and verified masks,Directly reusable for P4-A2
+results/p2/context/prefill_length_results.csv,P2,result,15 rows at t=6,Partial E2-A4 reference
+results/p2/context/decode_depth_results.csv,P2,result,15 rows; depths 128-4096 at t=6,Partial E2-A4 reference
+results/p2/offload/offload_results.csv,P2,result,28 rows; ngl sweep PP/TG at t=6,Reference for offload axis
+results/p2/resource/resource_samples.csv,P2,result,System/process CPU, GPU util/mem/power/temp/clock, RSS,Reusable monitor; lacks per-core CPU util and CPU temp/frequency
+scripts/p2/resource_monitor.py,P2,script,Sampling monitor,Reusable with added per-core/CPU sensors
+scripts/p2/thread_affinity.py,P2,script,Topology and mask derivation,Reusable for A2
+scripts/p2/benchmark_runner.py,P2,script,llama-bench runner,Needs server-oriented extension for E5
+results/p3/generation/generation_checks.csv,P3,result,72 rows single-request CUDA tokens/s,Not reusable for E5 conclusions
+models/p3/*/gguf,P3,models,Quantization variants Q2_K...Q8_0/F16,Available if P4 needs quantization variants
+reports/p3/P3_FINAL_REPORT.md,P3,report,KV/quant/quality results,No direct E2/E5 reuse

@@ -1,0 +1,68 @@
+{
+  "upstream_commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+  "tag": "b12855",
+  "models": {
+    "main": "models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf",
+    "supplement": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q8_0.gguf",
+    "small": "models/Qwen3-0.6B/Qwen3-0.6B-Q4_K_M.gguf"
+  },
+  "server": {
+    "cpu_build": "llama.cpp/build-cpu/bin/Release/llama-server.exe",
+    "cuda_build": "llama.cpp/build-cuda/bin/Release/llama-server.exe",
+    "host": "127.0.0.1"
+  },
+  "e2": {
+    "prompt_tokens": 512,
+    "n_predict": 128,
+    "context": 4608,
+    "warmups": 2,
+    "reps": 5,
+    "a1_threads": [1, 2, 4, 6, 8, 12, 16],
+    "a2_conditions": [
+      {"id": "A2_P12", "threads": 12, "mask": "0xFFF"},
+      {"id": "A2_E4", "threads": 4, "mask": "0xF000"},
+      {"id": "A2_PE16", "threads": 16, "mask": "0xFFFF"},
+      {"id": "A2_default", "threads": "default", "mask": "none"},
+      {"id": "A2_P6", "threads": 6, "mask": "0x555"}
+    ],
+    "a3_combinations": [[6, 6], [8, 8], [16, 8], [16, 6], [8, 6]],
+    "a4_depths": [512, 2048, 4096],
+    "a4_threads": {"prefill": 16, "decode": 8}
+  },
+  "e5": {
+    "context": 32768,
+    "n_predict": 128,
+    "warmups": 2,
+    "reps": 5,
+    "concurrency": [1, 2, 4],
+    "input_tokens": [512, 4096],
+    "backends": ["cpu", "cuda"],
+    "default_batch": {"n_batch": 2048, "n_ubatch": 512},
+    "batch_variants": [[2048, 1024], [512, 128]],
+    "main_threads": {"decode": 8, "prefill": 16},
+    "c1_thread_pairs": [[8, 16], [16, 8], [8, 8], [16, 16]]
+  },
+  "e7": {
+    "context": 16384,
+    "n_predict": 128,
+    "warmups": 2,
+    "reps": 5,
+    "order_pattern": "A B / B A alternating",
+    "scenarios": [
+      {"id": "cpu_np1_l512", "backend": "cpu", "np": 1, "length": 512, "model": "q4", "ngl": 0},
+      {"id": "cpu_np4_l512", "backend": "cpu", "np": 4, "length": 512, "model": "q4", "ngl": 0},
+      {"id": "cpu_np1_l4096", "backend": "cpu", "np": 1, "length": 4096, "model": "q4", "ngl": 0},
+      {"id": "cpu_np1_l512_q8", "backend": "cpu", "np": 1, "length": 512, "model": "q8", "ngl": 0},
+      {"id": "cuda_np1_l512", "backend": "cuda", "np": 1, "length": 512, "model": "q4", "ngl": 99},
+      {"id": "cuda_np4_l512", "backend": "cuda", "np": 4, "length": 512, "model": "q4", "ngl": 99},
+      {"id": "cuda_np1_l4096", "backend": "cuda", "np": 1, "length": 4096, "model": "q4", "ngl": 99},
+      {"id": "cuda_np1_l512_q8", "backend": "cuda", "np": 1, "length": 512, "model": "q8", "ngl": 99}
+    ],
+    "threads": {"decode": 8, "prefill": 16},
+    "correctness": "sha1 of generated content compared across builds; greedy, temp 0"
+  },
+  "e2_resume": {
+    "missing_conditions": ["A1_t2", "A1_t12", "A3_pp8_tg6", "Q8_A1_t2"],
+    "note": "appended with --only and manifest suffix _resume; smoke file archived in e2/smoke"
+  }
+}

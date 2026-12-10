@@ -1,0 +1,67 @@
+{
+ "recorded_at": "2026-12-09T13:28:39",
+ "reason": "External CPU-bound workload saturated the machine during the E2 resume batch",
+ "external_workload": {
+  "parent": "run_experiment.py --formal --only-algo fiov_masac --n-iter 500 --device cpu --max-concurrency 12 --n-warmup 5",
+  "workers": "12 x train_fiov_masac.py --device cpu",
+  "observed_start": "2026-12-09 10:56",
+  "action_taken": "none; other user processes were not touched"
+ },
+ "evidence": {
+  "resume_runs_system_cpu_total_mean_percent": {
+   "Q8_A1_t2": 98.8,
+   "A1_t2": 98.3,
+   "A3_pp8_tg6": 97.7,
+   "A1_t12": 100.0
+  },
+  "memory_available_mb_at_start": {
+   "Q8_A1_t2": 960,
+   "A1_t2": 1264,
+   "A3_pp8_tg6": 1394,
+   "A1_t12": 27
+  },
+  "anomalies": [
+   "A1_t12 rep0 wall 1192011 ms for a 512+128 token request",
+   "A1_t2 TG 2.2-4.7 t/s vs 19.8 t/s at t4 in the original batch",
+   "Q8_A1_t2 TG 2.8-3.5 t/s vs 4.6 t/s at t1"
+  ]
+ },
+ "affected_conditions": [
+  "Q8_A1_t2",
+  "A1_t2",
+  "A3_pp8_tg6",
+  "A1_t12"
+ ],
+ "files_moved_from": "results/p4/e2/raw",
+ "files_moved_to": "results/p4/e2/raw_contaminated_20261209",
+ "files_count": 27,
+ "original_batch_caveat": {
+  "note": "Original 23-condition E2 batch (2026-12-08 evening) also ran with non-trivial background CPU load",
+  "background_cpu_percent_by_condition": {
+   "A1_t1": 12.2,
+   "A1_t16": 63.9,
+   "A1_t4": 30.5,
+   "A1_t6": 31.6,
+   "A1_t8": 38.8,
+   "A2_E4": 35.5,
+   "A2_P12": 56.8,
+   "A2_P6": 41.8,
+   "A2_PE16": 62.1,
+   "A2_default": 38.9,
+   "A3_pp16_tg6": 26.9,
+   "A3_pp16_tg8": 40.9,
+   "A3_pp6_tg6": 21.7,
+   "A3_pp8_tg8": 47.2,
+   "A4_d2048": 38.4,
+   "A4_d4096": 39.7,
+   "A4_d512": 52.5,
+   "Q8_A1_t1": 17.9,
+   "Q8_A1_t12": 52.4,
+   "Q8_A1_t16": 54.5,
+   "Q8_A1_t4": 24.8,
+   "Q8_A1_t6": 25.9,
+   "Q8_A1_t8": 48.4
+  }
+ },
+ "resume_plan": "Re-run the four missing conditions when system CPU load is comparable to the original batch or lower"
+}

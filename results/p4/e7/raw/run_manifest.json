@@ -1,0 +1,103 @@
+{
+ "started": "2026-12-10T17:23:41+0800",
+ "reps": 5,
+ "warmups": 2,
+ "ctx": 16384,
+ "orig_cpu": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu",
+ "orig_cuda": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda",
+ "opt_cpu": "D:\\Qwen3-course-project\\llama.cpp\\build-p4-cpu",
+ "opt_cuda": "D:\\Qwen3-course-project\\llama.cpp\\build-p4-cuda",
+ "scenarios": [
+  {
+   "scenario_id": "cpu_np1_l512",
+   "backend": "cpu",
+   "np": 1,
+   "length": 512,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 0
+  },
+  {
+   "scenario_id": "cpu_np4_l512",
+   "backend": "cpu",
+   "np": 4,
+   "length": 512,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 0
+  },
+  {
+   "scenario_id": "cpu_np1_l4096",
+   "backend": "cpu",
+   "np": 1,
+   "length": 4096,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 0
+  },
+  {
+   "scenario_id": "cpu_np1_l512_q8",
+   "backend": "cpu",
+   "np": 1,
+   "length": 512,
+   "model_key": "q8",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 0
+  },
+  {
+   "scenario_id": "cuda_np1_l512",
+   "backend": "cuda",
+   "np": 1,
+   "length": 512,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 99
+  },
+  {
+   "scenario_id": "cuda_np4_l512",
+   "backend": "cuda",
+   "np": 4,
+   "length": 512,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 99
+  },
+  {
+   "scenario_id": "cuda_np1_l4096",
+   "backend": "cuda",
+   "np": 1,
+   "length": 4096,
+   "model_key": "q4",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 99
+  },
+  {
+   "scenario_id": "cuda_np1_l512_q8",
+   "backend": "cuda",
+   "np": 1,
+   "length": 512,
+   "model_key": "q8",
+   "threads": 8,
+   "tb": 16,
+   "n_predict": 128,
+   "ngl": 99
+  }
+ ],
+ "completed": "2026-12-10T17:49:56+0800",
+ "requests": 140,
+ "failures": []
+}

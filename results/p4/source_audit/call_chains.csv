@@ -1,0 +1,35 @@
+chain,step,layer,file_line,symbol_call,input,output,notes
+P,1,caller,tools/server/server-context.cpp:3613-3633; tools/llama-bench/llama-bench.cpp:2139-2167,"decode(n_batch, off) / test_prompt",prompt tokens,llama_batch_ext (or llama_batch),Real callers submit prompt tokens in chunks <= n_batch
+P,2,API,include/llama.h:1110; src/llama-context.cpp:5161-5170,"llama_process(LLAMA_PROCESS_TYPE_DECODE, batch)",llama_batch_ext,int status,Process type ENCODE/DECODE does not select threads; DECODE is used for prompt processing too
+P,3,core,src/llama-context.cpp:2147,llama_context::decode,llama_batch_ext,ubatches,"Validates embeddings, logs n_tokens; asserts n_tokens_all <= n_batch"
+P,4,core,src/llama-context.cpp:2185-2262,"balloc->init; memory->init_batch(*balloc, n_ubatch, embd_all)",token batch,llama_memory_context with ubatches,Splits into ubatches of at most n_ubatch
+P,5,memory,src/llama-kv-cache.cpp:738-770; src/llama-batch.cpp:631-700,llama_kv_cache::init_batch -> split_simple / split_equal,batch allocator,ubatches + sinfos,n_stream==1 uses split_simple; multi-seq uses split_equal; prompt of one sequence is split_simple chunks
+P,6,core,src/llama-context.cpp:2349-2375,decode ubatch loop -> process_ubatch,llama_ubatch,graph_result,Iterates all ubatches of the submitted batch
+P,7,core,src/llama-context.cpp:1827-1883,"process_ubatch(... graph_compute(res->get_gf(), ubatch.n_tokens > 1))",ubatch,ggml_status,Prefill/multi-token ubatch takes batched=true
+P,8,core,src/llama-context.cpp:3106-3110,"graph_compute(gf, batched=true)",ggml_cgraph,status,Selects cparams.n_threads_batch and threadpool_batch
+P,9,CPU glue,src/llama-context.cpp:3113-3130; ggml/src/ggml-cpu/ggml-cpu.cpp:260-270,"ggml_backend_cpu_set_threadpool(backend_cpu, tp); set_n_threads fns",pool + n_threads,CPU backend configured,Pauses the other pool when the graph spans multiple splits
+P,10,backend,"src/llama-context.cpp:3136; ggml/src/ggml-backend.cpp:2554,2283",ggml_backend_sched_graph_compute_async -> compute_splits,ggml_cgraph,async result,Splits graph across CPU/CUDA backends; copies inputs per split
+P,11,CPU compute,ggml/src/ggml-cpu/ggml-cpu.c:3555+; ggml/src/ggml-cuda/ggml-cuda.cu:3523,ggml_graph_compute (OpenMP parallel) / ggml_backend_cuda_graph_compute,graph,computed tensors,OpenMP path applies affinity per OpenMP thread index
+D,1,caller,tools/server/server-context.cpp:4878-5030; tools/llama-bench/llama-bench.cpp:2169-2195,server slot decode step / test_gen one token per call,sampled token(s),llama_batch_ext,Single sequence: 1 token per step; N concurrent slots: N tokens per step
+D,2,API,src/llama-context.cpp:2147,llama_context::decode,batch,ubatches,Same entry as prefill
+D,3,memory,src/llama-kv-cache.cpp:738-770,init_batch split selection,batch allocator,ubatches,Single sequence => split_simple; concurrent sequences => split_equal
+D,4,core,src/llama-context.cpp:1827-1883,"process_ubatch -> graph_compute(gf, ubatch.n_tokens > 1)",ubatch,status,Stage selector: only n_tokens==1 is treated as pure decode
+D,5,core,src/llama-context.cpp:3106-3110,graph_compute(batched=false/true),graph,status,Single-seq decode uses n_threads + decode pool; multi-seq decode uses batch pool (candidate C1)
+D,6,backend,"ggml/src/ggml-backend.cpp:2554,2283; ggml-cuda.cu:3523",sched async compute splits,graph,tokens/logits,CPU and CUDA split per layer placement
+T,1,CLI,common/arg.cpp:1508-1527,-t/--threads and -tb/--threads-batch,argv,params.cpuparams,Both exist in b12855; <=0 means hardware_concurrency
+T,2,CLI,common/arg.cpp:907-911; common/common.cpp:309-329,postprocess_cpu_params (batch inherits decode),params.cpuparams,resolved parameters,Warns if mask bits < threads
+T,3,mapping,common/common.cpp:1740-1760,common_context_params_to_llama,common_params,llama_context_params,Maps n_threads/n_threads_batch and batch sizes
+T,4,pool,"common/common.cpp:1789-1803,1813-1855",ggml_threadpool_params_from_cpu_params; common_threadpools::init,cpuparams (+cpuparams_batch),threadpool(s),Creates a second batch pool only when parameters differ; decode pool paused if both exist
+T,5,ggml,ggml/src/ggml-cpu/ggml-cpu.c:3471-3552,ggml_threadpool_new_impl,ggml_threadpool_params,ggml_threadpool_t,"Under OpenMP, computes masks instead of spawning persistent workers"
+T,6,attach,"common/common.cpp:1849-1854; src/llama-context.cpp:1377-1381,4636-4640","llama_attach_threadpool(ctx, threadpool, threadpool_batch)",pools,context configured,"If batch pool absent, batch pool falls back to decode pool"
+T,7,runtime,src/llama-context.cpp:1391-1396; include/llama.h:1118,llama_context::set_n_threads / llama_set_n_threads,"n_threads, n_threads_batch",updated cparams,Runtime thread count change; llama-bench uses this to force equal counts
+T,8,affinity,"ggml/src/ggml-cpu/ggml-cpu.c:2683-2716,2868-2896,3400-3412,3555+",ggml_thread_apply_affinity; ggml_thread_cpumask_next; OpenMP parallel region,cpumask/strict/prio/poll,per-worker affinity,Windows uses SetThreadAffinityMask (64-bit); strict assigns one CPU per worker
+T,9,measurement caveat,"tools/llama-bench/llama-bench.cpp:2153,2175,2381-2397","llama_set_n_threads(ctx, n_threads, n_threads); llama_attach_threadpool(ctx, threadpool, NULL)","single -t, single -C",both pools equal,Explains why P2 data cannot answer A3 and why server/harness is needed
+G,1,CLI,common/arg.cpp:2795-2805,-ngl/--n-gpu-layers,argv,params.n_gpu_layers,"Accepts number, auto(-1), all(-2); not a weight fraction"
+G,2,mapping,common/common.cpp:1694-1698,common_model_params_to_llama,common_params,llama_model_params,Maps devices and n_gpu_layers
+G,3,load,"src/llama-model.cpp:1840,1923-1930",load_tensors; i_gpu_start; act_gpu_layers; get_layer_buft_list,model tensors,per-layer buffer types,Last n_gpu_layers units are GPU candidates; input layer forced CPU
+G,4,load,src/llama-model.cpp:1836-1930,device split by free memory or tensor_split,devices + tensors,layer placement,Multi-GPU split by free memory unless tensor_split given
+G,5,load,"src/llama-model.cpp:2110-2122,2594-2596",offload logging; n_gpu_layers(),placement,reported offload,Output layer is included when ngl >= n_layer_all+1
+G,6,graph,src/llama-context.cpp:3239-3259,graph_get_cb: norm/l_last backend pinning,ubatch/graph,tensor backend overrides,Small ubatches or full offload pin layer-end ops to the layer device
+G,7,scheduler,ggml/src/ggml-backend.cpp:2283-2360,ggml_backend_sched_compute_splits,graph,split execution,Inputs copied to each split's backend; events synchronize
+G,8,GPU compute,ggml/src/ggml-cuda/ggml-cuda.cu:3523; ggml/src/ggml-cuda/ggml-cuda.cu:3878,ggml_backend_cuda_graph_compute,CUDA graph,GPU result,Runs offloaded layers; CPU runs the rest

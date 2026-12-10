@@ -1,0 +1,20 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.003.624 I srv  llama_server: initializing ...
+0.00.003.646 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.003.816 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.010.297 I srv    load_model: loading model 'D:\Qwen3-course-project\models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.395.645 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.550.990 I cmn          init: llama threadpool init, n_threads = 8
+0.02.071.882 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.02.079.012 I srv  server_run_i: model loaded
+0.02.079.098 I srv  server_on_li: listening on http://127.0.0.1:18900
+0.02.334.085 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.334.113 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.400.460 I slot print_timing: id  0 | task 0 | prompt eval time =    2704.44 ms /   400 tokens (    6.76 ms per token,   147.90 tokens per second)
+0.05.400.472 I slot print_timing: id  0 | task 0 |        eval time =     361.87 ms /     8 tokens (   51.70 ms per token,    19.34 tokens per second)
+0.05.400.473 I slot print_timing: id  0 | task 0 |       total time =    3066.31 ms /   408 tokens
+0.05.400.475 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+0.05.400.476 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.05.400.555 I slot      release: id  0 | task 0 | stop processing: n_tokens = 407, truncated = 0

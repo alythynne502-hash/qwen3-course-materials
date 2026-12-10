@@ -1,0 +1,137 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  1>Provisioning UI assets
+  -- UI: downloading from b12855: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12855/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from b12855 failed: "Timeout was reached"
+  -- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from latest failed: "Timeout was reached"
+  CMake Warning at D:/Qwen3-course-project/llama.cpp/scripts/ui-assets.cmake:679 (message):
+    UI: no assets available - building without an embedded UI.  In a
+    disconnected environment, download the pre-built UI from a llama.cpp
+    release at https://github.com/ggml-org/llama.cpp/releases and extract to
+    ui/apps/chat/dist.
+  
+  -- UI: HF download failed
+  -- UI: assets unchanged, skipping embedding
+  
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\common\Release\llama-common-base.lib
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\ggml-base.dll
+  llama-gemma3-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-gemma3-cli.exe
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\vendor\cpp-httplib\Release\cpp-httplib.lib
+  llama-minicpmv-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-minicpmv-cli.exe
+  llama-qwen2vl-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-qwen2vl-cli.exe
+  llama-llava-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-llava-cli.exe
+  vendor-hash.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\vendor\hash\Release\vendor-hash.lib
+  llama-ui.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\ui\apps\chat\Release\llama-ui.lib
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\ggml-cpu.dll
+  ggml-cuda.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\ggml-cuda.dll
+  ggml.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\ggml.dll
+  test-quantize-perf.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-quantize-perf.exe
+  test-backend-sched.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-backend-sched.exe
+  test-quantize-fns.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-quantize-fns.exe
+  test-barrier.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-barrier.exe
+  test-opt.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-opt.exe
+  test-gelu-quick.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-gelu-quick.exe
+  test-col2im-1d.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-col2im-1d.exe
+  test-rope.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-rope.exe
+  test-sleep.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-sleep.exe
+  test-backend-tensor.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-backend-tensor.exe
+  test-tiled-mulmat.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-tiled-mulmat.exe
+  test-conv-1d.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-conv-1d.exe
+  test-gguf.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-gguf.exe
+  test-alloc.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-alloc.exe
+  test-backend-ops.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-backend-ops.exe
+  llama-gguf.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-gguf.exe
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama.cpp\src\llama.cpp, D:\Qwen3-course-project\llama.cpp\src\models\llama.cpp。 [D:\Qwen3-course-project\llama.cpp\build-p4-cuda\src\llama.vcxproj]
+  llama-gguf-hash.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-gguf-hash.exe
+  llama-context.cpp
+    正在创建库 D:/Qwen3-course-project/llama.cpp/build-p4-cuda/src/Release/llama.lib 和对象 D:/Qwen3-course-project/llama.cpp/build-p4-cuda/src/Release/llama.exp
+  llama.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama.dll
+  test-quantize-target.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-quantize-target.exe
+  test-c.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-c.exe
+  llama-simple-chat.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-simple-chat.exe
+  llama-simple.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-simple.exe
+  Auto build dll exports
+  mtmd.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\mtmd.dll
+  Auto build dll exports
+  test-mtmd-c-api.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-mtmd-c-api.exe
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-common.dll
+  test-export-graph-ops.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-export-graph-ops.exe
+  test-speculative-rejection-sampling.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-speculative-rejection-sampling.exe
+  llama-lookup.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-lookup.exe
+  test-chat-analysis.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-chat-analysis.exe
+  test-tokenizer-0.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-tokenizer-0.exe
+  test-mtmd-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-mtmd-impl.exe
+  test-log.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-log.exe
+  test-model-load-cancel.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-model-load-cancel.exe
+  test-fusion.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-fusion.exe
+  Auto build dll exports
+  test-llama-context.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-llama-context.exe
+  test-json-schema.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-json-schema.exe
+  llama-cvector-generator.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-cvector-generator.exe
+  test-llama-archs.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-llama-archs.exe
+  test-chat-peg-parser.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-chat-peg-parser.exe
+  test-thread-safety.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-thread-safety.exe
+  llama-parallel.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-parallel.exe
+  test-peg-parser.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-peg-parser.exe
+  llama-lookup-stats.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-lookup-stats.exe
+  test-model-resolution.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-model-resolution.exe
+  test-chat-template.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-chat-template.exe
+  Auto build dll exports
+  llama-lookahead.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-lookahead.exe
+  llama-results.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-results.exe
+  test-llama-mmap.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-llama-mmap.exe
+  llama-tts.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-tts.exe
+  test-autorelease.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-autorelease.exe
+  llama-tokenize.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-tokenize.exe
+  test-backend-sampler.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-backend-sampler.exe
+  test-jinja.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-jinja.exe
+  llama-mtmd-debug.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-mtmd-debug.exe
+  server-context.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\tools\server\Release\server-context.lib
+  llama-vdot.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-vdot.exe
+  llama-retrieval.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-retrieval.exe
+  llama-export-lora.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-export-lora.exe
+  llama-lookup-merge.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-lookup-merge.exe
+  test-chat-auto-parser.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-chat-auto-parser.exe
+  llama-gen-docs.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-gen-docs.exe
+  llama-quantize-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-quantize-impl.dll
+  llama-gguf-split.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-gguf-split.exe
+  llama-speculative-simple.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-speculative-simple.exe
+  llama-diffusion.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\examples\diffusion\Release\llama-diffusion.lib
+  test-arg-parser.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\test-arg-parser.exe
+  llama-finetune.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-finetune.exe
+  llama-mtmd-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-mtmd-cli.exe
+  llama-imatrix.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-imatrix.exe
+  llama-eval-callback.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-eval-callback.exe
+  llama-passkey.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-passkey.exe
+  Auto build dll exports
+  llama-debug.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-debug.exe
+  llama-speculative.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-speculative.exe
+  llama-bench-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-bench-impl.dll
+  llama-batched.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-batched.exe
+  Auto build dll exports
+  llama-convert-llama2c-to-ggml.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-convert-llama2c-to-ggml.exe
+  llama-q8dot.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-q8dot.exe
+  llama-idle.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-idle.exe
+  llama-lookup-create.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-lookup-create.exe
+  llama-embedding.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-embedding.exe
+  Auto build dll exports
+  llama-fit-params-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-fit-params-impl.dll
+  llama-batched-bench-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-batched-bench-impl.dll
+  llama-bench.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-bench.exe
+  Auto build dll exports
+  llama-diffusion-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-diffusion-cli.exe
+  llama-batched-bench.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-batched-bench.exe
+  llama-perplexity-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-perplexity-impl.dll
+  llama-quantize.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-quantize.exe
+  llama-server-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-server-impl.dll
+  Auto build dll exports
+  llama-server.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-server.exe
+  Auto build dll exports
+  llama-completion-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-completion-impl.dll
+  llama-cli-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-cli-impl.dll
+  llama-completion.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-completion.exe
+  llama-fit-params.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-fit-params.exe
+  llama-cli.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-cli.exe
+  llama-perplexity.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama-perplexity.exe
+  llama-app.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-p4-cuda\bin\Release\llama.exe

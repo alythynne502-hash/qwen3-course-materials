@@ -1,0 +1,9 @@
+id,gap,why_missing,how_to_measure,stage
+G01,"PP/TG thread combinations (A3: 6/6, 8/8, 16/8, 16/6, 8/6)",No existing data; llama-bench forces one thread count,"llama-server (HTTP, timings) or llama-cli; server exe must be built",P4-A
+G02,Separate Prefill/Decode affinity masks in practice,-Cb/-Crb/--cpu-strict-batch exist but were never exercised by P1-P3,llama-server with -C and -Cb; verify effective masks during run,P4-A
+G03,Per-core CPU utilization and CPU temperature/frequency,"P2 resource monitor records system/process CPU, GPU metrics, RSS only",Extend resource sampling in P4-A (PowerShell Get-Counter per core; CPU temp via available sensor source),P4-A
+G04,TTFT / TPOT / P50 / P95 under concurrency,No server concurrency data in P1-P3; P3 generation is single-request tokens/s,llama-server -np with streaming timings_per_token or per-request timings,P4-B
+G05,Internal n_batch/n_ubatch effect under concurrency,Server accepts -b/-ub; never measured with parallel slots,llama-server with fixed -np and varied -b/-ub,P4-B
+G06,GPU peak VRAM and utilization under concurrency,P2 resource monitor already samples GPU util/mem/power; not used with -np,Reuse monitor around server load,P4-B
+G07,llama-server executable availability,build-cpu/build-cuda contain llama-server-impl.dll but no llama-server.exe,Build target llama-server (build only; no source modification),P4-A/B prerequisite
+G08,Stage-specific source attribution for C1,Source shows n_tokens>1 routes multi-sequence decode to the batch pool; no timing evidence,E5 A/B runs with n_threads != n_threads_batch and separate masks,P4-B

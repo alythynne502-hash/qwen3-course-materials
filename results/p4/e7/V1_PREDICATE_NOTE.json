@@ -1,0 +1,13 @@
+{
+ "reason": "E7 run 2026-12-10 used patch predicate ubatch.n_seq_tokens > 1. llama_kv_cache::init_batch uses split_simple for n_stream == 1, which reports n_seq_tokens == 1 for prompt ubatches, so single-stream prefill was routed to the decode threadpool (PP followed -t instead of -tb). E7 itself exposed this: cpu_np1 PP dropped ~10% vs orig while decode tg was unchanged.",
+ "evidence": {
+  "cpu_np1_l512_pp_tps_orig_vs_opt": "168-182 vs 148-155",
+  "probe_opt_np1_t8_tb16_pp": 152.8,
+  "probe_opt_np1_t16_tb16_pp": 168.5,
+  "probe_opt_np1_t4_tb16_pp": 113.3,
+  "probe_opt_np1_t8_tb4_pp": 145.0
+ },
+ "corrected_predicate": "ubatch.n_tokens > ubatch.n_seqs_unq",
+ "rebuild": "build-p4-cpu / build-p4-cuda incrementally rebuilt from corrected source; np1 prefill restored to -tb control (tb16 165 vs tb4 114, insensitive to -t); np4 decode follows -t (tg 35.2 at t8 vs 28.5 at t16).",
+ "status": "superseded by rerun in results/p4/e7/raw and results/p4/e7/processed"
+}

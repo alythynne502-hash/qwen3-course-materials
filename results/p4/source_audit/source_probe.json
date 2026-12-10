@@ -1,0 +1,93 @@
+{
+ "commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+ "probes": [
+  {
+   "name": "stage_batch_flag",
+   "file": "src/llama-context.cpp",
+   "pattern": "graph_compute\\(res->get_gf\\(\\), ubatch\\.n_tokens > 1\\)",
+   "hits": [
+    {
+     "line": 1883,
+     "text": "const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "graph_compute_pool_select",
+   "file": "src/llama-context.cpp",
+   "pattern": "ggml_threadpool_t tp = batched \\? threadpool_batch\\s*: threadpool;",
+   "hits": [
+    {
+     "line": 3110,
+     "text": "ggml_threadpool_t tp = batched ? threadpool_batch        : threadpool;"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "attach_threadpool_fallback",
+   "file": "src/llama-context.cpp",
+   "pattern": "this->threadpool_batch = threadpool_batch \\? threadpool_batch : threadpool;",
+   "hits": [
+    {
+     "line": 1381,
+     "text": "this->threadpool_batch = threadpool_batch ? threadpool_batch : threadpool;"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "ubatch_token_def",
+   "file": "src/llama-batch.h",
+   "pattern": "n_tokens;.*total tokens",
+   "hits": [
+    {
+     "line": 41,
+     "text": "uint32_t n_tokens;     // total tokens (n_seq_tokens * n_seqs)"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "two_pool_creation",
+   "file": "common/common.cpp",
+   "pattern": "if \\(!ggml_threadpool_params_match\\(&tpp, &tpp_batch\\)\\)",
+   "hits": [
+    {
+     "line": 1835,
+     "text": "if (!ggml_threadpool_params_match(&tpp, &tpp_batch)) {"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "server_context_init",
+   "file": "tools/server/server-context.cpp",
+   "pattern": "common_init_from_params\\(params_base\\)",
+   "hits": [
+    {
+     "line": 1326,
+     "text": "llama_init = common_init_from_params(params_base);"
+    }
+   ],
+   "found": true
+  },
+  {
+   "name": "bench_forces_equal_threads",
+   "file": "tools/llama-bench/llama-bench.cpp",
+   "pattern": "llama_set_n_threads\\(ctx, n_threads, n_threads\\)",
+   "hits": [
+    {
+     "line": 2140,
+     "text": "llama_set_n_threads(ctx, n_threads, n_threads);"
+    },
+    {
+     "line": 2170,
+     "text": "llama_set_n_threads(ctx, n_threads, n_threads);"
+    }
+   ],
+   "found": true
+  }
+ ]
+}

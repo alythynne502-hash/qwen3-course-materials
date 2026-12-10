@@ -1,0 +1,53 @@
+C1 A/B: 3 cycles x (X/Y/N/Z) x (1 warmup + 3 reps)
+-- cycle 0: X Z Y N
+   X cycle0 rep0 ok=4/4 wall=33.38s total_tps=15.34
+   X cycle0 rep1 ok=4/4 wall=29.41s total_tps=17.41
+   X cycle0 rep2 ok=4/4 wall=28.33s total_tps=18.07
+   block X cycle0 took 116s
+   Z cycle0 rep0 ok=4/4 wall=31.46s total_tps=16.27
+   Z cycle0 rep1 ok=4/4 wall=34.23s total_tps=14.96
+   Z cycle0 rep2 ok=4/4 wall=30.11s total_tps=17.00
+   block Z cycle0 took 115s
+   Y cycle0 rep0 ok=4/4 wall=28.10s total_tps=18.22
+   Y cycle0 rep1 ok=4/4 wall=28.00s total_tps=18.28
+   Y cycle0 rep2 ok=4/4 wall=27.56s total_tps=18.58
+   block Y cycle0 took 104s
+   N cycle0 rep0 ok=4/4 wall=27.75s total_tps=18.45
+   N cycle0 rep1 ok=4/4 wall=27.99s total_tps=18.29
+   N cycle0 rep2 ok=4/4 wall=27.80s total_tps=18.42
+   block N cycle0 took 104s
+-- cycle 1: Z X N Y
+   Z cycle1 rep0 ok=4/4 wall=32.95s total_tps=15.54
+   Z cycle1 rep1 ok=4/4 wall=37.66s total_tps=13.60
+   Z cycle1 rep2 ok=4/4 wall=28.69s total_tps=17.84
+   block Z cycle1 took 119s
+   X cycle1 rep0 ok=4/4 wall=25.82s total_tps=19.83
+   X cycle1 rep1 ok=4/4 wall=31.32s total_tps=16.35
+   X cycle1 rep2 ok=4/4 wall=38.79s total_tps=13.20
+   block X cycle1 took 113s
+   N cycle1 rep0 ok=4/4 wall=25.00s total_tps=20.48
+   N cycle1 rep1 ok=4/4 wall=25.75s total_tps=19.88
+   N cycle1 rep2 ok=4/4 wall=25.85s total_tps=19.81
+   block N cycle1 took 98s
+   Y cycle1 rep0 ok=4/4 wall=24.06s total_tps=21.28
+   Y cycle1 rep1 ok=4/4 wall=28.70s total_tps=17.84
+   Y cycle1 rep2 ok=4/4 wall=24.88s total_tps=20.58
+   block Y cycle1 took 96s
+-- cycle 2: X N Y Z
+   X cycle2 rep0 ok=4/4 wall=25.42s total_tps=20.14
+   X cycle2 rep1 ok=4/4 wall=26.26s total_tps=19.50
+   X cycle2 rep2 ok=4/4 wall=27.49s total_tps=18.62
+   block X cycle2 took 97s
+   N cycle2 rep0 ok=4/4 wall=24.15s total_tps=21.20
+   N cycle2 rep1 ok=4/4 wall=24.31s total_tps=21.06
+   N cycle2 rep2 ok=4/4 wall=24.54s total_tps=20.87
+   block N cycle2 took 91s
+   Y cycle2 rep0 ok=4/4 wall=24.45s total_tps=20.94
+   Y cycle2 rep1 ok=4/4 wall=24.48s total_tps=20.91
+   Y cycle2 rep2 ok=4/4 wall=24.42s total_tps=20.97
+   block Y cycle2 took 92s
+   Z cycle2 rep0 ok=4/4 wall=25.27s total_tps=20.26
+   Z cycle2 rep1 ok=4/4 wall=25.77s total_tps=19.87
+   Z cycle2 rep2 ok=4/4 wall=27.12s total_tps=18.88
+   block Z cycle2 took 94s
+done

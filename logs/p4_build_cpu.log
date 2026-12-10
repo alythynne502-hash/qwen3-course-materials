@@ -1,0 +1,35 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\common\Release\llama-common-base.lib
+  1>Provisioning UI assets
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\ggml-base.dll
+  -- UI: downloading from b12855: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12855/dist.tar.gz
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\ggml-cpu.dll
+  vendor-hash.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\vendor\hash\Release\vendor-hash.lib
+  -- UI: download dist.tar.gz.sha256 from b12855 failed: "Timeout was reached"
+  -- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from latest failed: "Timeout was reached"
+  -- UI: HF download failed
+  CMake Warning at D:/Qwen3-course-project/llama.cpp/scripts/ui-assets.cmake:679 (message):
+    UI: no assets available - building without an embedded UI.  In a
+    disconnected environment, download the pre-built UI from a llama.cpp
+    release at https://github.com/ggml-org/llama.cpp/releases and extract to
+    ui/apps/chat/dist.
+  
+  -- UI: assets unchanged, skipping embedding
+  
+  ggml.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\ggml.dll
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama.cpp\src\llama.cpp, D:\Qwen3-course-project\llama.cpp\src\models\llama.cpp。 [D:\Qwen3-course-project\llama.cpp\build-cpu\src\llama.vcxproj]
+  llama-ui.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\ui\apps\chat\Release\llama-ui.lib
+  llama.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\llama.dll
+  Auto build dll exports
+  Auto build dll exports
+  mtmd.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\mtmd.dll
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\llama-common.dll
+  server-context.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\tools\server\Release\server-context.lib
+  Auto build dll exports
+  llama-server-impl.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\llama-server-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama.cpp/tools/server/CMakeLists.txt
+  main.cpp
+  llama-server.vcxproj -> D:\Qwen3-course-project\llama.cpp\build-cpu\bin\Release\llama-server.exe

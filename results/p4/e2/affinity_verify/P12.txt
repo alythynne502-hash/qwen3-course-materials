@@ -1,0 +1,4 @@
+pid=34640 args=['-t', '12', '-C', '0xFFF', '-Cb', '0xFFF']
+  threads with affinity 0xFFF: 12
+  threads with affinity 0xFFFF: 22
+distinct masks: ['0xFFF', '0xFFFF']

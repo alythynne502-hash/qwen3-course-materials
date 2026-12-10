@@ -1,0 +1,13 @@
+
+=================================== ERRORS ====================================
+_________________ ERROR collecting tests/p3/test_analysis.py __________________
+import file mismatch:
+imported module 'test_analysis' has this __file__ attribute:
+  D:\Qwen3-course-project\qwen3-course-materials\tests\p2\test_analysis.py
+which is not the same as the test file we want to collect:
+  D:\Qwen3-course-project\qwen3-course-materials\tests\p3\test_analysis.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+=========================== short test summary info ===========================
+ERROR tests/p3/test_analysis.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.75s

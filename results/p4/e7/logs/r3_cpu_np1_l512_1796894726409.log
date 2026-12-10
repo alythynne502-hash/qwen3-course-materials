@@ -1,0 +1,21 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.004.328 I srv  llama_server: initializing ...
+0.00.004.362 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.004.599 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.017.083 I srv    load_model: loading model 'D:\Qwen3-course-project\models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.418.442 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.636.271 I cmn          init: llama threadpool init, n_threads = 8
+0.02.203.955 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.02.210.839 I srv  server_run_i: model loaded
+0.02.210.923 I srv  server_on_li: listening on http://127.0.0.1:18732
+0.02.560.679 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.560.704 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.11.524.655 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  17.53 t/s, tg_3s =  17.71 t/s
+0.13.161.403 I slot print_timing: id  0 | task 0 | prompt eval time =    3316.37 ms /   512 tokens (    6.48 ms per token,   154.39 tokens per second)
+0.13.161.413 I slot print_timing: id  0 | task 0 |        eval time =    7284.29 ms /   128 tokens (   57.36 ms per token,    17.43 tokens per second)
+0.13.161.415 I slot print_timing: id  0 | task 0 |       total time =   10600.66 ms /   640 tokens
+0.13.161.417 I slot print_timing: id  0 | task 0 |    graphs reused =        126
+0.13.161.418 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.13.161.498 I slot      release: id  0 | task 0 | stop processing: n_tokens = 639, truncated = 0
