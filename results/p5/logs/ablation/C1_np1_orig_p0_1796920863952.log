@@ -1,0 +1,23 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.007.166 I srv  llama_server: initializing ...
+0.00.007.203 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.007.449 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.015.224 I srv    load_model: loading model 'D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.669.516 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.815.434 I cmn          init: llama threadpool init, n_threads = 8
+0.03.594.035 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.03.609.562 I srv  server_run_i: model loaded
+0.03.609.711 I srv  server_on_li: listening on http://127.0.0.1:19701
+0.03.869.181 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.869.219 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.08.414.955 I slot print_timing: id  0 | task 0 | prompt eval time =    3032.41 ms /   512 tokens (    5.92 ms per token,   168.84 tokens per second)
+0.08.414.965 I slot print_timing: id  0 | task 0 |        eval time =    1513.27 ms /    32 tokens (   48.82 ms per token,    20.49 tokens per second)
+0.08.414.967 I slot print_timing: id  0 | task 0 |       total time =    4545.67 ms /   544 tokens
+0.08.414.968 I slot print_timing: id  0 | task 0 |    graphs reused =         30
+0.08.414.970 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.08.415.126 I slot      release: id  0 | task 0 | stop processing: n_tokens = 543, truncated = 0
+0.09.591.578 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 543, t_last = 8410385
+0.09.613.599 I slot launch_slot_: id  0 | task 33 | processing task, is_child = 0
+0.10.621.454 W srv          stop: cancel task, id_task = 33

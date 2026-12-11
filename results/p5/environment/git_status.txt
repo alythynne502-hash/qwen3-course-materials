@@ -1,0 +1,27 @@
+== llama.cpp ==
+branch: course/qwen3-inference-optimization
+HEAD: 8326f614d1b0c48e64872dface44e1c115128d3a
+status --short:
+  (clean)
+log -5 --oneline:
+  8326f614d fix: select decode threadpool for multi-sequence decode ubatches
+  9a278b02b server : include timings in Anthropic /v1/messages responses (#30244)
+  9fcc40d3d common : share the kv arg parser with llama-bench (#32831)
+  57577675a server : pass in --json-schema to chat parsing (#31862)
+  bb5aacd61 ggml-cuda: Add GCN HIP sparse fattn (#30370)
+
+== qwen3-course-materials ==
+branch: main
+HEAD: 71ac7f433dd326f853ac3253e88656ef029ba566
+status --short:
+  ?? configs/p5/
+  ?? logs/p5_diag_build.log
+  ?? logs/p5_diag_configure.log
+  ?? results/p5/
+  ?? scripts/p5/
+log -5 --oneline:
+  71ac7f4 feat: complete P4 concurrency analysis and threadpool optimization
+  cd5eb0b docs: align P4 recommendations with required source-level directions
+  7ecf339 docs: record P3 commit hash in final report
+  6099ab2 feat: complete P3 weight and KV cache quantization experiments
+  2619624 fix: correct P2 theory-measurement semantics and statistics

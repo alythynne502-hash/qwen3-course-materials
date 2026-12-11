@@ -1,0 +1,174 @@
+{
+ "builds": [
+  {
+   "build": "build-cpu",
+   "exe": "D:\\Qwen3-course-project\\llama.cpp\\build-cpu\\bin\\Release\\llama-server.exe",
+   "exists": true,
+   "exe_size": 10752,
+   "exe_mtime": "2026-12-08T20:18:01",
+   "cache": {
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_BUILD_TYPE": null,
+    "CMAKE_CXX_COMPILER": null,
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CUDA_COMPILER": null,
+    "CMAKE_CUDA_FLAGS_RELEASE": null,
+    "CMAKE_CUDA_ARCHITECTURES": null,
+    "BUILD_SHARED_LIBS": "ON",
+    "GGML_NATIVE": "ON",
+    "GGML_OPENMP": "ON",
+    "GGML_CUDA": "OFF",
+    "LLAMA_BUILD_SERVER": "ON",
+    "LLAMA_BUILD_TESTS": "ON",
+    "GGML_CUDA_FORCE_MMQ": "OFF",
+    "GGML_CUDA_FA": "ON",
+    "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_CPU_ALL_VARIANTS": "OFF"
+   }
+  },
+  {
+   "build": "build-cuda",
+   "exe": "D:\\Qwen3-course-project\\llama.cpp\\build-cuda\\bin\\Release\\llama-server.exe",
+   "exists": true,
+   "exe_size": 10752,
+   "exe_mtime": "2026-12-08T20:18:05",
+   "cache": {
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_BUILD_TYPE": null,
+    "CMAKE_CXX_COMPILER": null,
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CUDA_COMPILER": null,
+    "CMAKE_CUDA_FLAGS_RELEASE": "-Xcompiler=\"-O2 -Ob2\" -DNDEBUG",
+    "CMAKE_CUDA_ARCHITECTURES": "89",
+    "BUILD_SHARED_LIBS": "ON",
+    "GGML_NATIVE": "ON",
+    "GGML_OPENMP": "ON",
+    "GGML_CUDA": "ON",
+    "LLAMA_BUILD_SERVER": "ON",
+    "LLAMA_BUILD_TESTS": "ON",
+    "GGML_CUDA_FORCE_MMQ": "OFF",
+    "GGML_CUDA_FA": "ON",
+    "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_CPU_ALL_VARIANTS": "OFF"
+   }
+  },
+  {
+   "build": "build-p4-cpu",
+   "exe": "D:\\Qwen3-course-project\\llama.cpp\\build-p4-cpu\\bin\\Release\\llama-server.exe",
+   "exists": true,
+   "exe_size": 10752,
+   "exe_mtime": "2026-12-10T16:23:16",
+   "cache": {
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_BUILD_TYPE": null,
+    "CMAKE_CXX_COMPILER": null,
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CUDA_COMPILER": null,
+    "CMAKE_CUDA_FLAGS_RELEASE": null,
+    "CMAKE_CUDA_ARCHITECTURES": null,
+    "BUILD_SHARED_LIBS": "ON",
+    "GGML_NATIVE": "ON",
+    "GGML_OPENMP": "ON",
+    "GGML_CUDA": "OFF",
+    "LLAMA_BUILD_SERVER": "ON",
+    "LLAMA_BUILD_TESTS": "ON",
+    "GGML_CUDA_FORCE_MMQ": "OFF",
+    "GGML_CUDA_FA": "ON",
+    "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_CPU_ALL_VARIANTS": "OFF"
+   }
+  },
+  {
+   "build": "build-p4-cuda",
+   "exe": "D:\\Qwen3-course-project\\llama.cpp\\build-p4-cuda\\bin\\Release\\llama-server.exe",
+   "exists": true,
+   "exe_size": 10752,
+   "exe_mtime": "2026-12-10T16:44:11",
+   "cache": {
+    "CMAKE_GENERATOR": "Visual Studio 18 2026",
+    "CMAKE_GENERATOR_PLATFORM": "x64",
+    "CMAKE_BUILD_TYPE": null,
+    "CMAKE_CXX_COMPILER": null,
+    "CMAKE_CXX_FLAGS_RELEASE": "/O2 /Ob2 /DNDEBUG",
+    "CMAKE_CUDA_COMPILER": null,
+    "CMAKE_CUDA_FLAGS_RELEASE": "-Xcompiler=\"-O2 -Ob2\" -DNDEBUG",
+    "CMAKE_CUDA_ARCHITECTURES": "89",
+    "BUILD_SHARED_LIBS": "ON",
+    "GGML_NATIVE": "ON",
+    "GGML_OPENMP": "ON",
+    "GGML_CUDA": "ON",
+    "LLAMA_BUILD_SERVER": "ON",
+    "LLAMA_BUILD_TESTS": "ON",
+    "GGML_CUDA_FORCE_MMQ": "OFF",
+    "GGML_CUDA_FA": "ON",
+    "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+    "GGML_BACKEND_DL": "OFF",
+    "GGML_CPU_ALL_VARIANTS": "OFF"
+   }
+  }
+ ],
+ "comparisons": {
+  "cpu": {
+   "orig": "build-cpu",
+   "opt": "build-p4-cpu",
+   "differing_perf_keys": [],
+   "differing_benign_keys": [
+    {
+     "key": "CMAKE_MT",
+     "orig": "D:/Windows Kits/10/bin/10.0.26100.0/x64/mt.exe",
+     "opt": "CMAKE_MT-NOTFOUND"
+    },
+    {
+     "key": "CMAKE_RC_COMPILER",
+     "orig": "D:/Windows Kits/10/bin/10.0.26100.0/x64/rc.exe",
+     "opt": "rc"
+    }
+   ],
+   "consistent": true
+  },
+  "cuda": {
+   "orig": "build-cuda",
+   "opt": "build-p4-cuda",
+   "differing_perf_keys": [],
+   "differing_benign_keys": [
+    {
+     "key": "CMAKE_MT",
+     "orig": "D:/Windows Kits/10/bin/10.0.26100.0/x64/mt.exe",
+     "opt": "CMAKE_MT-NOTFOUND"
+    },
+    {
+     "key": "CMAKE_RC_COMPILER",
+     "orig": "D:/Windows Kits/10/bin/10.0.26100.0/x64/rc.exe",
+     "opt": "rc"
+    },
+    {
+     "key": "FIND_PACKAGE_MESSAGE_DETAILS_CUDAToolkit",
+     "orig": "[D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/include;D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/include/cccl][D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/lib/x64/cudart.lib][D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/bin][v13.2.78()]",
+     "opt": "[D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/include][D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/lib/x64/cudart.lib][D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/bin][v13.2.78()]"
+    },
+    {
+     "key": "LLAMA_USE_PREBUILT_UI",
+     "orig": "OFF",
+     "opt": "ON"
+    },
+    {
+     "key": "_cmake_CUDAToolkit_implicit_link_directories",
+     "orig": "D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/lib/x64",
+     "opt": null
+    },
+    {
+     "key": "_cmake_CUDAToolkit_include_directories",
+     "orig": "D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/include;D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2/include/cccl",
+     "opt": null
+    }
+   ],
+   "consistent": true
+  }
+ }
+}

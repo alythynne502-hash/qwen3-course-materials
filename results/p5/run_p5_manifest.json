@@ -1,0 +1,29 @@
+{
+ "generated": "2026-12-10T21:53:21+0800",
+ "runs": [
+  {
+   "started": "2026-12-10T20:33:36+0800",
+   "stages": [
+    {
+     "stage": "B",
+     "script": "run_main_experiment.py",
+     "returncode": 0,
+     "elapsed_s": 5917.328102111816,
+     "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\logs\\p5_stage_main.log"
+    }
+   ]
+  },
+  {
+   "started": "2026-12-10T21:53:21+0800",
+   "stages": [
+    {
+     "stage": "C",
+     "script": "run_ablation.py",
+     "returncode": 1,
+     "elapsed_s": 4770.76114320755,
+     "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\logs\\p5_stage_ablation.log"
+    }
+   ]
+  }
+ ]
+}

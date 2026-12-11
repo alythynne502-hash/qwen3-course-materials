@@ -1,0 +1,16 @@
+[e1] start
+[e1] done in 226s
+[e2] start
+[e2] done in 171s
+[e3] start
+[e3] done in 44s
+[e4] start
+  ppl ppl-1.7b-q4-cpu orig: 16.3627 (ok)
+  ppl ppl-1.7b-q4-cpu opt: 16.3627 (ok)
+  ppl ppl-1.7b-q4-cuda orig: 16.4878 (ok)
+  ppl ppl-1.7b-q4-cuda opt: 16.4878 (ok)
+  ppl ppl-0.6b-q4-cpu orig: 20.3171 (ok)
+  ppl ppl-0.6b-q4-cpu opt: 20.3171 (ok)
+[e4] done in 334s
+[e5] start
+[e5] done in 66s

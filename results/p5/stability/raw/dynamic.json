@@ -1,0 +1,92 @@
+{
+ "plan": [
+  {
+   "length": 128,
+   "gen": 32,
+   "delay": 0.0,
+   "id": "short-a"
+  },
+  {
+   "length": 128,
+   "gen": 32,
+   "delay": 0.3,
+   "id": "short-b"
+  },
+  {
+   "length": 1024,
+   "gen": 128,
+   "delay": 0.6,
+   "id": "long-a"
+  },
+  {
+   "length": 1024,
+   "gen": 128,
+   "delay": 0.9,
+   "id": "long-b"
+  }
+ ],
+ "requests": [
+  {
+   "id": "short-a",
+   "length": 128,
+   "gen": 32,
+   "delay_s": 0.0,
+   "http_status": 200,
+   "predicted_n": 32,
+   "prompt_n": 128,
+   "content_chars": 69,
+   "error": null
+  },
+  {
+   "id": "short-b",
+   "length": 128,
+   "gen": 32,
+   "delay_s": 0.3,
+   "http_status": 200,
+   "predicted_n": 32,
+   "prompt_n": 128,
+   "content_chars": 90,
+   "error": null
+  },
+  {
+   "id": "long-a",
+   "length": 1024,
+   "gen": 128,
+   "delay_s": 0.6,
+   "http_status": 200,
+   "predicted_n": 128,
+   "prompt_n": 1024,
+   "content_chars": 461,
+   "error": null
+  },
+  {
+   "id": "long-b",
+   "length": 1024,
+   "gen": 128,
+   "delay_s": 0.9,
+   "http_status": 200,
+   "predicted_n": 128,
+   "prompt_n": 1024,
+   "content_chars": 461,
+   "error": null
+  }
+ ],
+ "pool_summary": {
+  "total_ubatches": 138,
+  "prefill_like": 7,
+  "pure_decode_like": 131,
+  "mixed_like": 4,
+  "orig_batched_true": 136,
+  "orig_batched_false": 2,
+  "opt_batched_true": 7,
+  "opt_batched_false": 131,
+  "decode_with_orig_true": 129,
+  "decode_with_opt_false": 131,
+  "prefill_with_orig_false": 0,
+  "prefill_with_opt_true": 7,
+  "min_n_tokens": 1,
+  "max_n_tokens": 512,
+  "max_n_seqs_unq": 4
+ },
+ "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\logs\\stability\\dynamic_diag_1796967338069.log"
+}

@@ -1,0 +1,150 @@
+[1/16] C1_np1 t8/tb8
+    p0 orig ok=1/1 wall=9.29178029999457 agg=13.775616283143801 err=None
+    p0 opt ok=1/1 wall=8.883995099997264 agg=14.407932305144946 err=None
+    p1 opt ok=1/1 wall=8.592839799996 agg=14.8961231652497 err=None
+    p1 orig ok=1/1 wall=8.770919300004607 agg=14.593681189146588 err=None
+    p2 orig ok=1/1 wall=9.104664699996647 agg=14.058727500425924 err=None
+    p2 opt ok=1/1 wall=10.551861400002963 agg=12.130561153879832 err=None
+    p3 opt ok=1/1 wall=10.579138800007058 agg=12.099283544697855 err=None
+    p3 orig ok=1/1 wall=9.98216980000143 agg=12.822863421936749 err=None
+    p4 orig ok=1/1 wall=8.848007300002791 agg=14.466534176566471 err=None
+    p4 opt ok=1/1 wall=8.397187199996551 agg=15.243199532344898 err=None
+[2/16] C1_np4 t8/tb8
+    p0 orig ok=4/4 wall=19.793456999999762 agg=25.867133770518517 err=None
+    p0 opt ok=4/4 wall=20.959006799996132 agg=24.428638479190457 err=None
+    p1 opt ok=4/4 wall=20.164569499997015 agg=25.391070213528526 err=None
+    p1 orig ok=4/4 wall=24.956812500000524 agg=20.515440423330872 err=None
+    p2 orig ok=4/4 wall=23.69498179999937 agg=21.607950760275056 err=None
+    p2 opt ok=4/4 wall=22.49088930000289 agg=22.76477346762514 err=None
+    p3 opt ok=4/4 wall=22.538443199999165 agg=22.716742033008693 err=None
+    p3 orig ok=4/4 wall=19.934133600007044 agg=25.684587565913528 err=None
+    p4 orig ok=4/4 wall=19.259357300004922 agg=26.584480054267914 err=None
+    p4 opt ok=4/4 wall=19.272720499997376 agg=26.56604707156261 err=None
+[3/16] C2_np1 t8/tb8
+    p0 orig ok=1/1 wall=8.260707999994338 agg=15.495039892475043 err=None
+    p0 opt ok=1/1 wall=8.63119000000006 agg=14.82993654409173 err=None
+    p1 opt ok=1/1 wall=8.231081099998846 agg=15.55081263869675 err=None
+    p1 orig ok=1/1 wall=8.884965700002795 agg=14.40635837231873 err=None
+    p2 orig ok=1/1 wall=8.576421400000982 agg=14.924639780408336 err=None
+    p2 opt ok=1/1 wall=8.542002199996205 agg=14.98477722237731 err=None
+    p3 opt ok=1/1 wall=8.150113999996393 agg=15.705301790877607 err=None
+    p3 orig ok=1/1 wall=8.324445400001423 agg=15.37639972988208 err=None
+    p4 orig ok=1/1 wall=8.473548599999049 agg=15.10583181171751 err=None
+    p4 opt ok=1/1 wall=8.870777500000258 agg=14.4294003541399 err=None
+[4/16] C2_np4 t8/tb8
+    p0 orig ok=4/4 wall=22.308466800001042 agg=22.950927313390093 err=None
+    p0 opt ok=4/4 wall=20.62329150000005 agg=24.82629894456948 err=None
+    p1 opt ok=4/4 wall=19.85198649999802 agg=25.790869845697863 err=None
+    p1 orig ok=4/4 wall=20.142922899998666 agg=25.418356737096676 err=None
+    p2 orig ok=4/4 wall=20.103326800002833 agg=25.46842147539122 err=None
+    p2 opt ok=4/4 wall=22.124625699994795 agg=23.141634436785996 err=None
+    p3 opt ok=4/4 wall=23.913227299999562 agg=21.410744504570044 err=None
+    p3 orig ok=4/4 wall=22.54781129999901 agg=22.707303746152178 err=None
+    p4 orig ok=4/4 wall=21.33248530000128 agg=24.00095407542455 err=None
+    p4 opt ok=4/4 wall=20.824643699997978 agg=24.586254985964043 err=None
+[C3_np1] reused from P5-B
+[C3_np4] reused from P5-B
+[C4_np1] reused from P5-B
+[C4_np4] reused from P5-B
+[9/16] C5_np1 t16/tb8
+    p0 orig ok=1/1 wall=8.85731659999874 agg=14.451329424085193 err=None
+    p0 opt ok=1/1 wall=9.098004199993738 agg=14.069019664784074 err=None
+    p1 opt ok=1/1 wall=8.798562100004347 agg=14.547831628072133 err=None
+    p1 orig ok=1/1 wall=8.815546700003324 agg=14.519802838767983 err=None
+    p2 orig ok=1/1 wall=8.805461599993578 agg=14.536432706729805 err=None
+    p2 opt ok=1/1 wall=8.379389900001115 agg=15.275575134650671 err=None
+    p3 opt ok=1/1 wall=9.006879300002765 agg=14.211359532703042 err=None
+    p3 orig ok=1/1 wall=8.68662719999702 agg=14.735293348383124 err=None
+    p4 orig ok=1/1 wall=8.054215700001805 agg=15.892298489096998 err=None
+    p4 opt ok=1/1 wall=8.101374099998793 agg=15.79978882841851 err=None
+[10/16] C5_np4 t16/tb8
+    p0 orig ok=4/4 wall=19.785303199998452 agg=25.877793977907807 err=None
+    p0 opt ok=4/4 wall=22.831473400001414 agg=22.42518435100068 err=None
+    p1 opt ok=4/4 wall=24.276944099998218 agg=21.089969062458632 err=None
+    p1 orig ok=4/4 wall=21.246116599999368 agg=24.098521609356848 err=None
+    p2 orig ok=4/4 wall=20.270674999999756 agg=25.25816234535881 err=None
+    p2 opt ok=4/4 wall=21.4320074999996 agg=23.889502651583598 err=None
+    p3 opt ok=4/4 wall=23.525888500000292 agg=21.763258803168842 err=None
+    p3 orig ok=4/4 wall=19.415602500004752 agg=26.37054399933634 err=None
+    p4 orig ok=4/4 wall=20.872802700003376 agg=24.52952808296881 err=None
+    p4 opt ok=4/4 wall=20.415819300003932 agg=25.078591874091547 err=None
+[11/16] C6_np1 t16/tb8
+    p0 orig ok=1/1 wall=8.939500899999985 agg=14.318472746056798 err=None
+    p0 opt ok=1/1 wall=8.837548600000446 agg=14.483654437837382 err=None
+    p1 opt ok=1/1 wall=8.865305499995884 agg=14.438306722769951 err=None
+    p1 orig ok=1/1 wall=8.957581399998162 agg=14.289571513134813 err=None
+    p2 orig ok=1/1 wall=8.856436299996858 agg=14.452765837659264 err=None
+    p2 opt ok=1/1 wall=9.455335100006778 agg=13.537330897971902 err=None
+    p3 opt ok=1/1 wall=10.48959509999986 agg=12.202568238310905 err=None
+    p3 orig ok=1/1 wall=9.093383899999026 agg=14.076168058847017 err=None
+    p4 orig ok=1/1 wall=8.807636400000774 agg=14.532843340352782 err=None
+    p4 opt ok=1/1 wall=8.405361400000402 agg=15.22837554611202 err=None
+[12/16] C6_np4 t16/tb8
+    p0 orig ok=4/4 wall=24.855529300002672 agg=20.599038299294836 err=None
+    p0 opt ok=4/4 wall=27.906060699999216 agg=18.347268914240352 err=None
+    p1 opt ok=4/4 wall=41.28183960000024 agg=12.40254806861846 err=None
+    p1 orig ok=4/4 wall=29.706763299996965 agg=17.235132445413612 err=None
+    p2 orig ok=4/4 wall=35.052217700002075 agg=14.60677907406611 err=None
+    p2 opt ok=4/4 wall=43.07994260000123 agg=11.884881202232274 err=None
+    p3 opt ok=4/4 wall=35.990592399997695 agg=14.225939776418706 err=None
+    p3 orig ok=4/4 wall=29.09034029999748 agg=17.600344125229928 err=None
+    p4 orig ok=4/4 wall=28.912708000003477 agg=17.708476148271494 err=None
+    p4 opt ok=4/4 wall=39.019641999999294 agg=13.121596553858932 err=None
+[13/16] C7_np1 t16/tb16
+    p0 orig ok=1/1 wall=28.072459299997718 agg=4.559629016899507 err=None
+    p0 opt ok=1/1 wall=39.484995000006165 agg=3.2417377791229303 err=None
+    p1 opt ok=1/1 wall=33.64298640000197 agg=3.804656295316057 err=None
+    p1 orig ok=1/1 wall=34.75950689999445 agg=3.682445794420071 err=None
+    p2 orig ok=1/1 wall=32.59985500000039 agg=3.92639783213755 err=None
+    p2 opt ok=1/1 wall=37.27846839999984 agg=3.4336174605285166 err=None
+    p3 opt ok=1/1 wall=39.55853170000046 agg=3.235711602511236 err=None
+    p3 orig ok=1/1 wall=39.56881340000109 agg=3.2348708237987363 err=None
+    p4 orig ok=1/1 wall=58.56890030000068 agg=2.1854601903802267 err=None
+    p4 opt ok=1/1 wall=71.28378160000284 agg=1.7956398654360237 err=None
+[14/16] C7_np4 t16/tb16
+    p0 orig ok=4/4 wall=50.6028060000026 agg=10.118015985120937 err=None
+    p0 opt ok=4/4 wall=74.50500459999603 agg=6.872021587661607 err=None
+    p1 opt ok=4/4 wall=47.98296760000085 agg=10.670452987988824 err=None
+    p1 orig ok=4/4 wall=120.87137880000228 agg=4.235907665512544 err=None
+    p2 orig ok=4/4 wall=76.54436250000435 agg=6.688931533004418 err=None
+    p2 opt ok=4/4 wall=103.50365779999993 agg=4.946685082273492 err=None
+    p3 opt ok=4/4 wall=52.81667139999627 agg=9.693908881960255 err=None
+    p3 orig ok=4/4 wall=75.94159209999634 agg=6.742023518888336 err=None
+    p4 orig ok=4/4 wall=48.50212900000042 agg=10.556237644743296 err=None
+    p4 opt ok=4/4 wall=44.54574010000215 agg=11.493803871045692 err=None
+[15/16] C8_np1 t16/tb16
+    p0 orig ok=1/1 wall=23.72596959999646 agg=5.394932310796651 err=None
+    p0 opt ok=1/1 wall=29.514793300004385 agg=4.3368082811537425 err=None
+    p1 opt ok=1/1 wall=30.051755799999228 agg=4.2593185187536795 err=None
+    p1 orig ok=1/1 wall=31.59032560000196 agg=4.051873400127033 err=None
+    p2 orig ok=1/1 wall=25.424015299999155 agg=5.034609934332609 err=None
+    p2 opt ok=1/1 wall=20.208165899995947 agg=6.334073098639084 err=None
+    p3 opt ok=1/1 wall=24.750975000002654 agg=5.1715134454293725 err=None
+    p3 orig ok=1/1 wall=25.850670500003616 agg=4.951515667649011 err=None
+    p4 orig ok=1/1 wall=21.66827789999661 agg=5.907253017094636 err=None
+    p4 opt ok=1/1 wall=17.957821799995145 agg=7.127813240692399 err=None
+[16/16] C8_np4 t16/tb16
+    p0 orig ok=4/4 wall=30.27713980000408 agg=16.91044806022037 err=None
+    p0 opt ok=4/4 wall=31.123910700000124 agg=16.450374920269834 err=None
+    p1 opt ok=4/4 wall=30.52033610000217 agg=16.77569992422081 err=None
+    p1 orig ok=4/4 wall=30.76666590000241 agg=16.641387196913005 err=None
+    p2 orig ok=4/4 wall=31.991496300004655 agg=16.004252980187285 err=None
+    p2 opt ok=4/4 wall=32.75903980000294 agg=15.629273724926275 err=None
+    p3 opt ok=4/4 wall=32.83604180000111 agg=15.592622372650977 err=None
+    p3 orig ok=4/4 wall=26.488444899994647 agg=19.32918304313529 err=None
+    p4 orig ok=4/4 wall=26.77253010000277 agg=19.124079722295168 err=None
+    p4 opt ok=4/4 wall=27.197248399999808 agg=18.825433825872018 err=None
+Traceback (most recent call last):
+  File "D:\Qwen3-course-project\qwen3-course-materials\scripts\p5\run_ablation.py", line 288, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\Qwen3-course-project\qwen3-course-materials\scripts\p5\run_ablation.py", line 260, in main
+    inter = interaction(all_rows)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Qwen3-course-project\qwen3-course-materials\scripts\p5\run_ablation.py", line 170, in interaction
+    src = stats(paired_ratios(rows, ("C4", "opt"), ("C3", "orig"), np_))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Qwen3-course-project\qwen3-course-materials\scripts\p5\run_ablation.py", line 143, in paired_ratios
+    for pair, d in sorted(by.items()):
+                   ^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'int' and 'str'

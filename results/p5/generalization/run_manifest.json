@@ -1,0 +1,50 @@
+{
+ "generated": "2026-12-11T12:37:36+0800",
+ "pairs": 5,
+ "pair_start": 3,
+ "pair_count": 2,
+ "groups": {
+  "kv": [
+   "d3_1.7b_q4_cpu_np4_kv_f16",
+   "d3_1.7b_q4_cpu_np4_kv_q8",
+   "d3_1.7b_q4_cpu_np4_kv_q8_q4"
+  ],
+  "offload": [
+   "d4_1.7b_q4_cpu_np4_ngl0",
+   "d4_1.7b_q4_cuda_np4_ngl8",
+   "d4_1.7b_q4_cuda_np4_ngl16",
+   "d4_1.7b_q4_cuda_np4_ngl99"
+  ],
+  "context": [
+   "d5_1.7b_q4_cpu_np2_l8192",
+   "d5_1.7b_q4_cuda_np2_l8192"
+  ],
+  "quantization": [
+   "d2_1.7b_q8_cpu_np4",
+   "d2_1.7b_q5km_cpu_np4",
+   "d2_1.7b_q3km_cpu_np4"
+  ],
+  "model": [
+   "d1_0.6b_q4_cpu_np1",
+   "d1_0.6b_q4_cpu_np4",
+   "d1_0.6b_q4_cuda_np4"
+  ]
+ },
+ "pairs_by_group": {
+  "model": 5,
+  "quantization": 5,
+  "kv": 3,
+  "offload": 3,
+  "context": 5
+ },
+ "pair_note": "D1/D2/D5 extended from 3 to 5 pairs after the first block to test direction stability; extension is post-hoc. D3/D4 kept at 3 pairs.",
+ "reuse": {
+  "d3_1.7b_q4_cpu_np4_kv_f16": "P5-B cpu_l4096_np4 pairs 0-2",
+  "d4_1.7b_q4_cpu_np4_ngl0": "P5-B cpu_l512_np4 pairs 0-2",
+  "d4_1.7b_q4_cuda_np4_ngl99": "P5-B cuda_l512_np4 pairs 0-2"
+ },
+ "supplementary": {
+  "kv_diag": "np1 l4096 f16/q8_0/q8_0-q4_0, 2 windows each, same prompt",
+  "flag_verify": "-lv 4 server log capture, no measurement"
+ }
+}

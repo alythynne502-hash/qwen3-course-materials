@@ -1,0 +1,165 @@
+{
+ "generated": "2026-12-11T13:44:33+0800",
+ "figures": [
+  {
+   "fig": "Fig-P5-01",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-01.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-01.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_paired_windows.csv"
+   ],
+   "caption": "CPU aggregate throughput by workload.",
+   "n": "5 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-02",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-02.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-02.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_paired_windows.csv"
+   ],
+   "caption": "CUDA aggregate throughput by workload.",
+   "n": "5 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-03",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-03.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-03.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_summary.csv"
+   ],
+   "caption": "Paired throughput ratios with bootstrap CI.",
+   "n": "n=5–10 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-04",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-04.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-04.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_latency_pairs.csv"
+   ],
+   "caption": "TPOT comparison",
+   "n": "n=5–10 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-05",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-05.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-05.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_latency_pairs.csv"
+   ],
+   "caption": "end-to-end latency comparison",
+   "n": "n=5–10 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-06",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-06.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-06.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\main_latency_pairs.csv"
+   ],
+   "caption": "TTFT comparison (client-side, includes queueing)",
+   "n": "n=5–10 pairs per workload"
+  },
+  {
+   "fig": "Fig-P5-07",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-07.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-07.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\ablation_cells.csv"
+   ],
+   "caption": "Thread/pool configuration ablation.",
+   "n": "5 pairs per cell"
+  },
+  {
+   "fig": "Fig-P5-08",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-08.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-08.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\ablation_hypotheses.csv"
+   ],
+   "caption": "Interaction between source fix and thread configuration.",
+   "n": "5 pairs per cell"
+  },
+  {
+   "fig": "Fig-P5-09",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-09.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-09.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\generalization_summary.csv"
+   ],
+   "caption": "cross-model generalization (0.6B)",
+   "n": "5 pairs per condition"
+  },
+  {
+   "fig": "Fig-P5-10",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-10.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-10.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\generalization_summary.csv"
+   ],
+   "caption": "cross-quantization generalization",
+   "n": "5 pairs per condition"
+  },
+  {
+   "fig": "Fig-P5-11",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-11.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-11.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\generalization_summary.csv"
+   ],
+   "caption": "KV-cache type sensitivity",
+   "n": "3 pairs per condition"
+  },
+  {
+   "fig": "Fig-P5-12",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-12.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-12.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\generalization_summary.csv"
+   ],
+   "caption": "GPU offload sensitivity",
+   "n": "3 pairs per condition"
+  },
+  {
+   "fig": "Fig-P5-13",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-13.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-13.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\generalization_summary.csv"
+   ],
+   "caption": "long-context sensitivity (8192, np=2)",
+   "n": "5 pairs per condition"
+  },
+  {
+   "fig": "Fig-P5-14",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-14.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-14.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\quality_summary.csv"
+   ],
+   "caption": "Quality: greedy token equality and PPL.",
+   "n": "7 prompts, 2 reps; 3 PPL conditions"
+  },
+  {
+   "fig": "Fig-P5-15",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-15.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-15.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\analysis\\resource_summary.csv"
+   ],
+   "caption": "Peak memory per workload.",
+   "n": "n=5–10 windows per side"
+  },
+  {
+   "fig": "Fig-P5-16",
+   "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-16.png",
+   "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\figures\\Fig-P5-16.svg",
+   "sources": [
+    "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\stability\\request_metrics.csv"
+   ],
+   "caption": "Per-round throughput during sustained load.",
+   "n": "CPU 20 rounds/side; CUDA 5 rounds/side"
+  }
+ ]
+}

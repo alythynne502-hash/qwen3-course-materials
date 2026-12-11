@@ -1,0 +1,1051 @@
+{
+ "id": "A8",
+ "title": "shared prefix across slots with unified KV",
+ "args": [
+  "D:\\Qwen3-course-project\\llama-p5-diag\\build-diag\\bin\\Release\\llama-server.exe",
+  "-m",
+  "D:\\Qwen3-course-project\\models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q4_K_M.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "19425",
+  "-c",
+  "8192",
+  "--no-warmup",
+  "--metrics",
+  "--verbose",
+  "-np",
+  "2",
+  "-t",
+  "8",
+  "-tb",
+  "16",
+  "-ngl",
+  "0",
+  "-kvu",
+  "-fa",
+  "on"
+ ],
+ "status": "PASS",
+ "error": null,
+ "requests": [],
+ "summary": {
+  "total_ubatches": 9,
+  "prefill_like": 2,
+  "pure_decode_like": 7,
+  "mixed_like": 1,
+  "orig_batched_true": 8,
+  "orig_batched_false": 1,
+  "opt_batched_true": 2,
+  "opt_batched_false": 7,
+  "decode_with_orig_true": 6,
+  "decode_with_opt_false": 7,
+  "prefill_with_orig_false": 0,
+  "prefill_with_opt_true": 2,
+  "min_n_tokens": 1,
+  "max_n_tokens": 196,
+  "max_n_seqs_unq": 2,
+  "token_records": 808,
+  "max_token_n_seq_id": 1,
+  "wall_s": 2.8803957999989507,
+  "http_ok": 2,
+  "requests": 2
+ },
+ "checks": [
+  {
+   "check": "shared-prefix requests complete",
+   "pass": true
+  },
+  {
+   "check": "if multi-seq tokens are observed, routing remains batch-side",
+   "pass": true
+  }
+ ],
+ "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\correctness\\logs\\A8_diag_1796899860102.log",
+ "pool_head": [
+  {
+   "n_tokens": 195,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 195,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 196,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 196,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  }
+ ],
+ "pool_tail": [
+  {
+   "n_tokens": 195,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 195,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 196,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 196,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  }
+ ],
+ "token_sample": [
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  },
+  {
+   "n_seq_id": 1,
+   "seq_id": "0"
+  }
+ ]
+}

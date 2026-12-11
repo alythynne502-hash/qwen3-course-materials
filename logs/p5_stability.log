@@ -1,0 +1,54 @@
+[stability:cpu]
+  cpu/orig round 0: 512 tok in 16.0s = 31.96 t/s rss=3873.3671875
+  cpu/orig round 1: 512 tok in 20.8s = 24.61 t/s rss=4153.734375
+  cpu/orig round 2: 512 tok in 21.1s = 24.22 t/s rss=4433.8671875
+  cpu/orig round 3: 512 tok in 18.2s = 28.18 t/s rss=4712.89453125
+  cpu/orig round 4: 512 tok in 21.0s = 24.40 t/s rss=4992.7890625
+  cpu/orig round 5: 512 tok in 19.3s = 26.47 t/s rss=5272.40625
+  cpu/orig round 6: 512 tok in 19.4s = 26.42 t/s rss=5480.6875
+  cpu/orig round 7: 512 tok in 19.4s = 26.45 t/s rss=5575.24609375
+  cpu/orig round 8: 512 tok in 19.2s = 26.69 t/s rss=5575.24609375
+  cpu/orig round 9: 512 tok in 18.5s = 27.64 t/s rss=5836.99609375
+  cpu/orig round 10: 512 tok in 23.8s = 21.55 t/s rss=5836.99609375
+  cpu/orig round 11: 512 tok in 23.9s = 21.45 t/s rss=5995.17578125
+  cpu/orig round 12: 512 tok in 19.6s = 26.11 t/s rss=6220.5234375
+  cpu/orig round 13: 512 tok in 19.1s = 26.77 t/s rss=6366.41015625
+  cpu/orig round 14: 512 tok in 21.2s = 24.16 t/s rss=6457.48046875
+  cpu/orig round 15: 512 tok in 18.7s = 27.42 t/s rss=6542.875
+  cpu/orig round 16: 512 tok in 27.4s = 18.66 t/s rss=6612.91015625
+  cpu/orig round 17: 512 tok in 19.5s = 26.26 t/s rss=5572.34765625
+  cpu/orig round 18: 512 tok in 19.3s = 26.58 t/s rss=5675.984375
+  cpu/orig round 19: 512 tok in 23.8s = 21.50 t/s rss=5943.515625
+  cpu/opt round 0: 512 tok in 18.8s = 27.22 t/s rss=3872.6875
+  cpu/opt round 1: 512 tok in 18.9s = 27.09 t/s rss=4152.79296875
+  cpu/opt round 2: 512 tok in 18.9s = 27.15 t/s rss=4432.66796875
+  cpu/opt round 3: 512 tok in 18.9s = 27.14 t/s rss=4712.37109375
+  cpu/opt round 4: 512 tok in 18.1s = 28.24 t/s rss=4992.078125
+  cpu/opt round 5: 512 tok in 18.0s = 28.52 t/s rss=5271.9375
+  cpu/opt round 6: 512 tok in 17.9s = 28.54 t/s rss=5551.93359375
+  cpu/opt round 7: 512 tok in 18.0s = 28.44 t/s rss=5831.6875
+  cpu/opt round 8: 512 tok in 18.1s = 28.24 t/s rss=6111.625
+  cpu/opt round 9: 512 tok in 17.9s = 28.55 t/s rss=6391.4609375
+  cpu/opt round 10: 512 tok in 18.1s = 28.26 t/s rss=6670.58984375
+  cpu/opt round 11: 512 tok in 18.0s = 28.40 t/s rss=6950.40625
+  cpu/opt round 12: 512 tok in 18.2s = 28.19 t/s rss=7230.33203125
+  cpu/opt round 13: 512 tok in 19.1s = 26.79 t/s rss=7509.984375
+  cpu/opt round 14: 512 tok in 18.9s = 27.06 t/s rss=7509.984375
+  cpu/opt round 15: 512 tok in 18.3s = 27.93 t/s rss=7678.2421875
+  cpu/opt round 16: 512 tok in 18.2s = 28.21 t/s rss=7678.2421875
+  cpu/opt round 17: 512 tok in 18.3s = 27.97 t/s rss=7587.90625
+  cpu/opt round 18: 512 tok in 18.1s = 28.30 t/s rss=7449.796875
+  cpu/opt round 19: 512 tok in 18.1s = 28.23 t/s rss=7519.8515625
+[stability:cuda]
+  cuda/orig round 0: 512 tok in 1.4s = 367.19 t/s rss=1802.6015625
+  cuda/orig round 1: 512 tok in 1.4s = 364.02 t/s rss=2082.90625
+  cuda/orig round 2: 512 tok in 1.4s = 367.46 t/s rss=2362.93359375
+  cuda/orig round 3: 512 tok in 1.4s = 370.87 t/s rss=2642.8515625
+  cuda/orig round 4: 512 tok in 1.4s = 371.41 t/s rss=2922.62109375
+  cuda/opt round 0: 512 tok in 1.4s = 366.24 t/s rss=1802.22265625
+  cuda/opt round 1: 512 tok in 1.4s = 372.40 t/s rss=2082.27734375
+  cuda/opt round 2: 512 tok in 1.4s = 368.23 t/s rss=2361.9453125
+  cuda/opt round 3: 512 tok in 1.4s = 367.12 t/s rss=2642.1328125
+  cuda/opt round 4: 512 tok in 1.4s = 365.69 t/s rss=2922.25
+[stability:dynamic]
+done

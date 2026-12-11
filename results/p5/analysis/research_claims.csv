@@ -1,0 +1,44 @@
+scope,condition,metric,effect_ratio_median,ci95,n_pairs,direction,tpot_reduction_pct_median
+main,cpu_l4096_np1,aggregate_output_throughput,0.9926911253907436,"[0.978730705357138, 1.018993146770344]",5,2,0.15288232295781468
+main,cpu_l4096_np2,aggregate_output_throughput,1.0519119273975135,"[0.9964905665641717, 1.1207797634382104]",5,4,7.863005807290535
+main,cpu_l4096_np4,aggregate_output_throughput,0.9956743968903466,"[0.9311289551040965, 1.0926647202130368]",5,1,-2.4836217182991005
+main,cpu_l512_np1,aggregate_output_throughput,0.9917519081930202,"[0.942220144690614, 1.0131568634343928]",5,2,-0.33808672903308246
+main,cpu_l512_np2,aggregate_output_throughput,1.0571047347583271,"[1.0040111502533657, 1.0982450257126888]",5,5,8.382233194808297
+main,cpu_l512_np4,aggregate_output_throughput,1.0417467875535897,"[1.0118483341997577, 1.0741285435227033]",10,10,7.203955585101368
+main,cuda_l4096_np1,aggregate_output_throughput,1.0017514869640178,"[0.9872753408266167, 1.0409461592491123]",5,3,-0.5326978418249251
+main,cuda_l4096_np2,aggregate_output_throughput,1.0008025105914031,"[0.924742197877038, 1.0033820839370768]",5,3,-0.9770001142518137
+main,cuda_l4096_np4,aggregate_output_throughput,0.9994756052430214,"[0.9923708666561627, 1.0039227160593729]",5,2,-0.057061439033589956
+main,cuda_l512_np1,aggregate_output_throughput,1.0624556655299546,"[0.9862422692994353, 1.1058270421753085]",5,3,5.8744967497793565
+main,cuda_l512_np2,aggregate_output_throughput,1.0032397321648936,"[0.9831856007933722, 1.0496358824592464]",5,3,-0.22286883731816864
+main,cuda_l512_np4,aggregate_output_throughput,1.0067127126480873,"[0.9663874529483595, 1.0692475087647444]",5,3,0.7583084052108391
+ablation,np1:H1_C2_over_C1,throughput_ratio,0.9497948779662225,,5,2,
+ablation,np1:H1_C8_over_C7,throughput_ratio,0.9902182229630427,,5,2,
+ablation,np1:H2_C4_over_C3,throughput_ratio,0.9942418500928714,,5,2,
+ablation,np1:H3_C6_over_C5,throughput_ratio,1.0063642306862577,,5,4,
+ablation,np1:H4_C1_over_C3,throughput_ratio,0.9888219597639963,,5,2,
+ablation,np1:H4_C4_over_C1,throughput_ratio,0.9690131343775131,,5,2,
+ablation,np1:H4_C4_over_C7,throughput_ratio,0.996132718100097,,5,2,
+ablation,np1:interaction_opt_config,throughput_ratio,1.026191024087796,,5,5,
+ablation,np4:H1_C2_over_C1,throughput_ratio,1.0016333332254974,,5,3,
+ablation,np4:H1_C8_over_C7,throughput_ratio,1.0314465153406045,,5,4,
+ablation,np4:H2_C4_over_C3,throughput_ratio,0.9716455973674891,,5,2,
+ablation,np4:H3_C6_over_C5,throughput_ratio,0.9909267590254036,,5,2,
+ablation,np4:H4_C1_over_C3,throughput_ratio,0.9538106708075268,,5,0,
+ablation,np4:H4_C4_over_C1,throughput_ratio,1.0417777609311039,,5,3,
+ablation,np4:H4_C4_over_C7,throughput_ratio,0.985051378168437,,5,2,
+ablation,np4:interaction_opt_config,throughput_ratio,1.1014285688770231,,5,4,
+generalization,d5_1.7b_q4_cpu_np2_l8192,aggregate_output_throughput,0.9732764000540065,"[0.9459066312588501, 1.0772556852799993]",5,1,
+generalization,d5_1.7b_q4_cuda_np2_l8192,aggregate_output_throughput,0.9997455231872096,"[0.9539945305376704, 1.0257082443543946]",5,2,
+generalization,d3_1.7b_q4_cpu_np4_kv_f16,aggregate_output_throughput,0.9732626319804387,"[0.9311289551040965, 1.0926647202130368]",3,1,
+generalization,d3_1.7b_q4_cpu_np4_kv_q8,aggregate_output_throughput,1.041883084094707,"[1.0234916507458633, 1.069984532870157]",3,3,
+generalization,d3_1.7b_q4_cpu_np4_kv_q8_q4,aggregate_output_throughput,0.9811483085432395,"[0.9401887200708587, 0.9909731195102908]",3,0,
+generalization,d1_0.6b_q4_cpu_np1,aggregate_output_throughput,0.998725673328989,"[0.864047314029677, 1.148797682790344]",5,2,
+generalization,d1_0.6b_q4_cpu_np4,aggregate_output_throughput,1.1230041807630744,"[0.9774603231561209, 1.284155476636906]",5,4,
+generalization,d1_0.6b_q4_cuda_np4,aggregate_output_throughput,0.996965807873566,"[0.9889445885812902, 1.1165460121971653]",5,1,
+generalization,d4_1.7b_q4_cpu_np4_ngl0,aggregate_output_throughput,1.0118483341997577,"[1.0095534291949098, 1.0578603754505966]",3,3,
+generalization,d4_1.7b_q4_cuda_np4_ngl16,aggregate_output_throughput,0.9826094307231414,"[0.881072111738425, 1.0987111969774193]",3,1,
+generalization,d4_1.7b_q4_cuda_np4_ngl8,aggregate_output_throughput,1.091622807868537,"[0.8004587167262144, 1.3282833228816062]",3,2,
+generalization,d4_1.7b_q4_cuda_np4_ngl99,aggregate_output_throughput,1.010860630215877,"[0.9663874529483595, 1.0692475087647444]",3,2,
+generalization,d2_1.7b_q3km_cpu_np4,aggregate_output_throughput,0.925659053788749,"[0.8798437959571471, 0.9762593916252645]",5,0,
+generalization,d2_1.7b_q5km_cpu_np4,aggregate_output_throughput,0.9534023717737163,"[0.9359476222642192, 0.963726356462787]",5,0,
+generalization,d2_1.7b_q8_cpu_np4,aggregate_output_throughput,0.9795259400438099,"[0.9678567870674468, 1.0993470090466089]",5,2,

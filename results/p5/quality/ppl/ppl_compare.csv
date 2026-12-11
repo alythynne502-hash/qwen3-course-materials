@@ -1,0 +1,7 @@
+condition_id,implementation,model,backend,ppl,ppl_stderr,nll,k_type_logged,v_type_logged,flash_attn_logged,chunks_logged,ctx_logged,duration_s,status,exit_code,log
+ppl-1.7b-q4-cpu,orig,qwen3-1.7b-q4_k_m,cpu,16.3627,0.67263,2.795004354232364,f16,f16,enabled,32,512,120.365957736969,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-1.7b-q4-cpu_orig.log
+ppl-1.7b-q4-cpu,opt,qwen3-1.7b-q4_k_m,cpu,16.3627,0.67263,2.795004354232364,f16,f16,enabled,32,512,119.53149676322937,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-1.7b-q4-cpu_opt.log
+ppl-1.7b-q4-cuda,orig,qwen3-1.7b-q4_k_m,cuda,16.4878,0.68112,2.8026207134806245,f16,f16,enabled,32,512,22.40475583076477,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-1.7b-q4-cuda_orig.log
+ppl-1.7b-q4-cuda,opt,qwen3-1.7b-q4_k_m,cuda,16.4878,0.68112,2.8026207134806245,f16,f16,enabled,32,512,7.732244968414307,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-1.7b-q4-cuda_opt.log
+ppl-0.6b-q4-cpu,orig,qwen3-0.6b-q4_k_m,cpu,20.3171,0.75364,3.011462895989874,f16,f16,enabled,32,512,46.568647623062134,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-0.6b-q4-cpu_orig.log
+ppl-0.6b-q4-cpu,opt,qwen3-0.6b-q4_k_m,cpu,20.3171,0.75364,3.011462895989874,f16,f16,enabled,32,512,48.88918471336365,ok,0,D:\Qwen3-course-project\qwen3-course-materials\results\p5\quality\ppl\raw\ppl-0.6b-q4-cpu_opt.log

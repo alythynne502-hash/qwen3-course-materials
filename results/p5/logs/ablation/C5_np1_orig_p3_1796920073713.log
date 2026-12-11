@@ -1,0 +1,29 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.006.770 I srv  llama_server: initializing ...
+0.00.006.807 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.007.120 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.023.855 I srv    load_model: loading model 'D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.515.582 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.955.682 I cmn          init: llama threadpool init, n_threads = 16
+0.02.556.454 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'
+0.02.564.292 I srv  server_run_i: model loaded
+0.02.564.382 I srv  server_on_li: listening on http://127.0.0.1:19756
+0.02.838.868 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.838.942 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.366.649 I slot print_timing: id  0 | task 0 | prompt eval time =    2927.78 ms /   512 tokens (    5.72 ms per token,   174.88 tokens per second)
+0.07.366.662 I slot print_timing: id  0 | task 0 |        eval time =    1599.87 ms /    32 tokens (   51.61 ms per token,    19.38 tokens per second)
+0.07.366.664 I slot print_timing: id  0 | task 0 |       total time =    4527.65 ms /   544 tokens
+0.07.366.665 I slot print_timing: id  0 | task 0 |    graphs reused =         30
+0.07.366.666 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.07.366.800 I slot      release: id  0 | task 0 | stop processing: n_tokens = 543, truncated = 0
+0.07.693.569 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 543, t_last = 7362643
+0.07.714.383 I slot launch_slot_: id  0 | task 33 | processing task, is_child = 0
+0.16.361.095 I slot print_timing: id  0 | task 33 | n_gen =    100, tg =  17.74 t/s, tg_3s =  17.92 t/s
+0.17.681.085 I slot print_timing: id  0 | task 33 | prompt eval time =    3067.38 ms /   512 tokens (    5.99 ms per token,   166.92 tokens per second)
+0.17.681.093 I slot print_timing: id  0 | task 33 |        eval time =    6899.27 ms /   128 tokens (   54.32 ms per token,    18.41 tokens per second)
+0.17.681.094 I slot print_timing: id  0 | task 33 |       total time =    9966.64 ms /   640 tokens
+0.17.681.095 I slot print_timing: id  0 | task 33 |    graphs reused =        156
+0.17.681.096 I slot print_timing: id  0 | task 33 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.17.681.147 I slot      release: id  0 | task 33 | stop processing: n_tokens = 639, truncated = 0

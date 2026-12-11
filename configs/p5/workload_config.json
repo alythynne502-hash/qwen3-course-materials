@@ -1,0 +1,36 @@
+{
+  "base_text": "The quick brown fox jumps over the lazy dog. In a distant valley, engineers measured latency, throughput, and energy while autumn leaves fell. 机器学习推理性能取决于线程调度、内存带宽与缓存局部性。The model processes tokens sequentially, and each layer transforms hidden states with attention and feed-forward networks. 基准测试必须固定输入长度、生成长度、线程数与卸载配置，并记录环境温度与频率。A reproducible experiment repeats warmups and interleaves conditions to reduce drift from background load. 数据采集包括每核利用率、进程常驻内存、显卡显存与功耗。",
+  "request_policy": {
+    "sampling": {"temperature": 0.0, "top_k": 1, "top_p": 1.0, "min_p": 0.0, "typical_p": 1.0},
+    "ignore_eos": true,
+    "cache_prompt": false,
+    "stream": true,
+    "distinct_prompts_within_group": true,
+    "note": "each concurrent request uses a rotated prompt to avoid shared-prefix cache hits; both sides of a pair use identical token ids"
+  },
+  "stability": {
+    "rounds_cpu": 20,
+    "rounds_cuda": 5,
+    "model": "qwen3-1.7b-q4_k_m",
+    "parallel": 4,
+    "input_length": 512,
+    "generated_tokens": 128,
+    "threads": 8,
+    "threads_batch": 16,
+    "dynamic_requests": [
+      {"id": "short-a", "length": 128, "gen": 32, "start_delay_s": 0.0},
+      {"id": "short-b", "length": 128, "gen": 32, "start_delay_s": 0.3},
+      {"id": "long-a", "length": 1024, "gen": 128, "start_delay_s": 0.6},
+      {"id": "long-b", "length": 1024, "gen": 128, "start_delay_s": 0.9}
+    ]
+  },
+  "quality": {
+    "prompt_set": "experiments/p3/quality_prompts.json",
+    "gen_tokens": 96,
+    "concurrent_repeats": 5,
+    "ppl_corpus": "results/p3/quality/data/wikitext-2-raw-v1-test.txt",
+    "ppl_context": 512,
+    "ppl_chunks": 32,
+    "ppl_threads": 8
+  }
+}

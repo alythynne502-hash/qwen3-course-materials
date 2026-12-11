@@ -1,0 +1,114 @@
+{
+ "id": "A6",
+ "title": "prefill and decode mixed in one batch",
+ "args": [
+  "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\correctness\\probe_build\\probe_mixed_ubatch.exe",
+  "D:\\Qwen3-course-project\\models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q4_K_M.gguf"
+ ],
+ "status": "PASS",
+ "error": null,
+ "summary": {
+  "total_ubatches": 5,
+  "mixed_multi_ubatches": 1,
+  "equalized_ubatches": 1,
+  "prefill_remainder_ubatches": 1,
+  "calls": 4,
+  "calls_ok": 4,
+  "wall_s": 1.7655490999968606
+ },
+ "checks": [
+  {
+   "check": "mixed multi-token ubatch (n_tokens=4, n_seqs_unq=2) routes to batch pool under both predicates",
+   "pass": true
+  },
+  {
+   "check": "1-token decode + 8-token prefill is equalized by split_equal: the 2-token 2-seq ubatch takes the decode pool under the fix (n_tokens == n_seqs_unq) and the old predicate misroutes it to the batch pool",
+   "pass": true
+  },
+  {
+   "check": "the 7-token prefill remainder routes to batch pool under both predicates",
+   "pass": true
+  },
+  {
+   "check": "all four decode calls succeed",
+   "pass": true
+  }
+ ],
+ "pool_head": [
+  {
+   "n_tokens": 8,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 8,
+   "n_seqs": 1,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 2,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 2,
+   "n_seqs_unq": 2,
+   "n_seq_tokens": 1,
+   "n_seqs": 2,
+   "orig_batched": true,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 7,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 7,
+   "n_seqs": 1,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 16
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 16
+  }
+ ],
+ "calls": [
+  {
+   "phase": "prime",
+   "n_tokens": 8,
+   "rc": 0
+  },
+  {
+   "phase": "mixed_multi",
+   "n_tokens": 4,
+   "rc": 0
+  },
+  {
+   "phase": "decode_with_prefill",
+   "n_tokens": 9,
+   "rc": 0
+  },
+  {
+   "phase": "decode",
+   "n_tokens": 1,
+   "rc": 0
+  }
+ ],
+ "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\correctness\\logs\\A6_probe.log",
+ "probe_exit": 0,
+ "note": "llama-server b12855 does not co-schedule a prompt chunk and another slot's tokens inside one llama_batch, so this shape is constructed through the public llama API"
+}

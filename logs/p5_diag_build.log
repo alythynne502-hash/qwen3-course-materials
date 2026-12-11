@@ -1,0 +1,698 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  1>Checking Build System
+  1>Provisioning UI assets
+  -- UI: downloading from b12856: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12856/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from b12856 failed: "Timeout was reached"
+  -- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from latest failed: "Timeout was reached"
+  -- UI: HF download failed
+  CMake Warning at D:/Qwen3-course-project/llama-p5-diag/scripts/ui-assets.cmake:679 (message):
+    UI: no assets available - building without an embedded UI.  In a
+    disconnected environment, download the pre-built UI from a llama.cpp
+    release at https://github.com/ggml-org/llama.cpp/releases and extract to
+    ui/apps/chat/dist.
+  
+  -- UI: embedded 0 assets
+  
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/ui/apps/chat/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/vendor/cpp-httplib/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\cpp-httplib\cpp-httplib.vcxproj]
+  httplib.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/vendor/hash/CMakeLists.txt
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\hash\vendor-hash.vcxproj]
+  xxhash.c
+  hash.cpp
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\hash\vendor-hash.vcxproj]
+cl : 命令行 warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\hash\vendor-hash.vcxproj]
+  sha1.c
+  sha256.c
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+  deprecation-warning.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/ui/apps/chat/CMakeLists.txt
+  deprecation-warning.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/common/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/ggml/src/CMakeLists.txt
+  deprecation-warning.cpp
+  deprecation-warning.cpp
+  ui.cpp
+  build-info.cpp
+  ggml-backend.cpp
+  ggml-backend-meta.cpp
+  ggml-alloc.c
+  ggml-threading.cpp
+  ggml.c
+  ggml-opt.cpp
+  ggml-quants.c
+  gguf.cpp
+  ggml.cpp
+  vendor-hash.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\hash\Release\vendor-hash.lib
+  llama-ui.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\ui\apps\chat\Release\llama-ui.lib
+  llama-gemma3-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-gemma3-cli.exe
+  llama-qwen2vl-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-qwen2vl-cli.exe
+  llama-minicpmv-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-minicpmv-cli.exe
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\common\Release\llama-common-base.lib
+  llama-llava-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-llava-cli.exe
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml-base.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml-base.exp
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\ggml-base.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/ggml/src/CMakeLists.txt
+  repack.cpp
+  ggml-cpu.cpp
+  hbm.cpp
+  quants.c
+  traits.cpp
+  mmq.cpp
+  tiled.cpp
+  unary-ops.cpp
+  binary-ops.cpp
+  amx.cpp
+  ops.cpp
+  vec.cpp
+  tiled-kernel.cpp
+  ggml-cpu.c
+  sgemm.cpp
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(280,37): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(289,37): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(297,33): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(320,37): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(329,37): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+D:\Qwen3-course-project\llama-p5-diag\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(337,33): warning C4068: 未知的杂注“GCC” [D:\Qwen3-course-project\llama-p5-diag\build-diag\ggml\src\ggml-cpu.vcxproj]
+  repack.cpp
+  quants.c
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml-cpu.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml-cpu.exp
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\ggml-cpu.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/ggml/src/CMakeLists.txt
+  ggml-backend-reg.cpp
+  ggml-backend-dl.cpp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/ggml/src/Release/ggml.exp
+  ggml.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\ggml.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/gguf/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/src/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/gguf-hash/CMakeLists.txt
+  gguf.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama-p5-diag\src\llama.cpp, D:\Qwen3-course-project\llama-p5-diag\src\models\llama.cpp。 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  gguf-hash.cpp
+  unity_0_cxx.cxx
+  llama.cpp
+  unity_10_cxx.cxx
+  unity_4_cxx.cxx
+  unity_3_cxx.cxx
+  unity_5_cxx.cxx
+  unity_2_cxx.cxx
+  unity_11_cxx.cxx
+  unity_6_cxx.cxx
+  unity_7_cxx.cxx
+  unity_9_cxx.cxx
+  unity_8_cxx.cxx
+  unity_1_cxx.cxx
+  llama-adapter.cpp
+  llama-arch.cpp
+  llama-batch.cpp
+  llama-gguf.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-gguf.exe
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56): warning C4244: “参数”: 从“const int64_t”转换到“uint32_t”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  (编译源文件“CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\src\models\vllm-decision2.cpp(138,34):
+          查看对正在编译的函数 模板 实例化“std::unique_ptr<llama_model_vllm_decision2::input_decision,std::default_delete<llama_model_vllm_decision2::input_decision>> std::make_unique<llama_model_vllm_decision2::input_decision,const llama_ubatch&,const int64_t&,0>(const llama_ubatch &,const int64_t &)”的引用
+  
+  llama-gguf-hash.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-gguf-hash.exe
+  llama-chat.cpp
+  llama-context.cpp
+  llama-cparams.cpp
+  llama-grammar.cpp
+  llama-kv-cache-iswa.cpp
+  llama-graph.cpp
+  llama-kv-cache-dsa.cpp
+  llama-kv-cache-dsa-iswa.cpp
+  llama-impl.cpp
+  llama-memory-hybrid.cpp
+  llama-moe-cache.cpp
+  llama-io.cpp
+  llama-hparams.cpp
+  llama-kv-cache.cpp
+  llama-kv-cache-msa.cpp
+  llama-kv-cache-dsv4.cpp
+  llama-memory.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56): warning C4244: “参数”: 从“const int64_t”转换到“uint32_t”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  (编译源文件“../../src/llama-graph.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\src\llama-graph.cpp(3004,21):
+          查看对正在编译的函数 模板 实例化“std::unique_ptr<llm_graph_input_out_ids,std::default_delete<llm_graph_input_out_ids>> std::make_unique<llm_graph_input_out_ids,const llama_hparams&,const llama_cparams&,const int64_t&,0>(const llama_hparams &,const llama_cparams &,const int64_t &)”的引用
+  
+  llama-memory-hybrid-iswa.cpp
+  llama-memory-hybrid-idx.cpp
+  llama-memory-recurrent.cpp
+  llama-model-loader.cpp
+  llama-mmap.cpp
+  llama-model.cpp
+  llama-model-saver.cpp
+  llama-quant.cpp
+  llama-sampler.cpp
+  llama-vocab.cpp
+  unicode-data.cpp
+  unicode.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244: “初始化”: 从“_Ty”转换到“_Ty2”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:             _Ty=int64_t [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         and [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:             _Ty2=uint32_t [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  (编译源文件“../../src/llama-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\src\llama-model.cpp(781,29):
+          查看对正在编译的函数 模板 实例化“std::pair<int64_t,uint32_t>::pair<const int64_t&,int64_t,0>(_Other1,_Other2 &&) noexcept”的引用
+          with
+          [
+              _Other1=const int64_t &,
+              _Other2=int64_t
+          ]
+              D:\Qwen3-course-project\llama-p5-diag\src\llama-model.cpp(781,21):
+              请参阅 "llama_meta_device_get_split_state::<lambda_3fa43c72b4cef763b5c1b7460f8e6099>::operator ()" 中对 "std::pair<int64_t,uint32_t>::pair" 的第一个引用
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244: “初始化”: 从“const int64_t”转换到“_Ty2”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:             _Ty2=uint32_t [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  (编译源文件“../../src/llama-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\src\llama-model.cpp(792,29):
+          查看对正在编译的函数 模板 实例化“std::pair<int64_t,uint32_t>::pair<const int64_t&,const int64_t&,0>(_Other1,_Other2) noexcept”的引用
+          with
+          [
+              _Other1=const int64_t &,
+              _Other2=const int64_t &
+          ]
+              D:\Qwen3-course-project\llama-p5-diag\src\llama-model.cpp(792,21):
+              请参阅 "llama_meta_device_get_split_state::<lambda_3fa43c72b4cef763b5c1b7460f8e6099>::operator ()" 中对 "std::pair<int64_t,uint32_t>::pair" 的第一个引用
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\type_traits(1811,98): warning C4244: “参数”: 从“unsigned __int64”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\src\llama.vcxproj]
+  (编译源文件“../../src/llama-quant.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\type_traits(1811,98):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\src\llama-quant.cpp(279,17):
+          查看对正在编译的函数 模板 实例化“std::thread &std::vector<std::thread,std::allocator<std::thread>>::emplace_back<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,const uint8_t*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &,ggml_type &,const uint8_t *&&,float *&&,size_t &)”的引用
+              D:\Qwen3-course-project\llama-p5-diag\src\llama-quant.cpp(279,29):
+              请参阅 "llama_tensor_dequantize_impl" 中对 "std::vector<std::thread,std::allocator<std::thread>>::emplace_back" 的第一个引用
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(927,24):
+          查看对正在编译的函数 模板 实例化“_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,const unsigned char*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)”的引用
+          with
+          [
+              _Ty=std::thread
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(847,20):
+          查看对正在编译的函数 模板 实例化“_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,const unsigned char*,float*,size_t&>(llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)”的引用
+          with
+          [
+              _Ty=std::thread
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(865,27):
+          查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::construct<_Ty,llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,const unsigned char*,float*,size_t&>(_Alloc &,_Objty *const ,llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &,ggml_type &,const unsigned char *&&,float *&&,size_t &)”的引用
+          with
+          [
+              _Alloc=std::allocator<std::thread>,
+              _Ty=std::thread,
+              _Objty=std::thread
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82):
+          查看对正在编译的函数 模板 实例化“std::thread::thread<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,_Ty,float*,size_t&,0>(_Fn,ggml_type &,_Ty &&,float *&&,size_t &)”的引用
+          with
+          [
+              _Ty=const uint8_t *,
+              _Fn=llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\thread(93,9):
+          查看对正在编译的函数 模板 实例化“void std::thread::_Start<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>&,ggml_type&,_Ty,float*,size_t&>(_Fn,ggml_type &,_Ty &&,float *&&,size_t &)”的引用
+          with
+          [
+              _Ty=const uint8_t *,
+              _Fn=llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1> &
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\thread(76,40):
+          查看对正在编译的函数 模板 实例化“unsigned int (__cdecl *std::thread::_Get_invoke<std::thread::_Start::_Tuple,0,1,2,3,4>(std::integer_sequence<size_t,0,1,2,3,4>) noexcept)(void *) noexcept”的引用
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\thread(67,17):
+          查看对正在编译的函数 模板 实例化“unsigned int std::thread::_Invoke<_Tuple,0,1,2,3,4>(void *) noexcept”的引用
+          with
+          [
+              _Tuple=std::thread::_Start::_Tuple
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\thread(60,14):
+          查看对正在编译的函数 模板 实例化“void std::invoke<llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>,ggml_type,const uint8_t*,float*,unsigned __int64>(_Callable &&,_Ty1 &&,const uint8_t *&&,float *&&,unsigned __int64 &&) noexcept(false)”的引用
+          with
+          [
+              _Callable=llama_tensor_dequantize_impl::<lambda_3e51a37ace98df08b96dc75f5d8c55b1>,
+              _Ty1=ggml_type
+          ]
+  
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/src/Release/llama.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/src/Release/llama.exp
+  llama.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/simple/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/common/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/simple-chat/CMakeLists.txt
+  simple.cpp
+  unity_4_cxx.cxx
+  unity_1_cxx.cxx
+  unity_0_cxx.cxx
+  mtmd.cpp
+  mtmd-audio.cpp
+  mtmd-subcontext.cpp
+  mtmd-model.cpp
+  mtmd-graph.cpp
+  unity_2_cxx.cxx
+  mtmd-image.cpp
+  mtmd-helper.cpp
+  mtmd-helper-gen.cpp
+  mtmd-helper-video-ffmpeg.cpp
+  unity_3_cxx.cxx
+  simple-chat.cpp
+  kimi-k2.cpp
+  llama-simple.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-simple.exe
+  minicpm5.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1464,29): warning C4244: “=”: 从“float”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244: “=”: 从“const _Ty”转换到“float”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:             _Ty=int [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244: “=”: 从“const _Ty”转换到“float”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:             _Ty=double [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1464,29):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\tools\mtmd\mtmd-model.cpp(3602,64):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::assign<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,0>(_Iter,_Iter)”的引用
+          with
+          [
+              _Ty=float,
+              _Iter=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+              D:\Qwen3-course-project\llama-p5-diag\tools\mtmd\mtmd-model.cpp(3602,70):
+              请参阅 "mtmd_model_loader::load_tensors" 中对 "std::vector<int,std::allocator<int>>::assign" 的第一个引用
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1494,13):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::_Assign_counted_range<float*>(_Iter,const unsigned __int64)”的引用
+          with
+          [
+              _Iter=float *
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5094,18): warning C4244: “=”: 从“float”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5094,18):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1494,13):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::_Assign_counted_range<float*>(_Iter,const unsigned __int64)”的引用
+          with
+          [
+              _Iter=float *
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1478,18):
+          查看对正在编译的函数 模板 实例化“_OutIt *std::_Copy_n_unchecked4<float*,unsigned __int64,int*>(_InIt,_SizeTy,_OutIt)”的引用
+          with
+          [
+              _OutIt=int *,
+              _InIt=float *,
+              _SizeTy=unsigned __int64
+          ]
+  
+  (编译源文件“../../../tools/mtmd/mtmd-subcontext.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\tools\mtmd\mtmd-subcontext.cpp(1307,38):
+          查看对正在编译的函数 模板 实例化“void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,double>(const _FwdIt,const _FwdIt,const double &)”的引用
+          with
+          [
+              _Ty=float,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+  
+  (编译源文件“../../../tools/mtmd/mtmd-audio.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\tools\mtmd\mtmd-audio.cpp(396,14):
+          查看对正在编译的函数 模板 实例化“void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,int>(const _FwdIt,const _FwdIt,const int &)”的引用
+          with
+          [
+              _Ty=float,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244: “初始化”: 从“float”转换到“_Objty”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:             _Objty=int [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1439,32):
+          查看对正在编译的函数 模板 实例化“int *std::_Uninitialized_copy_n<float*,std::allocator<int>>(_InIt,size_t,int *,_Alloc &)”的引用
+          with
+          [
+              _InIt=float *,
+              _Alloc=std::allocator<int>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(1962,18):
+          查看对正在编译的函数 模板 实例化“void std::_Uninitialized_backout_al<_Alloc>::_Emplace_back<float&>(float &)”的引用
+          with
+          [
+              _Alloc=std::allocator<int>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(1868,35):
+          查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::construct<_Ty,float&>(_Alloc &,_Objty *const ,float &)”的引用
+          with
+          [
+              _Alloc=std::allocator<int>,
+              _Ty=int,
+              _Objty=int
+          ]
+  
+  llama-simple-chat.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-simple-chat.exe
+  inkling.cpp
+  kimi-k3.cpp
+  cohere2moe.cpp
+  harmony-xml.cpp
+  functionary-v3-2.cpp
+  deepseek.cpp
+  k2-horizon.cpp
+  parsers.cpp
+  gemma4.cpp
+  muse-glimmer.cpp
+  qwen3-coder.cpp
+  llm-jp-harmony.cpp
+  lfm2.cpp
+  ministral3.cpp
+  arg.cpp
+  muse-spark.cpp
+  minimax-m3.cpp
+  gigachat-v3.cpp
+  chat-peg-parser.cpp
+  translate-gemma.cpp
+  chat-auto-parser-generator.cpp
+  ling3.cpp
+  chat-diff-analyzer.cpp
+  chat.cpp
+  console.cpp
+  common.cpp
+  chat-tts-norm.cpp
+  gpt-oss.cpp
+  chat-auto-parser-helpers.cpp
+  Auto build dll exports
+  debug.cpp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/mtmd/Release/mtmd.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/mtmd/Release/mtmd.exp
+  download.cpp
+  fit.cpp
+  file-lock.cpp
+  mtmd.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\mtmd.dll
+  hf-cache.cpp
+  imatrix-loader.cpp
+  json-schema.cpp
+  json-schema-to-grammar.cpp
+  json.cpp
+  llguidance.cpp
+  ngram-cache.cpp
+  preset.cpp
+  peg-parser.cpp
+  ngram-map.cpp
+  log.cpp
+  ngram-mod.cpp
+  reasoning-budget.cpp
+  sampling.cpp
+  speculative.cpp
+  subproc.cpp
+  trie.cpp
+  lexer.cpp
+  parser.cpp
+  unicode.cpp
+  runtime.cpp
+  value.cpp
+  caps.cpp
+  string.cpp
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/common/Release/llama-common.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/common/Release/llama-common.exp
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-common.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/idle/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/pocs/vdot/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/passkey/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/retrieval/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/diffusion/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/gen-docs/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/pocs/vdot/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/batched/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/speculative/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/llama-bench/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/batched-bench/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/export-lora/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/results/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/lookup/CMakeLists.txt
+  passkey.cpp
+  retrieval.cpp
+  diffusion.cpp
+  idle.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/tokenize/CMakeLists.txt
+  vdot.cpp
+  gen-docs.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/speculative-simple/CMakeLists.txt
+  q8dot.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/tts/CMakeLists.txt
+  batched.cpp
+  lookup.cpp
+  results.cpp
+  export-lora.cpp
+  speculative.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/eval-callback/CMakeLists.txt
+  batched-bench.cpp
+  llama-bench.cpp
+  tokenize.cpp
+  speculative-simple.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4267: “初始化”: 从“size_t”转换到“_Ty2”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\llama-diffusion.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4267:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\llama-diffusion.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4267:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\llama-diffusion.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4267:             _Ty2=int32_t [D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\llama-diffusion.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54): warning C4267:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\llama-diffusion.vcxproj]
+  (编译源文件“../../../examples/diffusion/diffusion.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,54):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\examples\diffusion\diffusion.cpp(338,33):
+          查看对正在编译的函数 模板 实例化“std::pair<float,int32_t> &std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back<float&,size_t&>(float &,size_t &)”的引用
+              D:\Qwen3-course-project\llama-p5-diag\examples\diffusion\diffusion.cpp(338,45):
+              请参阅 "diffusion_generate" 中对 "std::vector<std::pair<float,int32_t>,std::allocator<std::pair<float,int32_t>>>::emplace_back" 的第一个引用
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(927,24):
+          查看对正在编译的函数 模板 实例化“_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_one_at_back<float&,size_t&>(float &,size_t &)”的引用
+          with
+          [
+              _Ty=std::pair<float,int32_t>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(847,20):
+          查看对正在编译的函数 模板 实例化“_Ty &std::vector<_Ty,std::allocator<_Ty>>::_Emplace_back_with_unused_capacity<float&,size_t&>(float &,size_t &)”的引用
+          with
+          [
+              _Ty=std::pair<float,int32_t>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(862,18):
+          查看对正在编译的函数 模板 实例化“void std::_Construct_in_place<std::pair<float,int32_t>,float&,size_t&>(_Ty &,float &,size_t &) noexcept”的引用
+          with
+          [
+              _Ty=std::pair<float,int32_t>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(661,61):
+          查看对正在编译的函数 模板 实例化“std::pair<float,int32_t>::pair<float&,size_t&,0>(_Other1,_Other2) noexcept”的引用
+          with
+          [
+              _Other1=float &,
+              _Other2=size_t &
+          ]
+  
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/fit-params/CMakeLists.txt
+  eval-callback.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/embedding/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/lookup/CMakeLists.txt
+  lookup-merge.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/lookup/CMakeLists.txt
+  embedding.cpp
+  fit-params.cpp
+  llama-q8dot.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-q8dot.exe
+  lookup-create.cpp
+  llama-diffusion.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\examples\diffusion\Release\llama-diffusion.lib
+  llama-idle.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-idle.exe
+  Auto build dll exports
+  llama-vdot.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-vdot.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/parallel/CMakeLists.txt
+  llama-gen-docs.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-gen-docs.exe
+  llama-passkey.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-passkey.exe
+  llama-retrieval.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-retrieval.exe
+  llama-batched.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-batched.exe
+  parallel.cpp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/batched-bench/Release/llama-batched-bench-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/batched-bench/Release/llama-batched-bench-impl.exp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/quantize/CMakeLists.txt
+  mtmd-cli.cpp
+  llama-export-lora.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-export-lora.exe
+  tts.cpp
+  llama-tokenize.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-tokenize.exe
+  llama-batched-bench-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-batched-bench-impl.dll
+  llama-lookup.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-lookup.exe
+  quantize.cpp
+  llama-speculative-simple.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-speculative-simple.exe
+  llama-results.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-results.exe
+  Auto build dll exports
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/batched-bench/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/lookup/CMakeLists.txt
+  llama-speculative.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-speculative.exe
+  llama-eval-callback.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-eval-callback.exe
+  llama-lookup-merge.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-lookup-merge.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/server/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/mtmd/CMakeLists.txt
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/fit-params/Release/llama-fit-params-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/fit-params/Release/llama-fit-params-impl.exp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/lookahead/CMakeLists.txt
+  lookup-stats.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/gguf-split/CMakeLists.txt
+  server-queue.cpp
+  server-decision.cpp
+  server-context.cpp
+  main.cpp
+  server-stream.cpp
+  server-task.cpp
+  server-tools.cpp
+  server-realtime.cpp
+  server-common.cpp
+  server-chat.cpp
+  server-schema.cpp
+  llama-embedding.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-embedding.exe
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244: “初始化”: 从“_Ty”转换到“_Ty1”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         with [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:             _Ty=double [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         and [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         [ [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:             _Ty1=const float [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16): warning C4244:         ] [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\quantize\llama-quantize-impl.vcxproj]
+  (编译源文件“../../../tools/quantize/quantize.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\utility(277,16):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\tools\quantize\quantize.cpp(573,9):
+          查看对正在编译的函数 模板 实例化“std::pair<const float,const char *>::pair<double,const char(&)[6],0>(_Other1 &&,_Other2) noexcept”的引用
+          with
+          [
+              _Other1=double,
+              _Other2=const char (&)[6]
+          ]
+              D:\Qwen3-course-project\llama-p5-diag\tools\quantize\quantize.cpp(572,53):
+              请参阅 "get_ftype" 中对 "std::pair<const float,const char *>::pair" 的第一个引用
+  
+  llama-fit-params-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-fit-params-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/imatrix/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/debug/CMakeLists.txt
+  llama-batched-bench.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-batched-bench.exe
+  server-slot-sched.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/cvector-generator/CMakeLists.txt
+  llama-lookup-create.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-lookup-create.exe
+  Auto build dll exports
+  gguf-split.cpp
+  server-mcp.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56): warning C4244: “参数”: 从“const uint64_t”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\server\server-context.vcxproj]
+  (编译源文件“../../../tools/server/server-context.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p5-diag\tools\server\server-context.cpp(2106,28):
+          查看对正在编译的函数 模板 实例化“std::unique_ptr<server_realtime_slot,std::default_delete<server_realtime_slot>> std::make_unique<server_realtime_slot,llama_context*&,mtmd_context*&,int&,int32_t&,const common_params_sampling&,server_response&,const int&,const size_t&,0>(llama_context *&,mtmd_context *&,int &,int32_t &,const common_params_sampling &,server_response &,const int &,const size_t &)”的引用
+  
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/training/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/convert-llama2c-to-ggml/CMakeLists.txt
+  Auto build dll exports
+  debug.cpp
+  llama-parallel.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-parallel.exe
+  cvector-generator.cpp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/llama-bench/Release/llama-bench-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/llama-bench/Release/llama-bench-impl.exp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/completion/CMakeLists.txt
+  lookahead.cpp
+  llama-tts.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-tts.exe
+  convert-llama2c-to-ggml.cpp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/quantize/Release/llama-quantize-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/quantize/Release/llama-quantize-impl.exp
+  mtmd-debug.cpp
+  completion.cpp
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/fit-params/CMakeLists.txt
+  llama-bench-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-bench-impl.dll
+  imatrix.cpp
+  finetune.cpp
+  llama-quantize-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-quantize-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/llama-bench/CMakeLists.txt
+  llama-lookup-stats.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-lookup-stats.exe
+  llama-cvector-generator.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-cvector-generator.exe
+  main.cpp
+  llama-mtmd-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-mtmd-cli.exe
+D:\Qwen3-course-project\llama-p5-diag\tools\completion\completion.cpp(386,19): warning C4804: '>': 在操作中使用类型 'bool' 不安全 [D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\completion\llama-completion-impl.vcxproj]
+  main.cpp
+  llama-lookahead.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-lookahead.exe
+  llama-debug.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-debug.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/perplexity/CMakeLists.txt
+  llama-gguf-split.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-gguf-split.exe
+  llama-mtmd-debug.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-mtmd-debug.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/quantize/CMakeLists.txt
+  perplexity.cpp
+  main.cpp
+  llama-fit-params.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-fit-params.exe
+  llama-bench.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-bench.exe
+  llama-finetune.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-finetune.exe
+  llama-convert-llama2c-to-ggml.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-convert-llama2c-to-ggml.exe
+  llama-quantize.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-quantize.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/examples/diffusion/CMakeLists.txt
+  diffusion-cli.cpp
+  server-context.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\tools\server\Release\server-context.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/server/CMakeLists.txt
+  llama-imatrix.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-imatrix.exe
+  server-http.cpp
+  server.cpp
+  server-connect.cpp
+  server-models-sched.cpp
+  server-models.cpp
+  Auto build dll exports
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/perplexity/Release/llama-perplexity-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/perplexity/Release/llama-perplexity-impl.exp
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/completion/Release/llama-completion-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/completion/Release/llama-completion-impl.exp
+  llama-perplexity-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-perplexity-impl.dll
+  llama-completion-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-completion-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/perplexity/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/completion/CMakeLists.txt
+  main.cpp
+  main.cpp
+  llama-perplexity.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-perplexity.exe
+  llama-completion.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-completion.exe
+  llama-diffusion-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-diffusion-cli.exe
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/server/Release/llama-server-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/server/Release/llama-server-impl.exp
+  llama-server-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-server-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/server/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/cli/CMakeLists.txt
+  cli.cpp
+  cli-context.cpp
+  main.cpp
+  cli-client.cpp
+  llama-server.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-server.exe
+  Auto build dll exports
+    正在创建库 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/cli/Release/llama-cli-impl.lib 和对象 D:/Qwen3-course-project/llama-p5-diag/build-diag/tools/cli/Release/llama-cli-impl.exp
+  llama-cli-impl.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-cli-impl.dll
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/tools/cli/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/app/CMakeLists.txt
+  main.cpp
+  llama.cpp
+  license.cpp
+  download.cpp
+  llama-cli.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama-cli.exe
+  llama-app.vcxproj -> D:\Qwen3-course-project\llama-p5-diag\build-diag\bin\Release\llama.exe
+  Building Custom Rule D:/Qwen3-course-project/llama-p5-diag/CMakeLists.txt

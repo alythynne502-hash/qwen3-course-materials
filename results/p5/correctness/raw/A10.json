@@ -1,0 +1,692 @@
+{
+ "id": "A10",
+ "title": "speculative decoding verification batch",
+ "args": [
+  "D:\\Qwen3-course-project\\llama-p5-diag\\build-diag\\bin\\Release\\llama-server.exe",
+  "-m",
+  "D:\\Qwen3-course-project\\models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q4_K_M.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "19435",
+  "-c",
+  "8192",
+  "--no-warmup",
+  "--metrics",
+  "-np",
+  "1",
+  "-t",
+  "8",
+  "-tb",
+  "8",
+  "-ngl",
+  "0",
+  "-fa",
+  "on",
+  "-md",
+  "D:\\Qwen3-course-project\\models\\p3\\Qwen3-0.6B\\gguf\\Qwen3-0.6B-Q4_K_M.gguf",
+  "--spec-type",
+  "draft-simple"
+ ],
+ "status": "PASS",
+ "error": null,
+ "requests": [],
+ "summary": {
+  "total_ubatches": 42,
+  "prefill_like": 18,
+  "pure_decode_like": 24,
+  "mixed_like": 0,
+  "orig_batched_true": 18,
+  "orig_batched_false": 24,
+  "opt_batched_true": 18,
+  "opt_batched_false": 24,
+  "decode_with_orig_true": 0,
+  "decode_with_opt_false": 24,
+  "prefill_with_orig_false": 0,
+  "prefill_with_opt_true": 18,
+  "min_n_tokens": 1,
+  "max_n_tokens": 256,
+  "max_n_seqs_unq": 1,
+  "token_records": 0,
+  "max_token_n_seq_id": null,
+  "wall_s": 3.9774678999965545,
+  "http_ok": 1,
+  "requests": 1
+ },
+ "checks": [
+  {
+   "check": "speculative request completes",
+   "pass": true
+  },
+  {
+   "check": "verification ubatches carry multiple tokens per sequence and route to batch pool",
+   "pass": true
+  }
+ ],
+ "log": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p5\\correctness\\logs\\A10_diag_1796899884592.log",
+ "pool_head": [
+  {
+   "n_tokens": 256,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 256,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 256,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 256,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  }
+ ],
+ "pool_tail": [
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 1,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 1,
+   "orig_batched": false,
+   "opt_batched": false,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  },
+  {
+   "n_tokens": 4,
+   "n_seqs_unq": 1,
+   "n_seq_tokens": 1,
+   "n_seqs": 4,
+   "orig_batched": true,
+   "opt_batched": true,
+   "threads": 8,
+   "threads_batch": 8
+  }
+ ],
+ "token_sample": []
+}

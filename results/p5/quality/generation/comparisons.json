@@ -1,0 +1,275 @@
+{
+ "zh-explain-quant": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 136,
+   "text_len_b": 136
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 136,
+   "text_len_b": 136
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 136,
+   "text_len_b": 136
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "en-summarize": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 493,
+   "text_len_b": 493
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 493,
+   "text_len_b": 493
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 493,
+   "text_len_b": 493
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "en-code-sort": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 271,
+   "text_len_b": 271
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 271,
+   "text_len_b": 271
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 271,
+   "text_len_b": 271
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "en-math": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 322,
+   "text_len_b": 322
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 322,
+   "text_len_b": 322
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 322,
+   "text_len_b": 322
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "en-factual": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 434,
+   "text_len_b": 434
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 434,
+   "text_len_b": 434
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 434,
+   "text_len_b": 434
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "en-longform": {
+  "orig_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 514,
+   "text_len_b": 514
+  },
+  "opt_self": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 514,
+   "text_len_b": 514
+  },
+  "orig_vs_opt": {
+   "len_a": 96,
+   "len_b": 96,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 514,
+   "text_len_b": 514
+  },
+  "lengths": {
+   "orig": [
+    96,
+    96
+   ],
+   "opt": [
+    96,
+    96
+   ]
+  }
+ },
+ "synthetic-long-context": {
+  "orig_self": {
+   "len_a": 128,
+   "len_b": 128,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 698,
+   "text_len_b": 698
+  },
+  "opt_self": {
+   "len_a": 128,
+   "len_b": 128,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 698,
+   "text_len_b": 698
+  },
+  "orig_vs_opt": {
+   "len_a": 128,
+   "len_b": 128,
+   "equal_tokens": true,
+   "first_divergence": null,
+   "text_equal": true,
+   "text_len_a": 698,
+   "text_len_b": 698
+  },
+  "lengths": {
+   "orig": [
+    128,
+    128
+   ],
+   "opt": [
+    128,
+    128
+   ]
+  }
+ }
+}

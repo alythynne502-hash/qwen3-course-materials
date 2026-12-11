@@ -1,0 +1,1460 @@
+{
+ "np4_concurrent": {
+  "config": {
+   "threads": 8,
+   "threads_batch": 16,
+   "parallel": 4,
+   "n_probs": 10
+  },
+  "requests": [
+   {
+    "queue": 0,
+    "steps": 32,
+    "token_sequences_equal": true,
+    "first_divergence": null,
+    "topk": {
+     "steps": 32,
+     "top1_agreement": 1.0,
+     "mean_topk_overlap": 0.9261363636363633,
+     "chosen_logprob_max_abs_diff": 0.013741903007030487,
+     "chosen_logprob_mean_abs_diff": 0.0004711271488062607,
+     "common_logprob_max_abs_diff": 1.0489435195922852,
+     "nan_inf_count": 0
+    },
+    "per_step": [
+     {
+      "top1_a": 5373,
+      "top1_b": 5373,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.4424880646402016e-05,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.45307445526123047,
+      "common_logprob_mean_abs_diff": 0.28373156791531073,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43959,
+      "top1_b": 43959,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920930376163597e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5984249114990234,
+      "common_logprob_mean_abs_diff": 0.3422141737408124,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 98402,
+      "top1_b": 98402,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920940323761897e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.6937828063964844,
+      "common_logprob_mean_abs_diff": 0.4332929730415458,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 5373,
+      "top1_b": 5373,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5425834655761719,
+      "common_logprob_mean_abs_diff": 0.33169004652235246,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43268,
+      "top1_b": 43268,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920931797249068e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.14896774291992188,
+      "common_logprob_mean_abs_diff": 0.05679513216018961,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 38507,
+      "top1_b": 38507,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.8936805725097656,
+      "common_logprob_mean_abs_diff": 0.4618006812201606,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8863,
+      "top1_b": 8863,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.1667194366455078,
+      "common_logprob_mean_abs_diff": 0.06866974300808376,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.22991561889648438,
+      "common_logprob_mean_abs_diff": 0.09385935465494792,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 103025,
+      "top1_b": 103025,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.7361965179443359,
+      "common_logprob_mean_abs_diff": 0.38341312408447265,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 27366,
+      "top1_b": 27366,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.5762832339969464e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.6658802032470703,
+      "common_logprob_mean_abs_diff": 0.2716314925088328,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 85767,
+      "top1_b": 85767,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.6710605621337891,
+      "common_logprob_mean_abs_diff": 0.2784099578857422,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 90395,
+      "top1_b": 90395,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.8610884328372777e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3272123336791992,
+      "common_logprob_mean_abs_diff": 0.0944132804936089,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 65577,
+      "top1_b": 65577,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768380676978268e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.22192001342773438,
+      "common_logprob_mean_abs_diff": 0.12014012336740051,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 99719,
+      "top1_b": 99719,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.23279953002929688,
+      "common_logprob_mean_abs_diff": 0.08690261840820312,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 104273,
+      "top1_b": 104273,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.430517158951261e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 1.0489435195922852,
+      "common_logprob_mean_abs_diff": 0.531075525284382,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192095169244567e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.47229957580566406,
+      "common_logprob_mean_abs_diff": 0.17668267488481887,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 107586,
+      "top1_b": 107586,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.96047357248608e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.43543148040771484,
+      "common_logprob_mean_abs_diff": 0.14043308496484314,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 1773,
+      "top1_b": 1773,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.013741903007030487,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.29235172271728516,
+      "common_logprob_mean_abs_diff": 0.16723818108439445,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 32,
+      "top1_b": 32,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0011799386702477932,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3085451126098633,
+      "common_logprob_mean_abs_diff": 0.16740393695524997,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 52723,
+      "top1_b": 52723,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.960591806797311e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.17490386962890625,
+      "common_logprob_mean_abs_diff": 0.09451700449117198,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 78285,
+      "top1_b": 78285,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192095169244567e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5077495574951172,
+      "common_logprob_mean_abs_diff": 0.18852786223096196,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 9342,
+      "top1_b": 9342,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.00011119083501398563,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.2594013214111328,
+      "common_logprob_mean_abs_diff": 0.11305867119226605,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43594,
+      "top1_b": 43594,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1921802069991827e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.1613168716430664,
+      "common_logprob_mean_abs_diff": 0.07621328831592108,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8205,
+      "top1_b": 8205,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.6689396034053061e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.27688026428222656,
+      "common_logprob_mean_abs_diff": 0.16655283504168336,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8602,
+      "top1_b": 8602,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192093463942001e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.4302511215209961,
+      "common_logprob_mean_abs_diff": 0.2251006245613155,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 323,
+      "top1_b": 323,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.722613423131406e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.12567520141601562,
+      "common_logprob_mean_abs_diff": 0.04719562536192825,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 94968,
+      "top1_b": 94968,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.576285507733701e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3614349365234375,
+      "common_logprob_mean_abs_diff": 0.19350646734244492,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4693,
+      "top1_b": 4693,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.172372428001836e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4820518493652344,
+      "common_logprob_mean_abs_diff": 0.17005754842224027,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4682,
+      "top1_b": 4682,
+      "top1_equal": true,
+      "chosen_logprob_diff": 6.795253284508362e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.2295999526977539,
+      "common_logprob_mean_abs_diff": 0.16661443978834237,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 311,
+      "top1_b": 311,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920930376163597e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.38692283630371094,
+      "common_logprob_mean_abs_diff": 0.20380678441789574,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 7949,
+      "top1_b": 7949,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768417056766339e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.2424020767211914,
+      "common_logprob_mean_abs_diff": 0.1533998012547272,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 33638,
+      "top1_b": 33638,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.0728954293881543e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.2125558853149414,
+      "common_logprob_mean_abs_diff": 0.10438952181205725,
+      "nan_inf_count": 0
+     }
+    ]
+   },
+   {
+    "queue": 1,
+    "steps": 32,
+    "token_sequences_equal": true,
+    "first_divergence": null,
+    "topk": {
+     "steps": 32,
+     "top1_agreement": 1.0,
+     "mean_topk_overlap": 0.8804632867132864,
+     "chosen_logprob_max_abs_diff": 0.0012658205814659595,
+     "chosen_logprob_mean_abs_diff": 4.6280389570885205e-05,
+     "common_logprob_max_abs_diff": 2.9922142028808594,
+     "nan_inf_count": 0
+    },
+    "per_step": [
+     {
+      "top1_a": 43959,
+      "top1_b": 43959,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920930376163597e-07,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 1.110513687133789,
+      "common_logprob_mean_abs_diff": 0.5290479809045809,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 98402,
+      "top1_b": 98402,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.3841880647523794e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.43689727783203125,
+      "common_logprob_mean_abs_diff": 0.23125513394676192,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 5373,
+      "top1_b": 5373,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.576279254957626e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.6048545837402344,
+      "common_logprob_mean_abs_diff": 0.3717829108238277,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43268,
+      "top1_b": 43268,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.29149818420410156,
+      "common_logprob_mean_abs_diff": 0.14826880560980904,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 38507,
+      "top1_b": 38507,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.5384615384615384,
+      "common_logprob_max_abs_diff": 2.9922142028808594,
+      "common_logprob_mean_abs_diff": 1.1727790832519531,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8863,
+      "top1_b": 8863,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384187496318191e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.6676712036132812,
+      "common_logprob_mean_abs_diff": 0.38126471042634763,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.072887016562163e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.5174541473388672,
+      "common_logprob_mean_abs_diff": 0.33869801759753954,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 103025,
+      "top1_b": 103025,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.4900665283203125,
+      "common_logprob_mean_abs_diff": 0.30886058807373046,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 27366,
+      "top1_b": 27366,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.3841892016207566e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.8050937652587891,
+      "common_logprob_mean_abs_diff": 0.28299397892425937,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 85767,
+      "top1_b": 85767,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.9916915893554688,
+      "common_logprob_mean_abs_diff": 0.5130954318576388,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 90395,
+      "top1_b": 90395,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.788190274965018e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.5263099670410156,
+      "common_logprob_mean_abs_diff": 0.1486095309308439,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 65577,
+      "top1_b": 65577,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768385224451777e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.9103965759277344,
+      "common_logprob_mean_abs_diff": 0.27214521831951466,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 99719,
+      "top1_b": 99719,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384190338489134e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.2886543273925781,
+      "common_logprob_mean_abs_diff": 0.14985201358799713,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 104273,
+      "top1_b": 104273,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.364581738831475e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.7509965896606445,
+      "common_logprob_mean_abs_diff": 0.3893708785556858,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 7.152593752834946e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.42096710205078125,
+      "common_logprob_mean_abs_diff": 0.1963609457019629,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 107586,
+      "top1_b": 107586,
+      "top1_equal": true,
+      "chosen_logprob_diff": 9.536788638797589e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.27947521209716797,
+      "common_logprob_mean_abs_diff": 0.11507329940841374,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 1773,
+      "top1_b": 1773,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.309415817260742e-05,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4542675018310547,
+      "common_logprob_mean_abs_diff": 0.11048393117056952,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 32,
+      "top1_b": 32,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0012658205814659595,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.4189724922180176,
+      "common_logprob_mean_abs_diff": 0.21548233140492812,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 52723,
+      "top1_b": 52723,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.60307307750918e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3744964599609375,
+      "common_logprob_mean_abs_diff": 0.13031996490935854,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 78285,
+      "top1_b": 78285,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.1457765342347557e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.5716543197631836,
+      "common_logprob_mean_abs_diff": 0.24214317798707724,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 9342,
+      "top1_b": 9342,
+      "top1_equal": true,
+      "chosen_logprob_diff": 8.300296030938625e-05,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3272666931152344,
+      "common_logprob_mean_abs_diff": 0.1414965662872419,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43594,
+      "top1_b": 43594,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.3844040697440505e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3081388473510742,
+      "common_logprob_mean_abs_diff": 0.12996231185307908,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8205,
+      "top1_b": 8205,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.2649965103482828e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.5238790512084961,
+      "common_logprob_mean_abs_diff": 0.2384889006634694,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8602,
+      "top1_b": 8602,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384187496318191e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.4241485595703125,
+      "common_logprob_mean_abs_diff": 0.2283209085464648,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 323,
+      "top1_b": 323,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.7183195925317705e-05,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.33986377716064453,
+      "common_logprob_mean_abs_diff": 0.16699194942921167,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 94968,
+      "top1_b": 94968,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920974429813214e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.579132080078125,
+      "common_logprob_mean_abs_diff": 0.18266106843952912,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4693,
+      "top1_b": 4693,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.7047608707798645e-05,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.8870849609375,
+      "common_logprob_mean_abs_diff": 0.42097259899916634,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4682,
+      "top1_b": 4682,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.3232809578767046e-05,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.614288330078125,
+      "common_logprob_mean_abs_diff": 0.25237103309700615,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 311,
+      "top1_b": 311,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.3780937194824219,
+      "common_logprob_mean_abs_diff": 0.17954206466674805,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 7949,
+      "top1_b": 7949,
+      "top1_equal": true,
+      "chosen_logprob_diff": 6.437445335905068e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4179086685180664,
+      "common_logprob_mean_abs_diff": 0.20804476739572741,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 33638,
+      "top1_b": 33638,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.7881648091133684e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5673160552978516,
+      "common_logprob_mean_abs_diff": 0.2028789387837201,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 504,
+      "top1_b": 504,
+      "top1_equal": true,
+      "chosen_logprob_diff": 9.53678409132408e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.7509231567382812,
+      "common_logprob_mean_abs_diff": 0.30016771952356675,
+      "nan_inf_count": 0
+     }
+    ]
+   },
+   {
+    "queue": 2,
+    "steps": 32,
+    "token_sequences_equal": true,
+    "first_divergence": null,
+    "topk": {
+     "steps": 32,
+     "top1_agreement": 1.0,
+     "mean_topk_overlap": 0.8731060606060604,
+     "chosen_logprob_max_abs_diff": 0.03412023186683655,
+     "chosen_logprob_mean_abs_diff": 0.0011288031219245376,
+     "common_logprob_max_abs_diff": 2.081867218017578,
+     "nan_inf_count": 0
+    },
+    "per_step": [
+     {
+      "top1_a": 98402,
+      "top1_b": 98402,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384187496318191e-07,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.6811237335205078,
+      "common_logprob_mean_abs_diff": 0.3024210035801147,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 5373,
+      "top1_b": 5373,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920930376163597e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.7002353668212891,
+      "common_logprob_mean_abs_diff": 0.344728483094111,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43268,
+      "top1_b": 43268,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.3841862173412665e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.6280879974365234,
+      "common_logprob_mean_abs_diff": 0.25548259417216457,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 38507,
+      "top1_b": 38507,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920930376163597e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 2.081867218017578,
+      "common_logprob_mean_abs_diff": 1.1106974416308948,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8863,
+      "top1_b": 8863,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.576280960260192e-07,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.8045234680175781,
+      "common_logprob_mean_abs_diff": 0.4959198683500574,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 5.960478119959589e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.4747657775878906,
+      "common_logprob_mean_abs_diff": 0.2975877404214316,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 103025,
+      "top1_b": 103025,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.7133083343505859,
+      "common_logprob_mean_abs_diff": 0.5134719848632813,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 27366,
+      "top1_b": 27366,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192093463942001e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 1.0015621185302734,
+      "common_logprob_mean_abs_diff": 0.5187486145231522,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 85767,
+      "top1_b": 85767,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.6309051513671875,
+      "common_logprob_mean_abs_diff": 0.28953785366482204,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 90395,
+      "top1_b": 90395,
+      "top1_equal": true,
+      "chosen_logprob_diff": 7.152684702305123e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.34264373779296875,
+      "common_logprob_mean_abs_diff": 0.17758335007703055,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 65577,
+      "top1_b": 65577,
+      "top1_equal": true,
+      "chosen_logprob_diff": 7.152569878599024e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.6539306640625,
+      "common_logprob_mean_abs_diff": 0.37517576747484327,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 99719,
+      "top1_b": 99719,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384187496318191e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5059003829956055,
+      "common_logprob_mean_abs_diff": 0.20078227255081377,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 104273,
+      "top1_b": 104273,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.410778274177574e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.8508100509643555,
+      "common_logprob_mean_abs_diff": 0.5944802880321731,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192095169244567e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3725109100341797,
+      "common_logprob_mean_abs_diff": 0.14742985963823685,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 107586,
+      "top1_b": 107586,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.0728850838859216e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 1.610208511352539,
+      "common_logprob_mean_abs_diff": 1.0651437878610182,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 1773,
+      "top1_b": 1773,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.03412023186683655,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.36748409271240234,
+      "common_logprob_mean_abs_diff": 0.20086607999271816,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 32,
+      "top1_b": 32,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0018664528615772724,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.46111583709716797,
+      "common_logprob_mean_abs_diff": 0.25303441216237843,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 52723,
+      "top1_b": 52723,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.668991899350658e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.40552425384521484,
+      "common_logprob_mean_abs_diff": 0.1168300390305376,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 78285,
+      "top1_b": 78285,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768394319398794e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4497203826904297,
+      "common_logprob_mean_abs_diff": 0.15724505318560963,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 9342,
+      "top1_b": 9342,
+      "top1_equal": true,
+      "chosen_logprob_diff": 6.706331623718143e-05,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3051605224609375,
+      "common_logprob_mean_abs_diff": 0.13353075673674336,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43594,
+      "top1_b": 43594,
+      "top1_equal": true,
+      "chosen_logprob_diff": 6.676149496342987e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.38448429107666016,
+      "common_logprob_mean_abs_diff": 0.1507461336400916,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8205,
+      "top1_b": 8205,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192102899949532e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.25977420806884766,
+      "common_logprob_mean_abs_diff": 0.11014502048592476,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8602,
+      "top1_b": 8602,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192093463942001e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3943042755126953,
+      "common_logprob_mean_abs_diff": 0.22045994997025103,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 323,
+      "top1_b": 323,
+      "top1_equal": true,
+      "chosen_logprob_diff": 9.776376828085631e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.17980384826660156,
+      "common_logprob_mean_abs_diff": 0.08587210190526093,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 94968,
+      "top1_b": 94968,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.0728872439358383e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.6402988433837891,
+      "common_logprob_mean_abs_diff": 0.3815570950511756,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4693,
+      "top1_b": 4693,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.4080779439827893e-05,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 1.9611377716064453,
+      "common_logprob_mean_abs_diff": 1.0163026154669978,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4682,
+      "top1_b": 4682,
+      "top1_equal": true,
+      "chosen_logprob_diff": 8.464094207738526e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.47500133514404297,
+      "common_logprob_mean_abs_diff": 0.29586250254801094,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 311,
+      "top1_b": 311,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.324737548828125,
+      "common_logprob_mean_abs_diff": 0.09475975036621094,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 7949,
+      "top1_b": 7949,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.5034178179339506e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.7041158676147461,
+      "common_logprob_mean_abs_diff": 0.25921489133027836,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 33638,
+      "top1_b": 33638,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.026582478720229e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3164329528808594,
+      "common_logprob_mean_abs_diff": 0.1312890172029256,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 504,
+      "top1_b": 504,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.26497650146484375,
+      "common_logprob_mean_abs_diff": 0.1264427900314331,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4004,
+      "top1_b": 4004,
+      "top1_equal": true,
+      "chosen_logprob_diff": 8.344675279658986e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.5246829986572266,
+      "common_logprob_mean_abs_diff": 0.26442907916202785,
+      "nan_inf_count": 0
+     }
+    ]
+   },
+   {
+    "queue": 3,
+    "steps": 32,
+    "token_sequences_equal": true,
+    "first_divergence": null,
+    "topk": {
+     "steps": 32,
+     "top1_agreement": 1.0,
+     "mean_topk_overlap": 0.9157196969696969,
+     "chosen_logprob_max_abs_diff": 0.00965779647231102,
+     "chosen_logprob_mean_abs_diff": 0.0003192489402410459,
+     "common_logprob_max_abs_diff": 3.4450511932373047,
+     "nan_inf_count": 0
+    },
+    "per_step": [
+     {
+      "top1_a": 5373,
+      "top1_b": 5373,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.2999153137207031,
+      "common_logprob_mean_abs_diff": 0.17226085662841797,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43268,
+      "top1_b": 43268,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.1942138671875,
+      "common_logprob_mean_abs_diff": 0.10376781887478298,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 38507,
+      "top1_b": 38507,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.3113034071920993e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 3.4450511932373047,
+      "common_logprob_mean_abs_diff": 1.6915021869872708,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8863,
+      "top1_b": 8863,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.42336273193359375,
+      "common_logprob_mean_abs_diff": 0.27330799102783204,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768378403241513e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4474639892578125,
+      "common_logprob_mean_abs_diff": 0.20024675793125526,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 103025,
+      "top1_b": 103025,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3851966857910156,
+      "common_logprob_mean_abs_diff": 0.2133138444688585,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 27366,
+      "top1_b": 27366,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920940323761897e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.7001380920410156,
+      "common_logprob_mean_abs_diff": 0.27756374412114027,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 85767,
+      "top1_b": 85767,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.8728218078613281,
+      "common_logprob_mean_abs_diff": 0.5563640594482422,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 90395,
+      "top1_b": 90395,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.695531631819904e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3445100784301758,
+      "common_logprob_mean_abs_diff": 0.122320903676963,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 65577,
+      "top1_b": 65577,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.2898216247558594,
+      "common_logprob_mean_abs_diff": 0.07178707122802734,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 99719,
+      "top1_b": 99719,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192093463942001e-07,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.3756256103515625,
+      "common_logprob_mean_abs_diff": 0.1556103097068002,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 104273,
+      "top1_b": 104273,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.6226193767797668e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.8826999664306641,
+      "common_logprob_mean_abs_diff": 0.44086863994748454,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 57218,
+      "top1_b": 57218,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.576287781470455e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3417625427246094,
+      "common_logprob_mean_abs_diff": 0.1224799513817743,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 107586,
+      "top1_b": 107586,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.3841948859626427e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.65545654296875,
+      "common_logprob_mean_abs_diff": 0.25987017154702696,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 1773,
+      "top1_b": 1773,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.00965779647231102,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3388204574584961,
+      "common_logprob_mean_abs_diff": 0.17704715095460416,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 32,
+      "top1_b": 32,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0004933598684147,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.4421834945678711,
+      "common_logprob_mean_abs_diff": 0.25900722348079497,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 52723,
+      "top1_b": 52723,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1921292752958834e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.22952842712402344,
+      "common_logprob_mean_abs_diff": 0.09821664094961306,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 78285,
+      "top1_b": 78285,
+      "top1_equal": true,
+      "chosen_logprob_diff": 8.344673005922232e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.8429851531982422,
+      "common_logprob_mean_abs_diff": 0.4946013331415543,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 9342,
+      "top1_b": 9342,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.2608204744756222e-05,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.20601558685302734,
+      "common_logprob_mean_abs_diff": 0.08310048164566979,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 43594,
+      "top1_b": 43594,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.980321369250305e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3656454086303711,
+      "common_logprob_mean_abs_diff": 0.19346123934683418,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8205,
+      "top1_b": 8205,
+      "top1_equal": true,
+      "chosen_logprob_diff": 4.768385224451777e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.5742454528808594,
+      "common_logprob_mean_abs_diff": 0.19995388984693818,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 8602,
+      "top1_b": 8602,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920940323761897e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.23020172119140625,
+      "common_logprob_mean_abs_diff": 0.10376950502396767,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 323,
+      "top1_b": 323,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.573681947775185e-05,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.3150053024291992,
+      "common_logprob_mean_abs_diff": 0.20458006870758255,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 94968,
+      "top1_b": 94968,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.1920983524760231e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.47373008728027344,
+      "common_logprob_mean_abs_diff": 0.27780026859767937,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4693,
+      "top1_b": 4693,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.5497255390073406e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.8766002655029297,
+      "common_logprob_mean_abs_diff": 0.3653233170514113,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4682,
+      "top1_b": 4682,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.0266015781089664e-06,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.31145668029785156,
+      "common_logprob_mean_abs_diff": 0.1625248074575211,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 311,
+      "top1_b": 311,
+      "top1_equal": true,
+      "chosen_logprob_diff": 0.0,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.43004608154296875,
+      "common_logprob_mean_abs_diff": 0.15195486280653211,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 7949,
+      "top1_b": 7949,
+      "top1_equal": true,
+      "chosen_logprob_diff": 3.6955063933419297e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.9459323883056641,
+      "common_logprob_mean_abs_diff": 0.5851156314234535,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 33638,
+      "top1_b": 33638,
+      "top1_equal": true,
+      "chosen_logprob_diff": 2.384205799899064e-06,
+      "topk_overlap": 0.8181818181818182,
+      "common_logprob_max_abs_diff": 0.49388694763183594,
+      "common_logprob_mean_abs_diff": 0.2509227858671592,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 504,
+      "top1_b": 504,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192095169244567e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.17648696899414062,
+      "common_logprob_mean_abs_diff": 0.06091519594194779,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 4004,
+      "top1_b": 4004,
+      "top1_equal": true,
+      "chosen_logprob_diff": 8.344695743289776e-07,
+      "topk_overlap": 1.0,
+      "common_logprob_max_abs_diff": 0.41841888427734375,
+      "common_logprob_mean_abs_diff": 0.14490383863494571,
+      "nan_inf_count": 0
+     },
+     {
+      "top1_a": 2795,
+      "top1_b": 2795,
+      "top1_equal": true,
+      "chosen_logprob_diff": 1.192097215607646e-06,
+      "topk_overlap": 0.6666666666666666,
+      "common_logprob_max_abs_diff": 0.4819812774658203,
+      "common_logprob_mean_abs_diff": 0.3319489061837828,
+      "nan_inf_count": 0
+     }
+    ]
+   }
+  ],
+  "probabilities_returned": true
+ },
+ "np1_control": {
+  "config": {
+   "threads": 8,
+   "threads_batch": 8,
+   "parallel": 1
+  },
+  "token_sequences_equal": true,
+  "topk": {
+   "steps": 8,
+   "top1_agreement": 1.0,
+   "mean_topk_overlap": 1.0,
+   "chosen_logprob_max_abs_diff": 0.0,
+   "chosen_logprob_mean_abs_diff": 0.0,
+   "common_logprob_max_abs_diff": 0.0,
+   "nan_inf_count": 0
+  },
+  "per_step": [
+   {
+    "top1_a": 106304,
+    "top1_b": 106304,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 33071,
+    "top1_b": 33071,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 1773,
+    "top1_b": 1773,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 785,
+    "top1_b": 785,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 1614,
+    "top1_b": 1614,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 11364,
+    "top1_b": 11364,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 11211,
+    "top1_b": 11211,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   },
+   {
+    "top1_a": 94559,
+    "top1_b": 94559,
+    "top1_equal": true,
+    "chosen_logprob_diff": 0.0,
+    "topk_overlap": 1.0,
+    "common_logprob_max_abs_diff": 0.0,
+    "common_logprob_mean_abs_diff": 0.0,
+    "nan_inf_count": 0
+   }
+  ]
+ }
+}

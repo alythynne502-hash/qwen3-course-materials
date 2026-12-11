@@ -1,0 +1,14 @@
+{
+ "main_windows": 130,
+ "main_requests": 320,
+ "main_failed_windows": 0,
+ "ablation_windows": 80,
+ "ablation_reused_from_main": 0,
+ "ablation_offdesign_windows_retained": 60,
+ "generalization_rows": 128,
+ "stability_rounds": 50,
+ "correctness_scenarios": 12,
+ "quality_artifacts": 11,
+ "aggregate_official_windows": 260,
+ "note": "reused rows are not counted as new independent windows"
+}

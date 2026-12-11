@@ -1,0 +1,9 @@
+claim,grade,evidence,note
+多序列纯解码在 ORIG 中走 batch 线程池，在 OPT 中走 decode 线程池,直接观测,"results/p5/correctness/raw/A3,A4,A5,A7,A9 的 LLAMA_POOL_DIAG 轨迹",A1 单序列解码两版均走 decode 池；A2 显示上游 split_simple 记账 quirk
+P4 补丁在多序列解码上提升聚合吞吐,直接测量,results/p5/main/window_metrics.csv 成对窗口（np2/np4）,以配对中位比为效应量；np1 不适用
+提升来自线程池路由而非 -t/-tb 配置,直接测量,results/p5/ablation/ablation_metrics.csv C3→C4 同配置对照,-t/-tb 在 ORIG 中无法修复路由
+收益随并发数增加,直接测量,main np1/np2/np4 成对比较,np1 理论上不受影响
+泛化到 0.6B/Q8/Q5/Q3/KV 量化/offload/长上下文,直接测量/部分,results/p5/generalization/*/window_metrics.csv,D3 F16 与 D4 ngl0/99 复用 P5-B 同参数窗口
+单请求默认配置无回退,直接测量,main np1 场景、A1/A12、稳定性首轮,按配对区间与符号描述
+输出质量不变,直接测量/描述,"results/p5/quality/{generation,concurrent,logits,ppl}",贪心解码逐 token 对照；线程数改变浮点归约顺序，logprob 差异只作描述
+长时间运行稳定,直接测量,results/p5/stability/summary.json,CPU 20 轮、CUDA 5 轮；记录 RSS/VRAM/温度

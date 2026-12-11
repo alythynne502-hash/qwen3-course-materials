@@ -1,0 +1,38 @@
+[
+ {
+  "item": "GPU Prefill 瓶颈归因",
+  "status": "已修正",
+  "evidence": "reports/p3/P3_E_KV_EXPERIMENT.md §E4；P3_FINAL_REPORT 第六章",
+  "detail": "P3 将 GPU Prefill 归因改为计算/调度受限，量化只降低权重流量；CUDA 轮间 CV 高时不排序"
+ },
+ {
+  "item": "PPL KV/FA 生效证据",
+  "status": "部分修正，P5-E5 补充",
+  "evidence": "reports/p3/P3_FINAL_REPORT.md 第 267 行；results/p5/quality/ppl/kv_effectiveness.json",
+  "detail": "P3 F2 未开 -v，用 E1 日志与 PPL 差异替代；P5 用四种 KV 组合的 -v 日志直接核实"
+ },
+ {
+  "item": "跨批次联合量化可比性",
+  "status": "已修正",
+  "evidence": "reports/p3/P3_G_JOINT_EXPERIMENT.md 第 10/24 行；P3_FINAL_REPORT §11.1",
+  "detail": "限定同后端/深度/batch/线程配对批次，不跨批次拼接绝对值；复用保留 raw_file"
+ },
+ {
+  "item": "Pareto 支配与质量预算筛选的区别",
+  "status": "已修正",
+  "evidence": "reports/p3/P3_H_COMPREHENSIVE_ANALYSIS.md §3；P3_FINAL_REPORT 第十章",
+  "detail": "Pareto 只用于支配判定；1/3/5% 预算为描述性场景，不是合格门禁"
+ },
+ {
+  "item": "推荐配置的质量证据对应关系",
+  "status": "已修正",
+  "evidence": "reports/p3/P3_FINAL_REPORT.md 第 454 行；results/p3/analysis/recommended_configurations.csv",
+  "detail": "推荐逐项对到实测 PPL/吞吐行；Q2_K 明确仅作吞吐上限，不作质量推荐"
+ },
+ {
+  "item": "成功进程、失败尝试与未解决失败统计",
+  "status": "已修正",
+  "evidence": "reports/p3/P3_FINAL_REPORT.md §11.3/执行台账",
+  "detail": "区分 702 个成功进程与首次生成 72/72 失败批次；失败保留并重跑；未解决问题单列"
+ }
+]

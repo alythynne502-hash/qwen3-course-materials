@@ -1,0 +1,92 @@
+section,condition,metric,value,ci_low,ci_high,n,unit,source,note
+main,cpu_l4096_np1,throughput_ratio,0.9926911253907436,0.978730705357138,1.018993146770344,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l4096_np1,tpot_reduction,0.15288232295781468,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cpu_l4096_np2,throughput_ratio,1.0519119273975135,0.9964905665641717,1.1207797634382104,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l4096_np2,tpot_reduction,7.863005807290535,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cpu_l4096_np4,throughput_ratio,0.9956743968903466,0.9311289551040965,1.0926647202130368,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l4096_np4,tpot_reduction,-2.4836217182991005,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cpu_l512_np1,throughput_ratio,0.9917519081930202,0.942220144690614,1.0131568634343928,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l512_np1,tpot_reduction,-0.33808672903308246,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cpu_l512_np2,throughput_ratio,1.0571047347583271,1.0040111502533657,1.0982450257126888,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l512_np2,tpot_reduction,8.382233194808297,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cpu_l512_np4,throughput_ratio,1.0417467875535897,1.0118483341997577,1.0741285435227033,10,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cpu_l512_np4,tpot_reduction,7.203955585101368,,,10,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l4096_np1,throughput_ratio,1.0017514869640178,0.9872753408266167,1.0409461592491123,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l4096_np1,tpot_reduction,-0.5326978418249251,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l4096_np2,throughput_ratio,1.0008025105914031,0.924742197877038,1.0033820839370768,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l4096_np2,tpot_reduction,-0.9770001142518137,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l4096_np4,throughput_ratio,0.9994756052430214,0.9923708666561627,1.0039227160593729,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l4096_np4,tpot_reduction,-0.057061439033589956,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l512_np1,throughput_ratio,1.0624556655299546,0.9862422692994353,1.1058270421753085,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l512_np1,tpot_reduction,5.8744967497793565,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l512_np2,throughput_ratio,1.0032397321648936,0.9831856007933722,1.0496358824592464,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l512_np2,tpot_reduction,-0.22286883731816864,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+main,cuda_l512_np4,throughput_ratio,1.0067127126480873,0.9663874529483595,1.0692475087647444,5,ratio,results/p5/analysis/main_summary.csv,"OPT/ORIG, paired windows"
+main,cuda_l512_np4,tpot_reduction,0.7583084052108391,,,5,percent,results/p5/analysis/main_summary.csv,median of per-pair reduction
+ablation,np1:H1_C2_over_C1,throughput_ratio,0.9497948779662225,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H1_C8_over_C7,throughput_ratio,0.9902182229630427,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H2_C4_over_C3,throughput_ratio,0.9942418500928714,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H3_C6_over_C5,throughput_ratio,1.0063642306862577,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H4_C1_over_C3,throughput_ratio,0.9888219597639963,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H4_C4_over_C1,throughput_ratio,0.9690131343775131,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:H4_C4_over_C7,throughput_ratio,0.996132718100097,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:interaction_opt_config,throughput_ratio,1.026191024087796,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H1_C2_over_C1,throughput_ratio,1.0016333332254974,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H1_C8_over_C7,throughput_ratio,1.0314465153406045,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H2_C4_over_C3,throughput_ratio,0.9716455973674891,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H3_C6_over_C5,throughput_ratio,0.9909267590254036,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H4_C1_over_C3,throughput_ratio,0.9538106708075268,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H4_C4_over_C1,throughput_ratio,1.0417777609311039,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:H4_C4_over_C7,throughput_ratio,0.985051378168437,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:interaction_opt_config,throughput_ratio,1.1014285688770231,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np1:interaction_ratio,throughput_ratio,1.0147202195307168,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+ablation,np4:interaction_ratio,throughput_ratio,1.0505543221271676,,,5,ratio,results/p5/analysis/ablation_summary.csv,designated cells only
+generalization:context,d5_1.7b_q4_cpu_np2_l8192,throughput_ratio,0.9732764000540065,0.9459066312588501,1.0772556852799993,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=0
+generalization:context,d5_1.7b_q4_cuda_np2_l8192,throughput_ratio,0.9997455231872096,0.9539945305376704,1.0257082443543946,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=99
+generalization:kv,d3_1.7b_q4_cpu_np4_kv_f16,throughput_ratio,0.9732626319804387,0.9311289551040965,1.0926647202130368,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=0
+generalization:kv,d3_1.7b_q4_cpu_np4_kv_q8,throughput_ratio,1.041883084094707,1.0234916507458633,1.069984532870157,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=q8_0/q8_0 ngl=0
+generalization:kv,d3_1.7b_q4_cpu_np4_kv_q8_q4,throughput_ratio,0.9811483085432395,0.9401887200708587,0.9909731195102908,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=q8_0/q4_0 ngl=0
+generalization:model,d1_0.6b_q4_cpu_np1,throughput_ratio,0.998725673328989,0.864047314029677,1.148797682790344,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-0.6b-q4_k_m kv=f16/f16 ngl=0
+generalization:model,d1_0.6b_q4_cpu_np4,throughput_ratio,1.1230041807630744,0.9774603231561209,1.284155476636906,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-0.6b-q4_k_m kv=f16/f16 ngl=0
+generalization:model,d1_0.6b_q4_cuda_np4,throughput_ratio,0.996965807873566,0.9889445885812902,1.1165460121971653,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-0.6b-q4_k_m kv=f16/f16 ngl=99
+generalization:offload,d4_1.7b_q4_cpu_np4_ngl0,throughput_ratio,1.0118483341997577,1.0095534291949098,1.0578603754505966,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=0
+generalization:offload,d4_1.7b_q4_cuda_np4_ngl16,throughput_ratio,0.9826094307231414,0.881072111738425,1.0987111969774193,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=16
+generalization:offload,d4_1.7b_q4_cuda_np4_ngl8,throughput_ratio,1.091622807868537,0.8004587167262144,1.3282833228816062,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=8
+generalization:offload,d4_1.7b_q4_cuda_np4_ngl99,throughput_ratio,1.010860630215877,0.9663874529483595,1.0692475087647444,3,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q4_k_m kv=f16/f16 ngl=99
+generalization:quantization,d2_1.7b_q3km_cpu_np4,throughput_ratio,0.925659053788749,0.8798437959571471,0.9762593916252645,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q3_k_m kv=f16/f16 ngl=0
+generalization:quantization,d2_1.7b_q5km_cpu_np4,throughput_ratio,0.9534023717737163,0.9359476222642192,0.963726356462787,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q5_k_m kv=f16/f16 ngl=0
+generalization:quantization,d2_1.7b_q8_cpu_np4,throughput_ratio,0.9795259400438099,0.9678567870674468,1.0993470090466089,5,ratio,results/p5/analysis/generalization_summary.csv,model=qwen3-1.7b-q8_0 kv=f16/f16 ngl=0
+quality,ppl-1.7b-q4-cpu_orig,perplexity,16.3627,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+quality,ppl-1.7b-q4-cpu_opt,perplexity,16.3627,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+quality,ppl-1.7b-q4-cuda_orig,perplexity,16.4878,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+quality,ppl-1.7b-q4-cuda_opt,perplexity,16.4878,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+quality,ppl-0.6b-q4-cpu_orig,perplexity,20.3171,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+quality,ppl-0.6b-q4-cpu_opt,perplexity,20.3171,,,,PPL,results/p5/analysis/quality_summary.csv,kv_logged=f16/f16 fa=enabled
+stability,cpu:opt,median_throughput,28.220543007368214,,,20,tokens/s,results/p5/analysis/stability_summary.csv,cv=0.021341333708537157 first5=27.151510194290815 last5=28.20864679870992
+stability,cpu:orig,median_throughput,26.340459650938964,,,20,tokens/s,results/p5/analysis/stability_summary.csv,cv=0.11610782059128595 first5=24.60943386497258 last5=26.264659379828252
+stability,cuda:opt,median_throughput,367.11896153085695,,,5,tokens/s,results/p5/analysis/stability_summary.csv,cv=0.007262097993892871 first5=367.11896153085695 last5=367.11896153085695
+stability,cuda:orig,median_throughput,367.45834801973643,,,5,tokens/s,results/p5/analysis/stability_summary.csv,cv=0.008198117343887241 first5=367.45834801973643 last5=367.45834801973643
+resource,cpu_l4096_np1:opt,peak_vram_mib,2079.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l4096_np1:orig,peak_vram_mib,2079.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l4096_np2:opt,peak_vram_mib,2108.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l4096_np2:orig,peak_vram_mib,2111.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l4096_np4:opt,peak_vram_mib,1080.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l4096_np4:orig,peak_vram_mib,1071.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np1:opt,peak_vram_mib,1290.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np1:orig,peak_vram_mib,1290.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np2:opt,peak_vram_mib,1290.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np2:orig,peak_vram_mib,1290.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np4:opt,peak_vram_mib,2079.0,,,10,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cpu_l512_np4:orig,peak_vram_mib,2082.0,,,10,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np1:opt,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np1:orig,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np2:opt,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np2:orig,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np4:opt,peak_vram_mib,3407.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l4096_np4:orig,peak_vram_mib,3407.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np1:opt,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np1:orig,peak_vram_mib,3182.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np2:opt,peak_vram_mib,3188.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np2:orig,peak_vram_mib,3180.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np4:opt,peak_vram_mib,3184.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window
+resource,cuda_l512_np4:orig,peak_vram_mib,3184.0,,,5,MiB,results/p5/analysis/resource_summary.csv,max window

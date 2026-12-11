@@ -1,0 +1,186 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.003.351 I srv  llama_server: initializing ...
+0.00.003.368 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.003.510 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.018.343 I srv    load_model: loading model 'D:\Qwen3-course-project\models\p3\Qwen3-1.7B\gguf\Qwen3-1.7B-Q4_K_M.gguf'
+0.00.277.389 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.202.902 I cmn          init: llama threadpool init, n_threads = 8
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=1 n_seq_tokens=2 n_seqs=1 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+0.01.632.417 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.649.792 I srv  server_run_i: model loaded
+0.01.650.038 I srv  server_on_li: listening on http://127.0.0.1:19984
+0.01.855.206 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.855.226 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+LLAMA_POOL_DIAG n_tokens=128 n_seqs_unq=1 n_seq_tokens=128 n_seqs=1 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+0.02.361.794 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.361.817 I slot launch_slot_: id  1 | task 2 | processing task, is_child = 0
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=127 n_seqs_unq=1 n_seq_tokens=127 n_seqs=1 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+0.02.931.697 I slot       select: id  2 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.931.722 I slot launch_slot_: id  2 | task 4 | processing task, is_child = 0
+0.02.931.725 I slot       select: id  3 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.931.733 I slot launch_slot_: id  3 | task 5 | processing task, is_child = 0
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=512 n_seqs_unq=2 n_seq_tokens=256 n_seqs=2 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=512 n_seqs_unq=2 n_seq_tokens=256 n_seqs=2 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=512 n_seqs_unq=2 n_seq_tokens=256 n_seqs=2 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=506 n_seqs_unq=2 n_seq_tokens=253 n_seqs=2 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=1 n_seq_tokens=2 n_seqs=1 orig_batched=1 opt_batched=1 threads=8 threads_batch=16
+0.11.706.143 I slot print_timing: id  3 | task 5 | prompt processing, n_tokens =   1022, progress = 1.00, t =   8.77 s / 116.50 tokens per second
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=1 n_seqs_unq=1 n_seq_tokens=1 n_seqs=1 orig_batched=0 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=4 n_seqs_unq=4 n_seq_tokens=1 n_seqs=4 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+0.13.504.438 I slot print_timing: id  0 | task 0 | prompt eval time =     506.24 ms /   128 tokens (    3.96 ms per token,   252.84 tokens per second)
+0.13.504.443 I slot print_timing: id  0 | task 0 |        eval time =   11142.65 ms /    32 tokens (  359.44 ms per token,     2.78 tokens per second)
+0.13.504.444 I slot print_timing: id  0 | task 0 |       total time =   11648.89 ms /   160 tokens
+0.13.504.445 I slot print_timing: id  0 | task 0 |    graphs reused =         27
+0.13.504.445 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.13.506.259 I slot      release: id  0 | task 0 | stop processing: n_tokens = 159, truncated = 0
+LLAMA_POOL_DIAG n_tokens=3 n_seqs_unq=3 n_seq_tokens=1 n_seqs=3 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+0.13.563.994 I slot print_timing: id  1 | task 2 | prompt eval time =     569.82 ms /   128 tokens (    4.45 ms per token,   224.63 tokens per second)
+0.13.563.999 I slot print_timing: id  1 | task 2 |        eval time =   10632.30 ms /    32 tokens (  342.98 ms per token,     2.92 tokens per second)
+0.13.564.000 I slot print_timing: id  1 | task 2 |       total time =   11202.13 ms /   160 tokens
+0.13.564.001 I slot print_timing: id  1 | task 2 |    graphs reused =         27
+0.13.564.002 I slot print_timing: id  1 | task 2 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.13.564.022 I slot      release: id  1 | task 2 | stop processing: n_tokens = 159, truncated = 0
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+0.17.336.314 I slot print_timing: id  2 | task 4 | n_gen =    100, tg =  17.58 t/s, tg_3s =  17.76 t/s
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+0.17.391.654 I slot print_timing: id  3 | task 5 | n_gen =    100, tg =  17.77 t/s, tg_3s =  17.95 t/s
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+LLAMA_POOL_DIAG n_tokens=2 n_seqs_unq=2 n_seq_tokens=1 n_seqs=2 orig_batched=1 opt_batched=0 threads=8 threads_batch=16
+0.18.907.558 I slot print_timing: id  2 | task 4 | prompt eval time =    8774.34 ms /  1024 tokens (    8.57 ms per token,   116.70 tokens per second)
+0.18.907.568 I slot print_timing: id  2 | task 4 |        eval time =    7201.44 ms /   128 tokens (   56.70 ms per token,    17.64 tokens per second)
+0.18.907.569 I slot print_timing: id  2 | task 4 |       total time =   15975.78 ms /  1152 tokens
+0.18.907.570 I slot print_timing: id  2 | task 4 |    graphs reused =        123
+0.18.907.571 I slot print_timing: id  2 | task 4 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.18.907.655 I slot      release: id  2 | task 4 | stop processing: n_tokens = 1151, truncated = 0
+LLAMA_POOL_DIAG n_tokens=1 n_seqs_unq=1 n_seq_tokens=1 n_seqs=1 orig_batched=0 opt_batched=0 threads=8 threads_batch=16
+0.18.953.391 I slot print_timing: id  3 | task 5 | prompt eval time =    8889.95 ms /  1024 tokens (    8.68 ms per token,   115.19 tokens per second)
+0.18.953.397 I slot print_timing: id  3 | task 5 |        eval time =    7131.47 ms /   128 tokens (   56.15 ms per token,    17.81 tokens per second)
+0.18.953.398 I slot print_timing: id  3 | task 5 |       total time =   16021.42 ms /  1152 tokens
+0.18.953.398 I slot print_timing: id  3 | task 5 |    graphs reused =        123
+0.18.953.399 I slot print_timing: id  3 | task 5 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.18.953.442 I slot      release: id  3 | task 5 | stop processing: n_tokens = 1151, truncated = 0

@@ -1,0 +1,118 @@
+{
+ "reps": 3,
+ "conditions": [
+  {
+   "implementation": "orig",
+   "threads": 8,
+   "threads_batch": 16,
+   "windows": [
+    {
+     "rep": 0,
+     "wall_s": 5.825845400002436,
+     "tokens": 256,
+     "aggregate_tps": 43.94212040022431
+    },
+    {
+     "rep": 1,
+     "wall_s": 5.526888399996096,
+     "tokens": 256,
+     "aggregate_tps": 46.31901016857529
+    },
+    {
+     "rep": 2,
+     "wall_s": 5.718066000001272,
+     "tokens": 256,
+     "aggregate_tps": 44.770382153676266
+    }
+   ],
+   "mean_tps": 45.01050424082529
+  },
+  {
+   "implementation": "orig",
+   "threads": 8,
+   "threads_batch": 8,
+   "windows": [
+    {
+     "rep": 0,
+     "wall_s": 5.267235700004676,
+     "tokens": 256,
+     "aggregate_tps": 48.60234373027445
+    },
+    {
+     "rep": 1,
+     "wall_s": 5.1705814999950235,
+     "tokens": 256,
+     "aggregate_tps": 49.51087222979589
+    },
+    {
+     "rep": 2,
+     "wall_s": 5.101209100001142,
+     "tokens": 256,
+     "aggregate_tps": 50.18418084448698
+    }
+   ],
+   "mean_tps": 49.432465601519105
+  },
+  {
+   "implementation": "opt",
+   "threads": 8,
+   "threads_batch": 16,
+   "windows": [
+    {
+     "rep": 0,
+     "wall_s": 4.894665100000566,
+     "tokens": 256,
+     "aggregate_tps": 52.30184185634486
+    },
+    {
+     "rep": 1,
+     "wall_s": 4.9114222999996855,
+     "tokens": 256,
+     "aggregate_tps": 52.12339407263277
+    },
+    {
+     "rep": 2,
+     "wall_s": 5.042877799998678,
+     "tokens": 256,
+     "aggregate_tps": 50.76466457308704
+    }
+   ],
+   "mean_tps": 51.72996683402155
+  },
+  {
+   "implementation": "opt",
+   "threads": 8,
+   "threads_batch": 8,
+   "windows": [
+    {
+     "rep": 0,
+     "wall_s": 5.226722100000188,
+     "tokens": 256,
+     "aggregate_tps": 48.979072371188586
+    },
+    {
+     "rep": 1,
+     "wall_s": 5.028674799999862,
+     "tokens": 256,
+     "aggregate_tps": 50.90804440167955
+    },
+    {
+     "rep": 2,
+     "wall_s": 5.010569300000498,
+     "tokens": 256,
+     "aggregate_tps": 51.09199866769123
+    }
+   ],
+   "mean_tps": 50.326371813519785
+  }
+ ],
+ "windows": [],
+ "verdict": "CONFIRMED",
+ "ratios": {
+  "orig_8_16_over_orig_8_8": 0.9105454015516895,
+  "opt_8_16_over_opt_8_8": 1.0278898511838421,
+  "opt_8_16_over_orig_8_16": 1.1492865433642843
+ },
+ "sensitivity_orig_tb": 0.0894545984483105,
+ "sensitivity_opt_tb": 0.02788985118384213
+}

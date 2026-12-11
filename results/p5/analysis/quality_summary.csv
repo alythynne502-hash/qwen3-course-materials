@@ -1,0 +1,31 @@
+experiment,item,orig_self_equal,opt_self_equal,orig_vs_opt_equal,orig_vs_opt_first_div,orig_len,opt_len,steps,top1_agreement,topk_overlap_mean,chosen_logprob_absdiff_mean,chosen_logprob_absdiff_max,ppl,kv_logged,fa_logged,status
+E1,zh-explain-quant,True,True,True,,96,96,,,,,,,,,
+E1,en-summarize,True,True,True,,96,96,,,,,,,,,
+E1,en-code-sort,True,True,True,,96,96,,,,,,,,,
+E1,en-math,True,True,True,,96,96,,,,,,,,,
+E1,en-factual,True,True,True,,96,96,,,,,,,,,
+E1,en-longform,True,True,True,,96,96,,,,,,,,,
+E1,synthetic-long-context,True,True,True,,128,128,,,,,,,,,
+E2,queue0,0/4,,5/5,"[None, None, None, None, None]","[64, 64, 64, 64, 64]","[64, 64, 64, 64, 64]",,,,,,,,,
+E2,queue1,0/4,,5/5,"[None, None, None, None, None]","[64, 64, 64, 64, 64]","[64, 64, 64, 64, 64]",,,,,,,,,
+E2,queue2,0/4,,5/5,"[None, None, None, None, None]","[64, 64, 64, 64, 64]","[64, 64, 64, 64, 64]",,,,,,,,,
+E2,queue3,0/4,,5/5,"[None, None, None, None, None]","[64, 64, 64, 64, 64]","[64, 64, 64, 64, 64]",,,,,,,,,
+E3,np4_queue0,,,True,,,,32,1.0,0.9261363636363633,0.0004711271488062607,0.013741903007030487,,,,
+E3,np4_queue1,,,True,,,,32,1.0,0.8804632867132864,4.6280389570885205e-05,0.0012658205814659595,,,,
+E3,np4_queue2,,,True,,,,32,1.0,0.8731060606060604,0.0011288031219245376,0.03412023186683655,,,,
+E3,np4_queue3,,,True,,,,32,1.0,0.9157196969696969,0.0003192489402410459,0.00965779647231102,,,,
+E3,np1_t8_tb8_control,,,True,,,,,1.0,1.0,0.0,,,,,
+E4,ppl-1.7b-q4-cpu_orig,,,,,,,,,,,,16.3627,f16/f16,enabled,ok
+E4,ppl-1.7b-q4-cpu_opt,,,,,,,,,,,,16.3627,f16/f16,enabled,ok
+E4,ppl-1.7b-q4-cuda_orig,,,,,,,,,,,,16.4878,f16/f16,enabled,ok
+E4,ppl-1.7b-q4-cuda_opt,,,,,,,,,,,,16.4878,f16/f16,enabled,ok
+E4,ppl-0.6b-q4-cpu_orig,,,,,,,,,,,,20.3171,f16/f16,enabled,ok
+E4,ppl-0.6b-q4-cpu_opt,,,,,,,,,,,,20.3171,f16/f16,enabled,ok
+E5,kv_f16_orig,,,,,,,,,,,,13.8743,f16/f16,enabled,ok
+E5,kv_f16_opt,,,,,,,,,,,,13.8743,f16/f16,enabled,ok
+E5,kv_q8_orig,,,,,,,,,,,,13.8749,q8_0/q8_0,enabled,ok
+E5,kv_q8_opt,,,,,,,,,,,,13.8749,q8_0/q8_0,enabled,ok
+E5,kv_q8_q4_orig,,,,,,,,,,,,13.8264,q8_0/q4_0,enabled,ok
+E5,kv_q8_q4_opt,,,,,,,,,,,,13.8264,q8_0/q4_0,enabled,ok
+E5,kv_q4_orig,,,,,,,,,,,,17.4508,q4_0/q4_0,enabled,ok
+E5,kv_q4_opt,,,,,,,,,,,,17.4508,q4_0/q4_0,enabled,ok

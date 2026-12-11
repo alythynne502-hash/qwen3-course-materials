@@ -1,0 +1,39 @@
+{
+  "generation": {
+    "model": "qwen3-1.7b-q4_k_m",
+    "backend": "cpu",
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "on",
+    "threads": 8,
+    "threads_batch": 16,
+    "n_predict": 96,
+    "seed": 42,
+    "repeats_per_side": 2,
+    "prompts": ["zh-explain-quant", "en-summarize", "en-code-sort", "en-math", "en-factual", "en-longform"]
+  },
+  "concurrent": {
+    "model": "qwen3-1.7b-q4_k_m",
+    "backend": "cpu",
+    "parallel": 4,
+    "input_length": 512,
+    "n_predict": 64,
+    "repeats_per_side": 5
+  },
+  "logits": {
+    "model": "qwen3-1.7b-q4_k_m",
+    "backend": "cpu",
+    "parallel": 4,
+    "input_length": 512,
+    "n_predict": 32,
+    "n_probs": 10,
+    "threads": 8,
+    "threads_batch": 16
+  },
+  "ppl": [
+    {"id": "ppl-1.7b-q4-cpu", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "ngl": 0},
+    {"id": "ppl-1.7b-q4-cuda", "model": "qwen3-1.7b-q4_k_m", "backend": "cuda", "ngl": 99},
+    {"id": "ppl-0.6b-q4-cpu", "model": "qwen3-0.6b-q4_k_m", "backend": "cpu", "ngl": 0}
+  ],
+  "tolerance_note": "logprob differences between builds are compared descriptively; no pass/fail threshold is invented for thread-count-induced fp reduction order"
+}

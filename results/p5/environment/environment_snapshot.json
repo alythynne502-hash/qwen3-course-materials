@@ -1,0 +1,135 @@
+{
+ "generated": "2026-12-10T18:35:34+0800",
+ "system": {
+  "cpu_name": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "logical_cpus": 16,
+  "physical_cpus": 10,
+  "ram_total_mib": 16024.34765625,
+  "ram_available_mib": 4135.55078125,
+  "os": "Windows-10-10.0.26300-SP0"
+ },
+ "toolchain": {
+  "cmake": [
+   "cmake version 4.3.3"
+  ],
+  "nvcc": [
+   "Cuda compilation tools, release 13.2, V13.2.78"
+  ],
+  "python": "3.11.7",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "version_build-cpu": [
+   "version: 1.1.0-dev (build 12855, commit 9a278b02b)",
+   "built with MSVC 19.51.36246.0 for x64"
+  ],
+  "version_build-cuda": [
+   "version: 1.1.0-dev (build 12855, commit 9a278b02b)",
+   "built with MSVC 19.51.36246.0 for x64"
+  ],
+  "version_build-p4-cpu": [
+   "version: 1.1.0-dev (build 12855, commit 9a278b02b)",
+   "built with MSVC 19.51.36246.0 for x64"
+  ],
+  "version_build-p4-cuda": [
+   "version: 1.1.0-dev (build 12855, commit 9a278b02b)",
+   "built with MSVC 19.51.36246.0 for x64"
+  ],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 610.91, 8188 MiB, 3105 MHz, [N/A]"
+ },
+ "git_llama": {
+  "branch": "course/qwen3-inference-optimization",
+  "head": "8326f614d1b0c48e64872dface44e1c115128d3a",
+  "status_short": [],
+  "log5": [
+   "8326f614d fix: select decode threadpool for multi-sequence decode ubatches",
+   "9a278b02b server : include timings in Anthropic /v1/messages responses (#30244)",
+   "9fcc40d3d common : share the kv arg parser with llama-bench (#32831)",
+   "57577675a server : pass in --json-schema to chat parsing (#31862)",
+   "bb5aacd61 ggml-cuda: Add GCN HIP sparse fattn (#30370)"
+  ]
+ },
+ "git_materials": {
+  "branch": "main",
+  "head": "71ac7f433dd326f853ac3253e88656ef029ba566",
+  "status_short": [
+   "?? configs/p5/",
+   "?? logs/p5_diag_build.log",
+   "?? logs/p5_diag_configure.log",
+   "?? results/p5/",
+   "?? scripts/p5/"
+  ],
+  "log5": [
+   "71ac7f4 feat: complete P4 concurrency analysis and threadpool optimization",
+   "cd5eb0b docs: align P4 recommendations with required source-level directions",
+   "7ecf339 docs: record P3 commit hash in final report",
+   "6099ab2 feat: complete P3 weight and KV cache quantization experiments",
+   "2619624 fix: correct P2 theory-measurement semantics and statistics"
+  ]
+ },
+ "models": [
+  {
+   "path": "models\\p3\\Qwen3-0.6B\\gguf\\Qwen3-0.6B-F16.gguf",
+   "size_bytes": 1509347168,
+   "mtime": 1796637894.563022
+  },
+  {
+   "path": "models\\p3\\Qwen3-0.6B\\gguf\\Qwen3-0.6B-Q3_K_M.gguf",
+   "size_bytes": 413978464,
+   "mtime": 1796638105.5431356
+  },
+  {
+   "path": "models\\p3\\Qwen3-0.6B\\gguf\\Qwen3-0.6B-Q4_K_M.gguf",
+   "size_bytes": 484219744,
+   "mtime": 1796638081.8846545
+  },
+  {
+   "path": "models\\p3\\Qwen3-0.6B\\gguf\\Qwen3-0.6B-Q8_0.gguf",
+   "size_bytes": 804753248,
+   "mtime": 1796638031.3676746
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-F16.gguf",
+   "size_bytes": 4069678944,
+   "mtime": 1796640908.8993027
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q2_K.gguf",
+   "size_bytes": 879896416,
+   "mtime": 1796641431.2543736
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q3_K_M.gguf",
+   "size_bytes": 1073241952,
+   "mtime": 1796641361.0032623
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q4_K_M.gguf",
+   "size_bytes": 1282439008,
+   "mtime": 1796641301.4713724
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q5_K_M.gguf",
+   "size_bytes": 1471805280,
+   "mtime": 1796641219.8801186
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q6_K.gguf",
+   "size_bytes": 1673006944,
+   "mtime": 1796641112.75871
+  },
+  {
+   "path": "models\\p3\\Qwen3-1.7B\\gguf\\Qwen3-1.7B-Q8_0.gguf",
+   "size_bytes": 2165038944,
+   "mtime": 1796641027.754833
+  },
+  {
+   "path": "models\\Qwen3-0.6B\\Qwen3-0.6B-Q4_K_M.gguf",
+   "size_bytes": 484219808,
+   "mtime": 1796612399.8911223
+  },
+  {
+   "path": "models\\Qwen3-1.7B\\Qwen3-1.7B-Q4_K_M.gguf",
+   "size_bytes": 1282439328,
+   "mtime": 1796612294.0455985
+  }
+ ]
+}

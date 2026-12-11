@@ -1,0 +1,67 @@
+{
+  "upstream_commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+  "optimization_commit": "8326f614d1b0c48e64872dface44e1c115128d3a",
+  "binaries": {
+    "orig": {
+      "cpu": "llama.cpp/build-cpu",
+      "cuda": "llama.cpp/build-cuda"
+    },
+    "opt": {
+      "cpu": "llama.cpp/build-p4-cpu",
+      "cuda": "llama.cpp/build-p4-cuda"
+    }
+  },
+  "models": {
+    "qwen3-1.7b-q4_k_m": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q4_K_M.gguf",
+    "qwen3-1.7b-q8_0": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q8_0.gguf",
+    "qwen3-1.7b-q5_k_m": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q5_K_M.gguf",
+    "qwen3-1.7b-q3_k_m": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q3_K_M.gguf",
+    "qwen3-0.6b-q4_k_m": "models/p3/Qwen3-0.6B/gguf/Qwen3-0.6B-Q4_K_M.gguf"
+  },
+  "main": {
+    "model": "qwen3-1.7b-q4_k_m",
+    "quantization": "Q4_K_M",
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "on",
+    "threads": 8,
+    "threads_batch": 16,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "generated_tokens": 128,
+    "input_lengths": [512, 4096],
+    "parallel": [1, 2, 4],
+    "pairs": 5,
+    "warmup_predict": 32,
+    "seed": 42
+  },
+  "ablation": {
+    "model": "qwen3-1.7b-q4_k_m",
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "on",
+    "thread_pairs": [[8, 8], [8, 16], [16, 8], [16, 16]],
+    "parallel": [1, 4],
+    "input_length": 512,
+    "generated_tokens": 128,
+    "pairs": 5,
+    "warmup_predict": 32,
+    "seed": 42
+  },
+  "generic": {
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "flash_attn": "on",
+    "seed": 42,
+    "warmup_predict": 32,
+    "timeout_s": 1800,
+    "server_start_timeout_s": 420,
+    "port_base": 19100
+  },
+  "context_policy": {
+    "note": "total -c per window; per-slot context = -c / -np; chosen so prompt+generation always fits",
+    "default_total": 16384,
+    "l4096_np4_total": 18432,
+    "l8192_np2_total": 18432
+  }
+}

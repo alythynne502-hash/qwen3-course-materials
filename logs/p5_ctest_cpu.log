@@ -1,0 +1,22 @@
+Test project D:/Qwen3-course-project/llama.cpp/build-p4-cpu
+    Start 16: test-generate-models
+1/6 Test #16: test-generate-models .............   Passed    1.73 sec
+    Start 19: test-llama-context
+2/6 Test #19: test-llama-context ...............   Passed   17.73 sec
+    Start 39: test-backend-sched
+3/6 Test #39: test-backend-sched ...............   Passed    0.12 sec
+    Start 45: test-barrier
+4/6 Test #45: test-barrier .....................   Passed    0.70 sec
+    Start 46: test-quantize-fns
+5/6 Test #46: test-quantize-fns ................   Passed    3.78 sec
+    Start 48: test-rope
+6/6 Test #48: test-rope ........................   Passed    0.29 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+main                     =   0.12 sec*proc (1 test)
+main behavior            =   4.47 sec*proc (2 tests)
+main behavior backend    =  19.75 sec*proc (3 tests)
+
+Total Test time (real) =  25.43 sec

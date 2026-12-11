@@ -1,0 +1,520 @@
+{
+ "generated": "2026-12-10T18:53:40+0800",
+ "diag_build": "D:\\Qwen3-course-project\\llama-p5-diag\\build-diag",
+ "scenarios": [
+  {
+   "id": "A1",
+   "title": "single sequence, single token decode",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 4,
+    "prefill_like": 1,
+    "pure_decode_like": 3,
+    "mixed_like": 0,
+    "orig_batched_true": 1,
+    "orig_batched_false": 3,
+    "opt_batched_true": 1,
+    "opt_batched_false": 3,
+    "decode_with_orig_true": 0,
+    "decode_with_opt_false": 3,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 1,
+    "min_n_tokens": 1,
+    "max_n_tokens": 32,
+    "max_n_seqs_unq": 1,
+    "token_records": 0,
+    "max_token_n_seq_id": null,
+    "wall_s": 0.3088274000037927,
+    "http_ok": 1,
+    "requests": 1
+   },
+   "checks": [
+    {
+     "check": "single-seq decode ubatches have n_tokens == 1 and route to decode pool under both predicates",
+     "pass": true
+    },
+    {
+     "check": "prefill routes to batch pool under both predicates",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "single sequence, multi-token prefill",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 2,
+    "prefill_like": 1,
+    "pure_decode_like": 1,
+    "mixed_like": 0,
+    "orig_batched_true": 1,
+    "orig_batched_false": 1,
+    "opt_batched_true": 1,
+    "opt_batched_false": 1,
+    "decode_with_orig_true": 0,
+    "decode_with_opt_false": 1,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 1,
+    "min_n_tokens": 1,
+    "max_n_tokens": 512,
+    "max_n_seqs_unq": 1,
+    "token_records": 1026,
+    "max_token_n_seq_id": 1,
+    "wall_s": 2.9734511999995448,
+    "http_ok": 1,
+    "requests": 1
+   },
+   "checks": [
+    {
+     "check": "prefill ubatch routes to batch pool",
+     "pass": true
+    },
+    {
+     "check": "n_seq_tokens quirk under split_simple is 1",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "two sequences, one token each",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 8,
+    "prefill_like": 1,
+    "pure_decode_like": 7,
+    "mixed_like": 1,
+    "orig_batched_true": 8,
+    "orig_batched_false": 0,
+    "opt_batched_true": 1,
+    "opt_batched_false": 7,
+    "decode_with_orig_true": 7,
+    "decode_with_opt_false": 7,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 1,
+    "min_n_tokens": 2,
+    "max_n_tokens": 256,
+    "max_n_seqs_unq": 2,
+    "token_records": 540,
+    "max_token_n_seq_id": 1,
+    "wall_s": 2.0045452999984263,
+    "http_ok": 2,
+    "requests": 2
+   },
+   "checks": [
+    {
+     "check": "2-seq decode ubatches have n_tokens == n_seqs_unq == 2 and route to decode pool",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "four sequences, one token each",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 10,
+    "prefill_like": 2,
+    "pure_decode_like": 8,
+    "mixed_like": 1,
+    "orig_batched_true": 9,
+    "orig_batched_false": 1,
+    "opt_batched_true": 2,
+    "opt_batched_false": 8,
+    "decode_with_orig_true": 7,
+    "decode_with_opt_false": 8,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 2,
+    "min_n_tokens": 1,
+    "max_n_tokens": 384,
+    "max_n_seqs_unq": 4,
+    "token_records": 1080,
+    "max_token_n_seq_id": 1,
+    "wall_s": 3.6255094000007375,
+    "http_ok": 4,
+    "requests": 4
+   },
+   "checks": [
+    {
+     "check": "4-seq decode ubatches have n_tokens == n_seqs_unq == 4 and route to decode pool",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "title": "chunked prefill with ubatch 64",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 9,
+    "prefill_like": 8,
+    "pure_decode_like": 1,
+    "mixed_like": 0,
+    "orig_batched_true": 8,
+    "orig_batched_false": 1,
+    "opt_batched_true": 8,
+    "opt_batched_false": 1,
+    "decode_with_orig_true": 0,
+    "decode_with_opt_false": 1,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 8,
+    "min_n_tokens": 1,
+    "max_n_tokens": 64,
+    "max_n_seqs_unq": 1,
+    "token_records": 0,
+    "max_token_n_seq_id": null,
+    "wall_s": 3.570764700001746,
+    "http_ok": 1,
+    "requests": 1
+   },
+   "checks": [
+    {
+     "check": "512-token prompt split into 8 chunks of 64",
+     "pass": true
+    },
+    {
+     "check": "each chunk routes to batch pool despite n_seq_tokens == 1",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "title": "shared prefix across slots with unified KV",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 9,
+    "prefill_like": 2,
+    "pure_decode_like": 7,
+    "mixed_like": 1,
+    "orig_batched_true": 8,
+    "orig_batched_false": 1,
+    "opt_batched_true": 2,
+    "opt_batched_false": 7,
+    "decode_with_orig_true": 6,
+    "decode_with_opt_false": 7,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 2,
+    "min_n_tokens": 1,
+    "max_n_tokens": 196,
+    "max_n_seqs_unq": 2,
+    "token_records": 808,
+    "max_token_n_seq_id": 1,
+    "wall_s": 2.8803957999989507,
+    "http_ok": 2,
+    "requests": 2
+   },
+   "checks": [
+    {
+     "check": "shared-prefix requests complete",
+     "pass": true
+    },
+    {
+     "check": "if multi-seq tokens are observed, routing remains batch-side",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "title": "dynamic join and exit",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 39,
+    "prefill_like": 6,
+    "pure_decode_like": 33,
+    "mixed_like": 1,
+    "orig_batched_true": 38,
+    "orig_batched_false": 1,
+    "opt_batched_true": 6,
+    "opt_batched_false": 33,
+    "decode_with_orig_true": 32,
+    "decode_with_opt_false": 33,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 6,
+    "min_n_tokens": 1,
+    "max_n_tokens": 512,
+    "max_n_seqs_unq": 4,
+    "token_records": 4760,
+    "max_token_n_seq_id": 1,
+    "wall_s": 16.768001399999775,
+    "http_ok": 4,
+    "requests": 4
+   },
+   "checks": [
+    {
+     "check": "all dynamic requests complete",
+     "pass": true
+    },
+    {
+     "check": "pure decode ubatches appear after prefill and route to decode pool",
+     "pass": true
+    },
+    {
+     "check": "at least one decode-only ubatch follows a prefill ubatch in the stream",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "title": "speculative decoding verification batch",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 42,
+    "prefill_like": 18,
+    "pure_decode_like": 24,
+    "mixed_like": 0,
+    "orig_batched_true": 18,
+    "orig_batched_false": 24,
+    "opt_batched_true": 18,
+    "opt_batched_false": 24,
+    "decode_with_orig_true": 0,
+    "decode_with_opt_false": 24,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 18,
+    "min_n_tokens": 1,
+    "max_n_tokens": 256,
+    "max_n_seqs_unq": 1,
+    "token_records": 0,
+    "max_token_n_seq_id": null,
+    "wall_s": 3.9774678999965545,
+    "http_ok": 1,
+    "requests": 1
+   },
+   "checks": [
+    {
+     "check": "speculative request completes",
+     "pass": true
+    },
+    {
+     "check": "verification ubatches carry multiple tokens per sequence and route to batch pool",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "title": "t == tb == 8 default configuration",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 10,
+    "prefill_like": 2,
+    "pure_decode_like": 8,
+    "mixed_like": 2,
+    "orig_batched_true": 10,
+    "orig_batched_false": 0,
+    "opt_batched_true": 2,
+    "opt_batched_false": 8,
+    "decode_with_orig_true": 8,
+    "decode_with_opt_false": 8,
+    "prefill_with_orig_false": 0,
+    "prefill_with_opt_true": 2,
+    "min_n_tokens": 2,
+    "max_n_tokens": 256,
+    "max_n_seqs_unq": 4,
+    "token_records": 0,
+    "max_token_n_seq_id": null,
+    "wall_s": 4.303974299997208,
+    "http_ok": 4,
+    "requests": 4
+   },
+   "checks": [
+    {
+     "check": "t==tb: predicates diverge on decode ubatches but pool widths are equal",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "title": "multiple sequences, multiple tokens each",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 5,
+    "mixed_multi_ubatches": 1,
+    "equalized_ubatches": 1,
+    "prefill_remainder_ubatches": 1,
+    "calls": 4,
+    "calls_ok": 4,
+    "wall_s": 1.9250371999951312
+   },
+   "checks": [
+    {
+     "check": "two sequences with two tokens each form n_tokens=4, n_seqs_unq=2 and route to batch pool under both predicates",
+     "pass": true
+    },
+    {
+     "check": "single-sequence prefill ubatch also routes to batch pool",
+     "pass": true
+    },
+    {
+     "check": "all four decode calls succeed",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "title": "prefill and decode mixed in one batch",
+   "status": "PASS",
+   "error": null,
+   "summary": {
+    "total_ubatches": 5,
+    "mixed_multi_ubatches": 1,
+    "equalized_ubatches": 1,
+    "prefill_remainder_ubatches": 1,
+    "calls": 4,
+    "calls_ok": 4,
+    "wall_s": 1.7655490999968606
+   },
+   "checks": [
+    {
+     "check": "mixed multi-token ubatch (n_tokens=4, n_seqs_unq=2) routes to batch pool under both predicates",
+     "pass": true
+    },
+    {
+     "check": "1-token decode + 8-token prefill is equalized by split_equal: the 2-token 2-seq ubatch takes the decode pool under the fix (n_tokens == n_seqs_unq) and the old predicate misroutes it to the batch pool",
+     "pass": true
+    },
+    {
+     "check": "the 7-token prefill remainder routes to batch pool under both predicates",
+     "pass": true
+    },
+    {
+     "check": "all four decode calls succeed",
+     "pass": true
+    }
+   ]
+  }
+ ],
+ "anchors": {
+  "reps": 3,
+  "conditions": [
+   {
+    "implementation": "orig",
+    "threads": 8,
+    "threads_batch": 16,
+    "windows": [
+     {
+      "rep": 0,
+      "wall_s": 5.825845400002436,
+      "tokens": 256,
+      "aggregate_tps": 43.94212040022431
+     },
+     {
+      "rep": 1,
+      "wall_s": 5.526888399996096,
+      "tokens": 256,
+      "aggregate_tps": 46.31901016857529
+     },
+     {
+      "rep": 2,
+      "wall_s": 5.718066000001272,
+      "tokens": 256,
+      "aggregate_tps": 44.770382153676266
+     }
+    ],
+    "mean_tps": 45.01050424082529
+   },
+   {
+    "implementation": "orig",
+    "threads": 8,
+    "threads_batch": 8,
+    "windows": [
+     {
+      "rep": 0,
+      "wall_s": 5.267235700004676,
+      "tokens": 256,
+      "aggregate_tps": 48.60234373027445
+     },
+     {
+      "rep": 1,
+      "wall_s": 5.1705814999950235,
+      "tokens": 256,
+      "aggregate_tps": 49.51087222979589
+     },
+     {
+      "rep": 2,
+      "wall_s": 5.101209100001142,
+      "tokens": 256,
+      "aggregate_tps": 50.18418084448698
+     }
+    ],
+    "mean_tps": 49.432465601519105
+   },
+   {
+    "implementation": "opt",
+    "threads": 8,
+    "threads_batch": 16,
+    "windows": [
+     {
+      "rep": 0,
+      "wall_s": 4.894665100000566,
+      "tokens": 256,
+      "aggregate_tps": 52.30184185634486
+     },
+     {
+      "rep": 1,
+      "wall_s": 4.9114222999996855,
+      "tokens": 256,
+      "aggregate_tps": 52.12339407263277
+     },
+     {
+      "rep": 2,
+      "wall_s": 5.042877799998678,
+      "tokens": 256,
+      "aggregate_tps": 50.76466457308704
+     }
+    ],
+    "mean_tps": 51.72996683402155
+   },
+   {
+    "implementation": "opt",
+    "threads": 8,
+    "threads_batch": 8,
+    "windows": [
+     {
+      "rep": 0,
+      "wall_s": 5.226722100000188,
+      "tokens": 256,
+      "aggregate_tps": 48.979072371188586
+     },
+     {
+      "rep": 1,
+      "wall_s": 5.028674799999862,
+      "tokens": 256,
+      "aggregate_tps": 50.90804440167955
+     },
+     {
+      "rep": 2,
+      "wall_s": 5.010569300000498,
+      "tokens": 256,
+      "aggregate_tps": 51.09199866769123
+     }
+    ],
+    "mean_tps": 50.326371813519785
+   }
+  ],
+  "windows": [],
+  "verdict": "CONFIRMED",
+  "ratios": {
+   "orig_8_16_over_orig_8_8": 0.9105454015516895,
+   "opt_8_16_over_opt_8_8": 1.0278898511838421,
+   "opt_8_16_over_orig_8_16": 1.1492865433642843
+  },
+  "sensitivity_orig_tb": 0.0894545984483105,
+  "sensitivity_opt_tb": 0.02788985118384213
+ }
+}

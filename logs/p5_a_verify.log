@@ -1,0 +1,28 @@
+[A1] single sequence, single token decode
+  -> PASS 
+[A2] single sequence, multi-token prefill
+  -> PASS 
+[A3] two sequences, one token each
+  -> PASS 
+[A4] four sequences, one token each
+  -> PASS 
+[A5] multiple sequences, multiple tokens each
+  -> FAIL 
+[A6] prefill and decode mixed in one window
+  -> FAIL 
+[A7] chunked prefill with ubatch 64
+  -> PASS 
+[A8] shared prefix across slots with unified KV
+  -> PASS 
+[A9] dynamic join and exit
+  -> PASS 
+[A10] speculative decoding verification batch
+  -> FAIL 
+[A11] t == tb == 8 default configuration
+  -> PASS 
+[A12] thread-pool timing anchors
+  anchor orig t8/tb16 mean=8.61 t/s
+  anchor orig t8/tb8 mean=7.68 t/s
+  anchor opt t8/tb16 mean=9.09 t/s
+  anchor opt t8/tb8 mean=8.19 t/s
+done

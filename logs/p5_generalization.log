@@ -1,0 +1,135 @@
+[model] d1_0.6b_q4_cpu_np1 measuring
+    p0 orig ok=1/1 wall=3.079268800007412 agg=41.568309983101145 err=None
+    p0 opt ok=1/1 wall=3.306597899994813 agg=38.710482456969075 err=None
+    p1 opt ok=1/1 wall=3.365571900008945 agg=38.03216921310159 err=None
+    p1 orig ok=1/1 wall=3.8663611999945715 agg=33.10606365493729 err=None
+    p2 orig ok=1/1 wall=3.4622356000036234 agg=36.97033211716327 err=None
+    p2 opt ok=1/1 wall=4.006997699994827 agg=31.944116164620024 err=None
+[model] d1_0.6b_q4_cpu_np4 measuring
+    p0 orig ok=4/4 wall=10.9902596000029 agg=46.58670665066591 err=None
+    p0 opt ok=4/4 wall=8.558355900007882 agg=59.82457448392961 err=None
+    p1 opt ok=4/4 wall=8.895717599996715 agg=57.5557839201403 err=None
+    p1 orig ok=4/4 wall=8.69521099999838 agg=58.882987428378144 err=None
+    p2 orig ok=4/4 wall=10.331290600006469 agg=49.55818395038462 err=None
+    p2 opt ok=4/4 wall=8.700317800001358 agg=58.848425054073324 err=None
+[model] d1_0.6b_q4_cuda_np4 measuring
+    p0 orig ok=4/4 wall=1.8264277999987826 agg=280.32862837520395 err=None
+    p0 opt ok=4/4 wall=1.8285293000080856 agg=280.0064510848888 err=None
+    p1 opt ok=4/4 wall=1.812212199991336 agg=282.52762011118114 err=None
+    p1 orig ok=4/4 wall=1.8067136000026949 agg=283.3874721479023 err=None
+    p2 orig ok=4/4 wall=1.8036851000069873 agg=283.8632974226025 err=None
+    p2 opt ok=4/4 wall=1.821238100004848 agg=281.1274374276692 err=None
+[quantization] d2_1.7b_q8_cpu_np4 measuring
+    p0 orig ok=4/4 wall=36.53368570000748 agg=14.014463369620962 err=None
+    p0 opt ok=4/4 wall=34.343728000007104 agg=14.908107821023219 err=None
+    p1 opt ok=4/4 wall=34.05723639999633 agg=15.033515755261199 err=None
+    p1 orig ok=4/4 wall=33.35994650000066 agg=15.347746435983938 err=None
+    p2 orig ok=4/4 wall=33.3258027999982 agg=15.363470853882255 err=None
+    p2 opt ok=4/4 wall=34.377129100001184 agg=14.89362298144851 err=None
+[quantization] d2_1.7b_q5km_cpu_np4 measuring
+    p0 orig ok=4/4 wall=21.288697600000887 agg=24.05032048555092 err=None
+    p0 opt ok=4/4 wall=22.169836999994004 agg=23.094441334870368 err=None
+    p1 opt ok=4/4 wall=22.073214099989855 agg=23.19553453704938 err=None
+    p1 orig ok=4/4 wall=21.272538200006238 agg=24.068589990819707 err=None
+    p2 orig ok=4/4 wall=21.038535999992746 agg=24.33629412237508 err=None
+    p2 opt ok=4/4 wall=22.075852900001337 agg=23.192761897773337 err=None
+[quantization] d2_1.7b_q3km_cpu_np4 measuring
+    p0 orig ok=4/4 wall=20.000706599996192 agg=25.599095583957894 err=None
+    p0 opt ok=4/4 wall=20.487082399995415 agg=24.99135748095173 err=None
+    p1 opt ok=4/4 wall=23.508614299993496 agg=21.779250510743275 err=None
+    p1 orig ok=4/4 wall=21.06450199999381 agg=24.306295017093234 err=None
+    p2 orig ok=4/4 wall=19.154251899992232 agg=26.730357451350404 err=None
+    p2 opt ok=4/4 wall=20.692556099995272 agg=24.743197385852053 err=None
+[kv] d3_1.7b_q4_cpu_np4_kv_f16 reused from P5-B
+[kv] d3_1.7b_q4_cpu_np4_kv_q8 measuring
+    p0 orig ok=4/4 wall=312.6889897999936 agg=1.6374097480294796 err=None
+    p0 opt ok=4/4 wall=305.51200839999365 agg=1.6758752059580604 err=None
+    p1 opt ok=4/4 wall=297.89411810001184 agg=1.718731485084598 err=None
+    p1 orig ok=4/4 wall=318.74209880000853 agg=1.6063143272494078 err=None
+    p2 orig ok=4/4 wall=295.89174900000216 agg=1.73036254552673 err=None
+    p2 opt ok=4/4 wall=283.9970755999966 agg=1.8028354655353576 err=None
+[kv] d3_1.7b_q4_cpu_np4_kv_q8_q4 measuring
+    p0 orig ok=4/4 wall=302.13541299999633 agg=1.6946043991208877 err=None
+    p0 opt ok=4/4 wall=304.88759690000734 agg=1.679307407732688 err=None
+    p1 opt ok=4/4 wall=302.4150120999984 agg=1.6930376453358702 err=None
+    p1 orig ok=4/4 wall=296.7139775999967 agg=1.7255675116533695 err=None
+[kv] d3_1.7b_q4_cpu_np4_kv_f16 reuse already recorded
+[kv] d3_1.7b_q4_cpu_np4_kv_q8 measuring pairs 2..2
+[kv] d3_1.7b_q4_cpu_np4_kv_q8_q4 measuring pairs 2..2
+    p2 orig ok=4/4 wall=293.65522220000275 agg=1.7435412732121853 err=None
+    p2 opt ok=4/4 wall=312.33646600000793 agg=1.63925783805208 err=None
+done
+[offload] d4_1.7b_q4_cpu_np4_ngl0 reused from P5-B (6 rows)
+[offload] d4_1.7b_q4_cuda_np4_ngl8 measuring pairs 0..2
+    p0 orig ok=4/4 wall=14.884118699992541 agg=34.39908067921123 err=None
+    p0 opt ok=4/4 wall=13.634855000011157 agg=37.550821039136906 err=None
+    p1 opt ok=4/4 wall=10.871977500006324 agg=47.09354852874762 err=None
+    p1 orig ok=4/4 wall=14.441066400002455 agg=35.45444538638178 err=None
+    p2 orig ok=4/4 wall=10.5642388999986 agg=48.46539394334105 err=None
+    p2 opt ok=4/4 wall=13.197731099993689 agg=38.79454704151722 err=None
+[offload] d4_1.7b_q4_cuda_np4_ngl16 measuring pairs 0..2
+    p0 orig ok=4/4 wall=8.401566000000457 agg=60.94101980511397 err=None
+    p0 opt ok=4/4 wall=7.646746500002337 agg=66.95658081510138 err=None
+    p1 opt ok=4/4 wall=7.321410699994885 agg=69.93187801913061 err=None
+    p1 orig ok=4/4 wall=7.194087200012291 agg=71.16955713285283 err=None
+    p2 orig ok=4/4 wall=7.568922400008887 agg=67.6450322703003 err=None
+    p2 opt ok=4/4 wall=8.590582199991331 agg=59.6001514310074 err=None
+[offload] d4_1.7b_q4_cuda_np4_ngl99 reused from P5-B (6 rows)
+[context] d5_1.7b_q4_cpu_np2_l8192 measuring pairs 0..2
+    p0 orig ok=2/2 wall=160.92477150000923 agg=1.5908054279883523 err=None
+    p0 opt ok=2/2 wall=162.8815050000121 agg=1.5716947114405713 err=None
+    p1 opt ok=2/2 wall=169.69264120000298 agg=1.5086099090076246 err=None
+    p1 orig ok=2/2 wall=163.9331463999988 agg=1.5616121914439256 err=None
+    p2 orig ok=2/2 wall=156.62025609999546 agg=1.6345267615738972 err=None
+    p2 opt ok=2/2 wall=165.57686659999308 agg=1.5461097027428028 err=None
+[context] d5_1.7b_q4_cuda_np2_l8192 measuring pairs 0..2
+    p0 orig ok=2/2 wall=5.397241600003326 agg=47.43163618983486 err=None
+    p0 opt ok=2/2 wall=5.261965700003202 agg=48.65102028313188 err=None
+    p1 opt ok=2/2 wall=5.290637500002049 agg=48.3873635265884 err=None
+    p1 orig ok=2/2 wall=5.279832400003215 agg=48.48638756030288 err=None
+    p2 orig ok=2/2 wall=5.274580099998275 agg=48.53466913889197 err=None
+    p2 opt ok=2/2 wall=5.275922699991497 agg=48.52231819097967 err=None
+done
+[quantization] d2_1.7b_q8_cpu_np4 measuring pairs 3..4
+    p3 opt ok=4/4 wall=40.53862950000621 agg=12.629928695540178 err=None
+    p3 orig ok=4/4 wall=39.23558769999363 agg=13.04937761898449 err=None
+    p4 orig ok=4/4 wall=38.82981100000325 agg=13.185745354257769 err=None
+    p4 opt ok=4/4 wall=35.32079559999693 agg=14.495709717253497 err=None
+[quantization] d2_1.7b_q5km_cpu_np4 measuring pairs 3..4
+    p3 opt ok=4/4 wall=22.75262919999659 agg=22.502893863364008 err=None
+    p3 orig ok=4/4 wall=21.295269199996255 agg=24.04289869226401 err=None
+    p4 orig ok=4/4 wall=21.30356520001078 agg=24.03353594541729 err=None
+    p4 opt ok=4/4 wall=22.34477889999107 agg=22.913630172469713 err=None
+[quantization] d2_1.7b_q3km_cpu_np4 measuring pairs 3..4
+    p3 opt ok=4/4 wall=21.966576100006932 agg=23.308138586051125 err=None
+    p3 orig ok=4/4 wall=19.327155700011645 agg=26.491223434376924 err=None
+    p4 orig ok=4/4 wall=19.903262699997867 agg=25.724425573705304 err=None
+    p4 opt ok=4/4 wall=20.756925800000317 agg=24.666465782712013 err=None
+done
+[context] d5_1.7b_q4_cpu_np2_l8192 measuring pairs 3..4
+    p3 opt ok=2/2 wall=165.59792529999686 agg=1.5459130875959401 err=None
+    p3 orig ok=2/2 wall=178.39130649999424 agg=1.435047508887482 err=None
+    p4 orig ok=2/2 wall=170.70677940000314 agg=1.4996475295227512 err=None
+    p4 opt ok=2/2 wall=175.3939367999992 agg=1.4595715488837877 err=None
+[context] d5_1.7b_q4_cuda_np2_l8192 measuring pairs 3..4
+    p3 opt ok=2/2 wall=6.748488900004304 agg=37.93441817765111 err=None
+    p3 orig ok=2/2 wall=6.438021499998285 agg=39.76376903992448 err=None
+    p4 orig ok=2/2 wall=6.558284200000344 agg=39.0345999339258 err=None
+    p4 opt ok=2/2 wall=6.44835890000104 agg=39.70002352070675 err=None
+done
+[model] d1_0.6b_q4_cpu_np1 measuring pairs 3..4
+    p3 opt ok=1/1 wall=3.4733637000026647 agg=36.85188510489178 err=None
+    p3 orig ok=1/1 wall=3.46893750000163 agg=36.89890636540435 err=None
+    p4 orig ok=1/1 wall=3.744962700002361 agg=34.17924563038219 err=None
+    p4 opt ok=1/1 wall=3.6998094000009587 agg=34.596376775508176 err=None
+[model] d1_0.6b_q4_cpu_np4 measuring pairs 3..4
+    p3 opt ok=4/4 wall=9.396891099997447 agg=54.48610551633818 err=None
+    p3 orig ok=4/4 wall=9.505553700000746 agg=53.86324838709394 err=None
+    p4 orig ok=4/4 wall=10.791550900001312 agg=47.444524401023564 err=None
+    p4 opt ok=4/4 wall=9.609537600001204 agg=53.280399256665156 err=None
+[model] d1_0.6b_q4_cuda_np4 measuring pairs 3..4
+    p3 opt ok=4/4 wall=1.834826400008751 agg=279.04547263847854 err=None
+    p3 orig ok=4/4 wall=2.0486681000038516 agg=249.9184714200594 err=None
+    p4 orig ok=4/4 wall=1.8798729999980424 agg=272.3588242400062 err=None
+    p4 opt ok=4/4 wall=1.9008881000045221 agg=269.34778538451684 err=None
+done
