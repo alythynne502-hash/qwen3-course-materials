@@ -376,9 +376,13 @@ generalization,quality,stability,correctness,p5i}/` 原始产物。
 - `llama.cpp`：HEAD `8326f614d1b0c48e64872dface44e1c115128d3a`，
   工作树干净；上游仍为 `9a278b02b83d476d7c9758c8c91e32392f896e66`
   （其父提交）。
-- `qwen3-course-materials`：P5 配置、脚本、测试、报告、结果与日志为
-  本地新增；未推送远端、未创建 PR、未进入 P6/P7。
-- P5 提交哈希见本报告所在的本地提交（`git log -- reports/p5/P5_FINAL_REPORT.md`）。
+- `qwen3-course-materials`：P5 配置、脚本、测试、报告、结果与日志已
+  本地提交为 `e8df58e`（1512 files, 466673 insertions）；未推送远端、
+  未创建 PR、未进入 P6/P7。
+- `results/p5/tmp/` 是过程冒烟与监控临时文件，未纳入提交；不包含
+  正式结论所依赖的数据。
+- 本报告在随后的文档提交中补记主提交哈希，可用
+  `git log -- reports/p5/P5_FINAL_REPORT.md` 核对。
 
 ## 附录：21 项验收清单
 
