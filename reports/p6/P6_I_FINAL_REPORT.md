@@ -226,11 +226,12 @@ b9efa26da0943e68626ff769899d674f34515891 docs: record P6 final commit hash
 P6-I 主提交：
 
 ```text
-P6_I_MAIN_COMMIT_SHA_PENDING
+0f442465af0c11c926b2f6fd68d56424cf2caf7e docs: complete P6 release preparation materials
 ```
 
-该提交只包含 P6-I 文档、PR 材料、源码归档、交付索引和必要的一致性修正。提交后
-工作区应为干净。没有 push。
+该提交包含 P6-I 文档、PR 材料、源码归档、交付索引、P6-V 审查材料和必要的一致性
+修正，共 22 个文件。本文件中的 SHA 是在主提交之后回填的；回填提交本身可由
+`git log -1 --oneline` 查看。没有 push。
 
 核心仓库：
 
