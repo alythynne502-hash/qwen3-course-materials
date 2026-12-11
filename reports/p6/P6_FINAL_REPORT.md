@@ -286,7 +286,8 @@ git diff --check                       -> rc=0
 
 - `636825a` `fix: clarify paired experiment accounting and ablation analysis`
 - `2edff1d` `feat: prepare reproducible course project and upstream contribution`
-- 本报告与提交清单的最终文档提交紧随其后，见 `git log`。
+- `8248020` `docs: add P6 final audit and publication plan`
+- 记录本提交号的最终文档提交紧随其后，见 `git log`。
 
 核心仓库：
 
