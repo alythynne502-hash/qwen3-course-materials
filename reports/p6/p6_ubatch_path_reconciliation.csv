@@ -1,0 +1,31 @@
+site,function,construction,field_source,used_for_compute_or_consumer,risk_assessment,audit_table_coverage
+src/llama-batch.cpp:395,llama_batch_allocr::init (debug),aggregate initializer,sum(batch.n_seq_id[i]) at lines 390-393,no; debug log only,debug-only ubatch; exact sum; no double count,row 2
+src/llama-batch.cpp:623,llama_batch_allocr::ubatch_reserve,aggregate initializer,n_tokens at line 629,no; graph reservation and KV/recurrent cell reservation only,synthetic reservation rows are not computed; one sequence per row by reservation convention,row 3
+src/llama-batch.cpp:1097,llama_batch_allocr::ubatch_add,aggregate initializer,sum(udata->n_seq_id[i]) at lines 1028 and 1062,production compute path,loop visits each selected idx once; field written once; no double count,row 4
+src/llama-batch.cpp:728,split_simple,delegates to ubatch_add,ubatch_add result,yes for encoder and compute splits,marks used before add; exact,row 4 covers split_* output
+src/llama-batch.cpp:899,split_equal,delegates to ubatch_add,ubatch_add result,yes for memory/compute splits,marks used before add; exact,row 4 covers split_* output
+src/llama-batch.cpp:941,split_seq,delegates to ubatch_add,ubatch_add result,yes for memory/compute splits,marks used before add; exact,row 4 covers split_* output
+src/llama-kv-cache-dsv4.cpp:153,dsv4_build_raw_write_ubatch,aggregate initializer,n_tokens at line 159,no direct; raw write prepare only,every synthetic row has n_seq_id == 1; exact,row 5
+src/llama-kv-cache-dsv4.cpp:1533,init_batch split loop,default construct then assignment from split_*/copy assignment,overwritten from splitter result,yes when stored in memory context,copy assignment copies all fields,row 6
+src/llama-memory-hybrid-idx.cpp:83,init_batch split loop,default construct then assignment from split_*/copy assignment,overwritten from splitter result,yes via mctx->get_ubatch(),copy assignment copies all fields,row 7
+src/llama-memory-hybrid-iswa.cpp:76,init_batch split loop,default construct then assignment from split_*/copy assignment,overwritten from splitter result,yes via mctx->get_ubatch(),copy assignment copies all fields,row 8
+src/llama-memory-hybrid.cpp:78,init_batch split loop,default construct then assignment from split_*/copy assignment,overwritten from splitter result,yes via mctx->get_ubatch(),copy assignment copies all fields,row 9
+src/llama-memory-recurrent.cpp:486,init_batch split loop,default construct then assignment from split_*/copy assignment,overwritten from splitter result,yes via mctx->get_ubatch(),copy assignment copies all fields,row 10
+src/llama-graph.h:882,llm_graph_params member,default construct then copy from caller ubatch,copy of llama_context ubatch,conditional; graph build input,copy constructor copies all fields including n_seq_tokens_total,row 11
+tests/test-kv-cache.cpp:126,test fixture,value initialization {},zero,no; fixture for find_slot/apply_ubatch,zero-initialized; not a compute ubatch,row 12
+tests/test-kv-cache.cpp:203,test fixture,value initialization {},zero,no; fixture for find_slot/apply_ubatch,zero-initialized; not a compute ubatch,row 12
+src/llama-context.cpp:1928,encoder path,split_simple,ubatch_add result,yes; passed to process_ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache.cpp:747,init_batch split selection,split_simple/split_seq/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache-dsa.cpp:127,init_batch split selection,split_simple/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache-dsa-iswa.cpp:143,init_batch split selection,split_simple/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache-dsv4.cpp:1535,init_batch split selection,split_seq/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache-iswa.cpp:171,init_batch split selection,split_simple/split_seq/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-kv-cache-msa.cpp:113,init_batch split selection,split_simple/split_equal,ubatch_add result,conditional; KV slot/apply and storable compute ubatch,exact,row 4 covers split_* output
+src/llama-memory-hybrid-idx.cpp:87,init_batch split selection,split_seq/split_equal,ubatch_add result,yes via mctx->get_ubatch(),exact,row 4 covers split_* output
+src/llama-memory-hybrid-iswa.cpp:80,init_batch split selection,split_seq/split_equal,ubatch_add result,yes via mctx->get_ubatch(),exact,row 4 covers split_* output
+src/llama-memory-hybrid.cpp:82,init_batch split selection,split_seq/split_equal,ubatch_add result,yes via mctx->get_ubatch(),exact,row 4 covers split_* output
+src/llama-memory-recurrent.cpp:490,init_batch split selection,split_seq/split_equal,ubatch_add result,yes via mctx->get_ubatch(),exact,row 4 covers split_* output
+src/llama-context.cpp:3050,graph_reserve,ubatch_reserve,n_tokens,no; graph reservation only,not computed,row 3
+src/llama-kv-cache.cpp:2666,KV cell reservation,ubatch_reserve,n_tokens,no; KV cell reservation only,not computed,row 3
+src/llama-memory-recurrent.cpp:1108,recurrent cell reservation,ubatch_reserve,n_tokens,no; recurrent cell reservation only,not computed,row 3
+src/llama-context.cpp:1878,process_ubatch,helper call,ubatch.needs_batch_threads(),yes; only helper call site,ubatch is a valid compute ubatch produced by split_*/ubatch_add,row 4 note

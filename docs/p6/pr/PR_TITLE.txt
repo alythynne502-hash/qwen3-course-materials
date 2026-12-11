@@ -1,1 +1,1 @@
-Fix threadpool selection for multi-sequence decode ubatches
+fix: select the decode threadpool for multi-sequence decode

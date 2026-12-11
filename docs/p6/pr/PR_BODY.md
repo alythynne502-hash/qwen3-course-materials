@@ -1,4 +1,4 @@
-# Fix threadpool selection for multi-sequence decode ubatches
+# fix: select the decode threadpool for multi-sequence decode
 
 ## Problem
 
@@ -204,6 +204,10 @@ with `-ngl 99` and with `-ngl 0` (functional smoke only, not performance).
 
 ## Related issues
 
-None verified. A lexical search of the upstream tracker did not find an
-existing report or fix for this exact predicate. No issue or PR is linked
-because none was created or confirmed.
+No exact upstream issue or fix for this predicate was found. A real but
+different open PR exists: [#34084](https://github.com/ggml-org/llama.cpp/pull/34084)
+changes `common_threadpools::init` when decode and batch differ only in
+thread count; it does not change the `process_ubatch` predicate. No issue or
+PR is linked as fixing this change because none was created or confirmed.
+If upstream requires a reproducible issue for a bug-fix PR, it must be
+created and linked before submission, with the user's authorization.

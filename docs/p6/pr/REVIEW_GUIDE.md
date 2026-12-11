@@ -140,8 +140,10 @@ command-line workaround at all.
 
 ## 11. Related issues and status
 
-No verified upstream issue or PR is linked. A lexical search of the tracker
-did not find this exact report. Upstream contribution rules require a
-reproducible issue for bug-fix PRs; no issue was created because the project
-was not authorized to do so. `UPSTREAM_STATUS.md` records the actual state:
-patch prepared locally, no push, no PR, no review, no merge.
+No exact upstream issue or PR is linked. A real but different open PR exists:
+[#34084](https://github.com/ggml-org/llama.cpp/pull/34084) changes
+`common_threadpools::init` when decode and batch differ only in thread count;
+it does not change the `process_ubatch` predicate. Upstream contribution rules
+require a reproducible issue for bug-fix PRs; no issue was created because the
+project was not authorized to do so. `UPSTREAM_STATUS.md` records the actual
+state: patch prepared locally, no push, no PR, no review, no merge.

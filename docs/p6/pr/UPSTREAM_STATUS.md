@@ -28,6 +28,10 @@ Merge state:         none
   published fork.
 - No upstream issue was created. Upstream rules require a reproducible issue
   for bug-fix PRs; the project was not authorized to create one.
+- A related but different open PR exists:
+  [#34084](https://github.com/ggml-org/llama.cpp/pull/34084). It changes
+  `common_threadpools::init` when decode and batch differ only in thread
+  count; it does not change the `process_ubatch` predicate.
 - No PR, review, approval, or merge exists. No bonus item is claimed.
 - Local commit `8f85082d2` contains 5 files, +136/−6; it has not been pushed
   to any remote.

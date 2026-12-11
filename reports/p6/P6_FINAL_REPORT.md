@@ -245,8 +245,8 @@ PM3 只有方向。P4 探索的 +27.9% 与 P5 正式 +4.2% 分列，不合并、
 
 英文材料：
 
-- `PR_TITLE.txt`：Fix threadpool selection for multi-sequence decode
-  ubatches。
+- `PR_TITLE.txt`：fix: select the decode threadpool for multi-sequence
+  decode（P6-I 已与 Commit 标题统一）。
 - `PR_BODY.md`：问题、现状、修改、正确性、复现、性能、限制、测试、
   相关 issue。
 - `MINIMAL_REPRODUCTION.md`：构建、模型、server、四并发、观察、验证。
