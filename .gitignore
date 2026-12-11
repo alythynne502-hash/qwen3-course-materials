@@ -5,8 +5,11 @@
 
 # Local llama.cpp builds if this repository is ever laid out beside the source
 build/
-# P1 build evidence is archived on purpose (see reports/p1/P1_FINAL_REPORT.md)
+# Build evidence is archived on purpose (see reports/p1 and reports/p6)
 !results/p1/build/
+!results/p1/build/**
+!results/p6/reproduction/build/
+!results/p6/reproduction/build/**
 build-cpu/
 build-cuda/
 *.exe
@@ -14,6 +17,10 @@ build-cuda/
 *.obj
 *.lib
 *.pdb
+
+# Cached token ids and probe builds; raw experiment data is not ignored
+results/p5/tmp/
+results/p6/tmp/
 
 # Python environments and caches
 .venv/

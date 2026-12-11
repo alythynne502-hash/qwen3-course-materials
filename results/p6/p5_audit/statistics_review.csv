@@ -1,0 +1,14 @@
+check_id,check,method,evidence,observed,status,note
+S1,comparison unit,"one ratio per (scenario_id, pair_id)",scripts/p5/analyze_results.py paired_rows/pair_windows,65 main pairs,pass,ratios are formed within a pair; tokens are never pooled across windows
+S2,direction,OPT / ORIG throughput ratio,results/p5/analysis/main_paired_windows.csv,cpu_l512_np4 median 1.04175,pass,>1 means OPT faster
+S3,point estimate,interpolated median of the 10 paired ratios,scripts/p5/statistics.py summarize,1.0417468,pass,"mean 1.0415107, sd 0.029425"
+S4,CI method,"percentile bootstrap of the median, 10000 resamples",scripts/p5/statistics.py bootstrap_median_ci,"[1.0118483, 1.0741285]",pass_with_note,"bootstrap samples the upper-middle median for even n, while the point estimate is interpolated; the CI still excludes 1 and the conclusion is unchanged. Not changed post hoc to avoid switching methods after seeing data."
+S5,bootstrap seed,random.Random(20261210),scripts/p5/statistics.py,20261210,pass,reproducible 10000-draw interval
+S6,resampling object,"within-pair OPT/ORIG ratios (n=10), not tokens",scripts/p5/statistics.py,10 ratios,pass,no token-level pooling
+S7,Wilcoxon sides,two-sided signed-rank,scripts/p5/statistics.py wilcoxon_p,two-sided,pass,diffs are ratio-1; zero diffs dropped; n<5 returns None
+S8,p value,"exact two-sided signed-rank, all 10 diffs positive",scipy.stats.wilcoxon,0.001953125,pass,"2 * 0.5^10 = 0.001953125, matching the report's p=0.002"
+S9,effect size,matched-pairs rank-biserial,scripts/p5/statistics.py signed_rank_effect,1.0,pass,descriptive only; no pass/fail threshold
+S10,primary metric,aggregate_output_throughput,configs/p5/experiment_config.json; reports/p5/P5_FINAL_REPORT.md,throughput with TPOT/E2E secondary,pass,metric and main matrix documented before P5-B analysis
+S11,post-hoc extension,cpu_l512_np4 5 -> 10 pairs,reports/p5/P5_B_MAIN_EXPERIMENT.md,10 pairs reported in full,pass_with_note,extension is disclosed; all 10 pairs are reported and no pair was selected away
+S12,H2 statistics,same paired ratio/bootstrap method,results/p5/analysis/ablation_summary.csv,"median 0.971646, CI [0.791278, 1.132229], p=0.625",pass,5 pairs; two-sided Wilcoxon cannot reject zero; marked inconclusive
+S13,negative samples,all pairs retained,results/p5/analysis/*.csv,0/5 and 2/5 conditions remain visible,pass,no selective deletion of negative results

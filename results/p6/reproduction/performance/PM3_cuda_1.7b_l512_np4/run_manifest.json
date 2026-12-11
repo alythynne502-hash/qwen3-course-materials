@@ -1,0 +1,16 @@
+{
+ "block": "PM3_cuda_1.7b_l512_np4",
+ "version": "course",
+ "orig_commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+ "opt_commit": "8326f614d1b0c48e64872dface44e1c115128d3a",
+ "pairs": 1,
+ "input_length": 512,
+ "generated_tokens": 128,
+ "scenario_ids": [
+  "PM3_cuda_1.7b_l512_np4"
+ ],
+ "windows_completed": 2,
+ "failures": [],
+ "elapsed_s": 8.4,
+ "finished": "2026-12-11T15:59:14+0800"
+}

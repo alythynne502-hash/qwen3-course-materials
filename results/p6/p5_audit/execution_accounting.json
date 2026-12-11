@@ -1,0 +1,96 @@
+{
+ "generated_by": "scripts/p6/audit_p5_results.py",
+ "inputs": {
+  "main_windows": "results/p5/main/window_metrics.csv",
+  "main_requests": "results/p5/main/request_metrics.csv",
+  "ablation_first_round": "results/p5/ablation/ablation_metrics.csv",
+  "ablation_final_rerun": "results/p5/ablation/ablation_metrics_rerun.csv",
+  "stability_requests": "results/p5/stability/request_metrics.csv"
+ },
+ "main": {
+  "independent_pairs": 65,
+  "orig_windows": 65,
+  "opt_windows": 65,
+  "measurement_windows": 130,
+  "unique_window_ids": 130,
+  "requests": 320,
+  "unique_request_ids": 320,
+  "failed_windows": 0,
+  "failed_requests": 0,
+  "duplicate_window_ids": [],
+  "duplicate_request_ids": [],
+  "scenario_pair_counts": {
+   "cpu_l4096_np1": 5,
+   "cpu_l4096_np2": 5,
+   "cpu_l4096_np4": 5,
+   "cpu_l512_np1": 5,
+   "cpu_l512_np2": 5,
+   "cpu_l512_np4": 10,
+   "cuda_l4096_np1": 5,
+   "cuda_l4096_np2": 5,
+   "cuda_l4096_np4": 5,
+   "cuda_l512_np1": 5,
+   "cuda_l512_np2": 5,
+   "cuda_l512_np4": 5
+  },
+  "scenario_window_counts": {
+   "cpu_l4096_np1": 10,
+   "cpu_l4096_np2": 10,
+   "cpu_l4096_np4": 10,
+   "cpu_l512_np1": 10,
+   "cpu_l512_np2": 10,
+   "cpu_l512_np4": 20,
+   "cuda_l4096_np1": 10,
+   "cuda_l4096_np2": 10,
+   "cuda_l4096_np4": 10,
+   "cuda_l512_np1": 10,
+   "cuda_l512_np2": 10,
+   "cuda_l512_np4": 10
+  },
+  "request_accounting": "sum(window.total_requests) = 320; valid = 320",
+  "note": "130 single-implementation measurement windows form 65 paired units; do not describe them as 130 paired windows"
+ },
+ "ablation": {
+  "first_round_rows": 140,
+  "first_round_source_counts": {
+   "reused_p5b": 20,
+   "measured": 120
+  },
+  "final_rerun_windows": 80,
+  "final_rerun_duplicate_window_ids": [],
+  "final_rerun_failed_windows": 0,
+  "designated_side_rows_in_final_analysis": 80,
+  "reused_rows_in_final_analysis": 0,
+  "offdesign_rows_retained_in_first_round_only": 60,
+  "note": "the P5 analyzer replaces all first-round cells with the final seed-fixed rerun; reused P5-B rows are not independent windows"
+ },
+ "stability": {
+  "rows": 50,
+  "group_rounds": {
+   "cpu_orig": 20,
+   "cpu_opt": 20,
+   "cuda_orig": 5,
+   "cuda_opt": 5
+  },
+  "official_rounds": 50
+ },
+ "official_window_composition": {
+  "components": {
+   "main_windows": 130,
+   "ablation_design_windows": 80,
+   "stability_rounds": 50
+  },
+  "total": 260,
+  "matches_p5_accounting_260": true
+ },
+ "auxiliary_runs_not_in_260": {
+  "correctness_scenarios": 12,
+  "quality_artifacts": 11,
+  "generalization_rows": 128,
+  "note": "generalization rows are not independent server windows and are reported separately from the 260 official windows"
+ },
+ "independent_runs": {
+  "fresh_server_windows": 260,
+  "definition": "one cold server lifecycle per recorded window/round"
+ }
+}

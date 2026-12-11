@@ -1,0 +1,6 @@
+ src/llama-batch.cpp         |  11 +++++
+ src/llama-batch.h           |  16 +++++--
+ src/llama-context.cpp       |   2 +-
+ src/llama-kv-cache-dsv4.cpp |   1 +
+ tests/test-batch-alloc.cpp  | 112 ++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 136 insertions(+), 6 deletions(-)

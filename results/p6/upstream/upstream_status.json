@@ -1,0 +1,183 @@
+{
+  "task": "P6-B",
+  "checked_at_utc": "2026-12-11",
+  "checked_by": "local course project session (no GitHub credentials used)",
+  "upstream": {
+    "repository": "ggml-org/llama.cpp",
+    "default_branch": "master",
+    "latest_master_commit": "d3178706c44cca43ac5f4c37b60715f9aa254938",
+    "latest_master_commit_source": "GitHub repository web page currentOid, fetched 2026-12-11",
+    "latest_master_commit_verified_by_git_fetch": false,
+    "latest_master_source_checks": [
+      {
+        "path": "src/llama-context.cpp",
+        "line": 1898,
+        "observed": "const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);",
+        "meaning": "latest master still selects the batch threadpool with the original row-count predicate"
+      },
+      {
+        "path": "src/llama-batch.h",
+        "observed": "no needs_batch_threads() helper and no n_seq_tokens_total field",
+        "base_fields_still_present": [
+          "n_tokens",
+          "n_seq_tokens",
+          "n_seqs",
+          "n_seqs_unq",
+          "n_seq_id",
+          "seq_id"
+        ],
+        "meaning": "proposed patch is still conceptually applicable; it must be rebased"
+      }
+    ]
+  },
+  "local": {
+    "worktree": "D:/Qwen3-course-project/llama-p6-pr",
+    "branch": "fix/multi-sequence-decode-threadpool",
+    "branch_head": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+    "branch_head_subject": "ci : add HRX self-hosted runners (#33489)",
+    "branch_base": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+    "branch_base_equals_worktree_upstream_master": true,
+    "uncommitted_changes": true,
+    "modified_files": [
+      "src/llama-batch.cpp",
+      "src/llama-batch.h",
+      "src/llama-context.cpp",
+      "src/llama-kv-cache-dsv4.cpp",
+      "tests/test-batch-alloc.cpp"
+    ],
+    "diff_stat": "5 files changed, 136 insertions(+), 6 deletions(-)",
+    "local_commit_created": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "related_commits": {
+    "p4_p5_baseline": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+    "p5_fix": "8326f614d1b0c48e64872dface44e1c115128d3a",
+    "p5_fix_subject": "fix: select decode threadpool for multi-sequence decode ubatches"
+  },
+  "network": {
+    "git_ls_remote_upstream": {
+      "result": "failed",
+      "error": "fatal: expected flush after ref listing",
+      "exit_code": 124,
+      "workaround": "used GitHub web page and raw file at the reported latest SHA"
+    },
+    "ssh_upstream_fetch": {
+      "result": "failed",
+      "error": "Permission denied (publickey)"
+    },
+    "remote_configuration_changed": false
+  },
+  "remotes": {
+    "origin": "ssh://git@ssh.github.com:443/alythynne502-hash/llama.cpp.git",
+    "upstream": "ssh://git@ssh.github.com:443/ggml-org/llama.cpp.git"
+  },
+  "duplicate_check": {
+    "method": "GitHub web issue/PR search (lexical), queried 2026-12-11",
+    "queries": [
+      {
+        "query": "issues?q=n_seqs_unq",
+        "result_count": 11,
+        "conclusion": "no issue or PR proposes changing the process_ubatch threadpool predicate"
+      },
+      {
+        "query": "pulls?q=n_seqs_unq",
+        "result_count": 7,
+        "open_count": 0,
+        "conclusion": "all merged or closed; none is the same fix"
+      },
+      {
+        "query": "issues?q=\"multi-sequence decode\"",
+        "result_count": 7,
+        "conclusion": "none is the same threadpool fix"
+      },
+      {
+        "query": "issues?q=process_ubatch+threadpool",
+        "result_count": 32,
+        "conclusion": "no matching item in the first page of results"
+      },
+      {
+        "query": "issues?q=\"n_threads_batch\"+\"decode\"",
+        "result_count": 434,
+        "highest_related": "PR #34084",
+        "conclusion": "PR #34084 touches threadpool construction in common/, not the ubatch predicate in process_ubatch"
+      },
+      {
+        "query": "issues?q=\"continuous batching\"+threadpool",
+        "result_count": 4,
+        "conclusion": "none is the same fix"
+      }
+    ],
+    "duplicate_found": false,
+    "caveats": "GitHub lexical search can miss differently worded reports; searches were not exhaustive and no comment was posted anywhere"
+  },
+  "related_items": [
+    {
+      "number": 34084,
+      "kind": "pull_request",
+      "title": "common: share thread pool when decode and batch differ only in size",
+      "state": "open",
+      "relation": "related but different",
+      "note": "shares one pool in common_threadpools::init when only n_threads differ; does not change which pool process_ubatch selects"
+    },
+    {
+      "number": 31516,
+      "kind": "issue",
+      "title": "Eval bug: CPU decode ~30-45% slower on Intel hybrid CPUs with GCC >= 14 OpenMP builds (libgomp sets spin count to 1)",
+      "state": "open",
+      "relation": "performance context, different root cause",
+      "note": "OpenMP spin policy, not threadpool routing"
+    },
+    {
+      "number": 34039,
+      "kind": "issue",
+      "title": "llama-graph: multi-stream attention split truncates tail token rows when n_tokens % n_stream != 0",
+      "state": "open",
+      "relation": "adjacent use of n_seqs_unq, different subsystem",
+      "note": "attention row split in llama-graph.cpp, not threadpool selection"
+    },
+    {
+      "number": 29002,
+      "kind": "issue",
+      "title": "hybrid (LFM2) models: co-batching sequences corrupts the recurrent/short-conv state",
+      "state": "open",
+      "relation": "unrelated correctness issue",
+      "note": "co-batching state handling"
+    },
+    {
+      "number": 32258,
+      "kind": "issue",
+      "title": "Eval bug: iSWA + KV Unified Fails to Find Memory Slots",
+      "state": "closed",
+      "relation": "unrelated",
+      "note": "KV cache slot allocation"
+    }
+  ],
+  "contribution_requirements_snapshot": {
+    "contributing_md": "CONTRIBUTING.md at branch base 51b2562cd",
+    "agents_md": "AGENTS.md at branch base 51b2562cd",
+    "pr_template": ".github/pull_request_template.md",
+    "ci_readme": "ci/README.md",
+    "license": "MIT, Copyright (c) 2023-2026 The ggml authors",
+    "key_rules": [
+      "search existing issues and PRs before starting",
+      "bug-fix PR needs a reproducible issue and usually a regression test that fails before the change",
+      "new contributors may have at most one open PR",
+      "run the full CI locally and check perplexity and performance",
+      "ask the user before git commit, git push, gh pr create, gh pr comment, gh pr review, gh issue create, gh issue comment",
+      "use Assisted-by: in commits, never Co-authored-by:",
+      "disclose AI usage in the PR template",
+      "public text ends with _Written with <agent>_",
+      "fully autonomous agents must not contribute",
+      "code style is ASCII-only, concise comments, no em dash"
+    ]
+  },
+  "decision": {
+    "proceed_with_local_patch": true,
+    "rebase_needed_before_any_submission": true,
+    "push_authorized": false,
+    "pull_request_authorized": false,
+    "reason": "P6 task book authorizes only P6-0..P6-H and explicitly forbids push, fork creation and PR creation; AGENTS.md also requires explicit user confirmation"
+  },
+  "status": "P6_B_EVIDENCE_COMPLETE"
+}

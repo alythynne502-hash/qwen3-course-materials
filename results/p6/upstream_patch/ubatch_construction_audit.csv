@@ -1,0 +1,12 @@
+site,construction,field_initialization,reaches_process_ubatch,note
+src/llama-batch.cpp:395,aggregate initializer,explicit sum of batch.n_seq_id,no,debug log ubatch only (LLAMA_LOG_DEBUG path)
+src/llama-batch.cpp:623 (ubatch_reserve),aggregate initializer,n_tokens,no,used for graph reservation and KV cell reservation only; rows are synthetic and never computed
+src/llama-batch.cpp:1097 (ubatch_add),aggregate initializer,computed sum of udata->n_seq_id,no direct,every split_simple/split_equal/split_seq ubatch is produced here; this is the production compute path
+src/llama-kv-cache-dsv4.cpp:153 (dsv4_build_raw_write_ubatch),aggregate initializer,n_tokens,no,raw ubatches are passed to kv_raw prepare() only; each synthetic row has n_seq_id == 1 so n_tokens is exact
+src/llama-kv-cache-dsv4.cpp:1533,default construct then assign from split_*,overwritten by splitter result,via assigned ubatch,assignment copies all fields from ubatch_add
+src/llama-memory-hybrid-idx.cpp:83,default construct then assign from split_*,overwritten by splitter result,via assigned ubatch,assignment copies all fields from ubatch_add
+src/llama-memory-hybrid-iswa.cpp:76,default construct then assign from split_*,overwritten by splitter result,via assigned ubatch,assignment copies all fields from ubatch_add
+src/llama-memory-hybrid.cpp:78,default construct then assign from split_*,overwritten by splitter result,via assigned ubatch,assignment copies all fields from ubatch_add
+src/llama-memory-recurrent.cpp:486,default construct then assign from split_*,overwritten by splitter result,via assigned ubatch,assignment copies all fields from ubatch_add
+src/llama-graph.h:882 (llm_graph_params),copy from caller ubatch,copied,no,llm_graph_params copies the ubatch supplied by llama_context
+tests/test-kv-cache.cpp:126 and :203,value initialized {},n/a,no,test fixture for kv find_slot/apply_ubatch; new field is zero

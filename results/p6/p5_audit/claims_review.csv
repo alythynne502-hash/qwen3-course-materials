@@ -1,0 +1,14 @@
+claim_id,source_file,line,claim,issue,severity,recommended_wording,action
+C1,reports/p5/P5_FINAL_REPORT.md,114,单请求与 CUDA 未检测到明确性能回退,absolute wording replaced with evidence-bounded wording,fixed,当前实验未检测到明确性能差异/回退,edited in P5 final report
+C2,reports/p5/P5_FINAL_REPORT.md,322,CPU np1 did not show a clear regression,evidence-bounded,ok,已测试单请求条件下未发现明确性能回退,retained
+C3,reports/p5/P5_FINAL_REPORT.md,324,CUDA 12 conditions CI all cross 1,evidence-bounded,ok,当前实验未检测到明确的 CUDA 性能差异,edited in P5 final report
+C4,reports/p5/P5_FINAL_REPORT.md,333,stability rounds showed no clear degradation,evidence-bounded,ok,已测试范围内未检测到明确退化,edited in P5 final report
+C5,reports/p5/P5_FINAL_REPORT.md,351,RSS grew ~280 MB/round then plateaued; source not located,no leak conclusion; mechanism unresolved,ok,已测试范围内未发现持续失控的内存增长，来源未定位,retained
+C6,reports/p5/P5_FINAL_REPORT.md,134,"H2 np4 0.972 CI [0.791, 1.132] inconclusive",correctly marked,ok,H2 保留为未定论，不与主实验合并,retained
+C7,reports/p5/P5_FINAL_REPORT.md,144,H2 wide CI attributed mainly to one contended window,plausible but not independently verified,low,可能与单窗后台抢占有关；保留为未定论,recommend softening in future edits
+C8,reports/p5/P5_FINAL_REPORT.md,,no P5 use of the P4 27.9% exploratory figure,no substitution found,ok,P5 formal result is 4.2%; P4 exploratory 27.9% must stay separate,retained
+C9,reports/p5/P5_FINAL_REPORT.md,176,"benefit is not universal; Q5/Q3 negative, CUDA neutral",correct,ok,收益依赖量化格式与工作负载,retained
+C10,reports/p5/P5_B_MAIN_EXPERIMENT.md,195,legacy wording in P5-B report,absolute wording; superseded by P5 final report,medium,单请求与 CUDA 路径未检测到明确性能差异,not edited (P6-0 allowed list); flagged
+C11,reports/p5/P5_B_MAIN_EXPERIMENT.md,179,legacy CUDA no-regression wording,absolute wording,medium,当前实验未检测到明确的 CUDA 性能差异,not edited; P5 final report supersedes
+C12,reports/p5/P5_C_ABLATION.md,145,H2 np4 marked unable to confirm,correct,ok,H2 未定论，保留负方向样本,retained
+C13,reports/p5/P5_G_STATISTICAL_ANALYSIS.md,56,main evidence remains the P5-B 10 pairs,correct,ok,H2 与主实验不合并,retained

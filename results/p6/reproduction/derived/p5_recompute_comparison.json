@@ -1,0 +1,7 @@
+{
+ "input": "results\\p5\\main\\window_metrics.csv",
+ "reference": "results/p5/analysis/main_summary.csv",
+ "scenarios_compared": 12,
+ "max_abs_diff": 0.0,
+ "status": "match"
+}

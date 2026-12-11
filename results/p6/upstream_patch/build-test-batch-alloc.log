@@ -1,0 +1,8 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml-base.lib
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml.lib
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama-p6-pr\src\llama.cpp, D:\Qwen3-course-project\llama-p6-pr\src\models\llama.cpp。 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\src\llama.vcxproj]
+  llama.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\src\Release\llama.lib
+  test-batch-alloc.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\bin\Release\test-batch-alloc.exe

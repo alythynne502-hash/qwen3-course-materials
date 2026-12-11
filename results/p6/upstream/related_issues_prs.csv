@@ -1,0 +1,6 @@
+kind,number,title,state,url,relation,notes
+pull_request,34084,"common: share thread pool when decode and batch differ only in size",open,https://github.com/ggml-org/llama.cpp/pull/34084,related but different,"Changes common_threadpools::init to share one pool when decode and batch differ only in n_threads. Does not change the process_ubatch predicate. No duplicate."
+issue,31516,"Eval bug: CPU decode ~30-45% slower on Intel hybrid CPUs with GCC >= 14 OpenMP builds (libgomp sets spin count to 1)",open,https://github.com/ggml-org/llama.cpp/issues/31516,performance context only,"OpenMP spin-count policy. Different root cause."
+issue,34039,"llama-graph: multi-stream attention split truncates tail token rows when n_tokens % n_stream != 0",open,https://github.com/ggml-org/llama.cpp/issues/34039,adjacent but different,"Uses n_seqs_unq in attention row splitting. Not threadpool selection."
+issue,29002,"hybrid (LFM2) models: co-batching sequences corrupts the recurrent/short-conv state",open,https://github.com/ggml-org/llama.cpp/issues/29002,unrelated,"Co-batching state correctness."
+issue,32258,"Eval bug: iSWA + KV Unified Fails to Find Memory Slots",closed,https://github.com/ggml-org/llama.cpp/issues/32258,unrelated,"KV cache slot allocation."

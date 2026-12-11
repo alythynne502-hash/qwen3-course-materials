@@ -1,0 +1,20 @@
+{
+ "block": "smoke_course",
+ "version": "course",
+ "orig_commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+ "opt_commit": "8326f614d1b0c48e64872dface44e1c115128d3a",
+ "pairs": 1,
+ "input_length": 512,
+ "generated_tokens": 64,
+ "scenario_ids": [
+  "R1_cpu_0.6b_single",
+  "R2_cuda_0.6b_single",
+  "R3_cpu_1.7b_single",
+  "R4_cpu_1.7b_np4",
+  "R5_cuda_1.7b_np4"
+ ],
+ "windows_completed": 10,
+ "failures": [],
+ "elapsed_s": 129.0,
+ "finished": "2026-12-11T15:53:35+0800"
+}

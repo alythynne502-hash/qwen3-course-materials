@@ -1,0 +1,19 @@
+# Runtime and analysis dependencies for the course materials.
+# Install with: python -m pip install -r requirements.txt
+# The gguf module is not a PyPI dependency here: scripts import it from
+# llama.cpp/gguf-py on the sibling core checkout.
+
+# Data processing and CSV/JSON analysis
+numpy>=1.26
+
+# Figure generation (P2-P5 and P6 reproduction)
+matplotlib>=3.8
+
+# Process CPU/RSS sampling used by the P4/P5/P6 server runner
+psutil>=5.9
+
+# Paired statistics; the P5 module has a fallback without scipy
+scipy>=1.11
+
+# Tests
+pytest>=8.0

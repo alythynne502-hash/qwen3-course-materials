@@ -1,0 +1,32 @@
+[
+ {
+  "fig": "Fig-P5-01",
+  "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-01.png",
+  "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-01.svg",
+  "sources": [
+   "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\main_paired_windows.csv"
+  ],
+  "caption": "CPU aggregate throughput by workload.",
+  "n": "5 pairs per workload"
+ },
+ {
+  "fig": "Fig-P5-02",
+  "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-02.png",
+  "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-02.svg",
+  "sources": [
+   "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\main_paired_windows.csv"
+  ],
+  "caption": "CUDA aggregate throughput by workload.",
+  "n": "5 pairs per workload"
+ },
+ {
+  "fig": "Fig-P5-03",
+  "png": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-03.png",
+  "svg": "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\figures\\Fig-P5-03.svg",
+  "sources": [
+   "D:\\Qwen3-course-project\\qwen3-course-materials\\results\\p6\\reproduction\\derived\\main_summary.csv"
+  ],
+  "caption": "Paired throughput ratios with bootstrap CI.",
+  "n": "n=5–10 pairs per workload"
+ }
+]

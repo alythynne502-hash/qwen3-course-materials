@@ -1,12 +1,12 @@
 param(
-    [string]$ProjectRoot = 'D:\Qwen3-course-project',
+    [string]$ProjectRoot = (Get-Item $PSScriptRoot).Parent.Parent.Parent.FullName,
     [int]$Parallel = 2
 )
 
 $ErrorActionPreference = 'Stop'
 
 $llamaRoot = Join-Path $ProjectRoot 'llama.cpp'
-$materialsRoot = Join-Path $ProjectRoot 'qwen3-course-materials'
+$materialsRoot = (Get-Item $PSScriptRoot).Parent.Parent.FullName
 $buildDir = Join-Path $llamaRoot 'build-cuda'
 $resultDir = Join-Path $materialsRoot 'results\p1\build'
 $envDir = Join-Path $materialsRoot 'results\p1\environment'

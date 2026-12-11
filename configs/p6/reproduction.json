@@ -1,0 +1,82 @@
+{
+  "description": "P6-D independent reproduction: course pair (b12855 vs P5 fix) for smoke, latest upstream pair (51b2562cd vs 51b2562cd+patch) for formal performance and regression.",
+  "models": {
+    "qwen3-0.6b-q4_k_m": "models/Qwen3-0.6B/Qwen3-0.6B-Q4_K_M.gguf",
+    "qwen3-1.7b-q4_k_m": "models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf"
+  },
+  "course": {
+    "orig_commit": "9a278b02b83d476d7c9758c8c91e32392f896e66",
+    "opt_commit": "8326f614d1b0c48e64872dface44e1c115128d3a",
+    "binaries": {
+      "orig": {
+        "cpu": "llama.cpp/build-cpu",
+        "cuda": "llama.cpp/build-cuda"
+      },
+      "opt": {
+        "cpu": "llama.cpp/build-p4-cpu",
+        "cuda": "llama.cpp/build-p4-cuda"
+      }
+    }
+  },
+  "latest": {
+    "orig_commit": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+    "opt_commit": "8f85082d29315553268693c570473cdf52484570",
+    "binaries": {
+      "orig": {
+        "cpu": "llama-p6-base/build-base-cpu-static"
+      },
+      "opt": {
+        "cpu": "llama-p6-pr/build-pr-cpu-static",
+        "cuda": "llama-p6-pr/build-pr-cuda"
+      }
+    }
+  },
+  "generic": {
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "on",
+    "threads": 8,
+    "threads_batch": 16,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "generated_tokens": 128,
+    "warmup_predict": 32,
+    "seed": 42,
+    "ctx_total": 16384,
+    "ngl_cpu": 0,
+    "ngl_cuda": 99,
+    "timeout_s": 1800,
+    "server_start_timeout_s": 420,
+    "port_base": 19300
+  },
+  "smoke_course": {
+    "pairs": 1,
+    "input_length": 512,
+    "generated_tokens": 64,
+    "scenarios": [
+      {"scenario_id": "R1_cpu_0.6b_single", "model": "qwen3-0.6b-q4_k_m", "backend": "cpu", "parallel": 1},
+      {"scenario_id": "R2_cuda_0.6b_single", "model": "qwen3-0.6b-q4_k_m", "backend": "cuda", "parallel": 1},
+      {"scenario_id": "R3_cpu_1.7b_single", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 1},
+      {"scenario_id": "R4_cpu_1.7b_np4", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 4},
+      {"scenario_id": "R5_cuda_1.7b_np4", "model": "qwen3-1.7b-q4_k_m", "backend": "cuda", "parallel": 4}
+    ]
+  },
+  "smoke_latest": {
+    "pairs": 1,
+    "input_length": 512,
+    "generated_tokens": 64,
+    "scenarios": [
+      {"scenario_id": "L1_cpu_1.7b_single", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 1},
+      {"scenario_id": "L4_cpu_1.7b_np4", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 4}
+    ]
+  },
+  "performance": {
+    "input_length": 512,
+    "generated_tokens": 128,
+    "workloads": [
+      {"scenario_id": "PM1_cpu_1.7b_l512_np4", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 4, "pairs": 3, "version": "latest"},
+      {"scenario_id": "PM2_cpu_1.7b_l512_np1", "model": "qwen3-1.7b-q4_k_m", "backend": "cpu", "parallel": 1, "pairs": 1, "version": "latest"},
+      {"scenario_id": "PM3_cuda_1.7b_l512_np4", "model": "qwen3-1.7b-q4_k_m", "backend": "cuda", "parallel": 4, "pairs": 1, "version": "course"}
+    ]
+  }
+}

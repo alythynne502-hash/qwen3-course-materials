@@ -1,0 +1,254 @@
+适用于 .NET Framework MSBuild 版本 18.6.3+84d3e95b4
+
+  1>Checking Build System
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/vendor/cpp-httplib/CMakeLists.txt
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\cpp-httplib\cpp-httplib.vcxproj]
+  httplib.cpp
+  cpp-httplib.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\cpp-httplib\Release\cpp-httplib.lib
+  ggml.c
+  ggml-base.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml-base.lib
+  ggml-cpu.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml-cpu.lib
+  ggml.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ggml\src\Release\ggml.lib
+D:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1145,5): warning MSB8027: 名为 llama.cpp 的两个或更多文件将生成到同一位置的输出。这会导致错误的生成结果。   调用的文件是 D:\Qwen3-course-project\llama-p6-pr\src\llama.cpp, D:\Qwen3-course-project\llama-p6-pr\src\models\llama.cpp。 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\src\llama.vcxproj]
+  llama.cpp
+  llama.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\src\Release\llama.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/common/CMakeLists.txt
+  build-info.cpp
+  llama-common-base.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\common\Release\llama-common-base.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/common/CMakeLists.txt
+  parsers.cpp
+  apertus.cpp
+  functionary-v3-2.cpp
+  kimi-k3.cpp
+  cohere2moe.cpp
+  gigachat-v3.cpp
+  deepseek.cpp
+  harmony-xml.cpp
+  llm-jp-harmony.cpp
+  lfm2.cpp
+  gemma4.cpp
+  k2-horizon.cpp
+  inkling.cpp
+  gpt-oss.cpp
+  kimi-k2.cpp
+  ling3.cpp
+  minicpm5.cpp
+  minimax-m3.cpp
+  qwen3-coder.cpp
+  muse-spark.cpp
+  muse-glimmer.cpp
+  ministral3.cpp
+  translate-gemma.cpp
+  chat-auto-parser-generator.cpp
+  chat-auto-parser-helpers.cpp
+  arg.cpp
+  chat-tts-norm.cpp
+  chat-peg-parser.cpp
+  chat.cpp
+  console.cpp
+  chat-diff-analyzer.cpp
+  common.cpp
+  debug.cpp
+  download.cpp
+  fit.cpp
+  file-lock.cpp
+  imatrix-loader.cpp
+  hf-cache.cpp
+  json-schema.cpp
+  json-schema-to-grammar.cpp
+  json.cpp
+  llguidance.cpp
+  log.cpp
+  ngram-cache.cpp
+  ngram-map.cpp
+  ngram-mod.cpp
+  peg-parser.cpp
+  preset.cpp
+  reasoning-budget.cpp
+  sampling.cpp
+  subproc.cpp
+  speculative.cpp
+  trie.cpp
+  unicode.cpp
+  lexer.cpp
+  value.cpp
+  parser.cpp
+  runtime.cpp
+  string.cpp
+  caps.cpp
+  llama-common.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\common\Release\llama-common.lib
+  1>Provisioning UI assets
+  -- UI: downloading from b12934: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12934/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from b12934 failed: "Timeout was reached"
+  -- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+  -- UI: download dist.tar.gz.sha256 from latest failed: "Timeout was reached"
+  CMake Warning at D:/Qwen3-course-project/llama-p6-pr/scripts/ui-assets.cmake:679 (message):
+    UI: no assets available - building without an embedded UI.  In a
+    disconnected environment, download the pre-built UI from a llama.cpp
+    release at https://github.com/ggml-org/llama.cpp/releases and extract to
+    ui/apps/chat/dist.
+  
+  -- UI: HF download failed
+  
+  -- UI: embedded 0 assets
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/ui/apps/chat/CMakeLists.txt
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/ui/apps/chat/CMakeLists.txt
+  ui.cpp
+  llama-ui.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\ui\apps\chat\Release\llama-ui.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/vendor/hash/CMakeLists.txt
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\hash\vendor-hash.vcxproj]
+  xxhash.c
+  hash.cpp
+cl : 命令行  warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\hash\vendor-hash.vcxproj]
+cl : 命令行 warning D9025: 正在重写“/W1”(用“/w”) [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\hash\vendor-hash.vcxproj]
+  sha256.c
+  sha1.c
+  vendor-hash.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\vendor\hash\Release\vendor-hash.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/tools/mtmd/CMakeLists.txt
+  unity_3_cxx.cxx
+  unity_2_cxx.cxx
+  unity_1_cxx.cxx
+  unity_4_cxx.cxx
+  mtmd-audio.cpp
+  mtmd-graph.cpp
+  mtmd-helper.cpp
+  mtmd-model.cpp
+  unity_0_cxx.cxx
+  mtmd-image.cpp
+  mtmd.cpp
+  mtmd-subcontext.cpp
+  mtmd-helper-gen.cpp
+  mtmd-helper-video-ffmpeg.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244: “=”: 从“const _Ty”转换到“float”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         with [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         [ [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:             _Ty=int [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         ] [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-audio.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p6-pr\tools\mtmd\mtmd-audio.cpp(396,14):
+          查看对正在编译的函数 模板 实例化“void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,int>(const _FwdIt,const _FwdIt,const int &)”的引用
+          with
+          [
+              _Ty=float,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1464,29): warning C4244: “=”: 从“float”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1464,29):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p6-pr\tools\mtmd\mtmd-model.cpp(3602,64):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::assign<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,0>(_Iter,_Iter)”的引用
+          with
+          [
+              _Ty=float,
+              _Iter=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+              D:\Qwen3-course-project\llama-p6-pr\tools\mtmd\mtmd-model.cpp(3602,70):
+              请参阅 "mtmd_model_loader::load_tensors" 中对 "std::vector<int,std::allocator<int>>::assign" 的第一个引用
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1494,13):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::_Assign_counted_range<float*>(_Iter,const unsigned __int64)”的引用
+          with
+          [
+              _Iter=float *
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244: “=”: 从“const _Ty”转换到“float”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         with [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         [ [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:             _Ty=double [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24): warning C4244:         ] [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-subcontext.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5604,24):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p6-pr\tools\mtmd\mtmd-subcontext.cpp(1307,38):
+          查看对正在编译的函数 模板 实例化“void std::fill<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,double>(const _FwdIt,const _FwdIt,const double &)”的引用
+          with
+          [
+              _Ty=float,
+              _FwdIt=std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5094,18): warning C4244: “=”: 从“float”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xutility(5094,18):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1494,13):
+          查看对正在编译的函数 模板 实例化“void std::vector<int,std::allocator<int>>::_Assign_counted_range<float*>(_Iter,const unsigned __int64)”的引用
+          with
+          [
+              _Iter=float *
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1478,18):
+          查看对正在编译的函数 模板 实例化“_OutIt *std::_Copy_n_unchecked4<float*,unsigned __int64,int*>(_InIt,_SizeTy,_OutIt)”的引用
+          with
+          [
+              _OutIt=int *,
+              _InIt=float *,
+              _SizeTy=unsigned __int64
+          ]
+  
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244: “初始化”: 从“float”转换到“_Objty”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         with [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         [ [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:             _Objty=int [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82): warning C4244:         ] [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\mtmd.vcxproj]
+  (编译源文件“../../../tools/mtmd/mtmd-model.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(732,82):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vector(1439,32):
+          查看对正在编译的函数 模板 实例化“int *std::_Uninitialized_copy_n<float*,std::allocator<int>>(_InIt,size_t,int *,_Alloc &)”的引用
+          with
+          [
+              _InIt=float *,
+              _Alloc=std::allocator<int>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(1962,18):
+          查看对正在编译的函数 模板 实例化“void std::_Uninitialized_backout_al<_Alloc>::_Emplace_back<float&>(float &)”的引用
+          with
+          [
+              _Alloc=std::allocator<int>
+          ]
+          D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\xmemory(1868,35):
+          查看对正在编译的函数 模板 实例化“void std::_Default_allocator_traits<_Alloc>::construct<_Ty,float&>(_Alloc &,_Objty *const ,float &)”的引用
+          with
+          [
+              _Alloc=std::allocator<int>,
+              _Ty=int,
+              _Objty=int
+          ]
+  
+  mtmd.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\mtmd\Release\mtmd.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/tools/server/CMakeLists.txt
+  server-task.cpp
+  server-realtime.cpp
+  server-chat.cpp
+  server-queue.cpp
+  server-slot-sched.cpp
+  server-decision.cpp
+  server-stream.cpp
+  server-mcp.cpp
+  server-schema.cpp
+  server-common.cpp
+  server-tools.cpp
+  server-context.cpp
+D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56): warning C4244: “参数”: 从“const uint64_t”转换到“int”，可能丢失数据 [D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\server\server-context.vcxproj]
+  (编译源文件“../../../tools/server/server-context.cpp”)
+      D:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\memory(3666,56):
+      模板实例化上下文(最早的实例化上下文)为
+          D:\Qwen3-course-project\llama-p6-pr\tools\server\server-context.cpp(2121,28):
+          查看对正在编译的函数 模板 实例化“std::unique_ptr<server_realtime_slot,std::default_delete<server_realtime_slot>> std::make_unique<server_realtime_slot,llama_context*&,mtmd_context*&,int&,int32_t&,const common_params_sampling&,server_response&,const int&,const size_t&,0>(llama_context *&,mtmd_context *&,int &,int32_t &,const common_params_sampling &,server_response &,const int &,const size_t &)”的引用
+  
+  server-context.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\server\Release\server-context.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/tools/server/CMakeLists.txt
+  server-models-sched.cpp
+  server-connect.cpp
+  server.cpp
+  server-models.cpp
+  server-http.cpp
+  llama-server-impl.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\tools\server\Release\llama-server-impl.lib
+  Building Custom Rule D:/Qwen3-course-project/llama-p6-pr/tools/server/CMakeLists.txt
+  main.cpp
+  llama-server.vcxproj -> D:\Qwen3-course-project\llama-p6-pr\build-pr-cpu-static\bin\Release\llama-server.exe

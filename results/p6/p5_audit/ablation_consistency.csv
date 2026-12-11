@@ -1,0 +1,25 @@
+field,main_value,h2_value,status,explanation
+model,qwen3-1.7b-q4_k_m,qwen3-1.7b-q4_k_m,same,same GGUF family
+quantization,Q4_K_M,Q4_K_M,same,Q4_K_M
+kv_cache,f16/f16,f16/f16,same,K/V both F16
+flash_attn,on,on,same,same server flag
+input_tokens,512,512,same,prompt length fixed
+generated_tokens,128,128,same,ignore_eos
+parallel,4,4,same,np4
+threads,8,8,same,-t 8
+threads_batch,16,16,same,-tb 16
+n_batch,2048,2048,same,H2 CSV omits the field; fixed by run_ablation config
+n_ubatch,512,512,same,H2 CSV omits the field; fixed by run_ablation config
+backend,cpu,cpu,same,"CPU, -ngl 0"
+build,8326f614d1b0,8326f614d1b0,same,same ORIG/OPT binaries
+prompt,rotated per request; seed 37*k+11,uniform seed 4242,different,H2 batch B fixed one prompt per pair across cells; main used distinct rotated prompts to avoid shared-prefix effects
+warmup,fresh server + non-recorded warmup,fresh server + non-recorded warmup,same,zero-LCP rotation before recording
+cache,cache_prompt=false,cache_prompt=false,same,no prompt cache reuse
+pair_ids,0-9 (10 pairs),0-4 (5 pairs),different,main core condition was extended to 10 pairs; H2 has 5
+measurement_time,2026-12-10 18:54-20:33 + 23:08-23:15,2026-12-11 08:20-08:55,different,independent batches about 12 h apart
+data_source,results/p5/main/window_metrics.csv,results/p5/ablation/ablation_metrics_rerun.csv,different,final seed-fixed batch B
+host_background,bg CPU 44.4-75.7%; avail 747-2742 MB,bg CPU 21.6-68.5% (median 47.8%); avail 278-2515 MB,different,shared host drift; H2 noise floor exceeds the ~4% effect
+absolute_ORIG_median_tps,23.0940,26.4000,different,H2 morning batch is 14.3% faster in absolute throughput; absolute values are not comparable across batches
+ratio_median,1.041747,0.971646,different,main CI excludes 1; H2 CI crosses 1 and is marked inconclusive
+ci95,"[1.011848, 1.074129]","[0.791278, 1.132229]",different,H2 5-pair CI is about 34% wide under morning contention
+decision,confirmed in P5-B 10 pairs,inconclusive in P5-C 5 pairs,explained,"independent batches, different sample size and noise floor; H2 is retained as an unresolved negative-direction estimate, not pooled with or used to replace the main result"

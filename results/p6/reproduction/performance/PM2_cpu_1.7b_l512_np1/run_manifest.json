@@ -1,0 +1,16 @@
+{
+ "block": "PM2_cpu_1.7b_l512_np1",
+ "version": "latest",
+ "orig_commit": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+ "opt_commit": "8f85082d29315553268693c570473cdf52484570",
+ "pairs": 1,
+ "input_length": 512,
+ "generated_tokens": 128,
+ "scenario_ids": [
+  "PM2_cpu_1.7b_l512_np1"
+ ],
+ "windows_completed": 2,
+ "failures": [],
+ "elapsed_s": 28.5,
+ "finished": "2026-12-11T15:59:06+0800"
+}

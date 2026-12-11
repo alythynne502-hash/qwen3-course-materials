@@ -1,266 +1,202 @@
-# Qwen3 course materials
+# 基于 CPU-GPU 异构架构的 Qwen3 大语言模型推理性能分析与优化
 
-本仓库是课程项目《基于 CPU-GPU 异构架构的 Qwen3 大语言模型推理性能分析与优化》的资料仓库：保存配置、脚本、测试、实验记录与报告，不包含模型权重、构建产物、虚拟环境或凭据。核心源码位于同级目录 `..\llama.cpp`。
+本仓库是课程项目资料仓库，保存配置、脚本、测试、原始实验记录、派生分析、图表与报告。模型权重、llama.cpp 构建产物、虚拟环境与凭据不在仓库内。
 
-## 目录结构
+核心源码位于同级目录 `llama.cpp`；P6 的上游贡献准备使用独立的 `llama-p6-base` 与 `llama-p6-pr` 工作树。推荐布局：
 
 ```text
-configs/p1/           模型清单与冒烟基准配置
-docs/environment/     硬件、软件、CUDA 环境记录
-docs/models/          模型来源与许可证记录
-experiments/p1/       P1 提示词
-scripts/p1/           构建、下载、推理、基准、汇总脚本
-tests/p1/             标准库 unittest 测试
-results/p1/
-  environment/        环境快照、模型来源清单、下载日志
-  build/              CPU/CUDA 构建日志与选项
-  inference/          推理冒烟原始输出、结果 JSON、GPU 采样、CSV
-  benchmark/          基准原始 JSON、stdout/stderr、执行记录、CSV
-  summary/            汇总 JSON/CSV 与测试结果
-reports/p1/           P1-D ~ P1-I 报告
-logs/                 早期环境检查日志
-tools/                辅助脚本
+qwen3-course-project/
+├── llama.cpp/                 课程实验核心仓库
+├── llama-p6-base/             最新上游基线工作树（P6）
+├── llama-p6-pr/               最新上游补丁工作树（P6）
+├── models/                    模型权重，不提交
+└── qwen3-course-materials/    本资料仓库
 ```
 
-## 环境要求（本机实测）
+## 研究背景
 
-- Windows x64，Visual Studio 18 Community（MSVC 19.51，工具集 14.51）
-- CMake 4.3.3，生成器 `Visual Studio 18 2026`
-- CUDA Toolkit 13.2（`nvcc` V13.2.78），NVIDIA 驱动 610.91
-- Python 3.11（脚本显式使用 `D:\Program Files\Python311\python.exe`）
-- GPU：NVIDIA GeForce RTX 4060 Laptop GPU，8 GB，计算能力 8.9
-- 本机内存紧张（构建时约 1 GB 可用），构建固定 `--parallel 1`
+大语言模型推理同时受计算与访存约束。CPU 路径受内存带宽、线程调度与 P/E 核差异影响；GPU 路径受显存带宽、KV Cache 容量与 offload 划分影响。量化降低权重与 KV 存储，但不保证所有条件的吞吐都提升。项目围绕这些问题做可重复的测量、源码审计与最小优化，而不是只报告最好样本。
 
-## 构建
+## 项目主要工作
+
+上游已有功能的实验研究：
+
+- Windows 原生 CPU/CUDA 构建与 Qwen3-0.6B/1.7B 部署。
+- CPU 线程扩展、P/E 核与 offload 扫描、上下文与 KV 容量分析。
+- llama.cpp 已有量化算法的权重量化、KV Cache 量化、PPL 与联合量化实验。
+- 原生 `-t/-tb` 分阶段线程、batch/ubatch 与并发请求测量。
+
+本项目自主源码优化：
+
+- 发现 `llama_context::process_ubatch` 用 `ubatch.n_tokens > 1` 选择线程池，会把“每序列一个 token”的纯多序列 Decode 误送入 batch 线程池。
+- P5 首版修正为 `n_tokens > n_seqs_unq`，但共享 token 场景仍会误判。
+- P6 改为统计序列-token 关联总数：`n_seq_tokens_total > n_seqs_unq`，并补充原生回归测试。
+- 量化算法、Qwen3 模型与 llama.cpp 已有功能均来自上游，未在本项目中重新实现。
+
+## 实验环境
+
+| 项 | 实测值 |
+|---|---|
+| 操作系统 | Windows `10.0.26300` x64 |
+| CPU | Intel Core i7-13620H，6 P-core + 4 E-core，16 逻辑处理器 |
+| RAM | 15.65 GiB（实验时可用内存常低于 2 GiB） |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU，8,188 MiB，计算能力 8.9 |
+| NVIDIA 驱动 | 610.91 |
+| CUDA Toolkit | 13.2（V13.2.78） |
+| MSVC | Visual Studio 18 Community，MSVC 19.51，工具集 14.51 |
+| CMake | 4.3.3，生成器 `Visual Studio 18 2026` |
+| Python | 3.11.7 |
+
+环境原始记录见 `docs/environment/`，其中数值是采集时点快照，不是性能基线。
+
+## 版本说明
+
+| 角色 | 版本 |
+|---|---|
+| 课程实验上游 | `9a278b02b83d476d7c9758c8c91e32392f896e66`（llama.cpp b12855） |
+| P4/P5 课程优化 | `8326f614d1b0c48e64872dface44e1c115128d3a` |
+| P6 上游贡献基线 | `51b2562cd0db941d14dd58b39ccdd84c3ecd1086` |
+| P6 贡献分支 | `fix/multi-sequence-decode-threadpool`，本地 Commit `8f85082d29315553268693c570473cdf52484570` |
+| 资料仓库 | 本 README 所在提交，可用 `git log -1 --oneline` 查看 |
+
+P6 记录的最新上游 master 为 `d3178706c44cca43ac5f4c37b60715f9aa254938`（网页观察，未本地 fetch）；该版本仍保留旧谓词，正式提交前需要 rebase。
+
+## 快速开始
+
+以下命令在项目根目录执行，PowerShell 与 Python 3.11 均可。资料仓库目录名可按实际克隆名调整。
+
+```powershell
+git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp
+git checkout 9a278b02b83d476d7c9758c8c91e32392f896e66
+cd ..
+python -m pip install -r qwen3-course-materials\requirements.txt
+```
+
+下载固定 revision 的 Q4_K_M 模型（写入 `models/`）：
+
+```powershell
+python qwen3-course-materials\scripts\p1\download_models.py
+```
+
+构建 CPU 与 CUDA（内存紧张时保持 `-Parallel 1`）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File qwen3-course-materials\scripts\p1\build_cpu.ps1 -Parallel 1
 powershell -NoProfile -ExecutionPolicy Bypass -File qwen3-course-materials\scripts\p1\build_cuda.ps1 -Parallel 1
 ```
 
-产物分别输出到 `llama.cpp\build-cpu` 与 `llama.cpp\build-cuda` 的 `bin\Release`。脚本不会修改上游跟踪文件；开始前会检查 `git status` 并拒绝在脏工作区构建。
+产物在 `llama.cpp\build-cpu\bin\Release` 与 `llama.cpp\build-cuda\bin\Release`。
 
-## 模型下载
-
-```powershell
-"D:\Program Files\Python311\python.exe" qwen3-course-materials\scripts\p1\download_models.py
-```
-
-从 ModelScope 拉取两个 Q4_K_M GGUF（修订号固定），校验字节数与 `GGUF` 魔数，来源写入 `results/p1/environment/model_sources.json`。权重位于 `models/`，已被 `.gitignore` 排除。
-
-## 推理冒烟
+启动单请求 server：
 
 ```powershell
-"D:\Program Files\Python311\python.exe" qwen3-course-materials\scripts\p1\run_inference_smoke.py
-"D:\Program Files\Python311\python.exe" qwen3-course-materials\scripts\p1\run_inference_smoke.py --only G3 --n-predict 32
+llama.cpp\build-cpu\bin\Release\llama-server.exe `
+  -m models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf `
+  -c 4096 -t 8 -tb 16 -ngl 0 --host 127.0.0.1 --port 8080
 ```
 
-运行 G1–G6 及中英文对照共 8 个用例（CPU、CUDA + 不同 `-ngl`），记录真实 llama.cpp 日志、请求层数与实际 offload 层数、GPU 采样，输出 `results/p1/inference/`。
-
-## 基准冒烟
+另开终端发送请求：
 
 ```powershell
-"D:\Program Files\Python311\python.exe" qwen3-course-materials\scripts\p1\run_benchmark_smoke.py
+Invoke-RestMethod -Uri http://127.0.0.1:8080/completion -Method Post `
+  -ContentType application/json `
+  -Body '{"prompt":"用两句话解释 KV Cache。","n_predict":64,"temperature":0}'
 ```
 
-运行 H1–H6 共 6 个 llama-bench 用例（`-p 128 -n 32 -r 3 -t 6`），保留原始 JSON 与执行记录，输出 `results/p1/benchmark/`。GPU 与桌面应用共享，结果是冒烟级数据，不作为正式基线。
+并发与最小性能对比使用 P6 统一入口（复用 P1 模型与课程构建）：
+
+```powershell
+# 课程对 R1-R5 功能冒烟，10 个窗口；最新上游块此时无匹配场景
+python qwen3-course-materials\scripts\p6\reproduce.py --stage smoke --only R
+
+# 课程 CUDA np4 单配对，2 个正式窗口
+python qwen3-course-materials\scripts\p6\reproduce.py --stage performance --only PM3
+```
+
+输出分别写入 `results/p6/reproduction/smoke/` 与 `results/p6/reproduction/performance/`。
+
+## 完整复现
+
+P1-P5 与 P6 两条路径、每阶段输入/配置/命令/输出/预计耗时见 `docs/REPRODUCIBILITY.md`。各阶段入口：
+
+| 阶段 | 入口 | 主要输出 |
+|---|---|---|
+| P1 | `scripts/p1/` 构建、下载、推理、基准 | `results/p1/` |
+| P2 | `scripts/p2/run_p2.py --stage all --resume` | `results/p2/` |
+| P3 | `scripts/p3/run_p3.py` | `results/p3/` |
+| P4 | `scripts/p4/run_e2.py`、`run_e5.py`、`run_e7.py` 与 `run_c1_ab.py` | `results/p4/` |
+| P5 | `scripts/p5/run_p5.py` 或分阶段 `run_main_experiment.py` 等 | `results/p5/` |
+| P6 | `scripts/p6/reproduce.py --stage smoke,performance,analysis` | `results/p6/reproduction/` |
+
+P1-P5 原始数据、失败日志与负结果均保留；P6 不覆盖这些文件。
 
 ## 测试
 
 ```powershell
-cd qwen3-course-materials
-"D:\Program Files\Python311\python.exe" -m unittest discover -s tests/p1 -v
+python -m unittest discover -s tests\p1 -v
+python -m pytest tests\p2 tests\p3 tests\p4 tests\p5 -q
 ```
 
-测试全部使用标准库 `unittest`，不访问网络、不启动真实模型。
-
-## 汇总
+实测结果：P1 27 项、P2 118 项、P3 53 项、P4/P5 25 项通过。P6 贡献补丁的原生测试：
 
 ```powershell
-"D:\Program Files\Python311\python.exe" qwen3-course-materials\scripts\p1\summarize_p1.py
+cmake --build ..\llama-p6-pr\build-pr-cpu-static --config Release --target test-batch-alloc
+..\llama-p6-pr\build-pr-cpu-static\bin\Release\test-batch-alloc.exe
 ```
 
-生成 `results/p1/summary/` 下的 `p1_summary.json`、推理与基准 CSV。
+补丁版 63 项测试、456 条断言、0 失败；基线版 62 项、412 条断言、0 失败。
 
-## P1 状态
+## 实验结果
 
-`P1_PARTIAL_COMPLETE`：CPU/CUDA 构建、双模型部署、8 例推理、12 条基准记录、27 个测试均完成；Git 提交与推送待用户配置身份并授权。详见 `reports/p1/P1_FINAL_REPORT.md`。
+以下指标均来自仓库内可追溯的原始或派生文件，不把不同批次的条件合并。
 
-## P2 体系结构性能分析
+| 结果 | 数值 | 来源 |
+|---|---|---|
+| P5 CPU l512 np4 正式配对 | OPT/ORIG 中位 1.042，95% CI [1.012, 1.074]，10/10 正 | `results/p5/analysis/main_summary.csv` |
+| P5 CPU l512 np2 正式配对 | 中位 1.057，5/5 正，p=0.0625 | 同上 |
+| P4 CPU l512 np4 探索性 | 16.79 → 21.47 tok/s，约 +27.9% | `results/p4/e7/processed/summary.json` |
+| P6 最新上游 CPU np4 | 3 配对中位 1.012，CI [0.976, 1.043]，2 正 1 负 | `results/p6/reproduction/derived/p6_performance_summary.csv` |
+| P6 最新上游 CPU np1 | 单配对 0.972 | 同上 |
+| P6 课程 CUDA np4 | 单配对 1.009 | 同上 |
+| P3 KV q4_0 质量 | 1.7B Q4_K_M c4096 PPL 15.30 → 20.03（约 +30.9%） | `results/p3/joint/joint_quality.csv` |
+| P5 质量与数值 | 已测试 greedy 输出、logits 与 PPL 条件下未发现异常 | `results/p5/analysis/quality_summary.csv` |
 
-P2 使用 P1 构建的未修改官方 llama.cpp（b12855，commit 9a278b02），
-对 Qwen3-1.7B（主）与 Qwen3-0.6B（辅）做 CPU/CUDA 推理性能测量，
-覆盖参考性能、线程扩展、核心类型、offload、上下文/KV、硬件微基准与资源监测。
-理论模型与实测值严格分开存储：理论峰值在 `configs/p2/hardware_model.json`
-的 `theoretical_*` 字段，实测值在 `measured_*` 字段。
+P5 的 +4.2% 是正式课程版结果；P6 在最新上游上只得到中性方向，不能把两者混为同一结论。
 
-报告：`reports/p2/P2_C_MEASUREMENT_TOOLS.md`、`P2_D_CPU_EXPERIMENT.md`、
-`P2_E_OFFLOAD_EXPERIMENT.md`、`P2_F_CONTEXT_EXPERIMENT.md`、
-`P2_G_RESOURCE_ANALYSIS.md`、`P2_H_BOTTLENECK_ANALYSIS.md`、
-`P2_FINAL_REPORT.md`。
+## 自主源码贡献
 
-## P2 实验配置
+问题：server 并发解码时，每个序列向同一 ubatch 贡献一个 token，`n_tokens` 等于序列数且大于 1。旧代码因此调用 batch 线程池，尽管工作负载是 Decode。
 
-- 环境：i7-13620H（6 P-core + SMT + 4 E-core，16 逻辑处理器）、
-  RTX 4060 Laptop 8 GB（驱动 610.91）、15.65 GiB DDR4、Windows x64。
-- 模型：两个 Q4_K_M GGUF，来源与修订号见 `results/p1/environment/model_sources.json`。
-- 统一基准参数：`-p 512 -n 128 -t 6 -b 2048 -ub 512 -r 5 -nopo 1`
-  （`-nopo 1` 关闭默认的 no-op offload，使 `-ngl` 成为唯一 offload 变量）。
-- 配置文件：`configs/p2/experiment_config.json`、`configs/p2/hardware_model.json`。
+修复：在 `llama_ubatch` 中维护 `n_seq_tokens_total = sum(n_seq_id[i])`，仅当该值大于唯一序列数时使用 batch 线程池。该条件与“至少一个序列拥有多于一个 token”严格等价。
 
-## P2 理论性能模型
+测试覆盖单序列单 token、单序列多 token、两/四序列解码、多序列多 token、混合 prefill/decode 与共享序列边界。补丁只改 5 个文件（+136/-6），不含课程数据、模型、日志或构建产物。
 
-`scripts/p2/performance_model.py` 从 GGUF tensor inventory 计算
-Transformer projection/FFN/attention FLOPs、GQA、KV Cache 字节、
-权重字节、算术强度与工作负载级有效带宽估计。计算峰值不可得，因此 Roofline
-只画微基准带宽经验参考线并标注 “compute peak unavailable”；该线不是严格上界或下界。
-理论推导值（CPU 51.2 GB/s、GPU 256.032 GB/s）与微基准实测值
-（triad 20.09 GB/s、d2d_triad 93.19 GB/s）在配置与报告中分开记录。
+## 数据与许可
 
-## P2 实验运行方法
+- 来源登记：`docs/DATA_SOURCES.md` 与 `docs/data_sources.csv`。
+- 许可证分析：`docs/LICENSES.md`。
+- 模型权重不提交、不公开分发；WikiText 处理文本按 CC BY-SA 3.0 保留。
+- 本资料仓库尚无顶层 LICENSE，许可证选择需要项目负责人确认，未在 P6 中代替用户决定。
 
-```powershell
-# 分阶段
-"D:\Program Files\Python311\python.exe" scripts\p2\inspect_model.py
-"D:\Program Files\Python311\python.exe" scripts\p2\inspect_hardware.py
-"D:\Program Files\Python311\python.exe" scripts\p2\performance_model.py
-"D:\Program Files\Python311\python.exe" scripts\p2\run_reference_experiment.py
-"D:\Program Files\Python311\python.exe" scripts\p2\run_cpu_experiment.py
-"D:\Program Files\Python311\python.exe" scripts\p2\run_offload_experiment.py
-"D:\Program Files\Python311\python.exe" scripts\p2\run_context_experiment.py
-"D:\Program Files\Python311\python.exe" scripts\p2\run_hardware_microbench.py --gpu-passes 3
-"D:\Program Files\Python311\python.exe" scripts\p2\run_resource_experiment.py --suite g3
-"D:\Program Files\Python311\python.exe" scripts\p2\run_resource_experiment.py --suite g4
-"D:\Program Files\Python311\python.exe" scripts\p2\analyze_results.py
-"D:\Program Files\Python311\python.exe" scripts\p2\plot_results.py
+## 局限性
 
-# 统一入口（默认拒绝覆盖已有原始结果）
-"D:\Program Files\Python311\python.exe" scripts\p2\run_p2.py --stage all --resume
+- 单机、共享桌面环境，CPU/GPU 受后台进程、WDDM 与频率爬坡影响。
+- P2/P5 的部分条件存在跨批次漂移；P5 H2 仍为未定论，未与主实验合并。
+- CUDA 未检测到明确收益，不能表述为 CUDA 无回退。
+- 部分量化条件为负收益；Q4_0 KV 的 PPL 明显上升。
+- RSS 随请求增长的模式未被完全定位，不声称无泄漏。
+- 最新上游 CUDA 服务器未构建，P6 CUDA 正式窗口使用课程构建。
+- P6 最新上游性能只有 3/1/1 配对，统计功效有限。
 
-# 测试
-"D:\Program Files\Python311\python.exe" -m pytest tests/p2 -q
-"D:\Program Files\Python311\python.exe" -m pytest tests/p1 -q
-```
+## 开源贡献状态
 
-`run_p2.py --resume` 跳过已有主输出的阶段；`--force` 才允许覆盖原始数据。
+- 本地补丁、原生测试、独立构建、补丁导出与 PR 材料已准备。
+- 未执行 push、fork 创建、PR 创建、Review 或合并。
+- 远端 fork 是否存在未验证；本仓库不填写虚构链接。
+- 上游要求 bug-fix PR 关联可复现 issue，而任务书禁止创建 issue，因此正式提交需要用户后续决策。
+- 当前状态见 `docs/p6/pr/UPSTREAM_STATUS.md` 与 `reports/p6/P6_FINAL_REPORT.md`。
 
-## P2 原始数据与图表
+## 报告索引
 
-```text
-results/p2/model/          GGUF 元数据、tensor inventory、模型摘要
-results/p2/theory/         FLOPs、KV、算术强度、roofline 估计
-results/p2/reference/      7 个参考条件（含 repeat1/repeat2/final_pass）
-results/p2/cpu/            线程扩展、核心类型比较与拓扑
-results/p2/offload/        E1/E2 扫描、E3 offload 证据日志
-results/p2/context/        prefill/decode/generation/0.6B/KV
-results/p2/microbench/     CPU/GPU/PCIe 微基准原始与 CSV
-results/p2/resource/       G3 资源样本/汇总、G4 监测开销
-results/p2/analysis/       H1–H6 对照表
-results/p2/figures/        17 张分析图、figure_manifest.json 与各阶段脚本图
-```
-
-表图为 CSV/JSON 驱动（`plot_results.py`），未手工填写数据。
-
-## P2 已知限制
-
-- 本机为非隔离单机环境：WSL、浏览器、桌面程序会占用 CPU/GPU，
-  同条件跨批次绝对吞吐存在差异；报告采用同批次内比较与多 pass 中位数。
-- Windows WDDM 下 GPU 显存与功耗读数受驱动管理影响；
-  GPU 微基准是共享负载下的经验参考，不是 GDDR6 峰值，也不是严格下界。
-- 未安装 NVIDIA Nsight Systems/Compute，缺少 kernel 级时间线与
-  DRAM 计数器；相关瓶颈只能标为“无法确认”或“间接证据”。
-- `nvidia-smi` 读不出实际 PCIe 链路宽度，报告只给实测带宽。
-- 理论模型忽略激活读写细节、反量化与 kernel 效率，绝对百分比有误差。
-
-## 后续优化方向
-
-- P3：量化与权重存储（Q4_K_M 对比其他格式）、KV Cache 量化/容量。
-- P4：CPU 异构核心调度（P/E 核、SMT、亲和性）、CPU-GPU 层分配与
-  传输重叠、batch/kernel 执行；Kernel 级结论需先补 Nsight 数据。
-- 优化目标、候选源码位置、预期指标与验证设计见
-  `reports/p2/P2_H_BOTTLENECK_ANALYSIS.md` 第 6 节。
-
-P2 状态：`P2_COMPLETE`（主要实验、理论建模、分析、测试与报告均完成；
-可选 profiler 缺失已记录）。
-
-## P2-R 理论修正与复核
-
-P2-R 针对独立审查发现的理论与统计口径问题做最小修正，不重跑 P2 性能实验：
-
-- 参数量：区分 GGUF 存储元素、Tensor 存储字节与经 `tie_word_embeddings`
-  校正的逻辑参数量；旧 `parameter_count` 仅作存储元素兼容字段。
-- Offload：按 `llama-model.cpp` 的 29 个卸载单元（28 层 + 输出层）计算，
-  输入 embedding 始终在 CPU；同时报告 decode-active 与存储两种权重分母。
-- 工作负载：区分 PP512、独立 TG128、TG128@depth512、TG128@depth4096，
-  不再用 `requested_context - 128` 推断深度。
-- 带宽/Roofline：有效带宽按整个工作负载估计字节 / 实测时间计算；
-  微基准只作经验参考，比值 >1 不作为计算受限证据，计算峰值保持 `null`。
-- 重复性与统计：区分内部重复、独立进程与批次；补充跨批次统计与审查表。
-- 瓶颈/优化：按四类证据等级重述，优化候选补齐为六项及后续验证要求。
-
-修正报告：`reports/p2/P2_R_CORRECTION_REPORT.md`。
-派生数据与图表可重新生成：
-
-```powershell
-"D:\Program Files\Python311\python.exe" scripts\p2\inspect_model.py
-"D:\Program Files\Python311\python.exe" scripts\p2\performance_model.py
-"D:\Program Files\Python311\python.exe" scripts\p2\analyze_results.py
-"D:\Program Files\Python311\python.exe" scripts\p2\plot_results.py
-```
-
-测试：
-
-```powershell
-"D:\Program Files\Python311\python.exe" -m compileall -q scripts\p2 tests\p2
-"D:\Program Files\Python311\python.exe" -m pytest tests\p2 -q
-"D:\Program Files\Python311\python.exe" -m unittest discover -s tests\p1 -v
-```
-
-原始 llama-bench/llama-cli 输出、资源样本、微基准 CSV 与失败记录均未修改或覆盖；
-P2-R 未重新执行性能实验，也未修改 llama.cpp 上游文件。
-
-剩余限制：无 DRAM 计数器与 kernel profiler；理论模型忽略激活细节与 kernel 效率；
-跨批次绝对吞吐仍受共享 GPU/后台负载影响。P3 可先做量化与 KV，P4 再做调度与
-offload；具体依据见 `reports/p2/P2_H_BOTTLENECK_ANALYSIS.md` 第 6 节。
-
-## P3 权重量化与 KV Cache 量化
-
-P3 使用同一 F16 GGUF 生成全部量化版本（无二次量化、无 imatrix），并在 CPU/CUDA
-两个后端上测量 Prefill/Decode、长上下文、KV 类型、PPL 与联合量化效果。
-
-```powershell
-# 模型来源与 F16 转换（已缓存的下载/转换会复用）
-"D:\Program Files\Python311\python.exe" scripts\p3\prepare_models.py
-# 从 F16 生成全部量化并冒烟加载
-"D:\Program Files\Python311\python.exe" scripts\p3\quantize_models.py
-# 存储、Tensor 分布与工具能力
-"D:\Program Files\Python311\python.exe" scripts\p3\inspect_quantized_models.py
-"D:\Program Files\Python311\python.exe" scripts\p3\inspect_quantization_support.py
-# 实验；--stages 可只跑子集
-"D:\Program Files\Python311\python.exe" scripts\p3\run_p3.py --stages weight,kv,theory,quality,joint,generation,aux,analyze,plot
-# 或单阶段
-"D:\Program Files\Python311\python.exe" scripts\p3\run_p3.py --stage weight
-```
-
-- 配置：`configs/p3/experiment_config.json`、`model_variants.json`、`quality_config.json`。
-- 原始输出：`results/p3/{weight,kv,quality,joint}/raw/`；容量日志在 `results/p3/kv/capacity_raw/`。
-- 分析结果：`results/p3/analysis/`；图表：`results/p3/figures/`。
-- 报告：`reports/p3/P3_A_…` 至 `P3_H_…` 与 `P3_FINAL_REPORT.md`。
-
-测试：
-
-```powershell
-"D:\Program Files\Python311\python.exe" -m compileall -q scripts\p3 tests\p3
-"D:\Program Files\Python311\python.exe" -m pytest tests\p3 -q
-"D:\Program Files\Python311\python.exe" -m pytest tests\p2 -q
-"D:\Program Files\Python311\python.exe" -m unittest discover -s tests\p1 -v
-```
-
-P3 不修改 `llama.cpp` 上游文件，不覆盖 P1/P2 原始结果；失败与不支持条件保留为失败行。
-
-P3 状态：`P3_COMPLETE`。11 个同源 GGUF、4 种 KV 类型、CPU/CUDA 双后端、
-权重/KV/质量/联合四组实验、17 张图与 P3_A–P3_H 及最终报告均完成；
-`pytest tests/p3` 53 项、`tests/p2` 118 项、`tests/p1` 27 项测试通过。
-主要限制：共享 GPU 轮间波动（CV 最高 59.4%）、无 kernel profiler、
-PPL 未开 `-v`（KV/FA 字段以 E1 日志为证据）。详见
-`reports/p3/P3_FINAL_REPORT.md`。
+各阶段报告位于 `reports/p1/` 至 `reports/p6/`；结果与图表索引见 `docs/RESULTS_GUIDE.md`，提交清单见 `docs/SUBMISSION_CHECKLIST.md`。

@@ -1,0 +1,20 @@
+commit 8f85082d29315553268693c570473cdf52484570
+Author:     alythynne502-hash <alythynne502@gmail.com>
+AuthorDate: Fri Dec 11 14:40:31 2026 +0800
+Commit:     alythynne502-hash <alythynne502@gmail.com>
+CommitDate: Fri Dec 11 14:40:31 2026 +0800
+
+    fix: select the decode threadpool for multi-sequence decode
+    
+    A ubatch with more than one row can be a pure multi-sequence decode, so
+    n_tokens > 1 is not a prefill test. Count sequence-token pairs instead:
+    batch threads are needed only when some sequence has more than one token.
+    
+    Assisted-by: Qoder
+
+ src/llama-batch.cpp         |  11 +++++
+ src/llama-batch.h           |  16 +++++--
+ src/llama-context.cpp       |   2 +-
+ src/llama-kv-cache-dsv4.cpp |   1 +
+ tests/test-batch-alloc.cpp  | 112 ++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 136 insertions(+), 6 deletions(-)

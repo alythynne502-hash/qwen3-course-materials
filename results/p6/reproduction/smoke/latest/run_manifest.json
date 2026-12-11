@@ -1,0 +1,17 @@
+{
+ "block": "smoke_latest",
+ "version": "latest",
+ "orig_commit": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+ "opt_commit": "8f85082d29315553268693c570473cdf52484570",
+ "pairs": 1,
+ "input_length": 512,
+ "generated_tokens": 64,
+ "scenario_ids": [
+  "L1_cpu_1.7b_single",
+  "L4_cpu_1.7b_np4"
+ ],
+ "windows_completed": 4,
+ "failures": [],
+ "elapsed_s": 86.1,
+ "finished": "2026-12-11T15:55:01+0800"
+}
