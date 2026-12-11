@@ -164,8 +164,10 @@ git -c core.autocrlf=false archive --format=zip \
 - 未包含构建产物、模型权重、虚拟环境、凭据或临时实验文件；
 - 保留了上游原本跟踪的小型测试词表文件。
 
-`tar -tf` 在 Git Bash 中会把 `D:` 误认为远程主机，因此归档列表核验使用 Python
-`zipfile`；这不改变归档内容或来源。
+归档读取验证使用 `unzip -t` 与 Python `zipfile`。本机 Git Bash 的 `tar` 不能解析
+ZIP 容器（报 `This does not look like a tar archive`），因此没有把 `tar -tf` 的
+失败误报为归档损坏。`unzip -t` 的结果为 `No errors detected in compressed data`；
+Python `zipfile` 的 `testzip()` 返回 `None`。这不改变归档内容或来源。
 
 ## 10. 课程材料完整性
 
