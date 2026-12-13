@@ -1,0 +1,57 @@
+﻿category,path,type,exists,file_count,size_bytes,source,description,notes
+Report,report/report.pdf,pdf,YES,1,7547612,P7-C-R,正式课程报告 PDF（P7-C-R 基准）,64页；待E2复核
+Report,report/report.md,md,YES,1,115040,P7-C-R,正式报告 Markdown 源,
+Report,report/report.html,html,YES,1,159971,P7-C-R,正式报告 HTML 预览,
+Report,report/report.css,css,YES,1,4728,P7-C-R,报告排版样式,HTML/PDF共同依赖
+Report,report/references.bib,bib,YES,1,9202,P7-C-R,23条参考文献 BibTeX,
+Report,report/README.md,md,YES,1,2717,P7-C,报告构建说明,
+Report,report/figures,dir,YES,54,5920750,P7-C-R,报告用 27 组 PNG/SVG,54 files
+Defense,slides/P7_defense.pptx,pptx,YES,1,3642438,P7-D,20页答辩 PPTX,
+Defense,slides/P7_defense.pdf,pdf,YES,1,1997020,P7-D,20页答辩 PDF,
+Defense,slides/P7_defense_script.md,md,YES,1,9809,P7-D,10分钟讲稿,
+Defense,slides/P7_defense_script.docx,docx,YES,1,43216,P7-D,10分钟讲稿 DOCX,
+Defense,slides/P7_defense_script_5min.md,md,YES,1,4148,P7-D,5分钟讲稿,
+Defense,slides/P7_defense_cue_cards.md,md,YES,1,4408,P7-D,提词卡,
+Defense,slides/P7_defense_QA.md,md,YES,1,20550,P7-D,70问答辩参考答案,
+Defense,slides/P7_defense_QA.docx,docx,YES,1,48852,P7-D,70问 DOCX,
+Defense,slides/P7_defense_QA_quick_reference.md,md,YES,1,2195,P7-D,15问速查,
+Defense,slides/defense_figure_mapping.csv,csv,YES,1,4941,P7-D,答辩图表来源映射,
+Defense,slides/contact_sheet.png,png,YES,1,596944,P7-D,20页缩略图总览,
+Defense,slides/P7_defense_outline.md,md,YES,1,2795,P7-D,答辩大纲,
+Defense,slides/P7_defense_storyline.md,md,YES,1,2917,P7-D,答辩叙事线,
+Defense,slides/figures,dir,YES,24,3747482,P7-D,答辩 12 图 PNG+SVG,24 files
+Defense,slides/preview,dir,YES,20,2302593,P7-D,20页 1600x900 预览,
+P7 Derived,reports/p7/final_experiment_summary.csv,csv,YES,1,179334,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,reports/p7/paper_claims_evidence.csv,csv,YES,1,12379,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,reports/p7/figure_index.csv,csv,YES,1,11759,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,reports/p7/report_figure_mapping.csv,csv,YES,1,9582,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,slides/defense_figure_mapping.csv,csv,YES,1,4941,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,reports/p7/report_data_verification.csv,csv,YES,1,3544,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,results/p7/reconciliation/p5_ablation_comparison.csv,csv,YES,1,3404,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Derived,results/p7/reconciliation/p5_ablation_recomputed.csv,csv,YES,1,4668,P7-B/C/D,P7 派生汇总/统计/映射,
+P7 Reports,reports/p7,dir,YES,25,385891,P7-A..D,P7-A/B/C/D 报告与审计,
+P7 Demo,results/p7/defense_demo,dir,YES,16,30289,P7-D6,P7-D6 真实演示日志,7 steps
+P6 Contribution,reports/p6,dir,YES,25,185151,P6,P6 源码贡献、测试、PR准备材料,
+P6 Contribution,docs/p6,dir,YES,11,61119,P6-I,P6 PR 草稿与上游要求,
+P6 Contribution,results/p6/upstream_patch,dir,YES,17,6636602,P6,P6 导出补丁,
+P6 Contribution,releases/p6/p6-source-8f85082.zip,zip,YES,1,42573740,P6,P6 源码快照 ZIP,40.6 MiB
+P6 Contribution,results/p6/reproduction/derived/p6_performance_summary.csv,csv,YES,1,776,P6-D,P6 PM1-PM3 结果,
+Source Worktree,../llama.cpp,dir,YES,15760,6018948568,llama.cpp,课程核心仓库（8326f614d，含9a278b02b历史）,外部目录
+Source Worktree,../llama-p6-pr,dir,YES,8000,1637173567,P6,P6 贡献工作树（8f85082d2）,外部目录
+Source Worktree,../llama-p6-base,dir,YES,6864,1145190958,P6,P6 基线工作树（51b2562cd）,外部目录
+Source Worktree,../llama-p5-diag,dir,YES,6628,647987399,P5,P5 诊断工作树（8326f614d，保留既存修改）,不清理
+Raw Data,results/p1,dir,YES,84,16138689,P1,P1 原始与派生实验数据,完整保留，含失败日志
+Raw Data,results/p2,dir,YES,685,14971177,P2,P2 原始与派生实验数据,完整保留，含失败日志
+Raw Data,results/p3,dir,YES,1988,31285583,P3,P3 原始与派生实验数据,完整保留，含失败日志
+Raw Data,results/p4,dir,YES,1066,14111234,P4,P4 原始与派生实验数据,完整保留，含失败日志
+Raw Data,results/p5,dir,YES,1520,32042899,P5,P5 原始与派生实验数据,完整保留，含失败日志
+Raw Data,results/p6,dir,YES,133,8676287,P6,P6 原始与派生实验数据,完整保留，含失败日志
+Scripts,scripts,dir,YES,165,2531869,P1..P7,P1-P7 实验、分析、绘图与审计脚本,
+Configs,configs,dir,YES,14,26682,P1..P5,实验配置与请求输入,
+Tests,tests,dir,YES,63,601624,P1..P6,分阶段 pytest/unittest 测试,含已知收集冲突
+Docs,docs/COURSE_GRADING_EVIDENCE.md,md,YES,1,5010,P7-E1,课程评分证据表,本次更新
+Docs,docs/REPRODUCIBILITY.md,md,YES,1,11005,P1..P6,已有复现指南,E4将补充提交包版本
+Docs,docs/LICENSES.md,md,YES,1,5339,P6-E,许可证与再分发状态,
+Docs,docs/DATA_SOURCES.md,md,YES,1,5382,P6-E,数据与模型来源,
+Course,../第8讲-最终版.pdf,pdf,YES,1,8334797,课程组,课程原始要求 PDF（71页）,不纳入提交包
+Model,../models,dir,YES,35,23192673520,P1/P3,Qwen3 GGUF 模型权重,不纳入提交包

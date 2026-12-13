@@ -1,0 +1,26 @@
+﻿inventory_id,category,path,file_count,size_mib,description,evidence_level,notes
+RAW-P1,raw_data,results/p1,84,15.39,P1 原始与派生实验数据,original,
+RAW-P2,raw_data,results/p2,685,14.28,P2 原始与派生实验数据,original,
+RAW-P3,raw_data,results/p3,1988,29.84,P3 原始与派生实验数据,original,
+RAW-P4,raw_data,results/p4,1066,13.46,P4 原始与派生实验数据,original,
+RAW-P5,raw_data,results/p5,1520,30.56,P5 原始与派生实验数据,original,
+RAW-P6,raw_data,results/p6,133,8.27,P6 原始与派生实验数据,original,
+RAW-TOTAL,raw_data,results/p1..results/p6,5476,111.80,P1–P6 合计（不含 results/p7）,original,
+P7-DEMO,verification,results/p7/defense_demo,16,0.03,P7-D6 真实演示日志（两次运行）,original,
+P7-RECON,derived,results/p7/reconciliation,2,0.01,P5 消融离线复算与比对 CSV,derived,
+DER-FINAL_EXPERIMENT_SUMMARY,derived,reports/p7/final_experiment_summary.csv,1,0.17,402 行 × 25 字段统一实验摘要,derived,
+DER-PAPER_CLAIMS_EVIDENCE,derived,reports/p7/paper_claims_evidence.csv,1,0.01,15 条主张 × 11 字段证据表,derived,
+DER-FIGURE_INDEX,derived,reports/p7/figure_index.csv,1,0.01,27 图 × 13 字段图索引,derived,
+DER-REPORT_FIGURE_MAPPING,derived,reports/p7/report_figure_mapping.csv,1,0.01,27 图 × 11 字段报告映射,derived,
+DER-DEFENSE_FIGURE_MAPPING,derived,slides/defense_figure_mapping.csv,1,0.00,18 图 × 12 字段答辩映射,derived,
+DER-REPORT_DATA_VERIFICATION,derived,reports/p7/report_data_verification.csv,1,0.00,25 项报告数据核对,derived,
+FIG-REPORT,figure,report/figures,54,5.65,正式报告 27 组 SVG + PNG,derived,
+FIG-SLIDES,figure,slides/figures,24,3.57,答辩图表 PNG/SVG 资产,derived,
+SRC-ZIP,source,releases/p6/p6-source-8f85082.zip,1,40.60,P6 最终源码归档,original,ZIP 注释为 8f85082d2
+PATCH,source,source/patches/P6_final.patch,1,0.01,P6 format-patch 补丁,original,262 行
+SCRIPTS,script,scripts,95,1.08,P1–P7 实验、分析、绘图与审计脚本,original,已排除 __pycache__
+CONFIGS,config,configs,14,0.03,实验配置文件,original,
+TESTS,test,tests,21,0.10,分阶段测试代码,original,已排除 __pycache__；存在全仓 pytest 收集冲突
+DOCS,doc,docs,32,0.17,来源、许可证、构建与阶段文档,original,
+REPORT,deliverable,report/report.pdf,1,7.20,64 页正式报告 PDF,derived,"7,548,076 B"
+DEFENSE,deliverable,slides/P7_defense.pptx,1,3.22,20 页答辩 PPTX,derived,"3,379,635 B"

@@ -1,0 +1,13 @@
+asset_id,category,name,source_or_repo,version_or_commit,used_by,license_or_terms,evidence_path,notes
+SRC01,third_party,llama.cpp 上游框架,https://github.com/ggml-org/llama.cpp,9a278b02b83d476d7c9758c8c91e32392f896e66 (b12855),P1/P2 初始框架与测量,MIT,source/patches/P6_patch_summary.md; report/report.md §3.2,上游第三方框架；非本项目原创
+SRC02,third_party,llama.cpp 课程开发分支,本地 worktree llama.cpp / llama-p5-diag,8326f614d1b0c48e64872dface44e1c115128d3a,P4 / P5 候选判据,MIT,results/p5/analysis/main_summary.csv; slides/defense_figure_mapping.csv,课程分支；P5 端到端实验使用
+SRC03,third_party,llama.cpp P6 基线,本地 worktree llama-p6-base,51b2562cd0db941d14dd58b39ccdd84c3ecd1086,P6 独立复现基线,MIT,source/patches/P6_commit_info.txt,detached HEAD；未直接应用补丁
+SRC04,own_patch,P6 最终补丁,8f85082d29315553268693c570473cdf52484570,Parent 51b2562cd0db941d14dd58b39ccdd84c3ecd1086,P6 最终修复与原生测试,MIT（沿用上游仓库许可）,source/patches/P6_final.patch; releases/p6/p6-source-8f85082.zip,本地 Commit；未 push；未创建 PR
+SRC05,own_data,课程资料与实验仓库,本地 qwen3-course-materials,89c9c3fa64a2c4e4dc0ad2eeb76684eb57db0483,P1–P7 脚本、数据、报告,未选择顶层许可证；课程本地交付,git rev-parse HEAD,工作树存在未提交的 P7 资产；未擅自选择顶层许可证
+SRC06,model,Qwen3-1.7B 源模型,Qwen/Qwen3-1.7B,980712f58bdf09497308d37d0e30b535064cde04,P3 / P5 自量化,Apache-2.0,docs/data_sources.csv; docs/LICENSES.md,源模型 revision；与 GGUF revision 不同
+SRC07,model,Qwen3-0.6B 源模型,Qwen/Qwen3-0.6B,d033240f3f8bfbda767f6c43ba6d856b6871eaa6,P3 / P5 自量化,Apache-2.0,docs/data_sources.csv; docs/LICENSES.md,源模型 revision
+SRC08,artifact,Qwen3-1.7B 预构建 GGUF (Q4_K_M),lmstudio-community Qwen3-1.7B-GGUF,6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4,P1 / P2 / P6,Apache-2.0（模型）；GGUF 工件按来源页面,docs/DATA_SOURCES.md; report/report.md §3.3,预构建工件链；不是自量化产物
+SRC09,artifact,Qwen3-0.6B 预构建 GGUF (Q4_K_M),lmstudio-community Qwen3-0.6B-GGUF,c95633811d1f8c417cbed52088e96fe687e75f20f,P1 / P2 / P6,Apache-2.0（模型）；GGUF 工件按来源页面,docs/DATA_SOURCES.md; report/report.md §3.3,预构建工件链
+SRC10,dataset,WikiText-2 raw test,Salesforce/wikitext（经 ModelScope 下载）,49eb824fa289f9af1597ce71d505a9c21a1e1a63,P3 权重量化与 KV PPL,CC BY-SA 3.0,docs/DATA_SOURCES.md; docs/LICENSES.md; results/p3/quality/data/,第三方数据；保留署名与相同方式共享
+SRC11,own_script,分阶段实验与分析脚本,scripts/p1–scripts/p7,与本仓库 HEAD 89c9c3f 同步,P1–P7 复现,课程本地使用,reports/p7/P7_E3_DATA_INVENTORY.csv,含请求生成、benchmark、分析、绘图与审计
+SRC12,tool,Python 分析栈,requirements.txt,按文件实际声明,P7 报告与图表,各自第三方许可,requirements.txt; docs/LICENSES.md,未锁定未经核实的精确版本

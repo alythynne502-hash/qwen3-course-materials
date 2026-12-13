@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="963pt" height="632.556pt" viewBox="0 0 963 632.556" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T20:09:51.162101</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 632.556 
+L 963 632.556 
+L 963 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.028 108.1008 
+L 918.972 108.1008 
+Q 923.436 108.1008 923.436 103.6656 
+L 923.436 52.6608 
+Q 923.436 48.2256 918.972 48.2256 
+L 44.028 48.2256 
+Q 39.564 48.2256 39.564 52.6608 
+L 39.564 103.6656 
+Q 39.564 108.1008 44.028 108.1008 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #eef3f8; stroke: #0072b2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 44.028 175.7376 
+L 918.972 175.7376 
+Q 923.436 175.7376 923.436 171.3024 
+L 923.436 120.2976 
+Q 923.436 115.8624 918.972 115.8624 
+L 44.028 115.8624 
+Q 39.564 115.8624 39.564 120.2976 
+L 39.564 171.3024 
+Q 39.564 175.7376 44.028 175.7376 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #d9f0ea; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 44.028 243.3744 
+L 918.972 243.3744 
+Q 923.436 243.3744 923.436 238.9392 
+L 923.436 187.9344 
+Q 923.436 183.4992 918.972 183.4992 
+L 44.028 183.4992 
+Q 39.564 183.4992 39.564 187.9344 
+L 39.564 238.9392 
+Q 39.564 243.3744 44.028 243.3744 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #efe7f7; stroke: #7b5aa6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 44.028 311.0112 
+L 918.972 311.0112 
+Q 923.436 311.0112 923.436 306.576 
+L 923.436 255.5712 
+Q 923.436 251.136 918.972 251.136 
+L 44.028 251.136 
+Q 39.564 251.136 39.564 255.5712 
+L 39.564 306.576 
+Q 39.564 311.0112 44.028 311.0112 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #fbe7dc; stroke: #d55e00; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 44.028 378.648 
+L 918.972 378.648 
+Q 923.436 378.648 923.436 374.2128 
+L 923.436 323.208 
+Q 923.436 318.7728 918.972 318.7728 
+L 44.028 318.7728 
+Q 39.564 318.7728 39.564 323.208 
+L 39.564 374.2128 
+Q 39.564 378.648 44.028 378.648 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #d9f0ea; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 44.028 446.2848 
+L 918.972 446.2848 
+Q 923.436 446.2848 923.436 441.8496 
+L 923.436 390.8448 
+Q 923.436 386.4096 918.972 386.4096 
+L 44.028 386.4096 
+Q 39.564 386.4096 39.564 390.8448 
+L 39.564 441.8496 
+Q 39.564 446.2848 44.028 446.2848 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #f6e8b1; stroke: #8a6500; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 44.028 513.9216 
+L 918.972 513.9216 
+Q 923.436 513.9216 923.436 509.4864 
+L 923.436 458.4816 
+Q 923.436 454.0464 918.972 454.0464 
+L 44.028 454.0464 
+Q 39.564 454.0464 39.564 458.4816 
+L 39.564 509.4864 
+Q 39.564 513.9216 44.028 513.9216 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #eef3f8; stroke: #0072b2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="40.68" y="35.785266" transform="rotate(-0 40.68 35.785266)">P1 → P7 research and experiment flow</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 74.16 108.994662 
+Q 74.16 111.983916 74.16 113.519726 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 108.719726 
+L 74.16 113.519726 
+L 71.76 108.719726 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 74.16 176.631462 
+Q 74.16 179.620716 74.16 181.156526 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 176.356526 
+L 74.16 181.156526 
+L 71.76 176.356526 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 74.16 244.268262 
+Q 74.16 247.257516 74.16 248.793326 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 243.993326 
+L 74.16 248.793326 
+L 71.76 243.993326 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 74.16 311.905062 
+Q 74.16 314.894316 74.16 316.430126 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 311.630126 
+L 74.16 316.430126 
+L 71.76 311.630126 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 74.16 379.541862 
+Q 74.16 382.531116 74.16 384.066926 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 379.266926 
+L 74.16 384.066926 
+L 71.76 379.266926 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 74.16 447.178662 
+Q 74.16 450.167916 74.16 451.703726 
+" clip-path="url(#pbb87da112b)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 76.56 446.903726 
+L 74.16 451.703726 
+L 71.76 446.903726 
+z
+" clip-path="url(#pbb87da112b)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #b2182b" transform="translate(40.68 574.7515)">Evidence relationships: P4 (EXPLORATORY) motivates the P5 formal paired experiment. P5 motivates the P6 semantic fix and independent reproduction.</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #b2182b" transform="translate(40.68 585.5515)">P6 does not confirm the P5 4.2% CPU np4 gain (PM1 neutral), PM2/PM3 are single pairs, and the P6 patch is not merged upstream. P5 and P6 statistics are never pooled.</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="40.68" y="612.988937" transform="rotate(-0 40.68 612.988937)">The flow is methodological, not a timeline. Each phase keeps its own evidence type; negative and neutral results remain part of the record.</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="52.956" y="81.540153" transform="rotate(-0 52.956 81.540153)">P1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="66.139003" transform="rotate(-0 99.27 66.139003)">Environment and deployment</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 83.741737)">CPU/CUDA builds, GGUF models,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 93.10905)">llama-bench smoke runs</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 83.41155)">Build, deploy, basic inference,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 92.41155)">version capture</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 83.247862)">ENVIRONMENT_VALIDATION;</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 92.41155)">not primary source-optimization evidence</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #009e73" x="52.956" y="149.176953" transform="rotate(-0 52.956 149.176953)">P2</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="133.775803" transform="rotate(-0 99.27 133.775803)">Architecture performance baseline</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 151.378537)">CPU/CUDA, thread counts, P/E cores,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 160.04835)">offload, context depth, bandwidth</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 151.378537)">llama-bench microbenchmarks,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 160.04835)">roofline / bandwidth probes</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 150.884662)">ARCHITECTURE_MEASUREMENT;</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 160.462912)">CPU/CUDA baselines and limits</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7b5aa6" x="52.956" y="216.813753" transform="rotate(-0 52.956 216.813753)">P3</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="201.412603" transform="rotate(-0 99.27 201.412603)">Quantization and KV cache</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 218.585025)">F16…Q2_K weights, Q8_0/Q4_0 KV,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 227.68515)">PPL protocol, joint configs</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 218.68515)">Throughput, size, memory,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 227.68515)">PPL, Pareto analysis</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 218.521462)">CONFIGURATION_COMPARISON;</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 227.68515)">performance–quality trade-offs</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #d55e00" x="52.956" y="284.450553" transform="rotate(-0 52.956 284.450553)">P4</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="269.049403" transform="rotate(-0 99.27 269.049403)">Parallel-execution problem discovery</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 286.32195)">multi-request server workload,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 295.32195)">original thread-pool selection</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 286.32195)">E7 exploratory A/B,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 295.32195)">source call-path inspection</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #d55e00" transform="translate(648.9 286.293825)">EXPLORATORY; problem discovery only;</text>
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #d55e00" transform="translate(648.9 296.01945)">+27.9% not final benefit</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #009e73" x="52.956" y="352.087353" transform="rotate(-0 52.956 352.087353)">P5</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="336.686203" transform="rotate(-0 99.27 336.686203)">Formal paired experiment</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 353.95875)">65 paired units, 130 windows,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 362.95875)">320 requests, 12 main conditions</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 353.95875)">Original vs candidate patch,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 362.95875)">bootstrap median CI, direction count</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 353.795062)">FORMAL_PAIRED_EXPERIMENT;</text>
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 362.95875)">CPU l512 np4 ratio 1.0417 [1.0118, 1.0741]</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #8a6500" x="52.956" y="419.724153" transform="rotate(-0 52.956 419.724153)">P6</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="404.323003" transform="rotate(-0 99.27 404.323003)">Semantic fix and independent reproduction</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 421.59555)">rebase on upstream base,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 431.29305)">native test-batch-alloc</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 421.495425)">needs_batch_threads(), 42 assertions,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 430.59555)">PM1–PM3 reproduction</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #8a6500" transform="translate(648.9 421.431862)">INDEPENDENT_REPRODUCTION;</text>
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #8a6500" transform="translate(648.9 430.567425)">PM1 neutral; PM2/PM3 single pair; not upstream</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0072b2" x="52.956" y="487.360953" transform="rotate(-0 52.956 487.360953)">P7</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="99.27" y="471.959803" transform="rotate(-0 99.27 471.959803)">Audit, reconciliation and delivery</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 489.23235)">P1–P6 reports, raw data,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(99.27 498.23235)">figures, source commits</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 489.23235)">errata, offline recompute,</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(372.69 498.23235)">figures, claims, traceability</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 489.562537)">P7 deliverables;</text>
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #555555" transform="translate(648.9 498.23235)">reports / figures / claims / index</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pbb87da112b">
+   <rect x="7.2" y="7.2" width="948.6" height="618.156"/>
+  </clipPath>
+ </defs>
+</svg>

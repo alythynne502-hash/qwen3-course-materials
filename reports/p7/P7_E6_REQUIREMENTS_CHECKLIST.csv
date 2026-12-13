@@ -1,0 +1,13 @@
+Requirement,Evidence,Actual path,Verification result,Remaining issue
+优化效果（35%）,"P2 架构测量、P3 量化、P5 正式配对、P6 小样本复现；负向与中性结果保留；P5 配对 1.0417、CI [1.0118,1.0741]、10/10 正、p=0.001953125；P6 PM1 1.0120、CI 跨 1",results/p2–results/p6；reports/p5；reports/p6；reports/p7/paper_claims_evidence.csv,PASS,P5 收益仅限 CPU l512 np4；P6 CI 跨 1；不外推；不合并 P5/P6
+代码质量与可复现（30%）,P1–P7 脚本、分阶段测试、P6 原生测试 63/456/0、复现文档、独立解包复算与图表再生成,scripts/；tests/；README.md；REPRODUCIBILITY.md；QUICK_START.md；reports/p7/P7_E6_REPRODUCTION_LOG.md,PASS,全仓 pytest tests 仍有 P2/P3 同名 test_analysis.py 收集冲突；只能分阶段执行
+项目报告（25%）,64 页、27 图、25 表、23 条参考文献、9 章；数据核对 25/25、版面 16/16,report/report.pdf；reports/p7/report_data_verification.csv；reports/p7/pdf_layout_checks.csv,PASS,封面个人信息仍为占位；班级 52 班建议复核
+提交规范（10%）,"本地 Git 仓库、P6 本地提交、数据来源 24 条、第三方许可记录、FILE_MANIFEST 5,938 行",docs/data_sources.csv；docs/DATA_SOURCES.md；docs/LICENSES.md；reports/p6/；FILE_MANIFEST.csv,NOT_VERIFIED,P7 新增资产未 commit/push；远程 fork/PR 未创建；顶层许可证未决定；课程要求 Git 提交
+PR 被上游合并（+10%）,无远程 PR、无 review、无合并记录,docs/UPSTREAM_CONTRIBUTION_STATUS.md,NOT_APPLICABLE,加分项未获得，不得申报；P6 仅为本地补丁
+参与系数,材料未记录团队成员与贡献份额,无（需用户/教师确认）,PENDING_USER_INFO,不得自行填写团队系数
+课程提交方式：Git，不接收 ZIP/邮件,课程文档明确要求所有工作走 Git；本包为候选 ZIP,reports/p7/P7_E6_INDEPENDENT_PACKAGE_VALIDATION.md,NOT_VERIFIED,未执行远程提交；用户须按课程要求通过 Git 提交
+个人信息完整性,报告封面、PPT 封面与 SUBMISSION_README 保留占位,SUBMISSION_README.md；report/report.pdf；slides/P7_defense.pptx,PENDING_USER_INFO,课程名称、姓名、学号、指导教师待填写；班级待复核
+数据来源与第三方许可,24 条数据来源；llama.cpp MIT、Qwen3 Apache-2.0、WikiText-2 CC BY-SA 3.0,docs/data_sources.csv；docs/LICENSES.md；THIRD_PARTY_NOTICES.md,PASS,课程资料仓库顶层许可证未选择；未擅自授权
+分阶段测试可执行,tests/p1–tests/p6 分阶段；解包目录 tests/p6 12/12 通过,tests/；reports/p7/P7_E6_EXECUTION_LOG.txt [3],PASS,不得宣称全仓一次 pytest 通过
+独立解包与离线复现,最终 ZIP 独立解包；29/29、25/25、16/16、41/41；P5-C 80/16/20/0；图表再生成,submission_verify/Qwen3_Course_Project；reports/p7/P7_E6_EXECUTION_LOG.txt,PASS,完整 CUDA 重建与 P5/P6 大规模性能实验未重跑（非强制/禁止）
+课程平台提交结果,未上传、未提交,无,NOT_VERIFIED,由用户按课程平台要求完成；本地 ZIP 不等于已提交

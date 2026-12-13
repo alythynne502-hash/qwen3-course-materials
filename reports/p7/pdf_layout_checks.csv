@@ -1,0 +1,17 @@
+check,result,detail
+pdf_pages,PASS,64 pages (cover 1 + TOC 2 + body 61)
+a4_page_size,PASS,"page sizes=[(595.9, 842.9)] (A4 tolerance 2pt)"
+body_page_count,PASS,body=61
+embedded_fonts,PASS,"fonts={'AAAAAA+SimHei': 15, '': 704, 'CAAAAA+TimesNewRomanPSMT': 62, 'DAAAAA+SimSun': 1, 'BAAAAA+TimesNewRomanPS-BoldMT': 2, 'CAAAAA+SimSun': 2, 'DAAAAA+TimesNewRomanPSMT': 2, 'BAAAAA+SimSun': 58, 'DAAAAA+Consolas': 38, 'EAAAAA+SimSun': 23, 'FAAAAA+TimesNewRomanPS-BoldMT': 22, 'GAAAAA+SimHei': 34, 'HAAAAA+TimesNewRomanPS-ItalicMT': 3, 'IAAAAA+Consolas-Bold': 2}"
+embedded_images,PASS,27 embedded image objects
+images_inside_page,PASS,all image rectangles inside page
+text_inside_page,PASS,all text blocks inside page
+body_footer_numbers,PASS,body pages 1..61 numbered
+toc_entry_count,PASS,86 TOC entries (86 headings)
+toc_targets,PASS,all TOC titles have bookmarks
+toc_page_numbers,PASS,TOC numbers equal bookmark body pages
+pdf_figure_captions,PASS,图1..图26 plus 附图A-1
+pdf_table_captions,PASS,表1..表25
+no_markdown_artifacts,PASS,no literal pipes/bold/HTML entities in PDF text
+no_blank_body_pages,PASS,no near-empty body pages
+metadata_title,PASS,title=基于CPU-GPU异构架构的Qwen3大语言模型推理性能分析与优化

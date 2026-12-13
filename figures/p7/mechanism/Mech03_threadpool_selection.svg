@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="851.4pt" height="556.074pt" viewBox="0 0 851.4 556.074" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T20:09:50.132030</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 556.074 
+L 851.4 556.074 
+L 851.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 283.968 60.9768 
+L 567.432 60.9768 
+Q 571.896 60.9768 571.896 56.5416 
+L 571.896 28.8216 
+Q 571.896 24.3864 567.432 24.3864 
+L 283.968 24.3864 
+Q 279.504 24.3864 279.504 28.8216 
+L 279.504 56.5416 
+Q 279.504 60.9768 283.968 60.9768 
+z
+" clip-path="url(#p467479901a)" style="fill: #f2f2f2; stroke: #555555; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 44.028 177.4008 
+L 411.192 177.4008 
+Q 415.656 177.4008 415.656 172.9656 
+L 415.656 90.9144 
+Q 415.656 86.4792 411.192 86.4792 
+L 44.028 86.4792 
+Q 39.564 86.4792 39.564 90.9144 
+L 39.564 172.9656 
+Q 39.564 177.4008 44.028 177.4008 
+z
+" clip-path="url(#p467479901a)" style="fill: #fdf2f2; stroke: #b2182b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 440.208 177.4008 
+L 807.372 177.4008 
+Q 811.836 177.4008 811.836 172.9656 
+L 811.836 90.9144 
+Q 811.836 86.4792 807.372 86.4792 
+L 440.208 86.4792 
+Q 435.744 86.4792 435.744 90.9144 
+L 435.744 172.9656 
+Q 435.744 177.4008 440.208 177.4008 
+z
+" clip-path="url(#p467479901a)" style="fill: #f7f4fc; stroke: #7b5aa6; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 77.508 277.1928 
+L 773.892 277.1928 
+Q 778.356 277.1928 778.356 272.7576 
+L 778.356 199.0224 
+Q 778.356 194.5872 773.892 194.5872 
+L 77.508 194.5872 
+Q 73.044 194.5872 73.044 199.0224 
+L 73.044 272.7576 
+Q 73.044 277.1928 77.508 277.1928 
+z
+" clip-path="url(#p467479901a)" style="fill: #fff8e1; stroke: #b8860b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 250.488 368.6688 
+L 600.912 368.6688 
+Q 605.376 368.6688 605.376 364.2336 
+L 605.376 307.1304 
+Q 605.376 302.6952 600.912 302.6952 
+L 250.488 302.6952 
+Q 246.024 302.6952 246.024 307.1304 
+L 246.024 364.2336 
+Q 246.024 368.6688 250.488 368.6688 
+z
+" clip-path="url(#p467479901a)" style="fill: #eef3f8; stroke: #555555; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 77.508 482.3208 
+L 372.132 482.3208 
+Q 376.596 482.3208 376.596 477.8856 
+L 376.596 409.6944 
+Q 376.596 405.2592 372.132 405.2592 
+L 77.508 405.2592 
+Q 73.044 405.2592 73.044 409.6944 
+L 73.044 477.8856 
+Q 73.044 482.3208 77.508 482.3208 
+z
+" clip-path="url(#p467479901a)" style="fill: #fbe7dc; stroke: #d55e00; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 479.268 482.3208 
+L 773.892 482.3208 
+Q 778.356 482.3208 778.356 477.8856 
+L 778.356 409.6944 
+Q 778.356 405.2592 773.892 405.2592 
+L 479.268 405.2592 
+Q 474.804 405.2592 474.804 409.6944 
+L 474.804 477.8856 
+Q 474.804 482.3208 479.268 482.3208 
+z
+" clip-path="url(#p467479901a)" style="fill: #d9f0ea; stroke: #009e73; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'" transform="translate(358.958406 39.295256)">llama_context::process_ubatch()</text>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'" transform="translate(376.891422 50.479287)">llama-context.cpp:1822</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #555555" x="425.7" y="78.526477" transform="rotate(-0 425.7 78.526477)">select decode vs batch thread pool for the ubatch</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 362.363305 60.264749 
+Q 295.967447 73.727504 230.996045 86.901429 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 236.177245 88.299702 
+L 230.996045 86.901429 
+L 235.223384 83.595433 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 489.037632 60.273209 
+Q 554.0382 73.727627 617.615493 86.887443 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 613.401592 83.564337 
+L 617.615493 86.887443 
+L 612.428667 88.264701 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'" transform="translate(320.763203 332.130469)">graph_compute(ggml_cgraph * gf, bool batched)</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'" transform="translate(374.510516 343.860062)">llama-context.cpp:3145</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 63 176.292 
+L 63 292.716 
+L 297.36 292.716 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 297.36 294.716496 
+Q 297.36 298.259646 297.36 300.349353 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 299.76 295.549353 
+L 297.36 300.349353 
+L 294.96 295.549353 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 793.98 176.292 
+L 793.98 292.716 
+L 554.04 292.716 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 554.04 294.716496 
+Q 554.04 298.259646 554.04 300.349353 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 556.44 295.549353 
+L 554.04 300.349353 
+L 551.64 295.549353 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(193.283242 435.679344)">batched = true</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(148.182469 445.964859)">n_threads_batch + threadpool_batch</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(163.357203 457.285281)">llama-context.cpp:3146-3147</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(593.687359 435.679344)">batched = false</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(557.771055 445.964859)">n_threads + threadpool (decode)</text>
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'" transform="translate(565.117203 457.285281)">llama-context.cpp:3146-3147</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 390.271053 368.01182 
+Q 308.518753 386.964289 228.182347 405.588514 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 233.400351 406.842484 
+L 228.182347 405.588514 
+L 232.316325 402.166493 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 461.128947 368.01182 
+Q 542.881247 386.964289 623.217653 405.588514 
+" clip-path="url(#p467479901a)" style="fill: none; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 619.083675 402.166493 
+L 623.217653 405.588514 
+L 617.999649 406.842484 
+z
+" clip-path="url(#p467479901a)" style="fill: #555555; stroke: #555555; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b2182b" x="425.7" y="522.22834" transform="rotate(-0 425.7 522.22834)">n_tokens &gt; 1 is a prefill test only when a ubatch has a single sequence. Multi-sequence decode has n_tokens &gt; 1 but one token per sequence.</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="35.1" y="546.080562" transform="rotate(-0 35.1 546.080562)">Sources: llama.cpp worktree at 8326f614d (P5 candidate) and 9a278b02b (upstream parent); src/llama-context.cpp.</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b2182b" x="54.63" y="103.916145" transform="rotate(-0 54.63 103.916145)">Original upstream (9a278b02)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace" transform="translate(54.63 123.162846)">graph_compute(res-&gt;get_gf(),</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace" transform="translate(54.63 134.565443)">              ubatch.n_tokens &gt; 1);</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="54.63" y="164.458477" transform="rotate(-0 54.63 164.458477)">n_tokens counts ubatch rows, not sequences.</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #7b5aa6" x="450.81" y="103.916145" transform="rotate(-0 450.81 103.916145)">P5 candidate (8326f61)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace" transform="translate(450.81 123.162846)">graph_compute(res-&gt;get_gf(),</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace" transform="translate(450.81 134.565443)">              ubatch.n_tokens &gt; ubatch.n_seqs_unq);</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="450.81" y="164.458477" transform="rotate(-0 450.81 164.458477)">P5 line 1884; original line 1883.</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #8a6500" x="88.11" y="212.024145" transform="rotate(-0 88.11 212.024145)">Example: 4 independent sequences, each decoding 1 token</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start" x="88.11" y="234.018281" transform="rotate(-0 88.11 234.018281)">rows = 4   (seq 0, seq 1, seq 2, seq 3)        n_tokens = 4        n_seqs_unq = 4</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'" transform="translate(88.11 255.590062)">Original:  4 &gt; 1  → true  → batch pool  ✗ misclassifies pure decode</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans'" transform="translate(88.11 268.060062)">P5:        4 &gt; 4  → false → decode pool ✓</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p467479901a">
+   <rect x="7.2" y="7.2" width="837" height="532.224"/>
+  </clipPath>
+ </defs>
+</svg>

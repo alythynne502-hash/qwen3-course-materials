@@ -1,0 +1,6 @@
+P5 candidate source version
+commit: 8326f614d1b0c48e64872dface44e1c115128d3a
+base:   9a278b02b83d476d7c9758c8c91e32392f896e66 (tag b12855)
+usage:  P4/P5 candidate-predicate experiments
+patch:  P5_candidate_8326f614d_from_9a278b02b.patch
+note:   NOT the P6 final patch; P5 predicate is n_tokens > n_seqs_unq

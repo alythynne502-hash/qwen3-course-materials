@@ -1,0 +1,37 @@
+﻿# command: python scripts\p7\demo_experiment_evidence.py
+=== output ===
+P7 experiment evidence trace
+repo: D:\Qwen3-course-project\qwen3-course-materials
+
+[1] P5 main condition: cpu_l512_np4
+  [PASS] P5 main condition row found
+  orig median=23.0940 t/s
+  opt  median=23.9326 t/s
+  paired ratio median=1.0417468  CI=[1.0118483, 1.0741285]
+  pairs=10  positive=10  negative=0
+  Wilcoxon p=0.001953125  throughput gain=4.17%
+  TPOT reduction=7.20%  E2E reduction=4.00%
+  [PASS] ratio matches 1.0417467875535897
+  [PASS] 10 pairs, all positive
+  [PASS] P5 CI lower bound > 1
+
+[2] P6 independent reproduction: PM1/PM2/PM3
+  PM1_cpu_1.7b_l512_np4: ratio=1.0119662  n=3  CI=[0.9763464, 1.0434618]
+  PM2_cpu_1.7b_l512_np1: ratio=0.9723606  n=1  CI=NA
+  PM3_cuda_1.7b_l512_np4: ratio=1.0092811  n=1  CI=NA
+  [PASS] PM1 has n=3
+  [PASS] PM1 CI crosses 1
+  [PASS] PM2 has no CI
+  [PASS] PM3 has no CI
+
+[3] P3 weight quantization: Q4_K_M vs F16, 1.7B, tg128, n=3
+  CPU  F16=8.1311 -> Q4=21.5954 t/s  ratio=2.6559
+  CUDA F16=49.4484 -> Q4=120.6520 t/s  ratio=2.4400
+  [PASS] CPU Q4/F16 ratio matches ~2.66x
+  [PASS] CUDA Q4/F16 ratio matches ~2.44x
+
+[4] P5/P6 pooling guard
+  P5 and P6 use different baselines/artifacts; this demo does not pool them.
+  [PASS] scenario ids differ (sanity)
+
+evidence trace: PASS (11 checks)

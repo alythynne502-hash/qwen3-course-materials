@@ -1,202 +1,161 @@
 # 基于 CPU-GPU 异构架构的 Qwen3 大语言模型推理性能分析与优化
 
-本仓库是课程项目资料仓库，保存配置、脚本、测试、原始实验记录、派生分析、图表与报告。模型权重、llama.cpp 构建产物、虚拟环境与凭据不在仓库内。
+课程设计项目 P7 最终交付。项目在单台 Windows 笔记本上测量 Qwen3-0.6B/1.7B 的 CPU/GPU 推理性能，评估权重量化与 KV Cache 量化，并自主修复 llama.cpp 中 ubatch 线程池选择的一个语义问题。
 
-核心源码位于同级目录 `llama.cpp`；P6 的上游贡献准备使用独立的 `llama-p6-base` 与 `llama-p6-pr` 工作树。推荐布局：
+## 1. 项目简介
+
+- 模型：Qwen3-0.6B、Qwen3-1.7B，GGUF Q4_K_M（另有 F16/Q8_0/Q6_K/Q5_K_M/Q3_K_M/Q2_K 量化档位）。
+- 框架：llama.cpp b12855 及后续课程分支；Windows 原生 CPU/CUDA 构建。
+- 平台：Intel i7-13620H（6P+4E / 16 线程）、RTX 4060 Laptop 8 GiB、15.65 GiB RAM、CUDA 13.2。
+- 交付：64 页正式报告、20 页答辩 PPT、P1–P6 原始数据、实验脚本、P6 源码补丁与验证记录。
+
+## 2. 研究目标
+
+1. 解释 Prefill 与 Decode 在 CPU-GPU 异构平台上的不同瓶颈。
+2. 量化权重量化与 KV Cache 量化在体积、吞吐和质量之间的权衡。
+3. 审计并发 Decode 的线程池选择逻辑，完成最小源码修复。
+4. 用配对实验和独立复现区分“语义正确”与“性能收益”。
+
+## 3. 四个研究问题
+
+| 编号 | 问题 | 主要证据 |
+|---|---|---|
+| RQ1 | CPU/GPU、线程数、offload 与上下文如何影响吞吐？ | P2 架构测量 |
+| RQ2 | 权重量化与 KV 量化如何权衡体积、吞吐与质量？ | P3 七档权重与四组 KV |
+| RQ3 | 多序列纯 Decode 是否被错误分配到 Batch 线程池？ | P4 源码审计、P5/P6 谓词 |
+| RQ4 | 修复是否带来可测性能收益，边界在哪里？ | P5 配对主实验、P6 独立复现 |
+
+## 4. 三层研究框架
 
 ```text
-qwen3-course-project/
-├── llama.cpp/                 课程实验核心仓库
-├── llama-p6-base/             最新上游基线工作树（P6）
-├── llama-p6-pr/               最新上游补丁工作树（P6）
-├── models/                    模型权重，不提交
-└── qwen3-course-materials/    本资料仓库
+架构性能分析（RQ1）
+        ↓
+配置层优化：权重 / KV 量化（RQ2）
+        ↓
+源码级修复：ubatch 线程池谓词（RQ3–RQ4）
 ```
 
-## 研究背景
+## 5. 主要贡献
 
-大语言模型推理同时受计算与访存约束。CPU 路径受内存带宽、线程调度与 P/E 核差异影响；GPU 路径受显存带宽、KV Cache 容量与 offload 划分影响。量化降低权重与 KV 存储，但不保证所有条件的吞吐都提升。项目围绕这些问题做可重复的测量、源码审计与最小优化，而不是只报告最好样本。
+- 建立 Qwen3 在单机 CPU-GPU 平台上的 Prefill/Decode、线程、offload 与上下文性能画像。
+- 系统报告七档权重量化与四组 KV Cache 的体积、吞吐和 PPL，并保留所有负向结果。
+- 发现原始谓词 `n_tokens > 1` 会把“每个序列一个 token”的多序列 Decode 送入 Batch 池。
+- 提交 P6 本地补丁 `8f85082d2`：新增 `n_seq_tokens_total = Σ n_seq_id[i]`，改用 `n_seq_tokens_total > n_seqs_unq`；5 文件，+136/−6。
+- 原生测试 63 用例 / 456 断言 / 0 失败；P5 候选判据在特定 CPU 多并发条件下取得可测收益，P6 最终补丁的性能收益仍待进一步验证。
 
-## 项目主要工作
+## 6. 目录说明
 
-上游已有功能的实验研究：
-
-- Windows 原生 CPU/CUDA 构建与 Qwen3-0.6B/1.7B 部署。
-- CPU 线程扩展、P/E 核与 offload 扫描、上下文与 KV 容量分析。
-- llama.cpp 已有量化算法的权重量化、KV Cache 量化、PPL 与联合量化实验。
-- 原生 `-t/-tb` 分阶段线程、batch/ubatch 与并发请求测量。
-
-本项目自主源码优化：
-
-- 发现 `llama_context::process_ubatch` 用 `ubatch.n_tokens > 1` 选择线程池，会把“每序列一个 token”的纯多序列 Decode 误送入 batch 线程池。
-- P5 首版修正为 `n_tokens > n_seqs_unq`，但共享 token 场景仍会误判。
-- P6 改为统计序列-token 关联总数：`n_seq_tokens_total > n_seqs_unq`，并补充原生回归测试。
-- 量化算法、Qwen3 模型与 llama.cpp 已有功能均来自上游，未在本项目中重新实现。
-
-## 实验环境
-
-| 项 | 实测值 |
+| 路径 | 内容 |
 |---|---|
-| 操作系统 | Windows `10.0.26300` x64 |
-| CPU | Intel Core i7-13620H，6 P-core + 4 E-core，16 逻辑处理器 |
-| RAM | 15.65 GiB（实验时可用内存常低于 2 GiB） |
-| GPU | NVIDIA GeForce RTX 4060 Laptop GPU，8,188 MiB，计算能力 8.9 |
-| NVIDIA 驱动 | 610.91 |
-| CUDA Toolkit | 13.2（V13.2.78） |
-| MSVC | Visual Studio 18 Community，MSVC 19.51，工具集 14.51 |
-| CMake | 4.3.3，生成器 `Visual Studio 18 2026` |
-| Python | 3.11.7 |
+| `report/` | 正式报告 Markdown、CSS、HTML、PDF 与 27 组图件 |
+| `slides/` | 20 页答辩 PPTX/PDF、讲稿、70 问答、预览图 |
+| `reports/p1`–`reports/p6` | 分阶段报告与测试记录 |
+| `reports/p7` | P7 资产、数据核对、打包与最终报告 |
+| `results/p1`–`results/p6` | 原始与派生实验数据（5,476 文件，111.80 MiB） |
+| `results/p7` | 演示日志与离线复算 CSV |
+| `scripts/p1`–`scripts/p7` | 实验、分析、绘图、构建、审计脚本 |
+| `experiments/` | P1/P3 固定提示词集 |
+| `configs/` | 实验配置 |
+| `tests/` | 分阶段测试 |
+| `docs/` | 来源、许可证、环境、构建与复现文档 |
+| `source/patches/` | P5 候选版本差异与 P6 最终补丁 |
+| `releases/p6/` | P6 源码归档 |
 
-环境原始记录见 `docs/environment/`，其中数值是采集时点快照，不是性能基线。
+提交包中对应路径为 `01_Report/`、`02_Defense/`、`03_Source_Code/`、`04_Experiment_Data/`、`05_Figures/`、`06_Validation/`、`07_Contribution/`、`08_Documentation/`。
 
-## 版本说明
+## 7. 正式报告
 
-| 角色 | 版本 |
-|---|---|
-| 课程实验上游 | `9a278b02b83d476d7c9758c8c91e32392f896e66`（llama.cpp b12855） |
-| P4/P5 课程优化 | `8326f614d1b0c48e64872dface44e1c115128d3a` |
-| P6 上游贡献基线 | `51b2562cd0db941d14dd58b39ccdd84c3ecd1086` |
-| P6 贡献分支 | `fix/multi-sequence-decode-threadpool`，本地 Commit `8f85082d29315553268693c570473cdf52484570` |
-| 资料仓库 | 本 README 所在提交，可用 `git log -1 --oneline` 查看 |
+- `report/report.pdf`（64 页：封面 1 + 目录 2 + 正文 61）
+- 源文件：`report/report.md`
+- 预览：`report/report.html`
+- 元数据：`reports/p7/report_build_meta.json`
+- 审计：`reports/p7/pdf_layout_checks.csv`（16/16）、`reports/p7/report_data_verification.csv`（25/25）
 
-P6 记录的最新上游 master 为 `d3178706c44cca43ac5f4c37b60715f9aa254938`（网页观察，未本地 fetch）；该版本仍保留旧谓词，正式提交前需要 rebase。
+## 8. 答辩材料
 
-## 快速开始
+- `slides/P7_defense.pptx`（20 页：12 主讲 + 8 备用）
+- `slides/P7_defense.pdf`
+- 10 分钟讲稿：`slides/P7_defense_script.md`
+- 5 分钟讲稿：`slides/P7_defense_script_5min.md`
+- 70 问：`slides/P7_defense_QA.md`
+- 15 问速查：`slides/P7_defense_QA_quick_reference.md`
+- 审计：`reports/p7/defense_data_verification.csv`（41/41）
 
-以下命令在项目根目录执行，PowerShell 与 Python 3.11 均可。资料仓库目录名可按实际克隆名调整。
+## 9. 源码与补丁
 
-```powershell
-git clone https://github.com/ggml-org/llama.cpp
-cd llama.cpp
-git checkout 9a278b02b83d476d7c9758c8c91e32392f896e66
-cd ..
-python -m pip install -r qwen3-course-materials\requirements.txt
+- P6 最终补丁：`source/patches/P6_final.patch`
+- 补丁说明：`source/patches/P6_patch_summary.md`
+- 提交信息：`source/patches/P6_commit_info.txt`
+- P5 候选源码差异：`source/patches/P5_candidate_8326f614d_from_9a278b02b.patch`
+- P6 源码归档：`releases/p6/p6-source-8f85082.zip`
+
+版本关系：
+
+```text
+9a278b02b（b12855，P2 等早期实验）
+   └── 8326f614d（P4/P5 候选判据）
+51b2562cd（P6 基线）
+   └── 8f85082d2（P6 最终补丁）
 ```
 
-下载固定 revision 的 Q4_K_M 模型（写入 `models/`）：
+`8326f614d` 不是 `8f85082d2` 的祖先，P6 不是直接建立在 P5 分支上。
 
-```powershell
-python qwen3-course-materials\scripts\p1\download_models.py
-```
+## 10. 实验数据
 
-构建 CPU 与 CUDA（内存紧张时保持 `-Parallel 1`）：
+- 原始数据入口：`results/p1/`–`results/p6/`
+- 统一摘要：`reports/p7/final_experiment_summary.csv`（402 行 × 25 字段）
+- 主张证据：`reports/p7/paper_claims_evidence.csv`（15 条 × 11 字段）
+- 图表索引：`reports/p7/figure_index.csv`、`reports/p7/report_figure_mapping.csv`
+- 数据说明：`docs/DATA_SOURCES.md`、`docs/LICENSES.md`
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File qwen3-course-materials\scripts\p1\build_cpu.ps1 -Parallel 1
-powershell -NoProfile -ExecutionPolicy Bypass -File qwen3-course-materials\scripts\p1\build_cuda.ps1 -Parallel 1
-```
+原始数据保持原内容和相对目录结构；失败与负向实验未删除。
 
-产物在 `llama.cpp\build-cpu\bin\Release` 与 `llama.cpp\build-cuda\bin\Release`。
+## 11. 复现文档
 
-启动单请求 server：
+- 快速入口：`QUICK_START.md`
+- 完整指南：`REPRODUCIBILITY.md`
+- 历史分阶段指南：`docs/REPRODUCIBILITY.md`
+- 轻量验收：`python scripts/p7/verify_submission.py`
 
-```powershell
-llama.cpp\build-cpu\bin\Release\llama-server.exe `
-  -m models\Qwen3-1.7B\Qwen3-1.7B-Q4_K_M.gguf `
-  -c 4096 -t 8 -tb 16 -ngl 0 --host 127.0.0.1 --port 8080
-```
+## 12. 关键结果
 
-另开终端发送请求：
-
-```powershell
-Invoke-RestMethod -Uri http://127.0.0.1:8080/completion -Method Post `
-  -ContentType application/json `
-  -Body '{"prompt":"用两句话解释 KV Cache。","n_predict":64,"temperature":0}'
-```
-
-并发与最小性能对比使用 P6 统一入口（复用 P1 模型与课程构建）：
-
-```powershell
-# 课程对 R1-R5 功能冒烟，10 个窗口；最新上游块此时无匹配场景
-python qwen3-course-materials\scripts\p6\reproduce.py --stage smoke --only R
-
-# 课程 CUDA np4 单配对，2 个正式窗口
-python qwen3-course-materials\scripts\p6\reproduce.py --stage performance --only PM3
-```
-
-输出分别写入 `results/p6/reproduction/smoke/` 与 `results/p6/reproduction/performance/`。
-
-## 完整复现
-
-P1-P5 与 P6 两条路径、每阶段输入/配置/命令/输出/预计耗时见 `docs/REPRODUCIBILITY.md`。各阶段入口：
-
-| 阶段 | 入口 | 主要输出 |
+| 结果 | 数值 | 边界 |
 |---|---|---|
-| P1 | `scripts/p1/` 构建、下载、推理、基准 | `results/p1/` |
-| P2 | `scripts/p2/run_p2.py --stage all --resume` | `results/p2/` |
-| P3 | `scripts/p3/run_p3.py` | `results/p3/` |
-| P4 | `scripts/p4/run_e2.py`、`run_e5.py`、`run_e7.py` 与 `run_c1_ab.py` | `results/p4/` |
-| P5 | `scripts/p5/run_p5.py` 或分阶段 `run_main_experiment.py` 等 | `results/p5/` |
-| P6 | `scripts/p6/reproduce.py --stage smoke,performance,analysis` | `results/p6/reproduction/` |
+| P2 全量 offload，1.7B Prefill | 134.2 → 8058.4 t/s（约 60×） | 非配对 n=5，不同后端不是同一算子路径 |
+| P2 全量 offload，1.7B Decode | 18.3 → 150.9 t/s（约 8.3×） | 非配对 n=5 |
+| Q4_K_M 体积 / CPU Decode | 1223 MiB（−68.5%）/ 8.13 → 21.60 t/s | PPL 14.81 → 16.49（+11.35%） |
+| KV Q4/Q4 容量 c4096 | 448 → 126 MiB（−72%） | PPL +30.9%，不能声称无损 |
+| P5 主条件配对 | 比值 1.0417，95% CI [1.0118, 1.0741]，10/10 正，p=0.001953 | 属于 P5 候选判据 |
+| P6 PM1 | 比值 1.0120，95% CI [0.9763, 1.0435]，n=3 | CI 跨 1，未确认稳定收益 |
+| P6 原生测试 | 63 用例 / 456 断言 / 0 失败 | 语义正确性，不等于性能收益 |
 
-P1-P5 原始数据、失败日志与负结果均保留；P6 不覆盖这些文件。
+P5 与 P6 使用不同基线与 GGUF 工件，禁止合并统计。
 
-## 测试
+## 13. 研究局限
 
-```powershell
-python -m unittest discover -s tests\p1 -v
-python -m pytest tests\p2 tests\p3 tests\p4 tests\p5 -q
+- 单台笔记本、单一 CPU/GPU 平台，绝对吞吐不可直接外推。
+- P6 可统计复现仅 3 对（PM1），PM2/PM3 为单配对，不能构造 CI。
+- 线程调度机制缺少硬件性能计数器证据。
+- RSS 每轮约 +280 MB 的增长未定位。
+- 上游合并未完成。
+- 个人信息字段仍需用户填写。
+
+## 14. 第三方来源与许可
+
+- llama.cpp：MIT，保留上游 `LICENSE` 与版权声明。
+- Qwen3-0.6B / 1.7B：Apache-2.0。
+- WikiText-2：CC BY-SA 3.0，保留署名与相同方式共享。
+- Python 分析栈：各自第三方许可。
+
+完整说明见 `THIRD_PARTY_NOTICES.md`。资料仓库没有顶层 LICENSE，本次为课程本地交付，未擅自选择项目许可证。
+
+## 15. 上游贡献真实状态
+
+```text
+本地补丁：已完成（8f85082d2）
+贡献材料：已准备
+远程 PR：未创建
+上游合并：未完成
 ```
 
-实测结果：P1 27 项、P2 118 项、P3 53 项、P4/P5 25 项通过。P6 贡献补丁的原生测试：
-
-```powershell
-cmake --build ..\llama-p6-pr\build-pr-cpu-static --config Release --target test-batch-alloc
-..\llama-p6-pr\build-pr-cpu-static\bin\Release\test-batch-alloc.exe
-```
-
-补丁版 63 项测试、456 条断言、0 失败；基线版 62 项、412 条断言、0 失败。
-
-## 实验结果
-
-以下指标均来自仓库内可追溯的原始或派生文件，不把不同批次的条件合并。
-
-| 结果 | 数值 | 来源 |
-|---|---|---|
-| P5 CPU l512 np4 正式配对 | OPT/ORIG 中位 1.042，95% CI [1.012, 1.074]，10/10 正 | `results/p5/analysis/main_summary.csv` |
-| P5 CPU l512 np2 正式配对 | 中位 1.057，5/5 正，p=0.0625 | 同上 |
-| P4 CPU l512 np4 探索性 | 16.79 → 21.47 tok/s，约 +27.9% | `results/p4/e7/processed/summary.json` |
-| P6 最新上游 CPU np4 | 3 配对中位 1.012，CI [0.976, 1.043]，2 正 1 负 | `results/p6/reproduction/derived/p6_performance_summary.csv` |
-| P6 最新上游 CPU np1 | 单配对 0.972 | 同上 |
-| P6 课程 CUDA np4 | 单配对 1.009 | 同上 |
-| P3 KV q4_0 质量 | 1.7B Q4_K_M c4096 PPL 15.30 → 20.03（约 +30.9%） | `results/p3/joint/joint_quality.csv` |
-| P5 质量与数值 | 已测试 greedy 输出、logits 与 PPL 条件下未发现异常 | `results/p5/analysis/quality_summary.csv` |
-
-P5 的 +4.2% 是正式课程版结果；P6 在最新上游上只得到中性方向，不能把两者混为同一结论。
-
-## 自主源码贡献
-
-问题：server 并发解码时，每个序列向同一 ubatch 贡献一个 token，`n_tokens` 等于序列数且大于 1。旧代码因此调用 batch 线程池，尽管工作负载是 Decode。
-
-修复：在 `llama_ubatch` 中维护 `n_seq_tokens_total = sum(n_seq_id[i])`，仅当该值大于唯一序列数时使用 batch 线程池。该条件与“至少一个序列拥有多于一个 token”严格等价。
-
-测试覆盖单序列单 token、单序列多 token、两/四序列解码、多序列多 token、混合 prefill/decode 与共享序列边界。补丁只改 5 个文件（+136/-6），不含课程数据、模型、日志或构建产物。
-
-## 数据与许可
-
-- 来源登记：`docs/DATA_SOURCES.md` 与 `docs/data_sources.csv`。
-- 许可证分析：`docs/LICENSES.md`。
-- 模型权重不提交、不公开分发；WikiText 处理文本按 CC BY-SA 3.0 保留。
-- 本资料仓库尚无顶层 LICENSE，许可证选择需要项目负责人确认，未在 P6 中代替用户决定。
-
-## 局限性
-
-- 单机、共享桌面环境，CPU/GPU 受后台进程、WDDM 与频率爬坡影响。
-- P2/P5 的部分条件存在跨批次漂移；P5 H2 仍为未定论，未与主实验合并。
-- CUDA 未检测到明确收益，不能表述为 CUDA 无回退。
-- 部分量化条件为负收益；Q4_0 KV 的 PPL 明显上升。
-- RSS 随请求增长的模式未被完全定位，不声称无泄漏。
-- 最新上游 CUDA 服务器未构建，P6 CUDA 正式窗口使用课程构建。
-- P6 最新上游性能只有 3/1/1 配对，统计功效有限。
-
-## 开源贡献状态
-
-- 本地补丁、原生测试、独立构建、补丁导出与 PR 材料已准备。
-- 未执行 push、fork 创建、PR 创建、Review 或合并。
-- 远端 fork 是否存在未验证；本仓库不填写虚构链接。
-- 上游要求 bug-fix PR 关联可复现 issue，而任务书禁止创建 issue，因此正式提交需要用户后续决策。
-- 当前状态见 `docs/p6/pr/UPSTREAM_STATUS.md` 与 `reports/p6/P6_FINAL_REPORT.md`。
-
-## 报告索引
-
-各阶段报告位于 `reports/p1/` 至 `reports/p6/`；结果与图表索引见 `docs/RESULTS_GUIDE.md`，提交清单见 `docs/SUBMISSION_CHECKLIST.md`。
+不得把本地提交描述为已合并。未执行 push、fork、PR、Review 或 Release。

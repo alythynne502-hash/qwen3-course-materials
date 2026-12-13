@@ -1,0 +1,14 @@
+﻿P7 defense demo
+tag: 20261213_193823
+time: 2026-12-13T19:38:23.7299553+08:00
+root: D:\Qwen3-course-project\qwen3-course-materials
+
+01_environment: PASS (recorded; not a pass/fail test)
+02_cpu_inference	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\02_cpu_inference.txt
+03_cuda_inference	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\03_cuda_inference.txt
+04_predicate_demo	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\04_predicate_demo.txt
+05_evidence_trace	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\05_evidence_trace.txt
+06_native_test	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\06_native_test.txt
+07_patch_scope	0	PASS	D:\Qwen3-course-project\qwen3-course-materials\results\p7\defense_demo\20261213_193823\07_patch_scope.txt
+
+overall: PASS

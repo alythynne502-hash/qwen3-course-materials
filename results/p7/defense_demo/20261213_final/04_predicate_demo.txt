@@ -1,0 +1,23 @@
+﻿# command: python scripts\p7\demo_ubatch_predicate.py
+=== output ===
+P7 ubatch predicate demo
+WARNING: constructed ubatch-level examples; NOT an end-to-end server trace.
+
+P6 source check: D:\Qwen3-course-project\llama-p6-pr\src\llama-batch.h
+predicate present in source: True
+
+case                                   n_tok n_unq n_total   orig    p5    p6   p6 pool
+---------------------------------------------------------------------------------------
+single sequence, multi-token               3     1       3   True  True  True     batch
+  rows=[[0], [0], [0]]
+two sequences, one token each              2     2       2   True False False    decode
+  rows=[[0], [1]]
+shared row {0,1} plus {0}                  2     2       3   True False  True     batch
+  rows=[[0, 1], [0]]
+four sequences, one token each             4     4       4   True False False    decode
+  rows=[[0], [1], [2], [3]]
+single sequence, single token              1     1       1  False False False    decode
+  rows=[[0]]
+
+cases: 5  failures: 0
+predicate demo: PASS

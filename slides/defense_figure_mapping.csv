@@ -1,0 +1,19 @@
+figure_id,slide_number,figure_title,source_path,source_stage,model_id,backend,experiment_condition,metric,sample_size,evidence_level,notes
+DFig01,3,CPU-GPU异构推理架构与请求路径,slides/figures/DFig01_cpu_gpu_architecture.png,P7-D3（复用报告 Mech01）,NA,NA,示意：请求→批处理→CPU/CUDA→KV/Sampling,架构路径,NA,schematic,机制示意图；不代表每个算子都在两种设备上执行
+DFig02,4,Prefill与Decode执行机制对比,slides/figures/DFig02_prefill_decode.png,P7-D3（复用报告 Mech02）,NA,NA,示意：多Token并行 vs 逐Token自回归,阶段差异,NA,schematic,机制示意图；不包含性能测量
+DFig03,5,CPU/CUDA与offload吞吐对比,slides/figures/DFig03_cpu_cuda_throughput.png,P7-D3（数据来自P2）,Qwen3-1.7B-Q4_K_M,CPU / CUDA ngl0 / ngl8 / ngl99,pp512 / tg128,吞吐 tokens/s,n=5,measured_nonpaired,P2非配对测量；不同后端不是同一算子路径
+DFig04,5、B2,CPU线程扩展与峰值,slides/figures/DFig04_cpu_thread_scaling.png,P7-D3（数据来自P2）,Qwen3-1.7B-Q4_K_M,CPU,线程1/2/4/6/8/10/12/16；pp512与tg128,吞吐 tokens/s,n=5,measured_nonpaired,P2非配对测量；Decode在8线程达峰
+DFig05,NA,GPU offload层数与吞吐曲线,slides/figures/DFig05_gpu_offload.png,P7-D3（数据来自P2）,Qwen3-1.7B-Q4_K_M,CUDA ngl 0–99,offload层数扫描,pp与tg吞吐,n=5,measured_nonpaired,备用图；主讲未使用
+DFig06,6、B3,七档权重量化：体积与Decode吞吐,slides/figures/DFig06_weight_quantization.png,P7-D3（数据来自P3）,Qwen3-1.7B,CPU / CUDA ngl99,F16/Q8_0/Q6_K/Q5_K_M/Q4_K_M/Q3_K_M/Q2_K,文件体积与Decode吞吐,每档1次,P3测量,量化档位为llama.cpp现有GGUF格式；属配置评估
+DFig07,B3,权重量化质量—体积权衡,slides/figures/DFig07_weight_quality_tradeoff.png,P7-D3（数据来自P3）,Qwen3-1.7B,NA,7档量化；WikiText-2 c512,PPL与文件体积,每档1次,P3测量,单次PPL测量，无置信区间
+DFig08,7、B4,KV Cache容量与质量,slides/figures/DFig08_kv_capacity_quality.png,P7-D3（数据来自P3）,Qwen3-1.7B,NA,F16/F16、Q8/Q8、Q8/Q4、Q4/Q4；c1024/4096/8192,KV容量MiB与PPL,每组合1次,P3测量,c4096下Q4/Q4的PPL为20.03；容量下降不等于吞吐同比提升
+DFig09,8,ubatch线程池误判机制,slides/figures/DFig09_threadpool_problem.png,P7-D3（复用报告 Mech03）,NA,NA,示意：4个单Token序列→n_tokens=4→Batch池,调度路径,NA,schematic,机制示意图；根因解释基于源码与实验，非硬件计数器证明
+DFig10,NA,P6谓词与三类测试样例,slides/figures/DFig10_p6_predicate.png,P7-D3（复用报告 Mech04；数据来自P6原生测试）,NA,NA,构造样例：单序列多Token、双序列单Token、共享Token行,谓词真值与线程池选择,3个构造样例,schematic_with_native_test,备用资产；P7-E2后第9页改为原生代码卡片，不再使用该图；仍保留于slides/figures
+DFig11,10,P5配对窗口与逐对变化,slides/figures/DFig11_p5_paired_experiment.png,P7-D3（数据来自P5）,Qwen3-1.7B-Q4_K_M,CPU,l512、np4、-t 8 -tb 16、F16 KV,配对吞吐比值,10对,measured_paired,比值中位数1.0417；95% CI [1.0118,1.0741]
+DFig12,11,P5与P6吞吐比值对比,slides/figures/DFig12_p5_p6_ci_comparison.png,P7-D3（数据来自P5/P6）,Qwen3-1.7B-Q4_K_M,CPU/CUDA,P5主条件；P6 PM1/PM2/PM3,吞吐比值与95% CI,P5 n=10；PM1 n=3；PM2/PM3 n=1,measured_mixed,P5与P6基线/工件不同，禁止合并统计
+Mech05,B5,P6调用路径与谓词求值位置,report/figures/Mech05_p6_call_path.png,P6（复用报告机制图）,NA,NA,调用链：decode→ubatch构造→process_ubatch→graph_compute,调用路径,NA,schematic,复用报告图；不改变图中标注
+Fig03,B2,P核/E核/混合亲和性对比,report/figures/Fig03_core_type_comparison.png,P2（复用报告图）,Qwen3-1.7B,CPU,P核、E核、混合；pp512与tg128,吞吐 tokens/s,n=5,measured_nonpaired,复用报告图；P/E核微架构不同
+Fig06,B2,内存与PCIe带宽微基准,report/figures/Fig06_memory_pcie_bandwidth.png,P2（复用报告图）,NA,CPU/CUDA,CPU单线程/多线程、H2D/D2H,有效带宽 GB/s,n=5,measured_microbenchmark,仅解释数量级；不替代硬件性能计数器
+Fig17,B6,P5线程配置消融,report/figures/Fig17_p5_ablation.png,P5（复用报告图）,Qwen3-1.7B-Q4_K_M,CPU,np1与np4；5组配置,配对吞吐比值,5对,measured_paired,复用报告图；H2在5对下未定论
+Fig18,B6,P5扩展条件与负向结果,report/figures/Fig18_p5_generalization_negative.png,P5（复用报告图）,Qwen3-0.6B/1.7B,CPU/CUDA,模型/上下文/量化/offload/KV扩展条件,配对吞吐比值,n=5或3,measured_paired,复用报告图；包含Q5_K_M、Q3_K_M等负向或未定论结果
+Fig20,B7,P6独立复现PM1–PM3,report/figures/Fig20_p6_reproduction.png,P6（复用报告图）,Qwen3-1.7B-Q4_K_M,CPU/CUDA,PM1 CPU np4；PM2 CPU np1；PM3 CUDA np4,吞吐与比值,PM1 n=3；PM2/PM3 n=1,measured_mixed,复用报告图；PM2/PM3为单配对，不能构造CI

@@ -1,0 +1,39 @@
+﻿# command: D:\Qwen3-course-project\llama.cpp\build-cuda\bin\Release\llama-cli.exe -m D:\Qwen3-course-project\models\Qwen3-0.6B\Qwen3-0.6B-Q4_K_M.gguf -p Hello -n 8 -ngl 99 --temp 0 --no-warmup
+=== output ===
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12855-9a278b02b
+model      : D:\Qwen3-course-project\models\Qwen3-0.6B\Qwen3-0.6B-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Hello
+
+[Start thinking]
+
+Okay, the user said "
+
+[ Prompt: 255.3 t/s | Generation: 101.6 t/s ]
+
+> 
+
+Exiting...

@@ -1,0 +1,9 @@
+﻿# command: git -C D:\Qwen3-course-project\llama-p6-pr show --stat --oneline 8f85082d29315553268693c570473cdf52484570
+=== output ===
+8f85082d2 fix: select the decode threadpool for multi-sequence decode
+ src/llama-batch.cpp         |  11 +++++
+ src/llama-batch.h           |  16 +++++--
+ src/llama-context.cpp       |   2 +-
+ src/llama-kv-cache-dsv4.cpp |   1 +
+ tests/test-batch-alloc.cpp  | 112 ++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 136 insertions(+), 6 deletions(-)

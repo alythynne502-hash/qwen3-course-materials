@@ -1,0 +1,36 @@
+﻿# P7 defense environment
+time: 2026-12-13T19:38:55.4751045+08:00
+
+=== CPU / OS ===
+
+
+Name                      : 13th Gen Intel(R) Core(TM) i7-13620H
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 16
+MaxClockSpeed             : 2400
+
+
+
+
+
+
+Caption     : Microsoft Windows 11 专业版
+Version     : 10.0.26300
+BuildNumber : 26300
+
+
+
+
+=== GPU ===
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 610.91, 8.9
+=== CPU build ===
+version: 1.1.0-dev (build 12855, commit 9a278b02b)
+built with MSVC 19.51.36246.0 for x64
+=== CUDA build ===
+version: 1.1.0-dev (build 12855, commit 9a278b02b)
+built with MSVC 19.51.36246.0 for x64
+=== Python ===
+Python 3.11.7
+=== P6 worktree ===
+8f85082d29315553268693c570473cdf52484570 51b2562cd0db941d14dd58b39ccdd84c3ecd1086 fix: select the decode threadpool for multi-sequence decode

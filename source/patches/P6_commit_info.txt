@@ -1,0 +1,13 @@
+commit: 8f85082d29315553268693c570473cdf52484570
+parent: 51b2562cd0db941d14dd58b39ccdd84c3ecd1086
+author: alythynne502-hash <alythynne502@gmail.com>
+date: 2026-12-11T14:40:31+08:00
+subject: fix: select the decode threadpool for multi-sequence decode
+
+body:
+A ubatch with more than one row can be a pure multi-sequence decode, so
+n_tokens > 1 is not a prefill test. Count sequence-token pairs instead:
+batch threads are needed only when some sequence has more than one token.
+
+Assisted-by: Qoder
+
