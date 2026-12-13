@@ -144,6 +144,22 @@ results/p7/
 reports/p7/P7_E_FINAL_*.md
 ```
 
+## 5.1 已提交树独立验证
+
+为避免只验证工作目录，使用 `git archive HEAD` 导出已提交树到 `D:\Qwen3-course-project\commit_verify_final`，再从该目录执行：
+
+```text
+导出文件数：5,895（ZIP 条目 6,122，含目录）
+ZIP CRC：None
+verify_submission.py：29/29 PASS
+verify_report_data.py：25/25 PASS
+audit_report_pdf.py：16/16 PASS
+pytest tests/p6：12 passed
+recompute_p5_ablation.py：80 rows / 16 cells / 20 tests / 0 mismatches
+```
+
+说明：上述导出只包含 Git 已提交内容，不依赖未跟踪文件；验证通过表明课程资料仓库提交树包含报告、PPT、数据、脚本与 P6 补丁等必要资产。
+
 ## 6. 结论
 
 ```text
