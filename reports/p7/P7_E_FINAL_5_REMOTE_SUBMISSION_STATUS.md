@@ -10,10 +10,10 @@
 ```text
 路径：D:\Qwen3-course-project\qwen3-course-materials
 分支：main
-本地 HEAD：f4d1e5b4d97586a83bc3205f2ddaa14825e170a0
+本地提交：f4d1e5b（资产）+ fef06c5（状态文档）；当前 HEAD 以 git rev-parse HEAD 为准
 远程：origin
 URL：ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git
-跟踪：origin/main，ahead 18
+跟踪：origin/main；领先数以 `git rev-list --count origin/main..HEAD` 为准
 ```
 
 ### 核心源码仓库
@@ -117,7 +117,7 @@ git -C D:\Qwen3-course-project\llama-p6-pr ls-remote --heads origin fix/multi-se
 预期远程 SHA：
 
 ```text
-资料仓库 main：f4d1e5b4d97586a83bc3205f2ddaa14825e170a0
+资料仓库 main：与本地 `git rev-parse HEAD` 一致（至少包含 f4d1e5b 与 fef06c5）
 核心课程分支：8326f614d1b0c48e64872dface44e1c115128d3a
 P6 分支：8f85082d29315553268693c570473cdf52484570
 ```

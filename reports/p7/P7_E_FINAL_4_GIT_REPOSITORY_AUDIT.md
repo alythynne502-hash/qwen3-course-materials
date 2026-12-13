@@ -10,10 +10,12 @@
 | 绝对路径 | `D:\Qwen3-course-project\qwen3-course-materials` |
 | 分支 | `main` |
 | 审计前 HEAD | `89c9c3fa64a2c4e4dc0ad2eeb76684eb57db0483` |
-| 本地提交后 HEAD | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 资产提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 状态文档提交 | `fef06c5` |
+| 最终 HEAD | 以 `git rev-parse HEAD` 为准 |
 | 远程 | `origin` = `ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git` |
 | 远程跟踪 | `origin/main` |
-| 相对远程领先 | 18 个提交 |
+| 相对远程领先 | 以 `git rev-list --count origin/main..HEAD` 为准 |
 | 推送状态 | 未 push |
 
 提交前工作区：
@@ -126,7 +128,7 @@ P6 父提交：  51b2562cd
 ```text
 HEAD = f4d1e5b4d97586a83bc3205f2ddaa14825e170a0
 工作区 = clean
-提交树文件数 = 5,891
+资产提交树文件数 = 5,891；状态文档提交后以 `git ls-tree -r --name-only HEAD | wc -l` 为准
 ```
 
 从 `git ls-tree -r --name-only HEAD` 确认已包含：

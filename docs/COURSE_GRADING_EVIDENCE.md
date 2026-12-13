@@ -51,7 +51,7 @@
 
 ## 5. 提交规范（10%）
 
-- 资料仓库：`qwen3-course-materials`，分支 `main`，HEAD `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0`；提交信息 `docs: finalize Qwen3 course project report and submission materials`；工作区干净，相对 `origin/main` ahead 18。
+- 资料仓库：`qwen3-course-materials`，分支 `main`，本地提交 `f4d1e5b`（资产）与 `fef06c5`（最终状态文档）；工作区干净，相对 `origin/main` 领先提交数以 `git rev-list --count origin/main..HEAD` 为准；当前 HEAD 以 `git rev-parse HEAD` 为准。
 - 核心仓库：`llama.cpp`，分支 `course/qwen3-inference-optimization`，HEAD `8326f614d1b0c48e64872dface44e1c115128d3a`；工作区干净。
 - P6：`llama-p6-pr` 分支 `fix/multi-sequence-decode-threadpool`，HEAD `8f85082d29315553268693c570473cdf52484570`；父提交 `51b2562cd`；工作区干净；未 push、未创建 PR。
 - 数据来源：`docs/data_sources.csv` 24 条；`scripts/p6/check_sources.py` 0 错误、0 警告。

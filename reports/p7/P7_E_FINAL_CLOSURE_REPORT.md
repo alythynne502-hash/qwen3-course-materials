@@ -133,12 +133,13 @@ ZIP 仅用于本地归档、备份与独立复现，不替代课程 Git 提交�
 |---|---|
 | 路径 | `D:\Qwen3-course-project\qwen3-course-materials` |
 | 分支 | `main` |
-| 提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 资产提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 状态文档提交 | `fef06c5` |
 | Message | `docs: finalize Qwen3 course project report and submission materials` |
 | 变更 | 267 文件；+69,616/−228 |
 | 工作区 | clean |
 | 远程 | `ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git` |
-| 相对远程 | ahead 18；未 push |
+| 相对远程 | 未 push；领先数与最终 HEAD 分别以 `git rev-list --count origin/main..HEAD`、`git rev-parse HEAD` 为准 |
 
 ### 5.2 核心源码仓库
 

@@ -8,7 +8,9 @@
 |---|---|
 | 仓库 | `D:\Qwen3-course-project\qwen3-course-materials` |
 | 分支 | `main` |
-| 提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 资产提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
+| 状态文档提交 | `fef06c5` |
+| 最终 HEAD | 以 `git rev-parse HEAD` 为准 |
 | 提交信息 | `docs: finalize Qwen3 course project report and submission materials` |
 | 变更文件 | 267 |
 | 插入行 | 69,616 |
