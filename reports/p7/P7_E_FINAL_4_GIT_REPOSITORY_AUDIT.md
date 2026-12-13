@@ -11,7 +11,7 @@
 | 分支 | `main` |
 | 审计前 HEAD | `89c9c3fa64a2c4e4dc0ad2eeb76684eb57db0483` |
 | 资产提交 | `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0` |
-| 状态文档提交 | `fef06c5` |
+| 后续文档提交 | 见 `git log --oneline f4d1e5b..HEAD` |
 | 最终 HEAD | 以 `git rev-parse HEAD` 为准 |
 | 远程 | `origin` = `ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git` |
 | 远程跟踪 | `origin/main` |
