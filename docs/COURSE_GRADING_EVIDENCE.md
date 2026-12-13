@@ -11,7 +11,7 @@
 | 优化效果（35%） | 相对各自基线、统一测法；不按题目难度加权 | P2 架构测量、P3 量化、P5 正式配对、P6 小样本复现；负向与中性结果保留 | `results/p2/`–`results/p6/`；`reports/p5/`；`reports/p6/`；`reports/p7/paper_claims_evidence.csv` | 部分满足 | P5 收益仅限 CPU l512 np4；P6 PM1 CI 跨 1；不能外推 |
 | 代码质量与可复现（30%） | 构建/运行脚本、测试、README | P1–P7 脚本、分阶段测试、P6 原生测试、复现文档、审计脚本 | `scripts/`；`tests/`；`README.md`；`REPRODUCIBILITY.md`；`QUICK_START.md`；`results/p6/` | 部分满足 | 全仓 `pytest tests` 存在 P2/P3 同名文件收集冲突；只能分阶段执行 |
 | 项目报告（25%） | 背景、方法、数据、结果、分析 | 64 页报告，27 图、25 表、23 条参考文献，数据与版面审计通过 | `report/report.pdf`；`report/report.md`；`reports/p7/P7_C_R_FINAL_REPORT.md`；`reports/p7/report_data_verification.csv`；`reports/p7/pdf_layout_checks.csv` | 已满足 | 课程名称、姓名、学号已填写；班级与指导教师未提供，不显示 |
-| 提交规范（10%） | commit / PR、数据来源、许可 | 两个本地 Git 仓库、数据来源 24 条、许可证记录、P6 补丁与本地提交 | 本仓库 Git；`docs/data_sources.csv`；`docs/DATA_SOURCES.md`；`docs/LICENSES.md`；`reports/p6/` | 部分满足 | P7 新增资产尚未 commit/push；远程 fork 与 PR 未创建；顶层许可证未决定 |
+| 提交规范（10%） | commit / PR、数据来源、许可 | 资料仓库本地提交 `f4d1e5b`；核心仓库与 P6 分支保留既有提交；数据来源 24 条、许可证记录、P6 补丁 | 本仓库 Git；`docs/data_sources.csv`；`docs/DATA_SOURCES.md`；`docs/LICENSES.md`；`reports/p6/`；`reports/p7/P7_E_FINAL_4_GIT_COMMIT_SUMMARY.md` | 部分满足 | 本地 commit 已完成；远程 Push 未授权且 SSH 认证失败；远程 fork 与 PR 未创建；顶层许可证未决定 |
 | PR 被上游合并（+10%） | 加分项，附上游链接与 review 记录 | 无远程 PR、无 review、无合并记录 | 无 | 尚未获得 | 不得申报加分；P6 仅为本地补丁 |
 | 参与系数 | 按材料核定贡献份额 `s_i`，`q_i = s_i/max(s)` | 材料未记录团队成员与份额 | 无 | 需要用户/教师确认 | 不得自行填写团队系数 |
 
@@ -51,14 +51,15 @@
 
 ## 5. 提交规范（10%）
 
-- 资料仓库：`qwen3-course-materials`，分支 `main`，HEAD `89c9c3f`；P7 新增报告/PPT/脚本/数据尚未提交。
-- 核心仓库：`llama.cpp`，分支 `course/qwen3-inference-optimization`，HEAD `8326f614d`。
-- P6：`llama-p6-pr` 分支 `fix/multi-sequence-decode-threadpool`，HEAD `8f85082d2`；父提交 `51b2562cd`；未 push、未创建 PR。
+- 资料仓库：`qwen3-course-materials`，分支 `main`，HEAD `f4d1e5b4d97586a83bc3205f2ddaa14825e170a0`；提交信息 `docs: finalize Qwen3 course project report and submission materials`；工作区干净，相对 `origin/main` ahead 18。
+- 核心仓库：`llama.cpp`，分支 `course/qwen3-inference-optimization`，HEAD `8326f614d1b0c48e64872dface44e1c115128d3a`；工作区干净。
+- P6：`llama-p6-pr` 分支 `fix/multi-sequence-decode-threadpool`，HEAD `8f85082d29315553268693c570473cdf52484570`；父提交 `51b2562cd`；工作区干净；未 push、未创建 PR。
 - 数据来源：`docs/data_sources.csv` 24 条；`scripts/p6/check_sources.py` 0 错误、0 警告。
 - 许可：`docs/LICENSES.md` 记录 llama.cpp MIT、Qwen3 Apache-2.0、WikiText-2 CC BY-SA 3.0；本仓库顶层许可证未决定，未擅自添加。
 - 课程明确“所有工作走 Git，不接收 zip / 邮件”；因此 ZIP 不是正式提交渠道。
+- 远程只读检查：三个远程均返回 `Permission denied (publickey)`；未 push、未修改 SSH 配置、未创建远程仓库。
 
-状态为“部分满足”：本地 Git 证据存在，但 P7 资产未 commit、远程提交与 PR 未完成。
+状态为“部分满足”：本地 commit 已完成，但远程 Push、课程平台链接提交与上游 PR 仍未完成。
 
 ## 6. PR 被上游合并（+10%）
 
