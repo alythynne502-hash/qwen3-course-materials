@@ -18,10 +18,10 @@ python scripts/p7/verify_submission.py --root D:\Qwen3-course-project\submission
 | 项目 | 数值 |
 |---|---:|
 | 压缩前 staging 文件数 | 5,939 |
-| 压缩前 staging 大小 | 202,400,570 B（193.03 MiB） |
+| 压缩前 staging 大小 | 202,401,664 B（193.03 MiB） |
 | 清单行数 | 5,938 |
 | ZIP 文件数（条目） | 5,939 |
-| ZIP 大小 | 96,889,602 B（92.40 MiB） |
+| ZIP 大小 | 96,890,160 B（92.40 MiB） |
 | 旧候选包 | `Qwen3_Course_Project_Submission_Candidate.zip`，保留，不再标记为最新 |
 
 `verify_submission.py` 在 staging 目录执行结果：`VERIFY_OK: 29/29`。

@@ -93,7 +93,7 @@ PDF 由本机 PowerPoint COM 从重建后的 PPTX 实际导出，不是旧文件
 | 文件 | `Qwen3_Course_Project_Final_Archive.zip` |
 | 绝对路径 | `D:\Qwen3-course-project\submission\Qwen3_Course_Project_Final_Archive.zip` |
 | 压缩前 staging | 5,939 文件 / 202,400,570 B |
-| ZIP 大小 | 96,889,602 B（92.40 MiB） |
+| ZIP 大小 | 96,890,160 B（92.40 MiB） |
 | ZIP 条目 | 5,939 |
 | 清单行 | 5,938 |
 | CRC | `None`，无损坏 |
