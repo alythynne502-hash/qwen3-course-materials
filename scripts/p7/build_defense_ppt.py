@@ -667,15 +667,15 @@ def build():
     add_rect(s, 6.85, 3.10, 5.95, 2.95, RGBColor(0xFD, 0xF3, 0xEC), ORANGE, line_w=1.0)
     add_text(s, 7.02, 3.22, 5.6, 0.3, "上游贡献状态", 14, True, ORANGE)
     add_text(s, 7.02, 3.55, 5.6, 2.35,
-             "个人 Fork 分支：已推送（8f85082d2）\n"
-             "贡献材料：已备好 Issue/PR 正文与一键 Rebase 脚本\n"
-             "上游 PR：待在已认证终端推送并提交\n"
-             "上游合并：未完成\n"
+             "个人 Fork：已推送（8f85082d2 → Rebase aaa19def6）\n"
+             "上游 Issue：ggml-org/llama.cpp#34648（open）\n"
+             "上游 PR：ggml-org/llama.cpp#34649（open）\n"
+             "上游合并：未完成（等待维护者审阅）\n"
              "合并加分：当前不可申报\n\n"
-             "不得把本地或个人 Fork 提交描述为已合并。",
+             "不得把 open PR 描述为已合并。",
              11.5, False, DARK, spacing=1.12)
     add_footer(s, "B8", backup=True)
-    add_notes(s, "备用页：工件溯源和上游状态。补丁已推送至个人 Fork，但尚未在上游合并；两条工件链属于不同仓库与工件族。")
+    add_notes(s, "备用页：工件溯源和上游状态。已向 ggml-org/llama.cpp 提交 Issue #34648 与 PR #34649，目前处于 open 待审状态，尚未合并。")
 
     prs.save(OUT)
     print("saved", OUT, "slides", len(prs.slides))

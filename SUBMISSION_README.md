@@ -17,7 +17,7 @@
 
 | 仓库 | 地址 | 关键分支 / 提交 | 可见性策略 |
 |---|---|---|---|
-| 核心源码 Fork | `https://github.com/alythynne502-hash/llama.cpp` | `course/qwen3-inference-optimization`（`8326f614d`）；`fix/multi-sequence-decode-threadpool`（`8f85082d2`） | **Public**（无学号，满足上游 PR 要求） |
+| 核心源码 Fork | `https://github.com/alythynne502-hash/llama.cpp` | `course/qwen3-inference-optimization`（`8326f614d`）；`fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`） | **Public**（无学号，满足上游 PR 要求） |
 | 课程资料主仓库 | `https://github.com/alythynne502-hash/qwen3-course-materials` | `main`（已同步远端 `origin/main`） | **Private**（含完整姓名学号，邀请任课教师/助教为 Collaborator） |
 
 ## 3. 核心交付物清单
@@ -51,7 +51,8 @@ python run.py demo
 ## 6. 上游贡献真实状态
 
 ```text
-个人 Fork 补丁分支：已推送（fix/multi-sequence-decode-threadpool @ 8f85082d2）
-英文 Issue/PR 材料与一键 Rebase 脚本：已就绪（docs/p6/pr/ & scripts/p6/prepare_upstream_pr.ps1）
-上游 PR 创建与合并：待在已认证终端执行脚本并提交；当前未合并，不申报 +10% 加分
+个人 Fork 补丁分支：已推送（fix/multi-sequence-decode-threadpool-upstream @ aaa19def6，基于 0f8f3d7b9）
+上游可复现 Issue：https://github.com/ggml-org/llama.cpp/issues/34648 (#34648, open)
+上游 Pull Request：https://github.com/ggml-org/llama.cpp/pull/34649 (#34649, open, Fixes #34648)
+上游合并状态：待审阅（未合并），当前不申报 +10% 加分
 ```

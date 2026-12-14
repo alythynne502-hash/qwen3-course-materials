@@ -99,8 +99,8 @@ python run.py reproduce --stage analysis
 ## 六、Git 仓库同步、隐私策略与上游 PR 状态
 
 - **资料仓库（本仓库）**：已推送至 `origin/main`（`alythynne502-hash/qwen3-course-materials`）；因包含作者完整学号，设为 **Private** 并向任课教师/助教开放 Collaborator 访问权限。
-- **核心仓库 Fork**：`alythynne502-hash/llama.cpp` 保持 **Public**（不含个人学号），已推送课程实验分支 `course/qwen3-inference-optimization`（`8326f614d`）与纯净补丁分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）。
-- **上游 `ggml-org/llama.cpp` PR 状态**：英文 Issue 与 PR 材料（[docs/p6/pr/PR_BODY.md](docs/p6/pr/PR_BODY.md)）及一键 Rebase/编译/测试/推送脚本（[scripts/p6/prepare_upstream_pr.ps1](scripts/p6/prepare_upstream_pr.ps1)）已就绪；当前**尚未在上游合并，不申报 `+10%` 合并加分**。
+- **核心仓库 Fork**：`alythynne502-hash/llama.cpp` 保持 **Public**（不含个人学号），已推送课程实验分支 `course/qwen3-inference-optimization`（`8326f614d`）、归档补丁分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）以及最新 Rebase PR 分支 `fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`，基于 `0f8f3d7b9`）。
+- **上游 `ggml-org/llama.cpp` PR 状态**：已正式提交可复现 Issue [#34648](https://github.com/ggml-org/llama.cpp/issues/34648) 与关联 Pull Request [#34649](https://github.com/ggml-org/llama.cpp/pull/34649)（`open`，等待上游维护者审批 CI 与审阅）；当前**尚未合并，不申报 `+10%` 合并加分**。
 
 ---
 

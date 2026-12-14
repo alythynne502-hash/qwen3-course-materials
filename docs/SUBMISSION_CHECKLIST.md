@@ -6,7 +6,7 @@
 
 - [x] **核心 Fork 仓库（Public）**：`https://github.com/alythynne502-hash/llama.cpp`
   - 课程优化分支 `course/qwen3-inference-optimization`（`8326f614d`）：已推送并同步 `origin`。
-  - 纯净贡献分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`，5 文件 `+136/−6`）：已推送并同步 `origin`。
+  - 纯净贡献分支 `fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`，基于 `0f8f3d7b9`，5 文件 `+136/−6`）与归档分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）：均已推送并同步 `origin`。
 - [x] **资料主仓库（Private + 邀请教师为 Collaborator）**：`https://github.com/alythynne502-hash/qwen3-course-materials`
   - 分支 `main`：包含全部重构与去过程化交付物，支持统一入口 `run.py`。
 - [x] **团队分工归属表**：已在 `README.md`、`SUBMISSION_README.md` 与 `report/report.md` 附录 D 写明安玲玉/熊可昕 50/50 均衡分工。
@@ -34,6 +34,6 @@
 
 ## 5. 上游贡献状态（`ggml-org/llama.cpp`）
 
-- [x] 英文 PR 材料与一键 Rebase 脚本就绪：`docs/p6/pr/`、`scripts/p6/prepare_upstream_pr.ps1`。
-- [ ] 在已配好 GitHub SSH 凭据的终端执行 `prepare_upstream_pr.ps1 -Push`，并在 `ggml-org/llama.cpp` 依次提交可复现 Issue 与关联 PR。
-- [ ] PR 上游合并（+10% 加分项）：未提交、未合并，当前不申报。
+- [x] 上游可复现 Issue 已提交：https://github.com/ggml-org/llama.cpp/issues/34648 （`#34648`，open）。
+- [x] 上游 Pull Request 已提交：https://github.com/ggml-org/llama.cpp/pull/34649 （`#34649`，`Fixes #34648`，基于最新 `master` `0f8f3d7b9`，原生 `test-batch-alloc` 63/456/0 PASS）。
+- [ ] PR 上游合并（+10% 加分项）：open（等待维护者审阅与合并），当前不申报。
