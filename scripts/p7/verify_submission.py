@@ -135,7 +135,7 @@ def check_patch(root: Path) -> None:
 
 def check_mappings(root: Path) -> None:
     report_map = first(root, [
-        "reports/p7/report_figure_mapping.csv",
+        "report/meta/report_figure_mapping.csv",
         "05_Figures/indexes/report_figure_mapping.csv",
     ])
     if not report_map:
@@ -229,20 +229,20 @@ def main() -> int:
               f"{pptx.stat().st_size} B")
 
     check_csv_shape(root, [
-        "reports/p7/final_experiment_summary.csv",
+        "report/meta/final_experiment_summary.csv",
         "04_Experiment_Data/processed/final_experiment_summary.csv",
     ], "402 行统一摘要", 402, 25)
     check_csv_shape(root, [
-        "reports/p7/paper_claims_evidence.csv",
+        "report/meta/paper_claims_evidence.csv",
         "04_Experiment_Data/processed/paper_claims_evidence.csv",
     ], "15 条主张证据", 15, 11)
     check_csv_shape(root, [
-        "reports/p7/report_data_verification.csv",
+        "report/meta/report_data_verification.csv",
         "06_Validation/audits/report_data_verification.csv",
     ], "报告数据核对", 25, None, ["check", "result"])
 
     verify = first(root, [
-        "reports/p7/report_data_verification.csv",
+        "report/meta/report_data_verification.csv",
         "06_Validation/audits/report_data_verification.csv",
     ])
     if verify:

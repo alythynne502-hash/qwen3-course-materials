@@ -30,7 +30,7 @@ CSS = REPORT / "report.css"
 OUT_PDF = REPORT / "report.pdf"
 OUT_HTML = REPORT / "report.html"
 BUILD = REPORT / ".build"
-META = ROOT / "reports" / "p7" / "report_build_meta.json"
+META = ROOT / "report" / "meta" / "report_build_meta.json"
 
 FOOTER = """
 <div style="width:100%;font-size:9pt;color:#333;text-align:center;

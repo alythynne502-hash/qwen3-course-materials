@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "figures" / "p7"
 MECH = SRC / "mechanism"
 DST = ROOT / "report" / "figures"
-MAP_PATH = ROOT / "reports" / "p7" / "report_figure_mapping.csv"
+MAP_PATH = ROOT / "report" / "meta" / "report_figure_mapping.csv"
 
 C_BLUE = "#0072B2"
 C_ORANGE = "#D55E00"
@@ -268,7 +268,7 @@ def main() -> None:
     index = {
         r["figure_id"]: r
         for r in csv.DictReader(
-            (ROOT / "reports" / "p7" / "figure_index.csv").open(
+            (ROOT / "report" / "meta" / "figure_index.csv").open(
                 encoding="utf-8-sig", newline="")
         )
     }

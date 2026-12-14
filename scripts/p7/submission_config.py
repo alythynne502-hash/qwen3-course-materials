@@ -5,7 +5,7 @@ The course PDF does not specify a course name, so an unknown value must remain
 an explicit placeholder rather than a guess.
 """
 
-COURSE_NAME = "计算机组成和体系结构"
+COURSE_NAME = "计算机组成与体系结构"
 STUDENT_NAME = "安玲玉 熊可昕"
 STUDENT_ID = "2024141530124 2024141530097"
 COMPLETION_DATE = "2026年12月"

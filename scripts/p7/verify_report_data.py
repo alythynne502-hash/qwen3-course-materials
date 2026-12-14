@@ -3,7 +3,7 @@
 
 This is an audit aid, not a generator: it only reads existing report and
 experiment files. Results are written to
-reports/p7/report_data_verification.csv and a non-zero exit code means at
+report/meta/report_data_verification.csv and a non-zero exit code means at
 least one check failed.
 """
 
@@ -17,8 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "report" / "report.md"
 BIB = ROOT / "report" / "references.bib"
-MAPPING = ROOT / "reports" / "p7" / "report_figure_mapping.csv"
-OUT = ROOT / "reports" / "p7" / "report_data_verification.csv"
+MAPPING = ROOT / "report" / "meta" / "report_figure_mapping.csv"
+OUT = ROOT / "report" / "meta" / "report_data_verification.csv"
 
 CHECKS: list[tuple[str, bool, str, str]] = []
 
@@ -195,14 +195,14 @@ def main() -> int:
           "results/p5/analysis/generalization_summary.csv")
 
     # All 15 paper claims.
-    claims = read_csv(ROOT / "reports/p7/paper_claims_evidence.csv")
+    claims = read_csv(ROOT / "report/meta/paper_claims_evidence.csv")
     claim_ids = {r["claim_id"] for r in claims}
     missing_claims = [f"C{i:02d}" for i in range(1, 16) if f"C{i:02d}" not in claim_ids]
     table_claims = re.findall(r"\| (C\d{2}) \|", text)
     check("paper_claims_15",
           not missing_claims and [f"C{i:02d}" for i in range(1, 16)] == table_claims,
           "C01..C15 present in CSV and Appendix C" if not missing_claims
-          else f"missing {missing_claims}", "reports/p7/paper_claims_evidence.csv")
+          else f"missing {missing_claims}", "report/meta/paper_claims_evidence.csv")
 
     # Honesty guards.
     forbidden = ["已合并到上游", "PR 已合并", "PR已合并", "已获得合并", "上游已接受"]

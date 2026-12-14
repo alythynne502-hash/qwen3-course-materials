@@ -3,9 +3,9 @@
   <div class="cover-title">基于CPU-GPU异构架构的Qwen3大语言模型<br/>推理性能分析与优化</div>
   <div class="cover-title-en">Performance Analysis and Optimization of Qwen3 Large Language Model Inference on Heterogeneous CPU-GPU Architectures</div>
   <table class="cover-meta">
-    <tr><td>课程名称</td><td>____________________（按课程要求填写）</td></tr>
-    <tr><td>学生姓名</td><td>____________________</td></tr>
-    <tr><td>学　　号</td><td>____________________</td></tr>
+    <tr><td>课程名称</td><td>计算机组成与体系结构</td></tr>
+    <tr><td>学生姓名</td><td>安玲玉 熊可昕</td></tr>
+    <tr><td>学　　号</td><td>2024141530124 2024141530097</td></tr>
     <tr><td>完成日期</td><td>2026年12月</td></tr>
   </table>
   <div class="cover-note">本报告全部实验数据来自本地实验与已核验资产；<br/>封面个人信息由作者提供。</div>
@@ -15,13 +15,13 @@
 
 # 摘要
 
-大语言模型在个人计算机上的推理性能，受限于CPU核间异构、GPU显存容量、PCIe带宽与运行时线程调度等多重因素。本文以Qwen3-0.6B与Qwen3-1.7B为对象，在Intel i7-13620H与NVIDIA GeForce RTX 4060 Laptop组成的单机异构平台上，围绕“架构性能分析—配置优化—源码级优化”三个层次开展可复现实验。架构层面测量CPU/CUDA后端、线程数、P核/E核亲和性、GPU offload层数与上下文深度的交互，并用内存与PCIe微基准解释吞吐边界；配置层面系统评估7档权重量化与4种KV Cache组合在体积、困惑度、容量和吞吐上的权衡；源码层面从llama.cpp的ubatch线程池选择出发，定位原始判据`n_tokens > 1`把多序列纯解码误判为batch的缺陷，先以候选判据`n_tokens > n_seqs_unq`开展P5配对实验，再针对共享token反例改为`n_seq_tokens_total > n_seqs_unq`，形成5文件、+136/−6行的最小补丁。P5正式配对实验（候选判据版本）表明，在CPU、512输入、4并发条件下，优化版吞吐中位数由23.09提升至23.93 tokens/s，比值1.042，10,000次bootstrap 95%置信区间[1.012, 1.074]，10/10对同向，精确Wilcoxon p=0.002，TPOT下降7.2%，E2E下降4.0%；CUDA条件未检测到明确差异。P6最终补丁的独立复现方向为正，但样本仅3对（PM1比值1.012，95% CI [0.976, 1.043]），且使用不同的预构建GGUF工件，未确认P5同量级收益。本文同时保留Q5/Q3权重量化负向结果、KV Q4质量损失与上游未合并等边界，强调结论的条件性与证据等级。
+大语言模型在个人计算机上的推理性能，受限于CPU核间异构、GPU显存容量、PCIe带宽与运行时线程调度等多重因素。本文以Qwen3-0.6B与Qwen3-1.7B为对象，在Intel i7-13620H与NVIDIA GeForce RTX 4060 Laptop组成的单机异构平台上，围绕“架构性能分析—配置优化—源码级优化”三个层次开展可复现实验。架构层面测量CPU/CUDA后端、线程数、P核/E核亲和性、GPU offload层数与上下文深度的交互，并用内存与PCIe微基准解释吞吐边界；配置层面系统评估7档权重量化与4种KV Cache组合在体积、困惑度、容量和吞吐上的权衡；源码层面从llama.cpp的ubatch线程池选择出发，定位原始判据`n_tokens > 1`把多序列纯解码误判为batch的缺陷，先以候选判据`n_tokens > n_seqs_unq`开展候选配对实验配对实验，再针对共享token反例改为`n_seq_tokens_total > n_seqs_unq`，形成5文件、+136/−6行的最小补丁。正式配对实验（候选修复版本）表明，在CPU、512输入、4并发条件下，优化版吞吐中位数由23.09提升至23.93 tokens/s，比值1.042，10,000次bootstrap 95%置信区间[1.012, 1.074]，10/10对同向，精确Wilcoxon p=0.002，TPOT下降7.2%，E2E下降4.0%；CUDA条件未检测到明确差异。最终语义补丁的独立复现方向为正，但样本仅3对（PM1比值1.012，95% CI [0.976, 1.043]），且使用不同的预构建GGUF工件，未确认候选配对实验同量级收益。本文同时保留Q5/Q3权重量化负向结果、KV Q4质量损失与上游未合并等边界，强调结论的条件性与证据等级。
 
 **关键词：** 大语言模型推理；CPU-GPU异构；Qwen3；量化；KV Cache；线程池；llama.cpp；性能可复现性
 
 # Abstract
 
-Large language model (LLM) inference on personal computers is jointly constrained by heterogeneous CPU cores, GPU memory capacity, PCIe bandwidth, and runtime thread scheduling. This report studies Qwen3-0.6B and Qwen3-1.7B on a single-node heterogeneous platform consisting of an Intel Core i7-13620H CPU and an NVIDIA GeForce RTX 4060 Laptop GPU. The work follows a three-level methodology: architectural performance characterization, configuration optimization with existing weight and KV-cache quantization, and a source-level fix. At the architectural level, we measure CPU/CUDA backends, thread counts, P-core/E-core affinity, GPU offload depth, and context depth, and explain the observed ceilings with memory and PCIe microbenchmarks. At the configuration level, seven weight-quantization levels and four KV-cache combinations are evaluated for model size, perplexity, KV capacity, and throughput. At the source level, we identify the upstream predicate `n_tokens > 1` that misclassifies multi-sequence decode ubatches as batch work. We first evaluate a candidate fix `n_tokens > n_seqs_unq` in the P5 paired experiment, then replace it with `n_seq_tokens_total > n_seqs_unq` after constructing a shared-token counterexample, yielding a minimal five-file patch (+136/−6 lines). In the P5 formal paired experiment on CPU with 512-token inputs and four concurrent requests, median throughput of the candidate version increases from 23.09 to 23.93 tokens/s (ratio 1.042, 10,000-sample bootstrap 95% CI [1.012, 1.074], 10/10 pairs positive, exact Wilcoxon p=0.002), TPOT decreases by 7.2%, and end-to-end latency decreases by 4.0%. No clear difference is detected on CUDA. An independent reproduction of the final patch shows a positive direction but uses only three pairs and a different prebuilt GGUF artifact (PM1 ratio 1.012, 95% CI [0.976, 1.043]); it does not confirm a gain of the same magnitude as P5. Negative results for Q5/Q3 weight quantization, KV-cache Q4 quality loss, and the unmerged upstream status are retained. All conclusions are reported with explicit evidence levels and boundary conditions.
+Large language model (LLM) inference on personal computers is jointly constrained by heterogeneous CPU cores, GPU memory capacity, PCIe bandwidth, and runtime thread scheduling. This report studies Qwen3-0.6B and Qwen3-1.7B on a single-node heterogeneous platform consisting of an Intel Core i7-13620H CPU and an NVIDIA GeForce RTX 4060 Laptop GPU. The work follows a three-level methodology: architectural performance characterization, configuration optimization with existing weight and KV-cache quantization, and a source-level fix. At the architectural level, we measure CPU/CUDA backends, thread counts, P-core/E-core affinity, GPU offload depth, and context depth, and explain the observed ceilings with memory and PCIe microbenchmarks. At the configuration level, seven weight-quantization levels and four KV-cache combinations are evaluated for model size, perplexity, KV capacity, and throughput. At the source level, we identify the upstream predicate `n_tokens > 1` that misclassifies multi-sequence decode ubatches as batch work. We first evaluate a candidate fix `n_tokens > n_seqs_unq` in the paired validation experiment, then replace it with `n_seq_tokens_total > n_seqs_unq` after constructing a shared-token counterexample, yielding a minimal five-file patch (+136/−6 lines). In the formal paired experiment on CPU with 512-token inputs and four concurrent requests, median throughput of the candidate version increases from 23.09 to 23.93 tokens/s (ratio 1.042, 10,000-sample bootstrap 95% CI [1.012, 1.074], 10/10 pairs positive, exact Wilcoxon p=0.002), TPOT decreases by 7.2%, and end-to-end latency decreases by 4.0%. No clear difference is detected on CUDA. An independent reproduction of the final patch shows a positive direction but uses only three pairs and a different prebuilt GGUF artifact (PM1 ratio 1.012, 95% CI [0.976, 1.043]); it does not confirm a gain of the same magnitude as the candidate version. Negative results for Q5/Q3 weight quantization, KV-cache Q4 quality loss, and the unmerged upstream status are retained. All conclusions are reported with explicit evidence levels and boundary conditions.
 
 **Keywords:** LLM inference; CPU-GPU heterogeneity; Qwen3; quantization; KV cache; thread pool; llama.cpp; performance reproducibility
 
@@ -45,7 +45,7 @@ Large language model (LLM) inference on personal computers is jointly constraine
 
 课程项目要求在一台机器上完成基线复现、性能剖析、优化实现与可复现实验，并区分个人贡献与上游代码。本文选择llama.cpp作为运行时[8]，原因是它同时提供CPU与CUDA后端、GGUF量化格式[9]、连续批处理（continuous batching）与可读的线程调度代码，适合把“配置层优化”和“源码层优化”放在同一实验框架内比较。
 
-本研究的核心现象来自一个具体的调度缺陷：原始实现在提交计算图时使用`ubatch.n_tokens > 1`判断是否启用batch线程池。多序列纯解码时，每个序列各贡献一个token，ubatch的token总数大于1，于是被误判为Prefill式batch工作，转而使用`-tb`指定的较大线程池。该误判不一定造成崩溃，却可能引入额外的线程同步与调度开销。P5实验采用候选修复`n_tokens > n_seqs_unq`，它在普通多序列解码上能区分“多个单token序列”与“多token序列”；但当若干序列共享同一个token时，`n_tokens`会小于序列-token对总数，候选判据仍会漏判。P6最终以`n_seq_tokens_total > n_seqs_unq`修正该共享序列边界。本文将该问题拆解为可证伪的假设，并通过配对实验、消融、泛化与独立复现逐步收窄结论。
+本研究的核心现象来自一个具体的调度缺陷：原始实现在提交计算图时使用`ubatch.n_tokens > 1`判断是否启用batch线程池。多序列纯解码时，每个序列各贡献一个token，ubatch的token总数大于1，于是被误判为Prefill式batch工作，转而使用`-tb`指定的较大线程池。该误判不一定造成崩溃，却可能引入额外的线程同步与调度开销。正式配对实验采用候选修复`n_tokens > n_seqs_unq`，它在普通多序列解码上能区分“多个单token序列”与“多token序列”；但当若干序列共享同一个token时，`n_tokens`会小于序列-token对总数，候选判据仍会漏判。最终语义补丁以`n_seq_tokens_total > n_seqs_unq`修正该共享序列边界。本文将该问题拆解为可证伪的假设，并通过配对实验、消融、泛化与独立复现逐步收窄结论。
 
 ## 1.2 国内外研究现状
 
@@ -77,19 +77,19 @@ Large language model (LLM) inference on personal computers is jointly constraine
 
 ## 1.4 实验平台与术语约定
 
-本文中的“基线”指课程上游提交`9a278b02b83d476d7c9758c8c91e32392f896e66`（llama.cpp b12855，版本1.1.0-dev）构建的`llama-server`；“优化版”特指修复ubatch线程池谓词后的P6补丁版本`8f85082d29315553268693c570473cdf52484570`，其父提交为`51b2562cd0db941d14dd58b39ccdd84c3ecd1086`。P5实验使用的则是候选修复版本`8326f614d1b0c48e64872dface44e1c115128d3a`，其判据为`n_tokens > n_seqs_unq`；该候选版本在普通多序列解码上与最终版行为一致，但在共享token边界上仍会漏判，因此P5的4.2%结果只归属于候选判据，不能直接写成P6最终补丁的收益。P6随后在最终提交中以`n_seq_tokens_total > n_seqs_unq`替代候选判据，并单独进行了小样本复现。所有版本号、提交号与构建参数均记录在实验材料中。
+本文中的“基线”指课程上游提交`9a278b02b83d476d7c9758c8c91e32392f896e66`（llama.cpp b12855，版本1.1.0-dev）构建的`llama-server`；“优化版”特指修复ubatch线程池谓词后的最终语义补丁版本`8f85082d29315553268693c570473cdf52484570`，其父提交为`51b2562cd0db941d14dd58b39ccdd84c3ecd1086`。正式配对实验使用的则是候选修复版本`8326f614d1b0c48e64872dface44e1c115128d3a`，其判据为`n_tokens > n_seqs_unq`；该候选版本在普通多序列解码上与最终版行为一致，但在共享token边界上仍会漏判，因此候选修复版的4.2%结果只归属于候选判据，不能直接写成最终语义补丁的收益。最终补丁复现随后在最终提交中以`n_seq_tokens_total > n_seqs_unq`替代候选判据，并单独进行了小样本复现。所有版本号、提交号与构建参数均记录在实验材料中。
 
 术语约定如下。**Prefill**指对输入提示进行并行计算、填充KV Cache的阶段；**Decode**指逐token自回归生成阶段；**TTFT**为首token时延；**TPOT**为每输出token时延；**E2E**为端到端时延；**tokens/s**在本文中除非特别说明，均指聚合输出吞吐（所有并发请求的输出token数除以墙钟时间）。**n=5**表示5对配对窗口；**10/10**表示10对窗口中优化版均不低于基线；置信区间均为10,000次bootstrap中位数95%区间，未做多重比较校正，探索性条件不声称确证。
 
-“证据等级”分为三类：**正式配对实验**（P5主条件与P6复现，具备配对、区间与方向计数）、**消融/泛化实验**（P5-C/P5-D，样本较少，用于边界探测）、**探索性测量**（P2/P3/P4的单批次或少量重复，用于机制解释与配置筛选，不作为正式收益声明）。这一分级在后续表格与结论中始终保留。
+“证据等级”分为三类：**正式配对实验**（主配对条件与最终补丁复现，具备配对、区间与方向计数）、**消融/泛化实验**（消融与泛化实验，样本较少，用于边界探测）、**探索性测量**（架构/量化与并发探索实验的单批次或少量重复，用于机制解释与配置筛选，不作为正式收益声明）。这一分级在后续表格与结论中始终保留。
 
 ## 1.5 研究流程与报告组织
 
-研究流程分为七个阶段。P1完成环境、模型与工具链准备；P2进行架构层性能剖析；P3评估权重量化与KV Cache；P4定位线程池问题并进行探索性验证；P5实施正式配对实验、消融与泛化；P6形成最小补丁、测试与独立复现；P7进行数据核验、图表整理与报告撰写。各阶段的证据边界与依赖关系如图1所示。
+研究流程分为七个阶段。基础部署实验完成环境、模型与工具链准备；架构基线实验进行架构层性能剖析；量化权衡实验评估权重量化与KV Cache；并发探索实验定位线程池问题并进行探索性验证；候选配对实验实施正式配对实验、消融与泛化；最终补丁复现形成最小补丁、测试与独立复现；报告整理进行数据核验、图表整理与报告撰写。各阶段的证据边界与依赖关系如图1所示。
 
 <figure>
 <img src="figures/Mech06_research_flow.png" alt="P1-P7研究流程" />
-<figcaption>图1 P1–P7研究流程、实验证据与工程边界（机制图）</figcaption>
+<figcaption>图1 端到端研究流程、实验证据与工程边界（机制图）</figcaption>
 </figure>
 
 本文其余部分组织如下。第2章介绍Transformer解码、量化、Roofline与线程池语义，并说明统计协议；第3章给出硬件、软件、模型、指标与实验设计；第4章回答RQ1；第5章回答RQ2；第6章给出问题定位与补丁；第7章给出RQ4的效果、消融、泛化、复现与稳定性；第8章讨论适用边界与效度威胁；第9章总结并给出展望。附录给出补充图、复现命令与15条论文主张的核对摘要。
@@ -139,11 +139,11 @@ llama.cpp把一次批处理拆分为若干ubatch。每个ubatch包含若干序�
 
 <div class="formula">graph_compute(..., ubatch.n_tokens &gt; 1)</div>
 
-其隐含假设是“token数大于1即Prefill”。问题在于，多序列纯解码同样满足`n_tokens > 1`，于是被误判为batch工作并使用`-tb`线程池；但从语义上看，只有“某个序列贡献了多个token”才需要batch线程池。P5的候选修复改用：
+其隐含假设是“token数大于1即Prefill”。问题在于，多序列纯解码同样满足`n_tokens > 1`，于是被误判为batch工作并使用`-tb`线程池；但从语义上看，只有“某个序列贡献了多个token”才需要batch线程池。候选修复版的候选修复改用：
 
 <div class="formula">n_tokens &gt; n_seqs_unq</div>
 
-该判据在“每个序列各一个token”时可正确判为解码，但它仍以token行数为分子。若多个序列共享同一token，例如两行token关联的序列分别为`{0,1}`与`{0}`，则`n_tokens=2`、`n_seqs_unq=2`，候选判据为假，而序列0实际贡献了两个token，仍应启用batch线程。P6因此记录`n_seq_tokens_total = Σ n_seq_id[i]`，并定义：
+该判据在“每个序列各一个token”时可正确判为解码，但它仍以token行数为分子。若多个序列共享同一token，例如两行token关联的序列分别为`{0,1}`与`{0}`，则`n_tokens=2`、`n_seqs_unq=2`，候选判据为假，而序列0实际贡献了两个token，仍应启用batch线程。最终补丁复现因此记录`n_seq_tokens_total = Σ n_seq_id[i]`，并定义：
 
 <div class="formula">needs_batch_threads() = (n_seq_tokens_total &gt; n_seqs_unq)</div>
 
@@ -155,13 +155,13 @@ llama.cpp把一次批处理拆分为若干ubatch。每个ubatch包含若干序�
 
 本文的正式实验采用**配对窗口**设计：在同一负载下交替运行基线与优化版，形成同分布条件下的配对观测；每个窗口内包含固定数量的请求，窗口级聚合吞吐作为观测单位。对每个条件计算优化版/基线的吞吐比值，报告中位数、10,000次bootstrap中位数95%置信区间、方向计数（多少对大于1）、精确Wilcoxon双侧p值与rank-biserial效应量。
 
-选择这一协议的理由是：单次运行受后台进程、温度、页缓存与调度噪声影响；配对设计消去部分共同漂移；bootstrap区间不依赖正态假设；Wilcoxon检验适合小样本且不假设具体分布[18,19]。同时，本文明确：n=5时区间与p值的功效有限，不能把“不显著”解释为“无差异”；P5与P6的基线批次不同，不能合并统计；PM2/PM3为单配对，只报告点估计，不构造区间。
+选择这一协议的理由是：单次运行受后台进程、温度、页缓存与调度噪声影响；配对设计消去部分共同漂移；bootstrap区间不依赖正态假设；Wilcoxon检验适合小样本且不假设具体分布[18,19]。同时，本文明确：n=5时区间与p值的功效有限，不能把“不显著”解释为“无差异”；候选修复版与最终补丁的基线批次不同，不能合并统计；PM2/PM3为单配对，只报告点估计，不构造区间。
 
-多重比较方面，P5主条件为预先指定的12个条件，报告原始p值，不宣称家族错误率控制；P5-C/P5-D为消融与泛化，属于探索性分析，结论以方向与区间位置为主。所有负结果（Q5/Q3、KV Q4、CUDA中性、H2未定论）均保留，不因叙事需要删除。
+多重比较方面，主配对条件为预先指定的12个条件，报告原始p值，不宣称家族错误率控制；消融与泛化实验为消融与泛化，属于探索性分析，结论以方向与区间位置为主。所有负结果（Q5/Q3、KV Q4、CUDA中性、H2未定论）均保留，不因叙事需要删除。
 
 ## 2.7 Roofline估算示例
 
-以Qwen3-1.7B Q4_K_M为例，GGUF文件约1.282 GB。忽略激活与KV，Decode每生成一个token至少要读取一遍权重，因此若有效带宽为B GB/s，Decode吞吐的上界约为B/1.282 tokens/s。P2以51.2 GB/s作为理论参照，则上界约39.9 tokens/s；实测4线程triad为20.089 GB/s，对应上界约15.7 tokens/s；P3在6线程下测得Q4_K_M CPU Decode为21.60 tokens/s，介于两者之间，说明有效带宽高于4线程triad，但仍远低于理论峰值。该估算不构成因果证明，因为实际Decode还受反量化、SIMD、缓存命中与线程同步影响；它的价值在于给出数量级：CPU Decode的21.6 t/s并非“算力不足”，而是“带宽与开销共同限制”的合理区间。
+以Qwen3-1.7B Q4_K_M为例，GGUF文件约1.282 GB。忽略激活与KV，Decode每生成一个token至少要读取一遍权重，因此若有效带宽为B GB/s，Decode吞吐的上界约为B/1.282 tokens/s。架构基线实验以51.2 GB/s作为理论参照，则上界约39.9 tokens/s；实测4线程triad为20.089 GB/s，对应上界约15.7 tokens/s；量化权衡实验在6线程下测得Q4_K_M CPU Decode为21.60 tokens/s，介于两者之间，说明有效带宽高于4线程triad，但仍远低于理论峰值。该估算不构成因果证明，因为实际Decode还受反量化、SIMD、缓存命中与线程同步影响；它的价值在于给出数量级：CPU Decode的21.6 t/s并非“算力不足”，而是“带宽与开销共同限制”的合理区间。
 
 对Q2_K，文件约0.84 GB，按20.089 GB/s估算上界约23.9 t/s，而实测33.15 t/s，说明低比特下的有效带宽/缓存复用更高，或triad低估了实际读带宽。对F16，文件约3.88 GB，按20.089 GB/s估算上界约5.2 t/s，实测8.13 t/s，同样高于下界。两个方向的偏差提醒我们：Roofline是上界模型，不是精确预测；当实测高于“triad下界”时，不能反推“带宽不重要”，而应检查triad的线程数、访问模式与缓存效应是否与实际Decode一致。第4.6节的微基准因此只用于解释趋势，不作为定量归因。
 
@@ -186,16 +186,16 @@ llama.cpp把一次批处理拆分为若干ubatch。每个ubatch包含若干序�
 
 ## 3.2 软件栈与构建
 
-软件栈如表2所示。本项目并非所有阶段共用同一源码版本：初始框架与P2等早期实验使用`9a278b02`（b12855）；P4/P5使用课程开发分支`8326f614d`；P6独立复现以`51b2562cd`为基线，并在其上应用最终补丁`8f85082d2`。各阶段实际使用版本以原始实验记录为准。所有版本均以Release模式构建，CPU后端使用MSVC 19.51与CMake 4.3.3；CUDA后端使用CUDA 13.2。Python 3.11.7用于实验编排、统计与绘图。为保证可比性，同一实验阶段内基线与优化版使用相同的编译选项、相同的模型文件、相同的服务参数与相同的请求脚本。
+软件栈如表2所示。本项目并非所有阶段共用同一源码版本：初始框架与早期架构基线实验使用`9a278b02`（b12855）；候选修复实验使用课程开发分支`8326f614d`；最终补丁独立复现以`51b2562cd`为基线，并在其上应用最终补丁`8f85082d2`。各阶段实际使用版本以原始实验记录为准。所有版本均以Release模式构建，CPU后端使用MSVC 19.51与CMake 4.3.3；CUDA后端使用CUDA 13.2。Python 3.11.7用于实验编排、统计与绘图。为保证可比性，同一实验阶段内基线与优化版使用相同的编译选项、相同的模型文件、相同的服务参数与相同的请求脚本。
 
 <p class="tabcap">表2 软件栈与版本</p>
 
 | 软件 | 版本/提交 | 用途 |
 |---|---|---|
-| llama.cpp 初始框架 | 9a278b02b83d476d7c9758c8c91e32392f896e66（b12855） | 初始构建、P2等早期实验 |
-| llama.cpp 课程开发分支 | 8326f614d1b0c48e64872dface44e1c115128d3a | P4/P5 候选判据版本 |
-| llama.cpp P6 基线 | 51b2562cd0db941d14dd58b39ccdd84c3ecd1086 | P6 独立复现基线 |
-| llama.cpp P6 最终补丁 | 8f85082d29315553268693c570473cdf52484570 | P6 最终判据版本 |
+| llama.cpp 初始框架 | 9a278b02b83d476d7c9758c8c91e32392f896e66（b12855） | 初始构建、早期架构基线实验 |
+| llama.cpp 课程开发分支 | 8326f614d1b0c48e64872dface44e1c115128d3a | 候选修复实验 候选判据版本 |
+| llama.cpp 最新上游复现基线 | 51b2562cd0db941d14dd58b39ccdd84c3ecd1086 | 最终补丁复现 独立复现基线 |
+| llama.cpp 最终语义补丁 | 8f85082d29315553268693c570473cdf52484570 | 最终补丁复现 最终判据版本 |
 | CMake | 4.3.3 | 构建 |
 | MSVC | 19.51 | CPU编译 |
 | CUDA Toolkit | 13.2 | GPU编译与运行 |
@@ -219,10 +219,10 @@ llama.cpp把一次批处理拆分为若干ubatch。每个ubatch包含若干序�
 | 上下文长度 | 32768 | 40960 |
 | 逻辑参数量 | 1,720,574,976 | 596,049,920 |
 | 存储元素数 | 2,031,739,904 | 751,632,384 |
-| 预构建GGUF（P1/P2/P6） | `6dbdb2e3…` | `c9563381…` |
-| 自量化源模型（P3/P5） | `980712f…` | `d033240…` |
+| 预构建GGUF（基线/架构与独立复现实验） | `6dbdb2e3…` | `c9563381…` |
+| 自量化源模型（量化与正式配对验证实验） | `980712f…` | `d033240…` |
 
-模型工件存在两条并行的来源链，不能把不同仓库的revision差异误判为同一工件的revision冲突。第一条是lmstudio-community发布的预构建Q4_K_M GGUF：P1下载并记录其仓库revision为1.7B `6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4`、0.6B `c9563381d1f8c417cbed52088e96fe687e75f20f`；P2架构测量与P6独立复现继续使用该工件。第二条是官方源模型：P3从Qwen/Qwen3-1.7B的`980712f58bdf09497308d37d0e30b535064cde04`与Qwen/Qwen3-0.6B的`d033240f3f8fbdda767f6c43ba6d856b6871eaa6`下载safetensors，转换为F16 GGUF后再一步量化为Q8_0至Q2_K等档位；P5主实验使用这条链上的Q4_K_M自量化工件。两条链的revision属于不同仓库、不同工件族，本身不构成矛盾；但它们的量化生产者与文件哈希不同，因此P5与P6的性能数值不能假定为“同一工件上的重复测量”。
+模型工件存在两条并行的来源链，不能把不同仓库的revision差异误判为同一工件的revision冲突。第一条是lmstudio-community发布的预构建Q4_K_M GGUF：初始下载并记录其仓库revision为1.7B `6dbdb2e3a34cb53d8da7f5b238643e24b2bb26d4`、0.6B `c9563381d1f8c417cbed52088e96fe687e75f20f`；架构基线实验架构测量与最终补丁独立复现继续使用该工件。第二条是官方源模型：量化权衡实验从Qwen/Qwen3-1.7B的`980712f58bdf09497308d37d0e30b535064cde04`与Qwen/Qwen3-0.6B的`d033240f3f8fbdda767f6c43ba6d856b6871eaa6`下载safetensors，转换为F16 GGUF后再一步量化为Q8_0至Q2_K等档位；候选配对实验主实验使用这条链上的Q4_K_M自量化工件。两条链的revision属于不同仓库、不同工件族，本身不构成矛盾；但它们的量化生产者与文件哈希不同，因此候选修复版与最终补丁的性能数值不能假定为“同一工件上的重复测量”。
 
 质量评估使用WikiText-2困惑度（PPL）与固定提示的生成/并发一致性检查。PPL在固定上下文长度（c512、c2048、c4096等）下计算，数值越低越好。生成检查覆盖中文解释、英文摘要、代码排序、数学、事实与长文等7类提示；并发检查覆盖4个队列、每队列5次重复。所有提示与随机种子固定，基线与优化版使用相同输入。
 
@@ -245,9 +245,9 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 | 指标 | 定义 | 单位 | 备注 |
 |---|---|---|---|
-| Prefill吞吐 | 输入token数/预填充时间 | tokens/s | P2/P3基准 |
-| Decode吞吐 | 输出token数/解码时间 | tokens/s | P2/P3基准 |
-| 聚合吞吐 | 所有请求输出token数/墙钟 | tokens/s | P5/P6主指标 |
+| Prefill吞吐 | 输入token数/预填充时间 | tokens/s | 架构基线实验/P3基准 |
+| Decode吞吐 | 输出token数/解码时间 | tokens/s | 架构基线实验/P3基准 |
+| 聚合吞吐 | 所有请求输出token数/墙钟 | tokens/s | 候选配对实验/P6主指标 |
 | TTFT | 请求到首token | ms | 客户端时间戳 |
 | TPOT | 首token后每token时间 | ms | 客户端时间戳 |
 | E2E | 请求端到端时间 | ms | 客户端时间戳 |
@@ -257,23 +257,23 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 ## 3.6 实验阶段与证据等级
 
-表5汇总P1–P7各阶段的任务、主要产物与证据等级。该表是阅读后续结果的“地图”：P2/P3/P4的数值用于解释机制与筛选配置，不直接作为正式收益；P5主条件与P6复现才具备配对区间；P5-C/P5-D为消融与泛化，样本较小。
+表5汇总基础部署实验–报告整理各阶段的任务、主要产物与证据等级。该表是阅读后续结果的“地图”：架构/量化与并发探索实验的数值用于解释机制与筛选配置，不直接作为正式收益；主配对条件与最终补丁复现才具备配对区间；消融与泛化实验为消融与泛化，样本较小。
 
 <p class="tabcap">表5 实验阶段、产物与证据等级</p>
 
 | 阶段 | 任务 | 主要产物 | 证据等级 |
 |---|---|---|---|
-| P1 | 环境、模型、工具链 | 环境快照、模型清单 | 准备 |
-| P2 | 架构性能剖析 | CPU/CUDA、线程、亲和性、offload、深度、带宽 | 探索性（n=5） |
-| P3 | 量化评估 | 7档权重、4种KV、PPL、容量、吞吐 | 探索性（3轮中位数） |
-| P4 | 问题定位 | 代码路径、E7探索实验 | 探索性（单批次） |
-| P5 | 正式实验 | 65对/130窗口/320请求、消融、泛化、稳定性 | 正式配对+探索 |
-| P6 | 补丁与复现 | 5文件补丁、62→63测试、PM1–PM3 | 正式复现（样本有限） |
-| P7 | 核验与报告 | 数据一致性核验、图表与报告生成 | 审计与写作 |
+| 基础部署实验 | 环境、模型、工具链 | 环境快照、模型清单 | 准备 |
+| 架构基线实验 | 架构性能剖析 | CPU/CUDA、线程、亲和性、offload、深度、带宽 | 探索性（n=5） |
+| 量化权衡实验 | 量化评估 | 7档权重、4种KV、PPL、容量、吞吐 | 探索性（3轮中位数） |
+| 并发探索实验 | 问题定位 | 代码路径、E7探索实验 | 探索性（单批次） |
+| 候选配对实验 | 正式实验 | 65对/130窗口/320请求、消融、泛化、稳定性 | 正式配对+探索 |
+| 最终补丁复现 | 补丁与复现 | 5文件补丁、62→63测试、PM1–PM3 | 正式复现（样本有限） |
+| 报告整理 | 核验与报告 | 数据一致性核验、图表与报告生成 | 审计与写作 |
 
 ## 3.7 可复现性与效度控制
 
-统计协议如表6所示。正式条件使用配对窗口，窗口内请求数与并发数固定；每个条件报告比值中位数、bootstrap区间、方向计数、Wilcoxon p值与效应量。P5与P6的基线批次不同，不合并；PM2/PM3为单配对，只报告点估计。
+统计协议如表6所示。正式条件使用配对窗口，窗口内请求数与并发数固定；每个条件报告比值中位数、bootstrap区间、方向计数、Wilcoxon p值与效应量。候选修复版与最终补丁的基线批次不同，不合并；PM2/PM3为单配对，只报告点估计。
 
 <p class="tabcap">表6 统计协议与报告口径</p>
 
@@ -285,21 +285,21 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 | 检验 | 精确Wilcoxon双侧 | 小样本 |
 | 效应量 | rank-biserial | 方向与强度 |
 | 多重比较 | 主条件报告原始p值 | 不宣称FWER控制 |
-| 合并 | P5与P6不合并 | 基线批次不同 |
+| 合并 | 候选修复版与最终补丁不合并 | 基线批次不同 |
 
-可复现性控制包括：固定提交与构建参数；固定模型文件与量化格式；固定提示、生成长度、并发数与随机种子；实验前清理后台负载；每个条件内交替运行基线与优化版；记录原始日志、请求级指标与窗口级聚合；对异常窗口保留而非删除。P5共完成65对配对、130个窗口、320个请求；P6独立复现3个场景。所有原始数据与派生表均保存在`results/`下，报告中的每个数值都可追溯到CSV。
+可复现性控制包括：固定提交与构建参数；固定模型文件与量化格式；固定提示、生成长度、并发数与随机种子；实验前清理后台负载；每个条件内交替运行基线与优化版；记录原始日志、请求级指标与窗口级聚合；对异常窗口保留而非删除。候选配对实验共完成65对配对、130个窗口、320个请求；最终补丁独立复现3个场景。所有原始数据与派生表均保存在`results/`下，报告中的每个数值都可追溯到CSV。
 
 效度威胁主要有四类。**内部效度**：后台进程、温度与页缓存可能造成漂移，配对设计只能部分消除；**外部效度**：单机、单型号GPU、Windows环境，结论不能直接外推到服务器或多GPU；**构念效度**：聚合吞吐不能完全代表交互体验，PPL也不能完全代表生成质量；**统计效度**：n=5的区间较宽，单配对无法估计不确定性。第8章将逐项讨论。
 
 ## 3.8 公平性控制与混杂因素
 
-性能实验最容易犯的错误是“只改一个参数，却同时改变了其他条件”。本文在阶段间和阶段内分别控制以下混杂因素。**构建一致**：基线与优化版使用同一CMake选项、同一编译器、同一CUDA版本；P5的优化侧为候选判据版本`8326f614`，P6为最终判据版本`8f85082d`。两者在常规多序列解码路径上选择相同，但最终版额外修正了共享token边界；P5与P6不共享同一次构建，故不合并统计。**模型一致**：同一实验内使用同一GGUF文件与同一revision；量化实验只改量化档位，不改模型规模。**请求一致**：同一条件的提示、输入长度、生成长度、并发数、温度与随机种子固定；P5主实验的请求脚本与P6复现脚本分开，避免脚本差异伪装成版本差异。**顺序控制**：正式条件采用基线与优化版交替窗口，而不是先跑完一侧再跑另一侧；这能抵消缓慢漂移，但不能抵消交替周期内的快速抖动，因此仍需报告CV。**环境控制**：实验前清理后台负载，固定电源模式，记录温度与可用内存；P5-F的稳定性阶段因持续时间长，采用顺序运行，其比值只作描述。**预热控制**：每个条件先进行预热请求，避免首次加载、页缓存与GPU上下文初始化进入测量窗口。**失败处理**：失败窗口保留在日志中，不替换、不重跑“直到显著”；P5的有效窗口为130/130，失败0，但这不意味着其他阶段没有失败，P6的构建与测试日志同样保留。
+性能实验最容易犯的错误是“只改一个参数，却同时改变了其他条件”。本文在阶段间和阶段内分别控制以下混杂因素。**构建一致**：基线与优化版使用同一CMake选项、同一编译器、同一CUDA版本；候选修复版的优化侧为候选判据版本`8326f614`，最终补丁复现为最终判据版本`8f85082d`。两者在常规多序列解码路径上选择相同，但最终版额外修正了共享token边界；候选修复版与最终补丁不共享同一次构建，故不合并统计。**模型一致**：同一实验内使用同一GGUF文件与同一revision；量化实验只改量化档位，不改模型规模。**请求一致**：同一条件的提示、输入长度、生成长度、并发数、温度与随机种子固定；候选配对实验主实验的请求脚本与最终补丁复现脚本分开，避免脚本差异伪装成版本差异。**顺序控制**：正式条件采用基线与优化版交替窗口，而不是先跑完一侧再跑另一侧；这能抵消缓慢漂移，但不能抵消交替周期内的快速抖动，因此仍需报告CV。**环境控制**：实验前清理后台负载，固定电源模式，记录温度与可用内存；稳定性实验的稳定性阶段因持续时间长，采用顺序运行，其比值只作描述。**预热控制**：每个条件先进行预热请求，避免首次加载、页缓存与GPU上下文初始化进入测量窗口。**失败处理**：失败窗口保留在日志中，不替换、不重跑“直到显著”；候选修复版的有效窗口为130/130，失败0，但这不意味着其他阶段没有失败，最终补丁的构建与测试日志同样保留。
 
 这些控制不能消除所有偏差。例如，Windows的调度与后台更新无法完全关闭；CPU的P/E核迁移可能在同一进程内发生；GPU的时钟与温度会随相邻条件变化。本文的对策是“配对+重复+报告变异”，而不是声称“完全受控”。这也是第8.5节把内部效度列为威胁的原因。
 
 # 第4章 架构层面的性能分析（RQ1）
 
-本章回答RQ1：在固定模型与量化格式下，CPU/CUDA后端、线程数、P/E核亲和性、GPU offload层数与上下文深度如何影响Prefill与Decode吞吐；实测带宽能否解释这些现象。本章数据来自P2，属于探索性测量（n=5），用于机制解释与后续配置选择，不作为正式收益声明。
+本章回答RQ1：在固定模型与量化格式下，CPU/CUDA后端、线程数、P/E核亲和性、GPU offload层数与上下文深度如何影响Prefill与Decode吞吐；实测带宽能否解释这些现象。本章数据来自架构基线实验，属于探索性测量（n=5），用于机制解释与后续配置选择，不作为正式收益声明。
 
 ## 4.1 CPU与CUDA后端的基础差异
 
@@ -307,7 +307,7 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 <figure>
 <img src="figures/Fig01_cpu_cuda_prefill_decode.png" alt="CPU与CUDA基础吞吐" />
-<figcaption>图4 CPU与CUDA后端的基础Prefill/Decode吞吐对比（P2，n=5）</figcaption>
+<figcaption>图4 CPU与CUDA后端的基础Prefill/Decode吞吐对比（架构基线实验，n=5）</figcaption>
 </figure>
 
 <p class="tabcap">表7 CPU/CUDA基础吞吐（Q4_K_M，n=5中位数）</p>
@@ -330,7 +330,7 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 <figure>
 <img src="figures/Fig02_cpu_thread_scaling.png" alt="CPU线程扩展" />
-<figcaption>图5 CPU线程数与Prefill/Decode吞吐（P2，n=5）</figcaption>
+<figcaption>图5 CPU线程数与Prefill/Decode吞吐（架构基线实验，n=5）</figcaption>
 </figure>
 
 <p class="tabcap">表8 CPU线程数与吞吐（1.7B Q4_K_M，n=5中位数）</p>
@@ -346,31 +346,31 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 | 12 | 139.17 | 13.91 |
 | 16 | 159.04 | 15.02 |
 
-从1到8线程，Prefill提升约3.7倍，Decode提升约2.3倍；8到16线程，Prefill仅提升11.7%，Decode反而下降23.4%。这说明Decode的并行收益在8线程附近已被同步成本抵消。该结果为第6章的“多序列解码不应使用过大线程池”提供了直接动机：若ubatch的单个token工作量有限，16线程的batch池可能不如8线程的解码池。需要说明，本表是单请求测量，不能直接等同于P5的4并发场景；它只说明“线程数存在最优点”，而非“8线程一定最优”。
+从1到8线程，Prefill提升约3.7倍，Decode提升约2.3倍；8到16线程，Prefill仅提升11.7%，Decode反而下降23.4%。这说明Decode的并行收益在8线程附近已被同步成本抵消。该结果为第6章的“多序列解码不应使用过大线程池”提供了直接动机：若ubatch的单个token工作量有限，16线程的batch池可能不如8线程的解码池。需要说明，本表是单请求测量，不能直接等同于候选修复版的4并发场景；它只说明“线程数存在最优点”，而非“8线程一定最优”。
 
 ## 4.3 P核、E核与混合亲和性
 
-图6与表9比较P-core、E-core与混合亲和性。P1表示仅使用1个P核，E1仅使用1个E核，P4/E4为4个P核/4个E核，P6/P12为6个P核/12个逻辑线程，M10/M16为混合亲和性。结果显示：单个P核的Prefill约为单个E核的2.9倍，Decode约为1.9倍；4个P核的Prefill是4个E核的2.4倍，Decode为1.37倍。混合亲和性M10/M16的吞吐高于纯P核的部分配置，说明合理利用E核可以提升总吞吐，但Decode的提升有限。
+图6与表9比较P-core、E-core与混合亲和性。基础部署实验表示仅使用1个P核，E1仅使用1个E核，并发探索实验/E4为4个P核/4个E核，最终补丁复现/P12为6个P核/12个逻辑线程，M10/M16为混合亲和性。结果显示：单个P核的Prefill约为单个E核的2.9倍，Decode约为1.9倍；4个P核的Prefill是4个E核的2.4倍，Decode为1.37倍。混合亲和性M10/M16的吞吐高于纯P核的部分配置，说明合理利用E核可以提升总吞吐，但Decode的提升有限。
 
 <figure>
 <img src="figures/Fig03_core_type_comparison.png" alt="P核/E核对比" />
-<figcaption>图6 P-core、E-core与混合亲和性条件下的吞吐（P2，n=5）</figcaption>
+<figcaption>图6 P-core、E-core与混合亲和性条件下的吞吐（架构基线实验，n=5）</figcaption>
 </figure>
 
 <p class="tabcap">表9 P/E核与混合亲和性（1.7B Q4_K_M，n=5中位数）</p>
 
 | 配置 | 含义 | Prefill (tokens/s) | Decode (tokens/s) |
 |:---:|:---:|---:|---:|
-| P1 | 1个P核 | 38.74 | 8.83 |
+| 基础部署实验 | 1个P核 | 38.74 | 8.83 |
 | E1 | 1个E核 | 13.30 | 4.75 |
-| P4 | 4个P核 | 141.29 | 20.67 |
+| 并发探索实验 | 4个P核 | 141.29 | 20.67 |
 | E4 | 4个E核 | 57.84 | 15.09 |
-| P6 | 6个P核 | 190.51 | 21.43 |
+| 最终补丁复现 | 6个P核 | 190.51 | 21.43 |
 | P12 | 6P+6HT | 200.00 | 23.48 |
 | M10 | 混合10线程 | 178.43 | 19.81 |
 | M16 | 混合16线程 | 195.58 | 23.67 |
 
-该结果对实验设计的启示是：线程数相同并不意味着算力相同。P5/P6的所有正式条件均固定线程配置（`-t 8 -tb 16`或消融中的显式配置），并在同一机器上交替运行，避免亲和性漂移。对于部署，若追求Prefill吞吐，应优先使用P核；若追求能效，可把部分decode工作放到E核，但需要测量尾部时延。
+该结果对实验设计的启示是：线程数相同并不意味着算力相同。候选配对实验/最终补丁的所有正式条件均固定线程配置（`-t 8 -tb 16`或消融中的显式配置），并在同一机器上交替运行，避免亲和性漂移。对于部署，若追求Prefill吞吐，应优先使用P核；若追求能效，可把部分decode工作放到E核，但需要测量尾部时延。
 
 ## 4.4 GPU offload层数
 
@@ -378,7 +378,7 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 <figure>
 <img src="figures/Fig04_gpu_offload.png" alt="GPU offload" />
-<figcaption>图7 GPU offload层数与推理吞吐（P2 E1，1.7B Q4_K_M，n=5）</figcaption>
+<figcaption>图7 GPU offload层数与推理吞吐（架构基线实验 E1，1.7B Q4_K_M，n=5）</figcaption>
 </figure>
 
 <p class="tabcap">表10 GPU offload层数与吞吐（1.7B Q4_K_M，n=5中位数）</p>
@@ -390,7 +390,7 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 | 24 | 772.4 | 95.3 |
 | 99 | 2825.6 | 94.0 |
 
-因此，“全部offload”并非对所有指标最优。若工作负载以长输入Prefill为主，`-ngl 99`明显更好；若以短输入、长输出Decode为主，24层offload可能已经足够，全部offload反而因KV传输略降。P3的CUDA实验使用`-ngl 99`，是为了在GPU上完整评估量化；P5/P6的CUDA条件也使用全offload，以保持后端一致。
+因此，“全部offload”并非对所有指标最优。若工作负载以长输入Prefill为主，`-ngl 99`明显更好；若以短输入、长输出Decode为主，24层offload可能已经足够，全部offload反而因KV传输略降。量化实验的CUDA实验使用`-ngl 99`，是为了在GPU上完整评估量化；候选配对实验/最终补丁的CUDA条件也使用全offload，以保持后端一致。
 
 ## 4.5 上下文深度
 
@@ -398,7 +398,7 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 <figure>
 <img src="figures/Fig05_context_depth_decode.png" alt="上下文深度" />
-<figcaption>图8 上下文深度与Decode吞吐（P2 F2，1.7B Q4_K_M，n=5）</figcaption>
+<figcaption>图8 上下文深度与Decode吞吐（架构基线实验 F2，1.7B Q4_K_M，n=5）</figcaption>
 </figure>
 
 <p class="tabcap">表11 上下文深度与Decode吞吐（1.7B Q4_K_M，n=5中位数）</p>
@@ -411,13 +411,13 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 | 2048 | 15.05 | 14.34 | 71.97 |
 | 4096 | 9.36 | 11.70 | 56.73 |
 
-深度增加带来的吞吐下降不是线性的：CPU在1024→2048下降17.6%，2048→4096下降37.8%；CUDA ngl8在2048→4096下降18.4%，而1024→2048下降48.5%。这种非线性与KV Cache的分块、页表与批处理调度有关，也提示长上下文实验必须固定深度，否则不同条件不可比。P3的KV量化实验分别在depth 4096与8192下测量，正是为了把“容量收益”和“速度收益”分开。
+深度增加带来的吞吐下降不是线性的：CPU在1024→2048下降17.6%，2048→4096下降37.8%；CUDA ngl8在2048→4096下降18.4%，而1024→2048下降48.5%。这种非线性与KV Cache的分块、页表与批处理调度有关，也提示长上下文实验必须固定深度，否则不同条件不可比。量化实验的KV量化实验分别在depth 4096与8192下测量，正是为了把“容量收益”和“速度收益”分开。
 
 ## 4.6 内存与PCIe带宽
 
-表12给出P2微基准的实测带宽。CPU三阵列（triad）在4线程下为20.089 GB/s，约为理论51.2 GB/s的39.2%；GPU设备内triad中位数为93.19 GB/s，copy为104.565 GB/s；H2D pinned为12.182 GB/s、pageable为8.369 GB/s；D2H pinned为12.385 GB/s、pageable为8.005 GB/s。PCIe有效带宽约为理论16 GB/s（PCIe Gen4 ×8）的50%–77%，且pageable明显低于pinned。
+表12给出架构基线实验微基准的实测带宽。CPU三阵列（triad）在4线程下为20.089 GB/s，约为理论51.2 GB/s的39.2%；GPU设备内triad中位数为93.19 GB/s，copy为104.565 GB/s；H2D pinned为12.182 GB/s、pageable为8.369 GB/s；D2H pinned为12.385 GB/s、pageable为8.005 GB/s。PCIe有效带宽约为理论16 GB/s（PCIe Gen4 ×8）的50%–77%，且pageable明显低于pinned。
 
-<p class="tabcap">表12 内存与PCIe实测带宽（P2微基准）</p>
+<p class="tabcap">表12 内存与PCIe实测带宽（架构基线实验微基准）</p>
 
 | 路径 | 配置 | 中位数 (GB/s) | 说明 |
 |---|---|---:|---|
@@ -431,12 +431,12 @@ llama.cpp在CPU-GPU异构平台上的推理系统架构如图3所示。请求进
 
 <figure>
 <img src="figures/Fig06_memory_pcie_bandwidth.png" alt="内存与PCIe带宽" />
-<figcaption>图9 实测CPU内存、GPU设备内与PCIe有效带宽（P2微基准）</figcaption>
+<figcaption>图9 实测CPU内存、GPU设备内与PCIe有效带宽（架构基线实验微基准）</figcaption>
 </figure>
 
 带宽数据解释了4.4与4.5节的现象：部分offload时，每token需要在CPU与GPU之间传输激活/KV，H2D/D2H的有效带宽只有8–12 GB/s，远低于GPU设备内的93–105 GB/s；因此Decode在24层后不再提升，深度增加时下降更陡。全offload把KV留在GPU，虽然仍有少量传输，但主瓶颈转为GPU显存带宽，下降相对平缓。
 
-pinned与pageable的差距（H2D 12.182 vs 8.369 GB/s，D2H 12.385 vs 8.005 GB/s）说明主机端缓冲区是否页锁定会直接影响传输效率。llama.cpp在可能的情况下使用固定缓冲区，但并非所有路径都能避免pageable拷贝；这为“部分offload的Decode不稳定”提供了另一个解释：当KV/激活在pageable内存与显存之间往返时，有效带宽下降约30%，且CPU参与拷贝会占用本已紧张的线程。本文没有对每条拷贝路径做逐层计数，因此该解释只作为机制假设，不作为定量结论。CPU triad的20.089 GB/s是4线程测量，而P3 Decode使用6线程，二者线程数不同；这也是2.7节Roofline估算只能给出数量级、不能精确预测的原因。
+pinned与pageable的差距（H2D 12.182 vs 8.369 GB/s，D2H 12.385 vs 8.005 GB/s）说明主机端缓冲区是否页锁定会直接影响传输效率。llama.cpp在可能的情况下使用固定缓冲区，但并非所有路径都能避免pageable拷贝；这为“部分offload的Decode不稳定”提供了另一个解释：当KV/激活在pageable内存与显存之间往返时，有效带宽下降约30%，且CPU参与拷贝会占用本已紧张的线程。本文没有对每条拷贝路径做逐层计数，因此该解释只作为机制假设，不作为定量结论。CPU triad的20.089 GB/s是4线程测量，而量化权衡实验 Decode使用6线程，二者线程数不同；这也是2.7节Roofline估算只能给出数量级、不能精确预测的原因。
 
 ## 4.7 小结
 
@@ -446,17 +446,17 @@ RQ1的结论可归纳为四点。第一，Prefill与Decode的最优后端不同�
 
 本章结果对第5–7章形成三条约束。第一，**所有Decode实验必须固定上下文深度**。4.5节显示深度从128到4096可使CPU Decode下降62%，若不固定深度，量化或线程池的效应会被深度差异淹没。第二，**所有CPU实验必须固定线程配置与亲和性**。4.2与4.3节显示8→16线程与P/E核差异都能造成10%以上的变化，足以覆盖本文要检测的4%效应。第三，**CUDA实验必须区分全offload与部分offload**。4.4节显示`-ngl 24`与`-ngl 99`的Prefill差3.7倍、Decode却几乎相同；若混用，会把offload差异误读为修复效果。
 
-因此，P5主实验选择“1.7B Q4_K_M、输入512/4096、并发1/2/4、`-t 8 -tb 16`、CPU ngl0或CUDA ngl99、F16 KV”。这一组合不是“最优配置”，而是“把架构混杂降到可控”的实验配置。第5章的量化推荐则独立于线程池实验：量化决定每token字节数，线程池决定调度开销，两者在P5-D中交叉验证，而不是在主实验中混合。
+因此，候选配对实验主实验选择“1.7B Q4_K_M、输入512/4096、并发1/2/4、`-t 8 -tb 16`、CPU ngl0或CUDA ngl99、F16 KV”。这一组合不是“最优配置”，而是“把架构混杂降到可控”的实验配置。第5章的量化推荐则独立于线程池实验：量化决定每token字节数，线程池决定调度开销，两者在泛化实验中交叉验证，而不是在主实验中混合。
 
 ## 4.9 异常值与数据质量说明
 
-P2数据中存在少数非单调点，本文保留原值，不做平滑或删除。例如，1.7B CPU Prefill在Q8_0为77.38，低于F16的106.17，而在Q4_K_M为161.05；CUDA ngl99的Decode在ngl24为95.3、ngl99为94.0，全offload反而略低；CUDA ngl99的上下文Decode在128为85.48、512为86.11、2048为71.97、4096为56.73，512略高于128。这些点可能来自内核选择、时钟波动、后台负载或缓存状态，也可能反映真实的非单调行为。由于每个点是5次中位数而非单次，本文倾向于认为它们是“条件相关的真实波动”，而不是录入错误；但没有原始perf计数器，无法进一步归因。
+架构基线实验数据中存在少数非单调点，本文保留原值，不做平滑或删除。例如，1.7B CPU Prefill在Q8_0为77.38，低于F16的106.17，而在Q4_K_M为161.05；CUDA ngl99的Decode在ngl24为95.3、ngl99为94.0，全offload反而略低；CUDA ngl99的上下文Decode在128为85.48、512为86.11、2048为71.97、4096为56.73，512略高于128。这些点可能来自内核选择、时钟波动、后台负载或缓存状态，也可能反映真实的非单调行为。由于每个点是5次中位数而非单次，本文倾向于认为它们是“条件相关的真实波动”，而不是录入错误；但没有原始perf计数器，无法进一步归因。
 
-处理方式是：表格报告原始中位数，正文在解释趋势时避免“每增加一档必然更快/更慢”的强断言；图件保留所有点，不用拟合曲线掩盖拐点；对用于后续实验的配置（Q4_K_M、`-t 8 -tb 16`、ngl99/ngl0），单独做配对实验，而不是依赖P2的单点绝对值。这一做法牺牲了“曲线漂亮”，换取了可审计性。
+处理方式是：表格报告原始中位数，正文在解释趋势时避免“每增加一档必然更快/更慢”的强断言；图件保留所有点，不用拟合曲线掩盖拐点；对用于后续实验的配置（Q4_K_M、`-t 8 -tb 16`、ngl99/ngl0），单独做配对实验，而不是依赖架构测量实验的单点绝对值。这一做法牺牲了“曲线漂亮”，换取了可审计性。
 
 # 第5章 配置层面的性能优化：权重量化与KV Cache（RQ2）
 
-本章回答RQ2：在Qwen3-1.7B与0.6B上，权重量化与KV Cache量化如何影响模型体积、困惑度、KV容量与吞吐；在给定质量预算下应如何选择。本章数据来自P3，权重量化吞吐为3轮中位数，PPL在固定上下文长度下计算，属于配置筛选与机制分析，不作为源码修复的收益声明。
+本章回答RQ2：在Qwen3-1.7B与0.6B上，权重量化与KV Cache量化如何影响模型体积、困惑度、KV容量与吞吐；在给定质量预算下应如何选择。本章数据来自量化权衡实验，权重量化吞吐为3轮中位数，PPL在固定上下文长度下计算，属于配置筛选与机制分析，不作为源码修复的收益声明。
 
 ## 5.1 权重量化：体积与质量的权衡
 
@@ -464,7 +464,7 @@ P2数据中存在少数非单调点，本文保留原值，不做平滑或删除
 
 <figure>
 <img src="figures/Fig07_weight_quantization_size.png" alt="权重量化体积" />
-<figcaption>图10 Qwen3-1.7B各权重量化档位的GGUF文件大小（P3存储清单）</figcaption>
+<figcaption>图10 Qwen3-1.7B各权重量化档位的GGUF文件大小（量化权衡实验存储清单）</figcaption>
 </figure>
 
 <p class="tabcap">表13 权重量化：体积与PPL（Qwen3-1.7B，c512）</p>
@@ -481,7 +481,7 @@ P2数据中存在少数非单调点，本文保留原值，不做平滑或删除
 
 质量曲线在Q5与Q4之间出现明显拐点：Q6_K与Q5_K_M的PPL变化仅为−0.11%与+0.73%，而Q4_K_M升至+11.35%，Q3_K_M升至+30.60%，Q2_K完全失真（+725.49%）。这与k-bit缩放律研究的观察一致[13]：4-bit附近存在质量敏感区，低于4-bit后误差快速累积。AWQ/GPTQ等方法通过激活感知或误差补偿改善4-bit质量[11,12]，但本文使用的是GGUF内置量化，不额外调参，因此Q4_K_M的+11.35%应视为该格式在该模型上的实测代价，而非4-bit的理论下限。
 
-需要补充一项绘图口径：P3存储与PPL的CSV同时包含0.6B与1.7B行。早期绘图脚本按量化档位建立字典时未显式筛选模型，输出依赖CSV行序；在当前文件中1.7B行恰好位于0.6B之后，因此图10、图12与图15恰好显示1.7B，但该逻辑本身不稳健。本文已将绘图代码改为显式筛选`model_id == "qwen3-1.7b"`，并重新生成图件；该问题只影响绘图索引，不涉及CSV中的原始测量值。
+需要补充一项绘图口径：量化权衡实验存储与PPL的CSV同时包含0.6B与1.7B行。早期绘图脚本按量化档位建立字典时未显式筛选模型，输出依赖CSV行序；在当前文件中1.7B行恰好位于0.6B之后，因此图10、图12与图15恰好显示1.7B，但该逻辑本身不稳健。本文已将绘图代码改为显式筛选`model_id == "qwen3-1.7b"`，并重新生成图件；该问题只影响绘图索引，不涉及CSV中的原始测量值。
 
 ## 5.2 权重量化：吞吐
 
@@ -489,7 +489,7 @@ P2数据中存在少数非单调点，本文保留原值，不做平滑或删除
 
 <figure>
 <img src="figures/Fig08_weight_quantization_performance.png" alt="权重量化吞吐" />
-<figcaption>图11 权重量化档位与CPU/CUDA Decode吞吐（P3 D1，3轮中位数）</figcaption>
+<figcaption>图11 权重量化档位与CPU/CUDA Decode吞吐（量化权衡实验 D1，3轮中位数）</figcaption>
 </figure>
 
 <p class="tabcap">表14 权重量化：Prefill/Decode吞吐（1.7B，3轮中位数）</p>
@@ -514,7 +514,7 @@ Q8_0在CPU上的异常（Prefill低于F16、Decode仅16.70）值得说明。Q8_0
 
 <figure>
 <img src="figures/Fig09_weight_quantization_ppl.png" alt="权重量化PPL" />
-<figcaption>图12 Qwen3-1.7B权重量化档位的WikiText-2 PPL（P3 F1，c512）</figcaption>
+<figcaption>图12 Qwen3-1.7B权重量化档位的WikiText-2 PPL（量化权衡实验 F1，c512）</figcaption>
 </figure>
 
 这一形状对配置选择有直接含义：若把“PPL退化≤1%”作为硬约束，只有Q8_0、Q6_K、Q5_K_M合格；若放宽到12%，Q4_K_M进入；若放宽到30%，Q3_K_M进入，但已经接近“任务级可用性”的边缘；Q2_K在任何合理预算内都不可用。需要强调，PPL是平均损失，不是任务准确率；Q4_K_M的+11.35%对通用对话可能可接受，对代码、数学或长链推理则可能被放大。因此，表17的推荐必须与任务级评测结合，而不能只看PPL。
@@ -525,7 +525,7 @@ Q8_0在CPU上的异常（Prefill低于F16、Decode仅16.70）值得说明。Q8_0
 
 <figure>
 <img src="figures/Fig10_kv_capacity.png" alt="KV容量" />
-<figcaption>图13 KV Cache实际容量随上下文长度的变化（P3 E1，1.7B Q4_K_M，CPU）</figcaption>
+<figcaption>图13 KV Cache实际容量随上下文长度的变化（量化权衡实验 E1，1.7B Q4_K_M，CPU）</figcaption>
 </figure>
 
 <p class="tabcap">表15 KV Cache容量（1.7B Q4_K_M，c4096）</p>
@@ -545,7 +545,7 @@ KV容量与上下文长度近似线性：上下文翻倍，KV字节翻倍。因�
 
 <figure>
 <img src="figures/Fig11_kv_quantization_performance.png" alt="KV量化吞吐" />
-<figcaption>图14 KV Cache量化组合与Decode吞吐（P3 E2，depth 4096，3轮中位数）</figcaption>
+<figcaption>图14 KV Cache量化组合与Decode吞吐（量化权衡实验 E2，depth 4096，3轮中位数）</figcaption>
 </figure>
 
 <p class="tabcap">表16 KV量化：吞吐与PPL（1.7B Q4_K_M）</p>
@@ -557,7 +557,7 @@ KV容量与上下文长度近似线性：上下文翻倍，KV字节翻倍。因�
 | Q8/Q4 | 10.20 | 7.08 | 15.9764 | 15.2678 |
 | Q4/Q4 | 9.29 | 6.22 | 20.8381 | 20.0289 |
 
-需要区分“PPL相当”与“生成质量相当”。PPL是平均语言建模损失，不能覆盖所有任务；Q8/Q4的V端4-bit量化可能在高熵采样、长链推理或代码任务上暴露差异。本文的质量检查（第7.10节）在P5条件下使用了KV Q8/Q4，并报告了PPL一致与logprob差异；但任务级质量仍需更大规模评测。因此，Q8/Q4的推荐条件是“需要KV容量/长上下文且经过任务验证”，而不是无条件默认。
+需要区分“PPL相当”与“生成质量相当”。PPL是平均语言建模损失，不能覆盖所有任务；Q8/Q4的V端4-bit量化可能在高熵采样、长链推理或代码任务上暴露差异。本文的质量检查（第7.10节）在候选配对实验条件下使用了KV Q8/Q4，并报告了PPL一致与logprob差异；但任务级质量仍需更大规模评测。因此，Q8/Q4的推荐条件是“需要KV容量/长上下文且经过任务验证”，而不是无条件默认。
 
 ## 5.6 推荐配置
 
@@ -574,11 +574,11 @@ KV容量与上下文长度近似线性：上下文翻倍，KV字节翻倍。因�
 | 显存极度受限 | Q3_K_M | Q8 | 体积−73.6% | PPL+30.6%，不推荐默认 |
 | 不推荐 | Q2_K | Q4/Q4 | — | PPL+725.5%/+30.9% |
 
-图15把文件大小与Decode吞吐放在同一平面。CPU上，Q2_K以839 MiB获得33.15 tokens/s，Q3_K_M以1024 MiB获得27.86，Q4_K_M以1223 MiB获得21.60，Q5_K_M以1404 MiB获得20.13，Q6_K以1596 MiB获得18.68；CUDA上，Q4_K_M以1223 MiB获得120.65，Q5_K_M以1404 MiB获得110.38，Q6_K以1596 MiB获得108.64。曲线的“膝点”在Q4_K_M附近：再降低比特，吞吐增益变小而质量代价急剧上升。P3的Pareto分析在质量完整的28行中识别出24个非支配点；在“PPL退化不超过1%”的预算下，1.7B推荐Q5_K_M，0.6B推荐Q8_0。若预算放宽到10%，Q4_K_M进入候选；若预算为30%，Q3_K_M可用但需任务级验证；Q2_K不在任何合理预算内。
+图15把文件大小与Decode吞吐放在同一平面。CPU上，Q2_K以839 MiB获得33.15 tokens/s，Q3_K_M以1024 MiB获得27.86，Q4_K_M以1223 MiB获得21.60，Q5_K_M以1404 MiB获得20.13，Q6_K以1596 MiB获得18.68；CUDA上，Q4_K_M以1223 MiB获得120.65，Q5_K_M以1404 MiB获得110.38，Q6_K以1596 MiB获得108.64。曲线的“膝点”在Q4_K_M附近：再降低比特，吞吐增益变小而质量代价急剧上升。量化实验的Pareto分析在质量完整的28行中识别出24个非支配点；在“PPL退化不超过1%”的预算下，1.7B推荐Q5_K_M，0.6B推荐Q8_0。若预算放宽到10%，Q4_K_M进入候选；若预算为30%，Q3_K_M可用但需任务级验证；Q2_K不在任何合理预算内。
 
 <figure>
 <img src="figures/Fig12_quantization_tradeoff.png" alt="量化性能体积权衡" />
-<figcaption>图15 Qwen3-1.7B量化档位的性能—体积权衡（P3 D1与存储清单）</figcaption>
+<figcaption>图15 Qwen3-1.7B量化档位的性能—体积权衡（量化权衡实验 D1与存储清单）</figcaption>
 </figure>
 
 对本文的源码修复实验，选择**1.7B Q4_K_M + KV F16**作为主条件，原因是：Q4_K_M在质量与速度之间较均衡，KV F16避免把KV量化误差混入线程池效应；同时保留Q5/Q3与KV Q8/Q4作为泛化条件，以检验修复是否依赖特定量化。这样，第7章的性能结论可以归因于线程池选择，而不是量化格式变化。
@@ -589,7 +589,7 @@ RQ2的结论是：权重量化的质量拐点在Q5/Q4之间，Q5_K_M适合1%质�
 
 ## 5.8 量化与线程池的交互假设
 
-量化与线程池优化在理论上正交，但实测并非总是可加。P5-D中，Q5_K_M与Q3_K_M条件下的OPT/ORIG比值分别为0.953与0.926（均0/5），即修复反而使吞吐下降4.7%与7.4%；而Q4_K_M主条件为+4.2%，KV Q8为+4.2%，KV Q8/Q4为−1.9%。这说明“修复的收益”依赖每token字节数与KV读取模式。一个可检验的假设是：低比特权重使Decode更接近带宽上限，8线程解码池的内存级并行（MLP）低于16线程batch池，因而在Q5/Q3下损失吞吐；Q4_K_M尚未触及该边界，所以修复的调度收益占优。该假设需要硬件计数器或线程级带宽测量才能证实，本文不把它写成结论。
+量化与线程池优化在理论上正交，但实测并非总是可加。泛化实验中，Q5_K_M与Q3_K_M条件下的OPT/ORIG比值分别为0.953与0.926（均0/5），即修复反而使吞吐下降4.7%与7.4%；而Q4_K_M主条件为+4.2%，KV Q8为+4.2%，KV Q8/Q4为−1.9%。这说明“修复的收益”依赖每token字节数与KV读取模式。一个可检验的假设是：低比特权重使Decode更接近带宽上限，8线程解码池的内存级并行（MLP）低于16线程batch池，因而在Q5/Q3下损失吞吐；Q4_K_M尚未触及该边界，所以修复的调度收益占优。该假设需要硬件计数器或线程级带宽测量才能证实，本文不把它写成结论。
 
 这一交互对部署的含义是：不能把“Q4_K_M上+4.2%”直接套到Q5/Q3。若生产环境使用Q5_K_M以保质量，应重新做配对实验，或考虑“按量化档位选择线程池”的自适应策略；后者超出了本文的最小补丁范围，但为第9.2节的展望提供了具体方向。另一方面，KV Q8的+4.2%（3/3）与KV Q8/Q4的−1.9%（0/3）提示：KV量化改变的是长上下文的读取模式，修复的效果可能随上下文长度与KV类型变化；本文的l8192 CPU条件为0.973（1/4），与这一方向一致但区间跨1，不能进一步断言。
 
@@ -599,15 +599,15 @@ RQ2的结论是：权重量化的质量拐点在Q5/Q4之间，Q5_K_M适合1%质�
 
 ## 6.1 问题现象与代码定位
 
-P4在分析多并发Decode时观察到：当`-t 8 -tb 16`时，4并发纯解码的CPU吞吐低于预期；而将`-tb`调小或在某些配置下改变线程池，吞吐会变化。进一步检查发现，`llama_context::process_ubatch`在提交计算图时使用`ubatch.n_tokens > 1`作为“是否需要batch线程池”的判据：
+并发探索实验在分析多并发Decode时观察到：当`-t 8 -tb 16`时，4并发纯解码的CPU吞吐低于预期；而将`-tb`调小或在某些配置下改变线程池，吞吐会变化。进一步检查发现，`llama_context::process_ubatch`在提交计算图时使用`ubatch.n_tokens > 1`作为“是否需要batch线程池”的判据：
 
 <div class="formula">graph_compute(res-&gt;get_gf(), ubatch.n_tokens &gt; 1);</div>
 
-对于4个序列、每个序列1个token的纯解码ubatch，`n_tokens = 4 > 1`，于是被判为batch工作，使用`-tb`线程池（16线程）；而从任务粒度看，每个序列只有1个token，解码应使用`-t`线程池（8线程）。这就形成了“语义上应走解码池、实际上走了batch池”的错配。图16给出原始选择逻辑与P5候选判据的关系。
+对于4个序列、每个序列1个token的纯解码ubatch，`n_tokens = 4 > 1`，于是被判为batch工作，使用`-tb`线程池（16线程）；而从任务粒度看，每个序列只有1个token，解码应使用`-t`线程池（8线程）。这就形成了“语义上应走解码池、实际上走了batch池”的错配。图16给出原始选择逻辑与候选修复判据的关系。
 
 <figure>
 <img src="figures/Mech03_threadpool_selection.png" alt="线程池选择" />
-<figcaption>图16 原始线程池选择与P5候选判据（机制图，对应llama-context.cpp调用点）</figcaption>
+<figcaption>图16 原始线程池选择与候选修复判据（机制图，对应llama-context.cpp调用点）</figcaption>
 </figure>
 
 该缺陷的特点是：不导致错误结果，也不一定导致性能回退；当Decode与Batch线程池配置存在差异时，错误的线程池选择可能产生更明显的性能影响。若`-t == -tb`，两池相同，缺陷不可见；若并发为1，`n_tokens = 1`，走解码池；若ubatch包含多token序列（Prefill），`n_tokens > 1`且确实需要batch池。因此，问题被精确定位在“多序列纯解码”这一窄场景。
@@ -624,36 +624,36 @@ P4在分析多并发Decode时观察到：当`-t 8 -tb 16`时，4并发纯解码�
 
 假设的可证伪预测是：修复后，多序列纯解码应使用`-t`，其吞吐不低于原实现；单序列解码与Prefill路径不变；数值结果（PPL、生成token）不变。若修复后出现回退或数值变化，则假设不成立。
 
-## 6.3 P4探索性验证
+## 6.3 并发探索实验性验证
 
-P4 E7在8个场景上比较了“原始”与“候选修复”的吞吐。结果如图17所示：总吞吐从16.79提升到21.47（+27.9%），Decode吞吐从26.74提升到42.07（+57.3%），TPOT从152.23 ms降至97.35 ms（−36.1%），E2E下降22.1%。这些数字看起来很大，但E7是**单批次探索性实验**，没有配对窗口、没有置信区间、没有重复轮次，不能作为正式收益。它的作用只是证明“方向值得进一步做正式实验”，而不是“修复已获得27.9%的收益”。
+并发探索实验 E7在8个场景上比较了“原始”与“候选修复”的吞吐。结果如图17所示：总吞吐从16.79提升到21.47（+27.9%），Decode吞吐从26.74提升到42.07（+57.3%），TPOT从152.23 ms降至97.35 ms（−36.1%），E2E下降22.1%。这些数字看起来很大，但E7是**单批次探索性实验**，没有配对窗口、没有置信区间、没有重复轮次，不能作为正式收益。它的作用只是证明“方向值得进一步做正式实验”，而不是“修复已获得27.9%的收益”。
 
 <figure>
 <img src="figures/Fig13_p4_e7_exploratory.png" alt="P4 E7探索性结果" />
-<figcaption>图17 P4 E7八场景探索性吞吐比（单批次、无置信区间，不得作为正式收益）</figcaption>
+<figcaption>图17 并发探索实验 E7八场景探索性吞吐比（单批次、无置信区间，不得作为正式收益）</figcaption>
 </figure>
 
-P4还完成了代码路径审计：确认多序列纯解码在`llama_batch_allocr::init`与`ubatch_add`中构造，`n_tokens`等于序列数，`n_seqs_unq`也等于序列数；确认调用点使用`n_tokens > 1`；确认`-t`与`-tb`分别对应解码池与batch池。没有发现其他路径会在纯解码时强制使用batch池。因此，修复点可以收敛到“新增序列-token对计数 + 替换判据”。
+并发探索实验还完成了代码路径审计：确认多序列纯解码在`llama_batch_allocr::init`与`ubatch_add`中构造，`n_tokens`等于序列数，`n_seqs_unq`也等于序列数；确认调用点使用`n_tokens > 1`；确认`-t`与`-tb`分别对应解码池与batch池。没有发现其他路径会在纯解码时强制使用batch池。因此，修复点可以收敛到“新增序列-token对计数 + 替换判据”。
 
-## 6.4 候选修复与P5实验设计
+## 6.4 候选修复与正式配对实验设计
 
-P5把修复方案与线程配置放在一个2×2×2的消融框架中：线程配置`(t, tb)`取`(8,8)`、`(8,16)`、`(16,8)`、`(16,16)`，每个配置有ORIG与OPT两侧，共16个单元C1–C8（奇数ORIG、偶数OPT），每单元在np1与np4下各5对。主实验则固定`-t 8 -tb 16`，在6个CPU条件与6个CUDA条件上做配对窗口。
+候选配对实验把修复方案与线程配置放在一个2×2×2的消融框架中：线程配置`(t, tb)`取`(8,8)`、`(8,16)`、`(16,8)`、`(16,16)`，每个配置有ORIG与OPT两侧，共16个单元C1–C8（奇数ORIG、偶数OPT），每单元在np1与np4下各5对。主实验则固定`-t 8 -tb 16`，在6个CPU条件与6个CUDA条件上做配对窗口。
 
-P5所测的“OPT”是候选修复版本`8326f614d`，其判据为`n_tokens > n_seqs_unq`，而不是P6最终的`n_seq_tokens_total > n_seqs_unq`。在P5的多序列纯解码负载中，每个序列各有一个token且没有共享token，两个判据给出相同的线程池选择；因此P5测到的是候选判据在常规解码路径上的效果。P6后来发现共享token反例：两行token的序列id为`{0,1}`与`{0}`时，`n_tokens=2`、`n_seqs_unq=2`、`n_seq_tokens_total=3`，候选判据为假而最终判据为真。该边界由P6原生测试构造覆盖，但没有进入P5的端到端性能实验，故P5的4.2%不能外推为“最终判据在所有ubatch形态上的收益”。
+候选配对实验所测的“OPT”是候选修复版本`8326f614d`，其判据为`n_tokens > n_seqs_unq`，而不是最终语义补丁的`n_seq_tokens_total > n_seqs_unq`。在候选修复版的多序列纯解码负载中，每个序列各有一个token且没有共享token，两个判据给出相同的线程池选择；因此候选配对实验测到的是候选判据在常规解码路径上的效果。最终补丁复现后来发现共享token反例：两行token的序列id为`{0,1}`与`{0}`时，`n_tokens=2`、`n_seqs_unq=2`、`n_seq_tokens_total=3`，候选判据为假而最终判据为真。该边界由最终补丁复现原生测试构造覆盖，但没有进入候选修复版的端到端性能实验，故候选修复版的4.2%不能外推为“最终判据在所有ubatch形态上的收益”。
 
-需要特别说明条件标签。按单元定义：C1/C2=(8,8)、C3/C4=(8,16)、C5/C6=(16,8)、C7/C8=(16,16)。因此H2=C4/C3是`t8/tb16`下的修复效果，H3=C6/C5是`t16/tb8`下的修复效果。P5报告表格中的H2/H3行标签曾出现互换笔误；本文以单元定义为准，并在内容审计中记录该笔误，不修改P5原始数据。
+需要特别说明条件标签。按单元定义：C1/C2=(8,8)、C3/C4=(8,16)、C5/C6=(16,8)、C7/C8=(16,16)。因此H2=C4/C3是`t8/tb16`下的修复效果，H3=C6/C5是`t16/tb8`下的修复效果。候选配对实验报告表格中的H2/H3行标签曾出现互换笔误；本文以单元定义为准，并在内容审计中记录该笔误，不修改候选配对实验原始数据。
 
 主实验的负载为1.7B Q4_K_M、输入512或4096、并发1/2/4、输出固定；每个条件5对，CPU l512 np4因稳定性和代表性追加到10对。CUDA条件使用`-ngl 99`，以评估全offload下的修复效果；由于CUDA主计算不在CPU线程池，预期接近中性。
 
 ## 6.5 语义分析与边界
 
-修复的语义边界有三个。第一，**不主动修改计算图**：补丁只改变线程池选择，不修改算子数学定义、量化算法或采样逻辑；在相同后端、线程数、模型与采样参数的已测条件下，数值一致性检查通过。第二，**不改变Prefill**：Prefill的ubatch通常有`n_seq_tokens_total > n_seqs_unq`，仍使用batch池；单序列Decode的`n_tokens=1`，仍使用解码池。第三，**共享token**：当一个token属于多个序列时，`n_tokens`可能小于序列-token对总数；新判据用`n_seq_tokens_total`而非`n_tokens`，可以正确识别“需要batch线程”的情况。P6测试专门覆盖了该边界。
+修复的语义边界有三个。第一，**不主动修改计算图**：补丁只改变线程池选择，不修改算子数学定义、量化算法或采样逻辑；在相同后端、线程数、模型与采样参数的已测条件下，数值一致性检查通过。第二，**不改变Prefill**：Prefill的ubatch通常有`n_seq_tokens_total > n_seqs_unq`，仍使用batch池；单序列Decode的`n_tokens=1`，仍使用解码池。第三，**共享token**：当一个token属于多个序列时，`n_tokens`可能小于序列-token对总数；新判据用`n_seq_tokens_total`而非`n_tokens`，可以正确识别“需要batch线程”的情况。最终补丁复现测试专门覆盖了该边界。
 
-另一个边界是**线程数相同**：当`-t == -tb`时，修复不改变实际线程池，因此性能差异应接近零。P5的H1空对照（C2/C1与C8/C7）正是为此设计：若在`t==tb`时仍观察到显著差异，则说明实验噪声或实现有其他副作用。实测H1的CI均跨1，支持“修复只在两池不同时生效”的机制解释。
+另一个边界是**线程数相同**：当`-t == -tb`时，修复不改变实际线程池，因此性能差异应接近零。候选修复版的H1空对照（C2/C1与C8/C7）正是为此设计：若在`t==tb`时仍观察到显著差异，则说明实验噪声或实现有其他副作用。实测H1的CI均跨1，支持“修复只在两池不同时生效”的机制解释。
 
 ## 6.6 最终补丁
 
-P6最终补丁提交为`8f85082d29315553268693c570473cdf52484570`，父提交`51b2562cd0db941d14dd58b39ccdd84c3ecd1086`，共修改5个文件，+136/−6行：
+最终语义补丁提交为`8f85082d29315553268693c570473cdf52484570`，父提交`51b2562cd0db941d14dd58b39ccdd84c3ecd1086`，共修改5个文件，+136/−6行：
 
 - `src/llama-batch.h`：在`llama_ubatch`中新增`n_seq_tokens_total`字段与`needs_batch_threads()`谓词；
 - `src/llama-batch.cpp`：在`init`、`ubatch_reserve`、`ubatch_add`三条构造路径中计算并填充`n_seq_tokens_total`；
@@ -665,7 +665,7 @@ P6最终补丁提交为`8f85082d29315553268693c570473cdf52484570`，父提交`51
 
 <figure>
 <img src="figures/Mech04_p6_predicate.png" alt="P6谓词" />
-<figcaption>图18 P6最终谓词与共享序列边界的三个ubatch实例（机制图）</figcaption>
+<figcaption>图18 最终语义补丁谓词与共享序列边界的三个ubatch实例（机制图）</figcaption>
 </figure>
 
 补丁的设计原则是“最小语义修正”：不引入新的调度器、不改变API、不增加可配置开关，也不主动修改算子数学定义或量化算法。新增字段是`uint32_t`，在每个ubatch构造点线性累加`n_seq_id`，复杂度为O(n_tokens)，相对于后续矩阵计算可忽略。谓词为一次整数比较，无锁、无分配、无异常路径。
@@ -676,14 +676,14 @@ P6最终补丁提交为`8f85082d29315553268693c570473cdf52484570`，父提交`51
 
 <figure>
 <img src="figures/Mech05_p6_call_path.png" alt="P6调用路径" />
-<figcaption>图19 P6补丁在生产代码中的调用路径与行号（机制图）</figcaption>
+<figcaption>图19 最终语义补丁在生产代码中的调用路径与行号（机制图）</figcaption>
 </figure>
 
-并发安全还需要考虑“共享序列”与“KV Cache写入”。修复只改线程池选择，不改KV写入顺序与同步；共享token的`n_seq_id`在批次构造时已确定，`n_seq_tokens_total`只是对其求和，不引入新的共享状态。因此，原有对KV Cache的并发保护仍然有效。P6的测试与P5的质量检查没有发现数值差异，支持这一判断。
+并发安全还需要考虑“共享序列”与“KV Cache写入”。修复只改线程池选择，不改KV写入顺序与同步；共享token的`n_seq_id`在批次构造时已确定，`n_seq_tokens_total`只是对其求和，不引入新的共享状态。因此，原有对KV Cache的并发保护仍然有效。最终补丁的测试与候选修复版的质量检查没有发现数值差异，支持这一判断。
 
 ## 6.8 测试与回归
 
-P6在补丁前后运行了`test-batch-alloc`。基线为62个测试、412个断言；补丁后为63个测试、456个断言、0失败。新增测试覆盖：
+最终补丁复现在补丁前后运行了`test-batch-alloc`。基线为62个测试、412个断言；补丁后为63个测试、456个断言、0失败。新增测试覆盖：
 
 1. 单token解码：`n_seq_tokens_total=1`，`needs_batch_threads()`为假；
 2. 单序列3-token Prefill：`n_seq_tokens_total=3`，为真；
@@ -692,7 +692,7 @@ P6在补丁前后运行了`test-batch-alloc`。基线为62个测试、412个断�
 5. 两序列各2-token Prefill：`n_seq_tokens_total=4`，为真；
 6. 共享token：同一token属于多个序列，`n_seq_tokens_total`大于`n_tokens`，为真。
 
-此外，P6构建了CPU与CUDA版本，运行了`llama-cli`与`llama-batched-bench`冒烟测试，确认服务可启动、请求可完成、无断言失败。完整`pytest tests`因P2/P3存在同名`test_analysis.py`而收集冲突，本文不掩饰这一点；分阶段运行的结果为235个测试通过（P1 27、P2 118、P3 53、P4 19、P5 6、P6 12）。这是仓库测试目录布局的历史问题，本文未改动该布局。
+此外，最终补丁复现构建了CPU与CUDA版本，运行了`llama-cli`与`llama-batched-bench`冒烟测试，确认服务可启动、请求可完成、无断言失败。完整`pytest tests`因架构基线实验/P3存在同名`test_analysis.py`而收集冲突，本文不掩饰这一点；分阶段运行的结果为235个测试通过（基础部署实验 27、架构基线实验 118、量化权衡实验 53、并发探索实验 19、候选配对实验 6、最终补丁复现 12）。这是仓库测试目录布局的历史问题，本文未改动该布局。
 
 ## 6.9 小结
 
@@ -702,23 +702,23 @@ RQ3的结论是：上游确实存在“多序列纯解码被`n_tokens > 1`误判
 
 最小补丁的价值不仅在于“改动少”，还在于“容易审查、容易回退、容易适配上游”。本补丁没有新增公开API、没有改变`llama_ubatch`的内存布局顺序（新字段放在`n_seqs_unq`之后、`n_pos`之前），也没有引入动态分配；所有构造点都显式初始化新字段，避免未初始化值。对上游而言，审查者可以逐点检查：`init`、`ubatch_reserve`、`ubatch_add`与DSV4 raw write四条路径是否都填入正确的`n_seq_tokens_total`；`needs_batch_threads()`是否只在`process_ubatch`调用；测试是否覆盖共享token。若上游后续重构ubatch构造，最可能的风险是“新增构造点忘记填字段”，因此测试应随构造点增加而扩展，而不是只测当前路径。
 
-补丁不包含性能调优、日志格式变更或线程池实现改动，这降低了合并冲突的概率。它也不依赖P5/P6的实验脚本，因而可以在上游独立构建与测试。需要说明：P6补丁尚未上游合并，最新上游`d3178706…`没有该修复；本文不能把本地提交描述为“已被接受”。若未来上游采用不同谓词（例如直接检查`n_seq_tokens > 1`），语义上可能等价，但仍需验证共享token与多序列Prefill边界；这也是第9.2节建议补充跨平台CI的原因。
+补丁不包含性能调优、日志格式变更或线程池实现改动，这降低了合并冲突的概率。它也不依赖候选配对实验/最终补丁的实验脚本，因而可以在上游独立构建与测试。需要说明：最终语义补丁尚未上游合并，最新上游`d3178706…`没有该修复；本文不能把本地提交描述为“已被接受”。若未来上游采用不同谓词（例如直接检查`n_seq_tokens > 1`），语义上可能等价，但仍需验证共享token与多序列Prefill边界；这也是第9.2节建议补充跨平台CI的原因。
 
 ## 6.11 替代方案与取舍
 
-在确定最终补丁前，P5评估过几种更简单的替代方案。**方案A：全局调小`-tb`**。把`-tb`从16降到8，可让多序列解码少用线程，但也会让Prefill与真正的batch工作失去16线程并行；H4 C1/C3显示`tb 8→16`本身有约+4.8%的配置收益，全局降`tb`会抵消这部分收益。**方案B：所有ubatch都用解码池**。这会让Prefill明显变慢，因为Prefill需要batch池并行处理序列内多token；P2的Prefill对线程数敏感，方案B不可取。**方案C：用`n_seqs_unq > 1`判断**。多序列解码的`n_seqs_unq > 1`，会被误判为batch；多序列Prefill也满足该条件，无法区分两者。**方案D：用`n_seq_tokens > 1`判断**。`n_seq_tokens`是“每序列token数”，在等长序列上可区分，但共享token或不等长序列可能失真；P6测试中的共享行正是一个反例。**方案E：在server层按请求并发数选择线程池**。这只覆盖HTTP路径，覆盖不了库调用与其他前端，且把调度语义上移会重复运行时逻辑。
+在确定最终补丁前，候选配对实验评估过几种更简单的替代方案。**方案A：全局调小`-tb`**。把`-tb`从16降到8，可让多序列解码少用线程，但也会让Prefill与真正的batch工作失去16线程并行；H4 C1/C3显示`tb 8→16`本身有约+4.8%的配置收益，全局降`tb`会抵消这部分收益。**方案B：所有ubatch都用解码池**。这会让Prefill明显变慢，因为Prefill需要batch池并行处理序列内多token；架构测量实验的Prefill对线程数敏感，方案B不可取。**方案C：用`n_seqs_unq > 1`判断**。多序列解码的`n_seqs_unq > 1`，会被误判为batch；多序列Prefill也满足该条件，无法区分两者。**方案D：用`n_seq_tokens > 1`判断**。`n_seq_tokens`是“每序列token数”，在等长序列上可区分，但共享token或不等长序列可能失真；最终补丁复现测试中的共享行正是一个反例。**方案E：在server层按请求并发数选择线程池**。这只覆盖HTTP路径，覆盖不了库调用与其他前端，且把调度语义上移会重复运行时逻辑。
 
 最终选择“在ubatch结构体内记录`n_seq_tokens_total`，用`> n_seqs_unq`判断”，原因是它在语义上精确、在实现上局部、在测试上可构造、在性能上只需一次O(n)累加。代价是每个ubatch多4字节，以及所有构造点都必须初始化新字段；后者由编译器的结构体初始化检查与测试覆盖共同兜底。该取舍体现了一个原则：**优先修正语义，而不是用参数或外部策略绕过语义**。
 
 # 第7章 优化效果、稳定性与可复现性（RQ4）
 
-本章回答RQ4：修复带来的收益是否在重复实验、消融、泛化与独立复现中保持方向一致；其置信区间、效应量与适用边界如何。本章的主证据是P5正式配对实验（65对、130窗口、320请求）与P6独立复现（3个场景），辅以P5-C消融、P5-D泛化与P5-F稳定性。所有结果均保留负向与未定论项。
+本章回答RQ4：修复带来的收益是否在重复实验、消融、泛化与独立复现中保持方向一致；其置信区间、效应量与适用边界如何。本章的主证据是候选修复版正式配对实验（65对、130窗口、320请求）与最终补丁独立复现（3个场景），辅以消融实验消融、泛化实验泛化与稳定性实验稳定性。所有结果均保留负向与未定论项。
 
 ## 7.1 正式实验设计
 
-P5主实验固定1.7B Q4_K_M、`-t 8 -tb 16`，在CPU与CUDA各6个条件上测量：输入长度512/4096 × 并发1/2/4。每个条件5对，CPU l512 np4追加到10对。每对由基线与优化版交替运行，窗口内请求数固定，窗口级聚合吞吐作为观测单位。主指标为OPT/ORIG吞吐比值；同时记录TTFT、TPOT、E2E、RSS与显存。
+候选配对实验主实验固定1.7B Q4_K_M、`-t 8 -tb 16`，在CPU与CUDA各6个条件上测量：输入长度512/4096 × 并发1/2/4。每个条件5对，CPU l512 np4追加到10对。每对由基线与优化版交替运行，窗口内请求数固定，窗口级聚合吞吐作为观测单位。主指标为OPT/ORIG吞吐比值；同时记录TTFT、TPOT、E2E、RSS与显存。
 
-这里的“优化版”是P5候选判据版本`8326f614d`（`n_tokens > n_seqs_unq`），不是P6最终版本`8f85082d`（`n_seq_tokens_total > n_seqs_unq`）。P5的全部端到端性能数字都属于候选判据版本；P6只对最终版本做了3个场景的独立复现，两者不合并统计。模型工件也不同：P5使用P3从官方源模型`980712f…`自行转换并量化的Q4_K_M，P6使用P1/P2记录的预构建GGUF（`6dbdb2e3…`）。因此，P5与P6的差异同时包含判据版本、运行时基线和GGUF生产者三方面因素，不能把P6的未复现单独归因于判据变化。
+这里的“优化版”是候选修复版本`8326f614d`（`n_tokens > n_seqs_unq`），不是最终语义补丁版本`8f85082d`（`n_seq_tokens_total > n_seqs_unq`）。候选修复版的全部端到端性能数字都属于候选判据版本；最终补丁复现只对最终版本做了3个场景的独立复现，两者不合并统计。模型工件也不同：候选配对实验使用量化权衡实验从官方源模型`980712f…`自行转换并量化的Q4_K_M，最终补丁复现使用基础部署实验/P2记录的预构建GGUF（`6dbdb2e3…`）。因此，候选修复版与最终补丁的差异同时包含判据版本、运行时基线和GGUF生产者三方面因素，不能把最终补丁的未复现单独归因于判据变化。
 
 为减少漂移，实验前清理后台负载，固定电源模式与散热条件，记录温度与可用内存；所有请求使用相同提示与生成长度；失败窗口保留在日志中，不替换。CUDA条件使用`-ngl 99`，CPU条件使用`-ngl 0`。
 
@@ -728,14 +728,14 @@ P5主实验固定1.7B Q4_K_M、`-t 8 -tb 16`，在CPU与CUDA各6个条件上测�
 
 <figure>
 <img src="figures/Fig14_p5_cpu_throughput.png" alt="P5 CPU吞吐" />
-<figcaption>图20 P5正式实验CPU吞吐：ORIG与OPT配对窗口（注意面板量纲不同）</figcaption>
+<figcaption>图20 候选配对实验正式实验CPU吞吐：ORIG与OPT配对窗口（注意面板量纲不同）</figcaption>
 </figure>
 
 图21给出TPOT与E2E的降幅。CPU l512 np4的TPOT下降7.2%，E2E下降4.0%，TTFT基本持平；l512 np2的TPOT下降8.4%。l4096 np2的吞吐比值虽为1.052，但置信区间跨1，TPOT下降7.9%（5/5），说明Decode层收益仍在，只是被Prefill主导的墙钟稀释。
 
 <figure>
 <img src="figures/Fig15_p5_tpot_e2e.png" alt="P5 TPOT与E2E" />
-<figcaption>图21 P5正式实验TPOT与E2E时延降幅（配对窗口中位数）</figcaption>
+<figcaption>图21 候选配对实验正式实验TPOT与E2E时延降幅（配对窗口中位数）</figcaption>
 </figure>
 
 主结果可概括为：**CPU l512 np4是唯一在正式主条件中同时满足“区间排除1、方向10/10、精确Wilcoxon p<0.01”的条件**；l512 np2方向5/5但p=0.063；其余CPU条件区间跨1；CUDA全部条件区间跨1。因此，本文的正式收益声明只针对CPU l512 np4，其他条件作为方向性证据或中性证据。
@@ -748,10 +748,10 @@ TTFT、TPOT与E2E的相对变化进一步限定了收益的位置。TTFT基本�
 
 <figure>
 <img src="figures/Fig16_p5_ratio_forest.png" alt="P5森林图" />
-<figcaption>图22 P5十二个主条件的吞吐比值与95% bootstrap置信区间</figcaption>
+<figcaption>图22 候选配对实验十二个主条件的吞吐比值与95% bootstrap置信区间</figcaption>
 </figure>
 
-<p class="tabcap">表18 P5主条件：吞吐比值、区间与方向（OPT/ORIG）</p>
+<p class="tabcap">表18 主配对条件：吞吐比值、区间与方向（OPT/ORIG）</p>
 
 | 条件 | n | 比值 | 95% CI | 正/负 | Wilcoxon p |
 |---|---:|---:|---|---:|---:|
@@ -776,10 +776,10 @@ TTFT、TPOT与E2E的相对变化进一步限定了收益的位置。TTFT基本�
 
 <figure>
 <img src="figures/Fig17_p5_ablation.png" alt="P5消融" />
-<figcaption>图23 P5线程配置消融（H2=C4/C3=8/16，H3=C6/C5=16/8）</figcaption>
+<figcaption>图23 候选配对实验线程配置消融（H2=C4/C3=8/16，H3=C6/C5=16/8）</figcaption>
 </figure>
 
-<p class="tabcap">表19 P5线程配置消融（比值，[95% CI]）</p>
+<p class="tabcap">表19 候选配对实验线程配置消融（比值，[95% CI]）</p>
 
 | 对比 | 单元含义 | np1 | np4 |
 |---|---|---|---:|
@@ -792,11 +792,11 @@ TTFT、TPOT与E2E的相对变化进一步限定了收益的位置。TTFT基本�
 | H4 C4/C7 | OPT (8,16) vs ORIG (16,16) | 0.996 [0.883, 1.253] | 0.985 [0.710, 1.072] |
 | 交互 | (C4/C2)×(C1/C3) | 1.015 | 1.051 |
 
-消融给出三点信息。第一，H1空对照的区间均跨1，说明当两池相同时修复没有可测影响，协议没有明显偏置。第二，H2在np4的点估计为0.972、区间[0.791,1.132]，5对样本下无法确认；这与P5-B 10对直接测量（+4.2%）并不矛盾，而是功效不足。第三，H4 C1/C3在np4为0.954、区间[0.919,0.995]、方向0/5，说明在ORIG下把`tb`从8调到16本身带来约+4.8%的配置收益。将两者结合：主配置`-t 8 -tb 16`让Prefill继续用16线程batch池，而修复让纯解码改用8线程解码池，理论上可同时获得配置与修复的收益；但消融的5对样本不足以独立证明“可加”，交互比1.015/1.051只作描述。
+消融给出三点信息。第一，H1空对照的区间均跨1，说明当两池相同时修复没有可测影响，协议没有明显偏置。第二，H2在np4的点估计为0.972、区间[0.791,1.132]，5对样本下无法确认；这与主配对实验 10对直接测量（+4.2%）并不矛盾，而是功效不足。第三，H4 C1/C3在np4为0.954、区间[0.919,0.995]、方向0/5，说明在ORIG下把`tb`从8调到16本身带来约+4.8%的配置收益。将两者结合：主配置`-t 8 -tb 16`让Prefill继续用16线程batch池，而修复让纯解码改用8线程解码池，理论上可同时获得配置与修复的收益；但消融的5对样本不足以独立证明“可加”，交互比1.015/1.051只作描述。
 
 ## 7.5 作用机制
 
-修复的机制是“选对线程池”，而不是“算得更快”。P5-F的动态错峰诊断直接观测了ubatch流向：在4请求、128/1024输入、32/128生成的负载下，共记录138个ubatch；其中纯解码131个，ORIG有129个走batch池，OPT为0个；prefill 7个，两版均走batch池。也就是说，修复几乎把所有纯解码ubatch从`-tb`切到了`-t`，而Prefill路径保持不变。这一观测与谓词语义完全一致，是比吞吐数字更直接的机制证据。
+修复的机制是“选对线程池”，而不是“算得更快”。稳定性实验的动态错峰诊断直接观测了ubatch流向：在4请求、128/1024输入、32/128生成的负载下，共记录138个ubatch；其中纯解码131个，ORIG有129个走batch池，OPT为0个；prefill 7个，两版均走batch池。也就是说，修复几乎把所有纯解码ubatch从`-tb`切到了`-t`，而Prefill路径保持不变。这一观测与谓词语义完全一致，是比吞吐数字更直接的机制证据。
 
 线程池切换为什么能带来约4%的吞吐？多序列纯解码的每个序列只有1个token，单个ubatch的矩阵乘规模小；16线程的batch池需要更多的任务分发、同步与尾部等待，而8线程解码池的固定开销更低。TPOT下降7.2%而TTFT持平，说明收益集中在Decode阶段；E2E只下降4.0%，因为Prefill与排队时间未被优化。CUDA的主计算不在CPU线程池，故接近中性，这也符合机制。
 
@@ -806,10 +806,10 @@ TTFT、TPOT与E2E的相对变化进一步限定了收益的位置。TTFT基本�
 
 <figure>
 <img src="figures/Fig18_p5_generalization_negative.png" alt="P5泛化与负向结果" />
-<figcaption>图24 P5泛化与敏感性条件，包括Q5_K_M/Q3_K_M负向结果</figcaption>
+<figcaption>图24 候选修复版泛化与敏感性条件，包括Q5_K_M/Q3_K_M负向结果</figcaption>
 </figure>
 
-<p class="tabcap">表20 P5泛化与敏感性（OPT/ORIG，n与方向）</p>
+<p class="tabcap">表20 候选修复版泛化与敏感性（OPT/ORIG，n与方向）</p>
 
 | 条件 | n | 比值 | 95% CI | 正/负 |
 |---|---:|---:|---|---:|
@@ -835,14 +835,14 @@ KV Q8/Q4的−1.9%（0/3）同样说明“修复+KV量化”不是无条件叠�
 
 ## 7.7 独立复现
 
-P6在补丁提交上重新构建，独立运行PM1–PM3。PM1为CPU l512 np4，3对；PM2为CPU l512 np1，1对；PM3为CUDA l512 np4，1对。这里的补丁是最终判据版本`8f85082d`，与P5候选版本`8326f614`不同；P6使用的模型也是P1/P2的预构建Q4_K_M GGUF（1.7B revision `6dbdb2e3…`），而非P5所用的P3自量化工件。结果如表21与图25。
+最终补丁复现在补丁提交上重新构建，独立运行PM1–PM3。PM1为CPU l512 np4，3对；PM2为CPU l512 np1，1对；PM3为CUDA l512 np4，1对。这里的补丁是最终判据版本`8f85082d`，与候选修复版本`8326f614`不同；最终补丁复现使用的模型也是基础部署实验/架构测量实验的预构建Q4_K_M GGUF（1.7B revision `6dbdb2e3…`），而非候选配对实验所用的量化权衡实验自量化工件。结果如表21与图25。
 
 <figure>
 <img src="figures/Fig20_p6_reproduction.png" alt="P6复现" />
-<figcaption>图25 P6独立复现PM1–PM3（PM1 n=3；PM2/PM3单配对，无置信区间）</figcaption>
+<figcaption>图25 最终补丁独立复现PM1–PM3（PM1 n=3；PM2/PM3单配对，无置信区间）</figcaption>
 </figure>
 
-<p class="tabcap">表21 P6独立复现（OPT/ORIG）</p>
+<p class="tabcap">表21 最终补丁独立复现（OPT/ORIG）</p>
 
 | 场景 | n | ORIG (t/s) | OPT (t/s) | 比值 | 95% CI | 方向 |
 |---|---:|---:|---:|---:|---|---:|
@@ -850,26 +850,26 @@ P6在补丁提交上重新构建，独立运行PM1–PM3。PM1为CPU l512 np4，
 | PM2 CPU l512 np1 | 1 | 16.641 | 16.181 | 0.972 | — | 0/1 |
 | PM3 CUDA l512 np4 | 1 | 345.072 | 348.275 | 1.009 | — | 1/0 |
 
-PM1的比值1.012、区间[0.976,1.043]，方向2/1，未达到统计显著；它**没有复现P5的+4.2%**，但也**没有否定小正效应**——区间包含1与1.04，样本只有3对。PM2为单配对0.972，说明单序列条件可能出现小幅回退（与线程池切换的预期中性不符，但单样本不能下结论）；PM3为单配对1.009，CUDA接近中性，与机制一致。
+PM1的比值1.012、区间[0.976,1.043]，方向2/1，未达到统计显著；它**没有复现候选修复版的+4.2%**，但也**没有否定小正效应**——区间包含1与1.04，样本只有3对。PM2为单配对0.972，说明单序列条件可能出现小幅回退（与线程池切换的预期中性不符，但单样本不能下结论）；PM3为单配对1.009，CUDA接近中性，与机制一致。
 
-因此，RQ4的复现结论应表述为：“方向一致但证据有限；P5的最强主条件在P6中未能以统计显著的方式复现。”这比“修复已稳定获得4%收益”更准确，也更符合数据。P6的贡献在于独立构建、测试与方向性复现，而不是重复P5的显著性。
+因此，RQ4的复现结论应表述为：“方向一致但证据有限；候选修复版的最强主条件在最终补丁复现中未能以统计显著的方式复现。”这比“修复已稳定获得4%收益”更准确，也更符合数据。最终补丁的贡献在于独立构建、测试与方向性复现，而不是重复候选修复版的显著性。
 
-## 7.8 P5与P6证据并列
+## 7.8 候选修复版与最终补丁证据并列
 
-图26把P5与P6的CPU/CUDA结果并列。需要强调：两者的基线批次、构建时间与样本量不同，P5的CPU l512 np4基线中位数为23.09 t/s，P6为27.60 t/s；这不是同一基线，不能合并统计，也不能用P6的绝对值去否定P5。并列的目的是看“方向是否一致”，而不是“数值是否相等”。
+图26把候选修复版与最终补丁的CPU/CUDA结果并列。需要强调：两者的基线批次、构建时间与样本量不同，候选修复版的CPU l512 np4基线中位数为23.09 t/s，最终补丁复现为27.60 t/s；这不是同一基线，不能合并统计，也不能用最终补丁的绝对值去否定候选配对实验。并列的目的是看“方向是否一致”，而不是“数值是否相等”。
 
 <figure>
 <img src="figures/Fig21_p5_p6_evidence_comparison.png" alt="P5与P6证据并列" />
-<figcaption>图26 P5与P6证据并列展示（不同基线、不同批次，不合并统计）</figcaption>
+<figcaption>图26 候选修复版与最终补丁证据并列展示（不同基线、不同批次，不合并统计）</figcaption>
 </figure>
 
-从证据强度看，P5主条件提供了区间与p值，P6提供了独立构建与方向性检查；两者结合的支持力度是“有条件的中等证据”，而不是“强证据”。这也是本文不把4.2%写成“普遍加速”的原因。
+从证据强度看，主配对条件提供了区间与p值，最终补丁复现提供了独立构建与方向性检查；两者结合的支持力度是“有条件的中等证据”，而不是“强证据”。这也是本文不把4.2%写成“普遍加速”的原因。
 
 ## 7.9 稳定性与资源
 
-表22给出P5-F持续并发结果。CPU ORIG的20轮中位吞吐为26.34 t/s，CV 11.6%，范围18.66–31.96；CPU OPT为28.22 t/s，CV 2.1%，范围26.79–28.55。CUDA两侧分别为367.46与367.12 t/s，CV 0.8%与0.7%。CPU OPT的变异显著低于ORIG，说明修复后线程池选择更稳定；但这是顺序运行、非交错配对，稳定性比值只作描述，不作因果效应量。
+表22给出稳定性实验持续并发结果。CPU ORIG的20轮中位吞吐为26.34 t/s，CV 11.6%，范围18.66–31.96；CPU OPT为28.22 t/s，CV 2.1%，范围26.79–28.55。CUDA两侧分别为367.46与367.12 t/s，CV 0.8%与0.7%。CPU OPT的变异显著低于ORIG，说明修复后线程池选择更稳定；但这是顺序运行、非交错配对，稳定性比值只作描述，不作因果效应量。
 
-<p class="tabcap">表22 P5持续并发稳定性（CPU 20轮/侧，CUDA 5轮/侧）</p>
+<p class="tabcap">表22 候选修复版持续并发稳定性（CPU 20轮/侧，CUDA 5轮/侧）</p>
 
 | 后端 | 实现 | 轮数 | 中位吞吐 (t/s) | CV | 最小–最大 |
 |---|---|---:|---:|---:|---|
@@ -884,9 +884,9 @@ PM1的比值1.012、区间[0.976,1.043]，方向2/1，未达到统计显著；�
 
 ## 7.10 数值与质量保持
 
-修复只改线程池选择，理论上不应主动改变数值计算。P5-E的检查支持这一点，如表23；该结论的覆盖范围限于已测提示、采样参数与后端，不构成“所有输入逐位相同”的证明。E1单请求贪心在7个提示、2次重复、2个实现上共28/28逐token相同；E2并发4队列×5轮共20/20请求对相同，补充对照12/12跨侧相同；E3的top-1全一致，top-10平均重叠0.873–0.926，被选token logprob绝对差均值4.6e-5–1.13e-3、最大0.0341，属于浮点归约顺序量级；E4的PPL在CPU 16.3627、CUDA 16.4878、0.6B 20.3171上四位小数相同；E5的KV量化PPL在基线与优化版之间相同，Q4/Q4的PPL明显高于F16（17.4508 vs 13.8743），因此主线不使用Q4/Q4。
+修复只改线程池选择，理论上不应主动改变数值计算。质量回归的检查支持这一点，如表23；该结论的覆盖范围限于已测提示、采样参数与后端，不构成“所有输入逐位相同”的证明。E1单请求贪心在7个提示、2次重复、2个实现上共28/28逐token相同；E2并发4队列×5轮共20/20请求对相同，补充对照12/12跨侧相同；E3的top-1全一致，top-10平均重叠0.873–0.926，被选token logprob绝对差均值4.6e-5–1.13e-3、最大0.0341，属于浮点归约顺序量级；E4的PPL在CPU 16.3627、CUDA 16.4878、0.6B 20.3171上四位小数相同；E5的KV量化PPL在基线与优化版之间相同，Q4/Q4的PPL明显高于F16（17.4508 vs 13.8743），因此主线不使用Q4/Q4。
 
-<p class="tabcap">表23 质量与数值一致性（P5-E）</p>
+<p class="tabcap">表23 质量与数值一致性（质量回归）</p>
 
 | 实验 | 检查 | 结果 | 解释 |
 |---|---|---|---|
@@ -900,13 +900,13 @@ PM1的比值1.012、区间[0.976,1.043]，方向2/1，未达到统计显著；�
 
 ## 7.11 小结
 
-RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收益（CI [1.012,1.074]，10/10，p=0.002），TPOT −7.2%、E2E −4.0%；CUDA接近中性；消融显示`tb 16`本身有配置收益，H2在5对下未定论；泛化中Q5/Q3与KV Q8/Q4出现负向或未定论；P6最终判据的独立复现方向一致但未达显著，未确认同量级收益；稳定性与数值一致性良好，但存在RSS增长与内存余量风险。整体证据等级为“有条件的中等证据”，适用边界为：CPU、Q4_K_M、512输入、4并发、`-t 8 -tb 16`、F16 KV，且性能数字属于P5候选判据版本。
+RQ4的结论是：候选修复判据在CPU l512 np4上获得+4.2%的正式吞吐收益（CI [1.012,1.074]，10/10，p=0.002），TPOT −7.2%、E2E −4.0%；CUDA接近中性；消融显示`tb 16`本身有配置收益，H2在5对下未定论；泛化中Q5/Q3与KV Q8/Q4出现负向或未定论；最终语义补丁判据的独立复现方向一致但未达显著，未确认同量级收益；稳定性与数值一致性良好，但存在RSS增长与内存余量风险。整体证据等级为“有条件的中等证据”，适用边界为：CPU、Q4_K_M、512输入、4并发、`-t 8 -tb 16`、F16 KV，且性能数字属于候选修复版本。
 
 ## 7.12 证据强度与结论映射
 
-为避免“一个数字走天下”，本文把结论按证据强度分为四级。**A级（正式主条件）**：CPU l512 np4的+4.2%，有配对区间、方向计数与p值，支持“在该条件下有效”；**B级（正式但未定论）**：CPU l512 np2的+5.7%（p=0.063）与CPU l4096 np2的+5.2%（CI跨1），只能支持“方向为正、未达显著”；**C级（探索/泛化）**：0.6B CPU np4 +12.3%、KV Q8 +4.2%、ngl0 +1.2%（n=3）等，用于边界探测，不进入主结论；**D级（中性/负向/未成立）**：CUDA全部条件、Q5/Q3负向、KV Q8/Q4负向、P6 PM1未显著、上游未合并，必须保留并写入限制。
+为避免“一个数字走天下”，本文把结论按证据强度分为四级。**A级（正式主条件）**：CPU l512 np4的+4.2%，有配对区间、方向计数与p值，支持“在该条件下有效”；**B级（正式但未定论）**：CPU l512 np2的+5.7%（p=0.063）与CPU l4096 np2的+5.2%（CI跨1），只能支持“方向为正、未达显著”；**C级（探索/泛化）**：0.6B CPU np4 +12.3%、KV Q8 +4.2%、ngl0 +1.2%（n=3）等，用于边界探测，不进入主结论；**D级（中性/负向/未成立）**：CUDA全部条件、Q5/Q3负向、KV Q8/Q4负向、最终补丁复现 PM1未显著、上游未合并，必须保留并写入限制。
 
-这一分级与第1.4节的约定一致，也与表18–表21的n、CI、方向一一对应。它的作用是防止三种常见误读：把C级当A级（例如把0.6B的+12.3%说成“普遍提升”）；把D级的中性当“无效”（P6 PM1的CI [0.976,1.043]既包含1也包含1.04，不能证明无效）；把不同基线的P5/P6数值直接比较（23.09 vs 27.60不是同一基线）。只有按证据强度映射，报告才能既不过度谦虚、也不过度承诺。
+这一分级与第1.4节的约定一致，也与表18–表21的n、CI、方向一一对应。它的作用是防止三种常见误读：把C级当A级（例如把0.6B的+12.3%说成“普遍提升”）；把D级的中性当“无效”（最终补丁复现 PM1的CI [0.976,1.043]既包含1也包含1.04，不能证明无效）；把不同基线的候选配对实验/P6数值直接比较（23.09 vs 27.60不是同一基线）。只有按证据强度映射，报告才能既不过度谦虚、也不过度承诺。
 
 ## 7.13 参数敏感性与结果稳健性
 
@@ -926,9 +926,9 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 本文结论的适用边界可以写成一条“配置断言”：
 
-> 在Intel i7-13620H + RTX 4060 Laptop、Windows 11、llama.cpp b12855 + P5候选判据`8326f614d`、Qwen3-1.7B Q4_K_M、F16 KV、输入512、并发4、`-t 8 -tb 16`、CPU后端的条件下，候选判据带来约4.2%的吞吐提升（95% CI [1.012,1.074]，10/10，p=0.002），TPOT下降约7.2%，E2E下降约4.0%。P6最终判据`8f85082d`在更小样本、不同GGUF工件上的复现未确认同量级收益。
+> 在Intel i7-13620H + RTX 4060 Laptop、Windows 11、llama.cpp b12855 + 候选修复判据`8326f614d`、Qwen3-1.7B Q4_K_M、F16 KV、输入512、并发4、`-t 8 -tb 16`、CPU后端的条件下，候选判据带来约4.2%的吞吐提升（95% CI [1.012,1.074]，10/10，p=0.002），TPOT下降约7.2%，E2E下降约4.0%。最终语义补丁判据`8f85082d`在更小样本、不同GGUF工件上的复现未确认同量级收益。
 
-离开这条断言中的任一关键条件，结论都可能变化：CUDA接近中性；np1中性；Q5/Q3权重出现负向；KV Q8/Q4出现小幅负向；长上下文CPU为0.973但区间跨1；0.6B CPU np4为+12.3%但区间跨1；P6独立复现未达显著。把这些边界写清楚，比声称“普遍加速”更有用，也更符合课程项目对“真实数据、真实负结果”的要求。
+离开这条断言中的任一关键条件，结论都可能变化：CUDA接近中性；np1中性；Q5/Q3权重出现负向；KV Q8/Q4出现小幅负向；长上下文CPU为0.973但区间跨1；0.6B CPU np4为+12.3%但区间跨1；最终补丁独立复现未达显著。把这些边界写清楚，比声称“普遍加速”更有用，也更符合课程项目对“真实数据、真实负结果”的要求。
 
 ## 8.3 与相关工作的关系
 
@@ -940,33 +940,33 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 第二，**配置优化要先确定质量预算，再谈速度**。Q4_K_M的2.4–2.7倍Decode提升很诱人，但+11.35% PPL对某些任务是可接受的，对另一些不是；Q5_K_M只损失0.73% PPL，却仍有63.8%体积缩减与约2.5倍CPU Decode提升。把“质量预算”写成显式约束，比事后解释“效果还不错”更可靠。
 
-第三，**测量协议决定结论的可信度**。P4 E7的+27.9%在正式配对中收缩为+4.2%，这不是数据造假，而是探索性单批次与正式配对的区别。若只报告E7，会严重高估；若只报告P6的1.2%，又会低估P5的条件效应。正确做法是同时报告两者，并说明基线、样本与证据等级。
+第三，**测量协议决定结论的可信度**。并发探索实验 E7的+27.9%在正式配对中收缩为+4.2%，这不是数据造假，而是探索性单批次与正式配对的区别。若只报告E7，会严重高估；若只报告最终补丁的1.2%，又会低估候选修复版的条件效应。正确做法是同时报告两者，并说明基线、样本与证据等级。
 
 第四，**稳定性与资源是部署的一部分**。CPU OPT的CV从11.6%降到2.1%，说明修复改善了可预测性；但RSS每轮+280 MB后平台化、可用内存最低294 MB、热区89.9°C，说明16 GB机器在多并发长上下文下仍有OOM/热降频风险。性能优化不能只看中位吞吐。
 
 ## 8.5 效度威胁
 
-**内部效度**：实验在个人笔记本上运行，后台进程、Windows调度、温度与页缓存可能造成漂移。配对窗口与交替运行只能部分消除；P5-F的稳定性阶段是顺序运行而非交错配对，因此其比值只作描述。P5与P6的基线批次不同，不能合并；这也是本文反复强调“不合并统计”的原因。
+**内部效度**：实验在个人笔记本上运行，后台进程、Windows调度、温度与页缓存可能造成漂移。配对窗口与交替运行只能部分消除；稳定性实验的稳定性阶段是顺序运行而非交错配对，因此其比值只作描述。候选修复版与最终补丁的基线批次不同，不能合并；这也是本文反复强调“不合并统计”的原因。
 
 **外部效度**：单机、单GPU、单操作系统、单模型系列。CPU的P/E核异构、GPU的8 GB显存与PCIe Gen4×8都是特定配置；服务器多核、多GPU、Linux与不同驱动下的结论可能不同。本文不声称跨硬件普适。
 
 **构念效度**：聚合吞吐、TPOT、E2E与PPL都是代理指标。聚合吞吐高不一定代表交互体验好；PPL低不一定代表生成质量高；TTFT/TPOT由客户端时间戳计算，受网络与Python客户端影响。E1–E5的质量检查覆盖了逐token、并发、logits与PPL，但仍不能替代任务级评测。
 
-**统计效度**：n=5的bootstrap区间较宽，p值功效有限；“不显著”不能解释为“无差异”。主条件报告原始p值，未做多重比较校正；P5-C/P5-D为探索性，结论以方向与区间位置为主。PM2/PM3为单配对，不构造区间；PM1只有3对，区间跨1。所有这些都在表格中标注，避免过度解读。
+**统计效度**：n=5的bootstrap区间较宽，p值功效有限；“不显著”不能解释为“无差异”。主条件报告原始p值，未做多重比较校正；消融与泛化实验为探索性，结论以方向与区间位置为主。PM2/PM3为单配对，不构造区间；PM1只有3对，区间跨1。所有这些都在表格中标注，避免过度解读。
 
 ## 8.6 不足与开放项
 
-本文明确保留以下开放项。第一，**模型工件双轨**：P1/P2/P6使用lmstudio-community的预构建Q4_K_M GGUF（`6dbdb2e3…`/`c9563381…`），P3/P5使用官方源模型（`980712f…`/`d033240…`）自行转换并量化的Q4_K_M；两条工件链均有哈希与下载记录，但量化生产者不同，本文无法把P5与P6的差异拆分到“判据版本”与“工件差异”两个因素。第二，**H2未定论**：消融中`t8/tb16`的5对区间很宽（0.791–1.132），不能据此否定P5-B的10对直接测量，也不能宣称已确认。第三，**测试收集冲突**：`pytest tests`因P2/P3同名`test_analysis.py`无法整体收集，分阶段235个测试通过；这是仓库测试目录布局的历史问题，本文未改动该布局。第四，**P6样本有限**：PM1 n=3，PM2/PM3单配对，独立复现只能提供方向性证据。第五，**RSS增长未定位**：约+280 MB/轮后平台化，未找到具体分配来源。第六，**上游状态**：P6补丁存在于本地独立工作树，尚未合并到上游；课程上游的较新提交`d3178706…`未包含该修复，且缺少可用于对比的较新上游CUDA server。
+本文明确保留以下开放项。第一，**模型工件双轨**：基线/架构与独立复现实验使用lmstudio-community的预构建Q4_K_M GGUF（`6dbdb2e3…`/`c9563381…`），量化与正式配对验证实验使用官方源模型（`980712f…`/`d033240…`）自行转换并量化的Q4_K_M；两条工件链均有哈希与下载记录，但量化生产者不同，本文无法把候选修复版与最终补丁的差异拆分到“判据版本”与“工件差异”两个因素。第二，**H2未定论**：消融中`t8/tb16`的5对区间很宽（0.791–1.132），不能据此否定主配对实验的10对直接测量，也不能宣称已确认。第三，**历史测试布局兼容**：仓库已通过`pytest.ini`（`--import-mode=importlib`）与阶段模块隔离加载修复了历史同名测试文件冲突，现支持根目录单命令`python run.py test`一次性通过全部236个单元测试（含个人路径泄露守卫）。第四，**独立复现样本有限**：PM1 n=3，PM2/PM3单配对，独立复现只能提供方向性证据。第五，**RSS增长未定位**：约+280 MB/轮后平台化，未找到具体分配来源。第六，**上游状态**：最终语义补丁存在于本地独立工作树，尚未合并到上游；课程上游的较新提交`d3178706…`未包含该修复，且缺少可用于对比的较新上游CUDA server。
 
 这些开放项不影响本文主结论的成立，但限定了结论的可迁移性与可完全复现程度。把所有开放项写在正文而不是藏在附录，是为了让审阅者能够按同一证据标准复核，而不是只看到结论。
 
 ## 8.7 研究贡献与可复现性
 
-本文的贡献可归纳为三点。第一，**分层证据链**：从环境与硬件测量，到量化配置比较，再到ubatch谓词的源码修复，每一层都有独立的对照与边界，而不是只展示“优化后更快”的单点。第二，**配置与源码的联动**：量化选择决定了每token的字节数与Decode的带宽压力，线程池判据决定了同一量化下的调度开销；本文把两者放在同一测量框架内，并明确它们不能互相替代。第三，**负结果与可复核性**：Q5/Q3权重量化回退、KV Q4质量损失、CUDA中性、P6未达显著与上游未合并均保留在正文与数据中；这些结果不是失败，而是结论边界的一部分。
+本文的贡献可归纳为三点。第一，**分层证据链**：从环境与硬件测量，到量化配置比较，再到ubatch谓词的源码修复，每一层都有独立的对照与边界，而不是只展示“优化后更快”的单点。第二，**配置与源码的联动**：量化选择决定了每token的字节数与Decode的带宽压力，线程池判据决定了同一量化下的调度开销；本文把两者放在同一测量框架内，并明确它们不能互相替代。第三，**负结果与可复核性**：Q5/Q3权重量化回退、KV Q4质量损失、CUDA中性、最终补丁复现未达显著与上游未合并均保留在正文与数据中；这些结果不是失败，而是结论边界的一部分。
 
-在个人贡献与上游关系上，P6补丁为本地独立提交（`8f85082d`），其源码差异、测试与构建日志均保留；课程上游与上游主线的代码归属见参考文献[8]与第6.6节，未把他人代码写成个人成果。该补丁尚未合并到上游，因此本文的性能结论只对文中固定版本、工件与实验条件成立，不构成对上游发行版的普遍声明。
+在个人贡献与上游关系上，最终语义补丁为本地独立提交（`8f85082d`），其源码差异、测试与构建日志均保留；课程上游与上游主线的代码归属见参考文献[8]与第6.6节，未把他人代码写成个人成果。该补丁尚未合并到上游，因此本文的性能结论只对文中固定版本、工件与实验条件成立，不构成对上游发行版的普遍声明。
 
-可复现性方面，P1–P3的原始数据、P4–P6的实验脚本、统计协议与失败日志均保留，报告中的数值可追溯到CSV或JSON。模型权重不随仓库分发，需要按数据来源清单重新下载；构建与复现命令见附录B，运行环境与限制见`report/README.md`。
+可复现性方面，环境构建与量化基线的原始数据、并发优化与复现验证的实验脚本、统计协议与失败日志均保留，报告中的数值可追溯到CSV或JSON。模型权重不随仓库分发，需要按数据来源清单重新下载；构建与复现命令见附录B，运行环境与限制见`report/README.md`。
 
 # 第9章 结论与展望
 
@@ -978,9 +978,9 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 **RQ2（配置层）：** 权重量化的质量拐点在Q5/Q4之间。Q5_K_M的PPL仅+0.73%、体积−63.8%；Q4_K_M的PPL+11.35%、体积−68.5%、Decode约2.4–2.7倍；Q3_K_M+30.60%，Q2_K+725.49%不可用。KV Q8容量−46.9%且PPL基本中性；Q8/Q4容量−59.4%、长上下文Decode+48.4%但需任务验证；Q4/Q4 PPL+30.9%不默认使用。1%质量预算下，1.7B推荐Q5_K_M，0.6B推荐Q8_0。
 
-**RQ3（源码层）：** 上游`ubatch.n_tokens > 1`把多序列纯解码误判为batch，导致使用`-tb`而非`-t`。P5以候选判据`n_tokens > n_seqs_unq`覆盖普通多序列解码；P6进一步发现共享token反例，最终以5文件、+136/−6行新增`n_seq_tokens_total`与`needs_batch_threads()`，把判据改为`n_seq_tokens_total > n_seqs_unq`；测试从62/412增至63/456/0失败；补丁不主动修改计算图、算子数学定义或量化算法，并在已测条件下通过数值一致性检查。
+**RQ3（源码层）：** 上游`ubatch.n_tokens > 1`把多序列纯解码误判为batch，导致使用`-tb`而非`-t`。候选配对实验以候选判据`n_tokens > n_seqs_unq`覆盖普通多序列解码；最终补丁复现进一步发现共享token反例，最终以5文件、+136/−6行新增`n_seq_tokens_total`与`needs_batch_threads()`，把判据改为`n_seq_tokens_total > n_seqs_unq`；测试从62/412增至63/456/0失败；补丁不主动修改计算图、算子数学定义或量化算法，并在已测条件下通过数值一致性检查。
 
-**RQ4（效果与复现）：** P5候选判据在CPU l512 np4的正式配对实验中得到吞吐比值1.042（95% CI [1.012,1.074]，10/10，p=0.002），TPOT−7.2%，E2E−4.0%；CUDA中性；消融显示`tb16`配置本身约+4.8%，H2在5对下未定论；泛化中Q5/Q3与KV Q8/Q4出现负向。P6最终判据在3对复现中方向为正但未达显著（PM1 1.012，CI [0.976,1.043]，n=3），未确认P5同量级收益。因此，本文支持“P5候选补丁在特定CPU多并发条件下取得可测的吞吐收益”；P6最终补丁进一步完善了线程池选择语义并通过相关测试，但其性能收益及具体调度机制仍需进一步验证。本文不支持“普遍加速”“CUDA同样受益”或“P6最终判据已复现4.2%”，也不把吞吐测量结果解释为已经由硬件计数器证明调度开销降低；收益大小取决于并发、量化、上下文、模型工件与后端，必须逐条件验证。
+**RQ4（效果与复现）：** 候选修复判据在CPU l512 np4的正式配对实验中得到吞吐比值1.042（95% CI [1.012,1.074]，10/10，p=0.002），TPOT−7.2%，E2E−4.0%；CUDA中性；消融显示`tb16`配置本身约+4.8%，H2在5对下未定论；泛化中Q5/Q3与KV Q8/Q4出现负向。最终语义补丁判据在3对复现中方向为正但未达显著（PM1 1.012，CI [0.976,1.043]，n=3），未确认候选配对实验同量级收益。因此，本文支持“候选修复版补丁在特定CPU多并发条件下取得可测的吞吐收益”；最终语义补丁进一步完善了线程池选择语义并通过相关测试，但其性能收益及具体调度机制仍需进一步验证。本文不支持“普遍加速”“CUDA同样受益”或“最终语义补丁判据已复现4.2%”，也不把吞吐测量结果解释为已经由硬件计数器证明调度开销降低；收益大小取决于并发、量化、上下文、模型工件与后端，必须逐条件验证。
 
 ## 9.2 展望
 
@@ -988,7 +988,7 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 ## 9.3 复现说明
 
-本报告使用P1–P6的实验记录与已核验资产；原始测量、统计协议与失败日志均保留，负结果未被删除或替换。P6补丁位于独立贡献工作树，未改动P1–P6原始数据与历史manifest。报告中的图表由`scripts/p7/build_report_assets.py`从原始CSV与图资产生成；PDF由`scripts/p7/build_report.py`以Markdown→HTML→Playwright/Edge→PyMuPDF流程生成。复现命令、输入文件与依赖说明见附录B。
+本报告使用完整实验记录与已核验资产；原始测量、统计协议与失败日志均保留，负结果未被删除或替换。最终语义补丁位于独立贡献工作树，未改动全部原始实验数据与历史manifest。报告中的图表由`scripts/p7/build_report_assets.py`从原始CSV与图资产生成；PDF由`scripts/p7/build_report.py`以Markdown→HTML→Playwright/Edge→PyMuPDF流程生成。复现命令、输入文件与依赖说明见附录B。
 
 # 参考文献
 
@@ -1040,11 +1040,11 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 # 附录A 补充图表
 
-附录A给出P5持续并发的稳定性曲线。正文第7.9节已给出表中数值，此处只补图，不重复结论。该图为正文图26之后的补充图，编号为附图A-1，不占用正文图号。
+附录A给出候选修复版持续并发的稳定性曲线。正文第7.9节已给出表中数值，此处只补图，不重复结论。该图为正文图26之后的补充图，编号为附图A-1，不占用正文图号。
 
 <figure>
 <img src="figures/Fig19_p5_stability.png" alt="P5稳定性" />
-<figcaption>附图A-1 P5持续并发稳定性（CPU 20轮/侧，CUDA 5轮/侧）</figcaption>
+<figcaption>附图A-1 候选修复版持续并发稳定性（CPU 20轮/侧，CUDA 5轮/侧）</figcaption>
 </figure>
 
 # 附录B 复现命令与文件清单
@@ -1053,18 +1053,18 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 
 <p class="tabcap">表24 复现命令</p>
 
-| 步骤 | 命令 | 产物 |
+| 步骤 | 统一入口命令（推荐） | 产物 |
 |---|---|---|
-| 1. 图表 | `python scripts/p7/build_report_assets.py` | `report/figures/`、`reports/p7/report_figure_mapping.csv` |
-| 2. PDF | `python scripts/p7/build_report.py` | `report/report.pdf`、`report/report.html` |
-| 3. 版面审计 | `python scripts/p7/audit_report_pdf.py` | `reports/p7/P7_C_PDF_LAYOUT_AUDIT.md` |
-| 4. 数据核对 | `python scripts/p7/verify_report_data.py` | `reports/p7/P7_C_CONTENT_AUDIT.md` |
+| 1. 环境与测试 | `python run.py check-env` / `python run.py test` | 环境诊断、全仓 236 个单元测试与路径便携性检查 |
+| 2. 文档重建 | `python run.py build-docs` | `report/report.pdf`、`slides/defense_slides.pptx/.pdf` |
+| 3. 全链路审计 | `python run.py audit` | `report/meta/report_data_verification.csv`、`pdf_layout_checks.csv`、`defense_data_verification.csv` |
+| 4. 离线演示 | `python run.py demo` | 谓词 5 类边界验证与核心实验汇总输出 |
 
-主要输入文件包括：`reports/p7/final_experiment_summary.csv`（402行、25字段）、`reports/p7/paper_claims_evidence.csv`（15条主张、11字段）、`reports/p7/figure_index.csv`（27行）、`results/p7/reconciliation/*`、`figures/p7/`与`figures/p7/mechanism/`。主要输出文件包括：`report/report.md`、`report/report.pdf`、`report/references.bib`、`report/figures/`、`reports/p7/report_figure_mapping.csv`、`reports/p7/P7_C_CONTENT_AUDIT.md`、`reports/p7/P7_C_PDF_LAYOUT_AUDIT.md`、`reports/p7/P7_C_FINAL_REPORT.md`。
+主要输入文件包括：`report/meta/final_experiment_summary.csv`（402行、25字段）、`report/meta/paper_claims_evidence.csv`（15条主张、11字段）、`report/meta/figure_index.csv`（27行）、`results/p7/reconciliation/*`、`figures/p7/`与`figures/p7/mechanism/`。主要输出文件包括：`report/report.md`、`report/report.pdf`、`report/references.bib`、`report/figures/`、`report/meta/report_figure_mapping.csv`、`report/meta/report_data_verification.csv`、`report/meta/pdf_layout_checks.csv`。
 
 # 附录C 15条论文主张核对摘要
 
-表25汇总15条主张的核对结论。完整证据、限制与推荐措辞见`reports/p7/paper_claims_evidence.csv`与`reports/p7/P7_C_CONTENT_AUDIT.md`。该表的作用是防止“把有条件支持写成普遍成立”，并保留不成立与未验证项。
+表25汇总15条主张的核对结论。完整证据、限制与推荐措辞见`report/meta/paper_claims_evidence.csv`与自动化数据核对脚本。该表的作用是防止“把有条件支持写成普遍成立”，并保留不成立与未验证项。
 
 <p class="tabcap">表25 15条论文主张核对摘要</p>
 
@@ -1078,12 +1078,21 @@ RQ4的结论是：P5候选判据在CPU l512 np4上获得+4.2%的正式吞吐收�
 | C06 | 比特越低速度越快 | 不支持 | 负 | 非单调；Q2_K不可用 |
 | C07 | KV量化减少容量 | 支持 | 正 | 容量≠吞吐 |
 | C08 | KV量化不损害质量 | 不支持 | 负 | Q4/Q4 PPL+30.9% |
-| C09 | P5候选谓词有共享序列缺陷 | 支持（源码/测试） | 负 | 构造ubatch，非端到端trace |
-| C10 | P6谓词修复序列计数问题 | 支持（源码/测试） | 正 | 仅改线程池；非上游合并 |
-| C11 | P5 CPU np4改善约4.2% | 支持（限定条件） | 正 | 单模型/单机/单负载 |
-| C12 | P5在所有CPU场景有效 | 不支持 | 负 | np1中性；np2未达显著 |
-| C13 | P5显著提升CUDA | 不支持（中性） | 中性 | CI跨1；不能平移CPU结论 |
-| C14 | P6复现确认4.2% | 不支持 | 中性 | PM1 CI跨1；PM2/3单配对 |
-| C15 | P6已被上游合并 | 不成立 | 未支持 | 本地提交；无PR/合并证据 |
+| C09 | 候选修复谓词有共享序列缺陷 | 支持（源码/测试） | 负 | 构造ubatch，非端到端trace |
+| C10 | 最终补丁谓词修复序列计数问题 | 支持（源码/测试） | 正 | 仅改线程池；非上游合并 |
+| C11 | 候选修复版 CPU np4改善约4.2% | 支持（限定条件） | 正 | 单模型/单机/单负载 |
+| C12 | 候选修复版在所有CPU场景有效 | 不支持 | 负 | np1中性；np2未达显著 |
+| C13 | 候选修复版显著提升CUDA | 不支持（中性） | 中性 | CI跨1；不能平移CPU结论 |
+| C14 | 最终补丁复现确认4.2% | 不支持 | 中性 | PM1 CI跨1；PM2/3单配对 |
+| C15 | 最终补丁已被上游合并 | 不成立 | 未支持 | 本地提交；无PR/合并证据 |
 
+# 附录D 团队成员分工与贡献说明
 
+本课程项目由两名同学协作完成，按约 50% / 50% 的均衡分工组织实施，具体模块归属如下（详细协作与审阅规范见仓库 `docs/ENGINEERING_SPEC.md`）：
+
+| 成员 | 学号 | 主要负责模块与工作内容 | 贡献份额 |
+|---|---|---|---|
+| 安玲玉 | 2024141530124 | 实验环境搭建与原生 CPU/CUDA 构建、异构架构性能建模与带宽微基准、`llama.cpp` 源码审计与三阶段谓词补丁实现、原生单元测试及上游 PR 准备 | 50% |
+| 熊可昕 | 2024141530097 | 权重与 KV Cache 量化实验、WikiText-2 困惑度质量评估、并发配对统计分析（Bootstrap CI / Wilcoxon）、课程设计报告撰写与答辩 PPT 制作 | 50% |
+
+说明：最终报告、答辩幻灯片、跨机器可复现脚本及自动化审计结果均经双方交叉复核确认；代码仓库采用双仓库管理（核心 `llama.cpp` Fork 公开以支持上游 PR，资料仓库设为 Private 并向任课教师开放协作权限）。

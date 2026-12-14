@@ -6,11 +6,11 @@ Updated at 2026-12-07 with values actually captured during P1-D/P1-E builds.
 |---|---|---|
 | OS | Windows `10.0.26300`, x64 | detected |
 | Git | 2.55.0.windows.2 | usable |
-| Python | 3.11.7 at `D:\Program Files\Python311\python.exe` | usable; scripts invoke 3.11 explicitly because `py` also exposes 3.8.7 |
-| CMake | 4.3.3 (`D:\Program Files\Cmake\bin\cmake.exe`) | usable; Visual Studio 18 2026 generator |
-| Visual Studio | Visual Studio 18 Community, `D:\Program Files\Microsoft Visual Studio\18\Community` | installed |
+| Python | 3.11.7 (`<PYTHON_HOME>\python.exe`) | usable; scripts invoke Python 3.11 explicitly |
+| CMake | 4.3.3 (`<CMAKE_BIN>\cmake.exe`) | usable; Visual Studio 18 2026 generator |
+| Visual Studio | Visual Studio 18 Community (`<VSINSTALLDIR>`) | installed |
 | MSVC toolset | 14.51.36231; `cl.exe` reports 19.51.36246 x64 | installed; validated via `VsDevCmd.bat` |
-| CUDA Toolkit / nvcc | 13.2, V13.2.78 at `D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2` | installed and used for the CUDA build |
+| CUDA Toolkit / nvcc | 13.2, V13.2.78 (`<CUDA_PATH>`) | installed and used for the CUDA build |
 | NVIDIA driver | 610.91 | detected by `nvidia-smi` |
 | Ninja | absent | not required; Visual Studio generator is used |
 

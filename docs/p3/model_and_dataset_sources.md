@@ -30,7 +30,7 @@ P1 下载的 `models/Qwen3-1.7B/Qwen3-1.7B-Q4_K_M.gguf` 和 `models/Qwen3-0.6B/Q
 
 ## 工具链
 
-- 上游 llama.cpp，commit `9a278b02b83d476d7c9758c8c91e32392f896e66`，本地路径 `D:\Qwen3-course-project\llama.cpp`；未修改上游源码。
+- 上游 llama.cpp，commit `9a278b02b83d476d7c9758c8c91e32392f896e66`，同级路径 `../llama.cpp`；未修改上游源码。
 - 转换：`llama.cpp/convert_hf_to_gguf.py`，`--outtype f16 --use-temp-file`。
 - 量化：`llama-quantize`，CPU/CUDA 版本均来自同一 commit。
 - 推理与基准：`llama-bench`、`llama-cli`、`llama-perplexity`。

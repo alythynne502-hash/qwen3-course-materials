@@ -3,13 +3,20 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
-$Root = "D:\Qwen3-course-project\qwen3-course-materials"
-$Base = "D:\Qwen3-course-project"
-$P6Repo = Join-Path $Base "llama-p6-pr"
-$Model = Join-Path $Base "models\Qwen3-0.6B\Qwen3-0.6B-Q4_K_M.gguf"
-$CpuExe = Join-Path $Base "llama.cpp\build-cpu\bin\Release\llama-cli.exe"
-$CudaExe = Join-Path $Base "llama.cpp\build-cuda\bin\Release\llama-cli.exe"
-$TestExe = Join-Path $P6Repo "build-pr-cpu-static\bin\Release\test-batch-alloc.exe"
+$Root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$Base = if ($env:QWEN3_WORKSPACE) { (Resolve-Path $env:QWEN3_WORKSPACE).Path } else { Split-Path -Parent $Root }
+$PrRepo = if ($env:LLAMA_PR_DIR) { $env:LLAMA_PR_DIR } elseif (Test-Path (Join-Path $Base "llama-p8-pr")) { Join-Path $Base "llama-p8-pr" } else { Join-Path $Base "llama-p6-pr" }
+$P6Repo = $PrRepo
+$LlamaDir = if ($env:LLAMA_CPP_DIR) { $env:LLAMA_CPP_DIR } else { Join-Path $Base "llama.cpp" }
+$ModelsDir = if ($env:QWEN3_MODELS_DIR) { $env:QWEN3_MODELS_DIR } else { Join-Path $Base "models" }
+$Model = Join-Path $ModelsDir "Qwen3-0.6B\Qwen3-0.6B-Q4_K_M.gguf"
+$CpuExe = Join-Path $LlamaDir "build-cpu\bin\Release\llama-cli.exe"
+$CudaExe = Join-Path $LlamaDir "build-cuda\bin\Release\llama-cli.exe"
+$TestExe = if (Test-Path (Join-Path $PrRepo "build-upstream-cpu\bin\Release\test-batch-alloc.exe")) {
+    Join-Path $PrRepo "build-upstream-cpu\bin\Release\test-batch-alloc.exe"
+} else {
+    Join-Path $PrRepo "build-pr-cpu-static\bin\Release\test-batch-alloc.exe"
+}
 $LogDir = Join-Path $Root "results\p7\defense_demo\$Tag"
 
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null

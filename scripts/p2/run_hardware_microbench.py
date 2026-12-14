@@ -13,17 +13,21 @@ import json
 import os
 import statistics
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "common"))
+import env_paths  # noqa: E402
+
 OUT = PROJECT_ROOT / "results/p2/microbench"
 BUILD = OUT / "build"
 RAW = OUT / "raw"
 HARDWARE = PROJECT_ROOT / "configs/p2/hardware_model.json"
 CPU_SRC = PROJECT_ROOT / "tools/p2/cpu_memory_bandwidth.cpp"
 CUDA_SRC = PROJECT_ROOT / "tools/p2/cuda_memory_bandwidth.cu"
-CUDA_HOME = Path("D:/tool/NVDIA GPU ComputingToolkit/CUDA/v13.2")
+CUDA_HOME = env_paths.find_cuda_home()
 
 
 def utc_now() -> str:
@@ -31,23 +35,10 @@ def utc_now() -> str:
 
 
 def find_vcvars() -> Path:
-    roots = [os.environ.get("VSINSTALLDIR", ""),
-             r"D:/Program Files/Microsoft Visual Studio/18/Community",
-             r"C:/Program Files/Microsoft Visual Studio/2022/Community",
-             r"C:/Program Files/Microsoft Visual Studio/2022/Professional"]
-    vswhere = Path(r"C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe")
-    if vswhere.exists():
-        proc = subprocess.run([str(vswhere), "-latest", "-property", "installationPath"],
-                              capture_output=True, text=True, timeout=30)
-        if proc.returncode == 0 and proc.stdout.strip():
-            roots.insert(0, proc.stdout.strip())
-    for root in roots:
-        if not root:
-            continue
-        candidate = Path(root) / "VC/Auxiliary/Build/vcvars64.bat"
-        if candidate.exists():
-            return candidate
-    raise SystemExit("vcvars64.bat not found; cannot build microbenchmarks")
+    found = env_paths.find_vcvars64()
+    if found is not None:
+        return found
+    raise SystemExit("vcvars64.bat not found; set VCVARS64 or VSINSTALLDIR to build microbenchmarks")
 
 
 def run_shell(command: str, log_path: Path, timeout: int = 900) -> subprocess.CompletedProcess:
@@ -79,6 +70,8 @@ def build_all() -> dict:
     if cpu_proc.returncode != 0 or not cpu_exe.exists():
         raise SystemExit(f"CPU microbench build failed; see {OUT / 'build_cpu.log'}")
 
+    if CUDA_HOME is None:
+        raise SystemExit("CUDA Toolkit not found; set CUDA_PATH or add nvcc to PATH")
     cuda_bat = OUT / "build_cuda.bat"
     cuda_bat.write_text(
         f'@echo off\ncall "{vcvars}" >nul\n'

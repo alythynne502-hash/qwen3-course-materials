@@ -23,14 +23,16 @@ from pathlib import Path
 from server_runner import (P5, ROOT, ServerRunner, get_base_ids, load_config,
                            make_prompt, resolve, run_group, stream_completion)
 
+sys.path.insert(0, str(ROOT / "scripts" / "common"))
+import env_paths  # noqa: E402
+
 CORR = P5 / "correctness"
 LOGS = CORR / "logs"
 RAW = CORR / "raw"
-DIAG_BUILD = ROOT.parent / "llama-p5-diag" / "build-diag"
+DIAG_BUILD = env_paths.get_workspace_root() / "llama-p5-diag" / "build-diag"
 PROBE_DIR = CORR / "probe_build"
 PROBE_SRC = Path(__file__).with_name("probe_mixed_ubatch.cpp")
-VS_VCVARS = Path(r"D:\Program Files\Microsoft Visual Studio\18\Community"
-                 r"\VC\Auxiliary\Build\vcvars64.bat")
+VS_VCVARS = env_paths.find_vcvars64()
 
 POOL_RE = re.compile(
     r"LLAMA_POOL_DIAG n_tokens=(\d+) n_seqs_unq=(\d+) n_seq_tokens=(\d+) "
@@ -180,9 +182,12 @@ def build_probe():
         return exe
     PROBE_DIR.mkdir(parents=True, exist_ok=True)
     bat = PROBE_DIR / "build_probe.bat"
+    vcvars = VS_VCVARS or env_paths.find_vcvars64()
+    if vcvars is None:
+        raise RuntimeError("vcvars64.bat not found; set VCVARS64 or VSINSTALLDIR")
     bat.write_text(
         "@echo off\r\n"
-        f'call "{VS_VCVARS}" >nul\r\n'
+        f'call "{vcvars}" >nul\r\n'
         "if errorlevel 1 exit /b 1\r\n"
         f'pushd "{PROBE_DIR}"\r\n'
         f'cl /nologo /std:c++17 /EHsc /O2 /MD /DNDEBUG '

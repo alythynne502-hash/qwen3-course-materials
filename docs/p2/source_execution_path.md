@@ -1,6 +1,6 @@
 # P2-A：llama.cpp 源码执行路径（b12855 / 9a278b02）
 
-本文件所有结论均来自本机 `D:\Qwen3-course-project\llama.cpp` 的实际源码（commit `9a278b02b83d476d7c9758c8c91e32392f896e66`，version 12855）。行号为该 commit 下的实际行号，上游源码未做任何修改。
+本文件所有结论均来自同级核心仓库 `../llama.cpp` 的实际源码（commit `9a278b02b83d476d7c9758c8c91e32392f896e66`，version 12855）。行号为该 commit 下的实际行号，上游源码未做任何修改。
 
 ## 1. 端到端路径
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build reports/p7/final_experiment_summary.csv from audited per-phase data.
+"""Build report/meta/final_experiment_summary.csv from audited experiment data.
 
 The script is read-only with respect to P1-P6 results: it reads existing CSVs
 and JSON, never rewrites raw or derived experiment data, and emits one summary
@@ -16,7 +16,7 @@ import statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "reports" / "p7" / "final_experiment_summary.csv"
+OUT = ROOT / "report" / "meta" / "final_experiment_summary.csv"
 
 FIELDS = [
     "experiment_id",

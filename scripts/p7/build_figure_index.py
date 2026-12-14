@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build reports/p7/figure_index.csv for the P7 paper figures.
+"""Build report/meta/figure_index.csv for the report figures.
 
 The index is declarative: each row records the figure path, the audited data
 source, the source commit, the generation script and the known limitations.
@@ -12,7 +12,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "reports" / "p7" / "figure_index.csv"
+OUT = ROOT / "report" / "meta" / "figure_index.csv"
 
 GF = "scripts/p7/generate_paper_figures.py"
 MF = "scripts/p7/generate_mechanism_figures.py"

@@ -5,8 +5,8 @@
 | Item | Observed value |
 |---|---|
 | CUDA Toolkit | 13.2 (`Cuda compilation tools, release 13.2, V13.2.78`) |
-| Toolkit root | `D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2` |
-| nvcc | `D:\tool\NVDIA GPU ComputingToolkit\CUDA\v13.2\bin\nvcc.exe` |
+| Toolkit root | `<CUDA_PATH>` (CUDA 13.2) |
+| nvcc | `<CUDA_PATH>\bin\nvcc.exe` |
 | NVIDIA driver | 610.91 (`nvidia-smi`) |
 | GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8,188 MiB total, compute capability 8.9 |
 | Build target arch | `CMAKE_CUDA_ARCHITECTURES=89` |

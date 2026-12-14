@@ -13,11 +13,11 @@ from pptx.util import Emu
 
 ROOT = Path(__file__).resolve().parents[2]
 SLIDES = ROOT / "slides"
-REPORTS = ROOT / "reports" / "p7"
-PPT = SLIDES / "P7_defense.pptx"
-PDF = SLIDES / "P7_defense.pdf"
+REPORTS = ROOT / "report" / "meta"
+PPT = SLIDES / "defense_slides.pptx"
+PDF = SLIDES / "defense_slides.pdf"
 MAP = SLIDES / "defense_figure_mapping.csv"
-QA = SLIDES / "P7_defense_QA.md"
+QA = SLIDES / "defense_QA.md"
 PREVIEW = SLIDES / "preview"
 CONTACT = SLIDES / "contact_sheet.png"
 DEMO = ROOT / "results" / "p7" / "defense_demo" / "20261213_final"
@@ -111,9 +111,9 @@ def main() -> None:
         "基于 CPU-GPU 异构架构的", "本地大语言模型推理的性能瓶颈", "实验平台与研究框架",
         "Prefill 与 Decode 具有不同性能特征", "全量 Offload 提升吞吐", "权重量化需要在体积",
         "KV Cache 量化降低容量", "多序列纯 Decode", "从 Token 行计数修正",
-        "P5 候选补丁在特定 CPU", "最终补丁通过语义测试", "完成从架构分析到自主源码修复",
+        "候选修复版在特定 CPU", "最终补丁通过语义测试", "完成从架构分析到自主源码修复",
         "B1 完整实验环境", "B2 CPU 线程", "B3 完整权重量化结果", "B4 完整 KV Cache",
-        "B5 P6 调用路径", "B6 P5 完整条件", "B7 P6 复现", "B8 工件溯源",
+        "B5 最终补丁调用路径", "B6 候选修复完整条件", "B7 最终补丁复现", "B8 工件溯源",
     ]
     pdf_texts = [p.get_text() for p in doc]
     title_found = sum(1 for t, txt in zip(titles, pdf_texts) if t.replace(" ", "") in txt.replace(" ", ""))
@@ -273,7 +273,7 @@ def main() -> None:
 
     # claim boundary phrases
     boundaries = {
-        "P5≠P6 归属": "不属于 P6" in all_text or "不是 P6" in all_text,
+        "P5≠P6 归属": "不属于最终语义补丁" in all_text or "不属于 P6" in all_text or "不是 P6" in all_text,
         "P5/P6 不合并": "不合并" in all_text,
         "PM1 CI 跨 1": ("CI 跨 1" in all_text or "跨 1" in all_text or "跨越 1" in all_text),
         "不显著≠无效": "不显著" in all_text,

@@ -1,71 +1,39 @@
 # 最终提交清单
 
-状态标记：`[x]` 本地已有且可核对；`[ ]` 待完成或待外部决定。
-本清单不把 P7 尚未生成的文件标为完成，也不把未推送的远端写成已发布。
+状态标记：`[x]` 已完成且可核验；`[ ]` 待用户在已认证终端/网页执行或待上游决定。
 
-## 1. 仓库与提交
+## 1. 双仓库与 Git 同步
 
-- [x] 核心 Fork 仓库（本地配置目标）：
-  `ssh://git@ssh.github.com:443/alythynne502-hash/llama.cpp.git`
-  ——仅配置 remote，**未 push**，远端是否已创建/可访问未验证。
-- [x] 资料仓库（本地配置目标）：
-  `ssh://git@ssh.github.com:443/alythynne502-hash/qwen3-course-materials.git`
-  ——仅配置 remote，**未 push**。
-- [x] 课程实验 Commit（资料仓库）：`c0c31fe`（P1）、`e6d6d66`（P2）、
-  `2619624`（P2-R）、`6099ab2`（P3）、`7ecf339`（P3 记录）。
-- [x] 优化 Commit（资料仓库）：`71ac7f4`（P4）、`e8df58e`（P5）、
-  `872ba75`（P5 记录）；上游隔离分支补丁提交
-  `8f85082d29315553268693c570473cdf52484570`（仅本地，未推送）。
-- [x] P6 本地提交：`636825a`（P5 措辞澄清）、`2edff1d`（P6 资料与
-  上游贡献准备）、`8248020`（最终审查与发布计划）；记录提交号的
-  文档提交紧随其后，见 `git log`。
-- [ ] 上游 PR 链接：无（未创建 issue/PR）。
-- [x] 资料仓库链接：见上方本地配置目标（未发布）。
+- [x] **核心 Fork 仓库（Public）**：`https://github.com/alythynne502-hash/llama.cpp`
+  - 课程优化分支 `course/qwen3-inference-optimization`（`8326f614d`）：已推送并同步 `origin`。
+  - 纯净贡献分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`，5 文件 `+136/−6`）：已推送并同步 `origin`。
+- [x] **资料主仓库（Private + 邀请教师为 Collaborator）**：`https://github.com/alythynne502-hash/qwen3-course-materials`
+  - 分支 `main`：包含全部重构与去过程化交付物，支持统一入口 `run.py`。
+- [x] **团队分工归属表**：已在 `README.md`、`SUBMISSION_README.md` 与 `report/report.md` 附录 D 写明安玲玉/熊可昕 50/50 均衡分工。
+- [ ] **第二成员真实审阅 Commit**：由熊可昕按 `docs/ENGINEERING_SPEC.md` 指南用本人 GitHub 账号拉取并提交一次真实文档审阅与分工确认 commit。
 
-## 2. 代码与文档
+## 2. 工程代码、测试与跨机器可复现
 
-- [x] README：`README.md`（上游/自有工作区分、环境、快速开始、
-  P1–P6 入口、结果、限制、上游状态）。
-- [x] 构建脚本：`scripts/p1/build_cpu.ps1`、`build_cuda.ps1`；
-  P6 隔离构建 `scripts/p6/build_cpu.ps1`、`build_cuda.ps1`。
-- [x] 运行脚本：各阶段 `scripts/p*/run_*.py`、`server_runner.py`、
-  `scripts/p6/reproduce.py`。
-- [x] 测试：`tests/p6/test_source_inventory.py`、
-  `tests/p6/test_paper_assets.py`；上游原生测试证据在
-  `reports/p6/P6_C_PATCH_AND_TESTS.md`。
-- [x] 开发记录：`docs/DEVELOPMENT_LOG.md`。
-- [x] 讨论记录：`docs/DISCUSSIONS.md`。
-- [x] 结果导读：`docs/RESULTS_GUIDE.md`。
-- [x] 复现指南：`docs/REPRODUCIBILITY.md`。
+- [x] 统一 CLI 入口：`run.py`（`check-env` / `build` / `reproduce` / `demo` / `test` / `build-docs` / `audit`）。
+- [x] 跨机器路径自动发现：`scripts/common/env_paths.py`，全仓零个人盘符路径硬编码（`tests/p6/test_portability.py` PASS）。
+- [x] 全仓单命令单元测试：`pytest.ini` + 模块隔离加载，`python run.py test` 一次通过 236 个用例（0 failed）。
+- [x] 原生 C++ 单元测试证据：`test-batch-alloc` 63 用例 / 456 断言 / 0 失败（含 42 条新增谓词断言）。
+- [x] 文档体系：`README.md`、`QUICK_START.md`、`REPRODUCIBILITY.md`、`docs/ENGINEERING_SPEC.md`、`docs/DEVELOPMENT_LOG.md`、`docs/DISCUSSIONS.md`、`docs/RESULTS_GUIDE.md`。
+- [x] 清理 AI 过程报告：8 个结构化 `.csv/.json` 资产已迁移至 `report/meta/`，冗余过程目录 `reports/` 已移除。
 
-## 3. 数据与来源
+## 3. 数据来源与开源许可
 
-- [x] 原始实验数据：`results/p1/`–`results/p6/`；P4 v1 错误判据数据、
-  P5 负结果与 H2 未定论均保留。
-- [x] 输入来源：`docs/data_sources.csv`（24 条、6 类资产）、
-  `docs/DATA_SOURCES.md`；`scripts/p6/check_sources.py` 0 错误 0 警告。
-- [x] 版本记录：README、P6-B、P6-D 与 `docs/REPRODUCIBILITY.md`
-  记录 llama.cpp 基线/补丁/上游观察提交、模型 revision、依赖版本。
-- [x] 论文资产：`results/p6/paper_assets/` 9 个 CSV +
-  `limitations.md` + 图索引 47 行。
-- [x] 许可证记录：`docs/LICENSES.md`（第三方许可证据；顶层许可待定）。
-- [ ] 顶层许可证：**待用户确认**，未擅自添加 LICENSE。
+- [x] 原始实验数据完整保留：`results/p1/`–`results/p6/`（含全部负向与中性结果）。
+- [x] 数据来源清单：`docs/data_sources.csv`（24 条资产），`scripts/p6/check_sources.py` 0 错误 0 警告。
+- [x] 顶层开源许可：根目录已添加标准 MIT `LICENSE`；第三方许可清晰登记于 `docs/LICENSES.md` 与 `THIRD_PARTY_NOTICES.md`。
 
-## 4. 课程交付物（P7 范围）
+## 4. 课程报告与答辩交付物
 
-- [ ] 项目报告 PDF：待 P7 生成；当前只有 Markdown 阶段报告，
-  不冒充最终 PDF。
-- [ ] 答辩 PPT：待 P7 生成。
+- [x] 最终课程报告 PDF：`report/report.pdf`（64 页、27 图、25 表、23 参考文献；课程名已修正为《计算机组成与体系结构》；正文已去 `P1–P7` 过程代号；含附录 D 团队分工表；数据 25/25 PASS，版面 16/16 PASS）。
+- [x] 答辩幻灯片与配套材料：`slides/defense_slides.pptx`（20 页：12 主讲 + 8 备用）、`slides/defense_slides.pdf`、讲稿与 70 问 QA（全部去 `P7_` 前缀与过程代号；审计 41/41 PASS）。
 
-## 5. 上游贡献状态
+## 5. 上游贡献状态（`ggml-org/llama.cpp`）
 
-- [ ] 上游 issue：无（任务书禁止创建）。
-- [ ] 上游 PR 链接：无。
-- [ ] Review 记录：无。
-- [ ] PR 合并状态：未提交、未合并；不标记 +10%。
-
-## 6. 发布边界
-
-- 未 push、未 force-push、未创建远程 fork、未创建 PR/issue、
-  未发布 release、未改变仓库可见性、未上传模型或未确认数据。
-- 是否推送、是否提交上游、如何关联 issue，均由用户后续决定。
+- [x] 英文 PR 材料与一键 Rebase 脚本就绪：`docs/p6/pr/`、`scripts/p6/prepare_upstream_pr.ps1`。
+- [ ] 在已配好 GitHub SSH 凭据的终端执行 `prepare_upstream_pr.ps1 -Push`，并在 `ggml-org/llama.cpp` 依次提交可复现 Issue 与关联 PR。
+- [ ] PR 上游合并（+10% 加分项）：未提交、未合并，当前不申报。

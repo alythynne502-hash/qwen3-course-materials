@@ -147,7 +147,7 @@ def convert(md_path: Path, docx_path: Path, title: str):
     # simple footer page number
     footer = sec.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = footer.add_run("P7 答辩材料  ·  ")
+    r = footer.add_run("课程答辩材料  ·  ")
     set_font(r, 8, False, (0x8A, 0x94, 0x9E))
     fld = footer.add_run()
     set_font(fld, 8, False, (0x8A, 0x94, 0x9E))
@@ -162,7 +162,7 @@ def convert(md_path: Path, docx_path: Path, title: str):
 
 
 if __name__ == "__main__":
-    convert(SLIDES / "P7_defense_script.md", SLIDES / "P7_defense_script.docx",
-            "P7 答辩讲稿（10 分钟主讲版）")
-    convert(SLIDES / "P7_defense_QA.md", SLIDES / "P7_defense_QA.docx",
-            "P7 答辩问题与参考答案（70 问）")
+    convert(SLIDES / "defense_script.md", SLIDES / "defense_script.docx",
+            "答辩讲稿（10 分钟主讲版）")
+    convert(SLIDES / "defense_QA.md", SLIDES / "defense_QA.docx",
+            "答辩问题与参考答案（70 问）")

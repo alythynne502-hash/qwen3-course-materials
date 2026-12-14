@@ -1,10 +1,25 @@
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "p3"))
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts" / "p3"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 
-import analyze_results as analysis  # noqa: E402
+
+def _load_p3_analyze():
+    name = "qwen3_p3_analyze_results"
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / "analyze_results.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+analysis = _load_p3_analyze()
 
 
 def perf(condition, avg_ts, raw_file, workload="tg128_d0", backend="cpu"):

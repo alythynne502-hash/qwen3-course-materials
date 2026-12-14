@@ -22,7 +22,7 @@
 
 | 来源 | 位置 | 用途 | 核验状态 |
 | --- | --- | --- | --- |
-| llama.cpp 仓库 | https://github.com/ggml-org/llama.cpp | 推理引擎源码 | 已验证（本地克隆 `D:\Qwen3-course-project\llama.cpp`，b12855，commit 9a278b02） |
+| llama.cpp 仓库 | https://github.com/ggml-org/llama.cpp | 推理引擎源码 | 已验证（同级目录 `../llama.cpp`，b12855，commit 9a278b02） |
 | `tools/llama-bench/llama-bench.cpp` | 本地仓库 | PP/TG/depth 测法、JSON 字段定义 | 已验证（逐行阅读相关函数） |
 | `src/llama-model.cpp` | 本地仓库 | `-ngl` 层分配规则（输出层 + 重复层） | 已验证（约 1923–1948 行） |
 | `gguf-py` | 本地仓库 `gguf-py/` | GGUF 解析 | 已验证（`inspect_model.py` 调用） |

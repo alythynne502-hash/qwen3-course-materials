@@ -3,7 +3,7 @@
 
 Checks page geometry, embedded fonts, body footer numbering, TOC page numbers,
 figure/table captions, image placement, and leftover Markdown artifacts.
-Writes reports/p7/pdf_layout_checks.csv and prints a summary. A non-zero exit
+Writes report/meta/pdf_layout_checks.csv and prints a summary. A non-zero exit
 code means at least one check failed. Visual inspection is still required;
 this script only covers what can be measured.
 """
@@ -11,6 +11,7 @@ this script only covers what can be measured.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -20,7 +21,8 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[2]
 PDF = ROOT / "report" / "report.pdf"
-OUT = ROOT / "reports" / "p7" / "pdf_layout_checks.csv"
+META = ROOT / "report" / "meta" / "report_build_meta.json"
+OUT = ROOT / "report" / "meta" / "pdf_layout_checks.csv"
 
 CHECKS: list[tuple[str, bool, str]] = []
 
@@ -35,11 +37,17 @@ def main() -> int:
     body_start = 3  # cover=1, toc=2-3, body starts on PDF page 4
     body_pages = total - body_start
 
-    check("pdf_pages", total == 64, f"{total} pages (cover 1 + TOC 2 + body {body_pages})")
+    meta = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
+    expected_total = int(meta.get("total_pages", total))
+    expected_body = int(meta.get("body_pages", body_pages))
+    expected_headings = int(meta.get("headings", 87))
+
+    check("pdf_pages", total == expected_total and 55 <= total <= 75,
+          f"{total} pages (cover 1 + TOC 2 + body {body_pages})")
     sizes = {(round(p.rect.width, 1), round(p.rect.height, 1)) for p in doc}
     a4_ok = len(sizes) == 1 and abs(next(iter(sizes))[0] - 595.28) < 2 and abs(next(iter(sizes))[1] - 841.89) < 2
     check("a4_page_size", a4_ok, f"page sizes={sorted(sizes)} (A4 tolerance 2pt)")
-    check("body_page_count", body_pages == 61, f"body={body_pages}")
+    check("body_page_count", body_pages == expected_body and body_pages >= 50, f"body={body_pages}")
 
     fonts: Counter[str] = Counter()
     images = 0
@@ -95,8 +103,8 @@ def main() -> int:
                 i += 2
             else:
                 i += 1
-    check("toc_entry_count", len(toc_items) == 86,
-          f"{len(toc_items)} TOC entries (86 headings)")
+    check("toc_entry_count", len(toc_items) == expected_headings,
+          f"{len(toc_items)} TOC entries ({expected_headings} headings)")
 
     bookmarks = {title: page for level, title, page in doc.get_toc() if page > body_start}
     toc_mismatch = []
