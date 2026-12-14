@@ -48,18 +48,27 @@ Write-Host "=== 4. Cherry-picking patch $PatchCommit ===" -ForegroundColor Cyan
 $existing = git -C $WorktreeDir log -n 1 --format="%s"
 if ($existing -notmatch "select the decode threadpool") {
     git -C $WorktreeDir cherry-pick $PatchCommit
+    if ($LASTEXITCODE -ne 0) {
+        throw "git cherry-pick failed (check git user.name/user.email or conflicts in $WorktreeDir)"
+    }
 } else {
     Write-Host "Patch already applied on $NewBranch."
 }
 
 Write-Host "=== 5. Auditing all llama_ubatch aggregate initializers in src/ ===" -ForegroundColor Cyan
-Select-String -Path (Get-ChildItem -Path (Join-Path $WorktreeDir "src") -Recurse -File -Include *.cpp,*.h) -Pattern "llama_ubatch\s*\{" |
+Select-String -Path (Get-ChildItem -Path (Join-Path $WorktreeDir "src") -Recurse -File -Include *.cpp,*.h) -Pattern "llama_ubatch\b.*\{" |
     Select-Object Filename, LineNumber, Line | Format-Table -Wrap -AutoSize
 
-Write-Host "=== 6. Building and running native test-batch-alloc ===" -ForegroundColor Cyan
+Write-Host "=== 6. Building and running native test-batch-alloc (static on Windows) ===" -ForegroundColor Cyan
 $BuildDir = Join-Path $WorktreeDir "build-upstream-cpu"
-cmake -S $WorktreeDir -B $BuildDir -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=ON -DLLAMA_BUILD_SERVER=OFF
+cmake -S $WorktreeDir -B $BuildDir -DBUILD_SHARED_LIBS=OFF -DGGML_CUDA=OFF -DLLAMA_BUILD_TESTS=ON -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF
+if ($LASTEXITCODE -ne 0) {
+    throw "cmake configure failed with exit code $LASTEXITCODE"
+}
 cmake --build $BuildDir --config Release --target test-batch-alloc --parallel $Parallel
+if ($LASTEXITCODE -ne 0) {
+    throw "cmake build test-batch-alloc failed with exit code $LASTEXITCODE"
+}
 $TestExe = Join-Path $BuildDir "bin\Release\test-batch-alloc.exe"
 & $TestExe
 if ($LASTEXITCODE -ne 0) {
