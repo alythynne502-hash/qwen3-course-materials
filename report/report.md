@@ -8,7 +8,6 @@
     <tr><td>学　　号</td><td>2024141530124 2024141530097</td></tr>
     <tr><td>完成日期</td><td>2026年12月</td></tr>
   </table>
-  <div class="cover-note">本报告全部实验数据来自本地实验与已核验资产；<br/>封面个人信息由作者提供。</div>
 </div>
 
 <div class="frontmatter">
