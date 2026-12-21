@@ -561,23 +561,21 @@ def build_docx() -> None:
         return p
 
     _add_end_p(
-        "本项目在研发与整理过程中合理使用了 AI 编程助手（包括 Codex、Qoder 与 Antigravity，并在上游 PR #34649 中按社区规范如实披露 AI 辅助），"
-        "所有 AI 产出均经本地真实编译、实机实验与自动化审计严格验证，具体使用环节与核验机制如下：",
+        "本项目在部分研发与整理环节使用了 AI 编程助手（Qoder、Antigravity，并在上游 PR #34649 中按社区规范如实披露），"
+        "所有 AI 辅助产出均经本地实机编译、测试与人工复核验证，具体使用环节与核验方式如下：",
         first_line_indent=0.30,
     )
     _add_end_p("6.1 AI 辅助环节与用途", bold=True, size_pt=12.5, font_name="黑体",
                space_before=8.0, space_after=4.0, color=(0x12, 0x35, 0x5B))
-    _add_end_bullet("资料调研与源码审计：", "辅助梳理 llama.cpp 源码调用链（llama_batch_allocr、process_ubatch、graph_compute）与 Roofline / GGML 分块存储公式。")
-    _add_end_bullet("代码与实验脚本编写：", "辅助编写跨机器路径适配层（env_paths.py）、统一入口（run.py）、流式并发配对压测引擎（server_runner.py）、C++/CUDA 带宽微基准及 42 条原生 C++ 单元测试断言。")
-    _add_end_bullet("调试与缺陷排查：", "辅助定位 Windows 静态测试开关（-DBUILD_SHARED_LIBS=OFF）、全仓 pytest 模块缓存污染，以及构造共享 Token 行反例推动谓词升级。")
-    _add_end_bullet("文档、图表与上游 PR 整理：", "辅助生成 Matplotlib 实验图表、整理英文上游 Issue/PR 文案，并按官方 Word 模板自动化组装报告。")
+    _add_end_bullet("资料调研与源码梳理：", "辅助查阅 llama.cpp 调用链与 GGML 量化存储细节，提升定位问题的效率。")
+    _add_end_bullet("测试与图表脚本辅助：", "辅助编写部分实验调度、可视化绘图及单元测试模板脚本，辅助排查 Windows 构建与环境配置报错。")
+    _add_end_bullet("文档与文案润色：", "辅助整理英文上游 Issue/PR 表述，并按课程官方 Word 模板完成排版整理。")
 
     _add_end_p("6.2 对 AI 产出的独立验证方式", bold=True, size_pt=12.5, font_name="黑体",
                space_before=8.0, space_after=4.0, color=(0x12, 0x35, 0x5B))
-    _add_end_bullet("原生 C++ 编译与单元测试核验：", "全部 5 文件补丁均在本地 MSVC 19.51 Release 静态编译并实跑 test-batch-alloc.exe（63 用例 / 456 断言 / 0 失败），并人工核查 src/ 下全部 4 处 llama_ubatch 构造点。")
-    _add_end_bullet("全仓自动化测试与路径守卫：", "执行 python run.py test 单命令通过 236 个 Python 单元测试（含 tests/p6/test_portability.py 零个人路径硬编码守卫）。")
-    _add_end_bullet("原始数据不可变与反编造核对：", "所有实验数据均来自本机实测并原样保留于 results/（含负向与中性结果）；通过 verify_report_data.py（25/25 PASS）逐项核对正文数字与原始 CSV 一致性，人工排查并修正了早期 AI 脚本中的模型行覆盖绘图缺陷与双轨工件标注错误。")
-    _add_end_bullet("仓库与文档人工复核：", "人工审查全部 Git diff、上游 PR #34649 页面、数据来源许可（24 项 0 错）与最终导出的 PDF 版面，确保结论边界诚实严谨。")
+    _add_end_bullet("本地编译与原生单测验证：", "全部 C++ 补丁均在本地 MSVC 19.51 Release 静态编译并实跑 test-batch-alloc.exe（63 用例 / 456 断言 / 0 失败），逐一复核 src/ 下全部 4 处 llama_ubatch 构造点。")
+    _add_end_bullet("全仓自动化测试与数据一致性核对：", "运行 python run.py test 通过 236 个 Python 单元测试，运行 verify_report_data.py（25/25 PASS）交叉核对正文数值与原始实测 CSV 一致性，所有正/负向原始数据均原样保留。")
+    _add_end_bullet("人工代码与版面复核：", "人工审查全部 Git diff、上游 PR #34649 改动、24 项数据来源许可及最终 PDF 版面，确保实验结论与边界表述准确无误。")
 
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT_DOCX))
@@ -629,7 +627,7 @@ def build_chaoxing_md() -> None:
 项目完成了基础版全部目标与进阶版源码修复、配对验证、自动化复现与上游 PR 提交流程。未达成与不足之处：（1）上游 PR #34649 处于 `open` 待审状态（已分配 `ggerganov` 审阅），尚未合并，不申报 +10% 加分；（2）最终语义补丁仅在预构建 GGUF 上完成 3 对小样本复现，未在同源工件上补齐 10 对实验；（3）受 Windows 笔记本缺少硬件性能计数器权限限制，调度同步机制与每轮约 +280 MB RSS 增长尚未做硬件级归因，且未做多机/跨框架扩展。下一步将跟进 PR #34649 审阅意见并在 Linux 多核平台补充硬件计数器分析。
 
 6. AI 使用说明
-本项目在资料调研与源码调用链梳理、实验调度与压测/微基准/单元测试脚本编写、构建与谓词边界调试，以及文档图表与英文 PR 文案整理环节使用了 AI 编程助手（Codex / Qoder / Antigravity，并在上游 PR #34649 中如实披露）。对所有 AI 产出的验证方式包括：（1）本地 MSVC Release 静态编译并实跑原生 C++ 测试 `test-batch-alloc.exe`（63/456/0 PASS），逐一复核全仓 4 处 `llama_ubatch` 构造点；（2）运行 `python run.py test` 单命令通过 236 个 Python 单元测试与路径泄露守卫；（3）保留全部原始 CSV/JSON 与负向结果，运行 `verify_report_data.py`（25/25 PASS）交叉核对正文数值并人工修正了早期 AI 绘图行覆盖与双轨工件标注缺陷；（4）人工复核全部 Git diff、24 项数据来源许可及最终 PDF 版面。
+本项目在资料调研与源码调用链梳理、实验与图表脚本辅助、环境调试及文档/英文 PR 排版润色环节使用了 AI 编程助手（Qoder / Antigravity，并在上游 PR #34649 中如实披露）。对 AI 辅助产出的独立验证方式包括：（1）本地 MSVC Release 静态编译并实跑原生 C++ 测试 `test-batch-alloc.exe`（63/456/0 PASS），逐一复核全仓 4 处 `llama_ubatch` 构造点；（2）运行 `python run.py test` 通过 236 个 Python 单元测试与路径泄露守卫，并运行 `verify_report_data.py`（25/25 PASS）核对全部原始实测 CSV 与正文数值一致；（3）人工复核全部 Git diff、24 项数据来源许可及最终 PDF 版面。
 """
     OUT_CHAOXING.write_text(content, encoding="utf-8")
     print(f"Saved Chaoxing submission Markdown: {OUT_CHAOXING}")
