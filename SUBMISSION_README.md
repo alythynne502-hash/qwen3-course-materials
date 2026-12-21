@@ -18,7 +18,7 @@
 | 仓库 | 地址 | 关键分支 / 提交 | 可见性策略 |
 |---|---|---|---|
 | 核心源码 Fork | `https://github.com/alythynne502-hash/llama.cpp` | `course/qwen3-inference-optimization`（`8326f614d`）；`fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`） | **Public**（无学号，满足上游 PR 要求） |
-| 课程资料主仓库 | `https://github.com/alythynne502-hash/qwen3-course-materials` | `main`（已同步远端 `origin/main`） | **Private**（含完整姓名学号，邀请任课教师/助教为 Collaborator） |
+| 课程资料主仓库 | `https://github.com/alythynne502-hash/qwen3-course-materials` | `main`（已同步远端 `origin/main`） | **Public**（评分期间公开，评分结束后方可转私有） |
 
 ## 3. 核心交付物清单
 

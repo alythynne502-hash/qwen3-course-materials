@@ -140,5 +140,4 @@ git push origin main
 
 ## 7. 仓库可见性与隐私规范
 
-- **资料仓库（`alythynne502-hash/qwen3-course-materials`）**：因包含两位作者完整姓名与学号，设置为 **Private**，并邀请任课教师/助教账号作为 Collaborator 查阅与评分。
-- **核心 Fork（`alythynne502-hash/llama.cpp`）**：不含任何个人学号信息，保持 **Public**，满足开源社区上游 PR 提交与 CI 校验要求。
+- **三仓库一律 Public（评分结束后方可转私有）**：按课程最终提交要求，上游原始仓库（`ggml-org/llama.cpp`）、核心 Fork（`alythynne502-hash/llama.cpp`）与资料仓库（`alythynne502-hash/qwen3-course-materials`）在评分期间全部保持 **Public**，确保教师侧 AI 评阅流程可直接拉取并分析全部 commit / PR 历史。评分结束后按个人隐私需求再转为 Private。

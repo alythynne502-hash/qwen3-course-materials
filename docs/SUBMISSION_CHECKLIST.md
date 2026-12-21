@@ -7,7 +7,7 @@
 - [x] **核心 Fork 仓库（Public）**：`https://github.com/alythynne502-hash/llama.cpp`
   - 课程优化分支 `course/qwen3-inference-optimization`（`8326f614d`）：已推送并同步 `origin`。
   - 纯净贡献分支 `fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`，基于 `0f8f3d7b9`，5 文件 `+136/−6`）与归档分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）：均已推送并同步 `origin`。
-- [x] **资料主仓库（Private + 邀请教师为 Collaborator）**：`https://github.com/alythynne502-hash/qwen3-course-materials`
+- [x] **资料主仓库（Public，评分结束后方可转私有）**：`https://github.com/alythynne502-hash/qwen3-course-materials`
   - 分支 `main`：包含全部重构与去过程化交付物，支持统一入口 `run.py`。
 - [x] **团队分工归属表**：已在 `README.md`、`SUBMISSION_README.md` 与 `report/report.md` 附录 D 写明安玲玉/熊可昕 50/50 均衡分工。
 - [ ] **第二成员真实审阅 Commit**：由熊可昕按 `docs/ENGINEERING_SPEC.md` 指南用本人 GitHub 账号拉取并提交一次真实文档审阅与分工确认 commit。
