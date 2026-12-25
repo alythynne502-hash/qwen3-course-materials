@@ -15,6 +15,7 @@ import argparse
 import json
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +57,7 @@ def make_cond(sc, gen, length, generic):
         "gen": gen,
         "ngl": generic["ngl_cpu"] if backend == "cpu" else generic["ngl_cuda"],
         "ctx": generic["ctx_total"],
-        "prompt_seed": stable_seed(sc["scenario_id"]),
+        "prompt_seed": sc.get("prompt_seed", stable_seed(sc["scenario_id"])),
     }
 
 
@@ -151,15 +152,15 @@ def run_block(name, cfg, scenario_block, version, out_root, only=None,
     return manifest
 
 
-def stage_smoke(cfg, only=None, port_base=None):
+def stage_smoke(cfg, output_dir, only=None, port_base=None):
     a = run_block("smoke_course", cfg, cfg["smoke_course"], "course",
-                  P6 / "smoke" / "course", only=only, port_base=port_base)
+                  output_dir / "smoke" / "course", only=only, port_base=port_base)
     b = run_block("smoke_latest", cfg, cfg["smoke_latest"], "latest",
-                  P6 / "smoke" / "latest", only=only, port_base=port_base)
+                  output_dir / "smoke" / "latest", only=only, port_base=port_base)
     return a, b
 
 
-def stage_performance(cfg, only=None, port_base=None):
+def stage_performance(cfg, output_dir, only=None, port_base=None):
     block = dict(cfg["performance"])
     block["pairs"] = max(w["pairs"] for w in block["workloads"])
     # run per version: workloads are split by their version tag
@@ -178,7 +179,7 @@ def stage_performance(cfg, only=None, port_base=None):
             wblock = dict(sub)
             wblock["workloads"] = [w]
             wblock["pairs"] = w["pairs"]
-            out = P6 / "performance" / w["scenario_id"]
+            out = output_dir / "performance" / w["scenario_id"]
             results.append(run_block(w["scenario_id"], cfg, wblock, version,
                                      out, only=only, port_base=base_port))
             base_port += 100
@@ -226,7 +227,7 @@ def stage_analysis(cfg):
     if not rows:
         raise SystemExit(f"missing P5 raw metrics: {p5_main}")
 
-    tps, blk = ar.main_summary(rows)
+    tps, blk = ar.main_summary(rows, archived_upper_middle=True)
     write_csv(DERIVED / "main_paired_windows.csv", tps)
     write_csv(DERIVED / "main_summary.csv", blk)
     write_csv(DERIVED / "main_latency_pairs.csv", ar.latency_rows(rows))
@@ -257,6 +258,7 @@ def stage_analysis(cfg):
     (DERIVED / "p5_recompute_comparison.json").write_text(json.dumps({
         "input": str(p5_main.relative_to(ROOT)),
         "reference": "results/p5/analysis/main_summary.csv",
+        "bootstrap": "archived upper-middle resample statistic for exact historical comparison",
         "scenarios_compared": len(cmp_rows),
         "max_abs_diff": max_diff,
         "status": "match" if max_diff < 1e-9 else "mismatch",
@@ -294,16 +296,21 @@ def main(argv=None):
     ap.add_argument("--config", default=None)
     ap.add_argument("--only", default=None)
     ap.add_argument("--port-base", type=int, default=None)
+    ap.add_argument("--output-dir", type=Path, help="New directory for measured windows")
     args = ap.parse_args(argv)
 
     cfg = load_config(args.config)
     rc = 0
     failures = 0
+    if args.stage != "analysis":
+        output_dir = args.output_dir or P6 / "reruns" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        output_dir.mkdir(parents=True, exist_ok=False)
+        print(f"New measurement run: {output_dir}", flush=True)
     if args.stage in ("smoke", "all"):
-        for m in stage_smoke(cfg, args.only, args.port_base):
+        for m in stage_smoke(cfg, output_dir, args.only, args.port_base):
             failures += len(m["failures"])
     if args.stage in ("performance", "all"):
-        for m in stage_performance(cfg, args.only, args.port_base):
+        for m in stage_performance(cfg, output_dir, args.only, args.port_base):
             failures += len(m["failures"])
     if failures:
         rc = 1

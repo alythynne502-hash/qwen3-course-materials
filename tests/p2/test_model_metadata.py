@@ -112,7 +112,7 @@ class RealModelTests(unittest.TestCase):
             encoding="utf-8"))
         cls.model = next(m for m in cls.config["models"]
                          if m["model_id"] == "qwen3-1.7b")
-        cls.path = cls.root.parent / cls.model["local_dir"] / cls.model["filename"]
+        cls.path = im.model_file(cls.model)
         if not cls.path.exists():
             raise unittest.SkipTest("Qwen3-1.7B GGUF not present")
         cls.metadata, cls.tensors = im.inspect_model(cls.model)

@@ -40,3 +40,5 @@ __pycache__/
 *.pem
 *.key
 *.user
+# Fresh smoke and performance runs are kept separate from submission evidence.
+/results/p6/reproduction/reruns/

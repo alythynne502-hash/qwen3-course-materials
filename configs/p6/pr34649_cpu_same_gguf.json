@@ -1,0 +1,45 @@
+{
+  "description": "Submission follow-up. Match the candidate P5 CPU l512 np4 workload with the self-quantized GGUF and run ten alternating pairs on the rebased PR.",
+  "models": {
+    "qwen3-1.7b-q4_k_m": "models/p3/Qwen3-1.7B/gguf/Qwen3-1.7B-Q4_K_M.gguf"
+  },
+  "latest": {
+    "orig_commit": "237d04487aef89b40e1b564bda5843308ac71b48",
+    "opt_commit": "8c11ad2b9076d3aabd292462369905e6c68f1b74",
+    "binaries": {
+      "orig": {"cpu": "tmp/pr34649-same-gguf/build-base"},
+      "opt": {"cpu": "tmp/pr34649-same-gguf/build-opt"}
+    }
+  },
+  "generic": {
+    "kv_type_k": "f16",
+    "kv_type_v": "f16",
+    "flash_attn": "on",
+    "threads": 8,
+    "threads_batch": 16,
+    "n_batch": 2048,
+    "n_ubatch": 512,
+    "warmup_predict": 32,
+    "seed": 42,
+    "ctx_total": 16384,
+    "ngl_cpu": 0,
+    "timeout_s": 150,
+    "server_start_timeout_s": 60,
+    "port_base": 19500
+  },
+  "performance": {
+    "input_length": 512,
+    "generated_tokens": 128,
+    "workloads": [
+      {
+        "scenario_id": "PR34649_cpu_l512_np4",
+        "model": "qwen3-1.7b-q4_k_m",
+        "backend": "cpu",
+        "parallel": 4,
+        "prompt_seed": 85,
+        "pairs": 10,
+        "version": "latest"
+      }
+    ]
+  }
+}

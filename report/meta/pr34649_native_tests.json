@@ -1,0 +1,11 @@
+{
+  "commit": "8c11ad2b9076d3aabd292462369905e6c68f1b74",
+  "platform": "Windows MSVC Release, BUILD_SHARED_LIBS=OFF, GGML_CUDA=OFF",
+  "evidence": "Existing local build executed against the recorded PR working tree",
+  "executable_sha256": "25ae6b034e650a8de6794cbd06992673446f7cf68a8e8504fc2523e82e20fc1f",
+  "tests": 64,
+  "assertions": 486,
+  "failures": 0,
+  "exceptions": 0,
+  "skipped": 0
+}

@@ -66,7 +66,7 @@ def summarize(xs):
     }
 
 
-def bootstrap_median_ci(xs, n_boot=10000, alpha=0.05, seed=20261210):
+def bootstrap_median_ci(xs, n_boot=10000, alpha=0.05, seed=20261210, *, archived_upper_middle=False):
     xs = [x for x in xs if x is not None]
     if len(xs) < 3:
         return None
@@ -76,7 +76,11 @@ def bootstrap_median_ci(xs, n_boot=10000, alpha=0.05, seed=20261210):
     for _ in range(n_boot):
         sample = [xs[rng.randrange(n)] for _ in range(n)]
         sample.sort()
-        meds.append(sample[n // 2])
+        if archived_upper_middle:
+            # Reproduce the published historical CSV without altering its method.
+            meds.append(sample[n // 2])
+        else:
+            meds.append((sample[(n - 1) // 2] + sample[n // 2]) / 2)
     meds.sort()
     lo = meds[int((alpha / 2) * n_boot)]
     hi = meds[int((1 - alpha / 2) * n_boot) - 1]

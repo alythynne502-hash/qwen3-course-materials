@@ -71,6 +71,10 @@ def cmd_reproduce(args: argparse.Namespace) -> int:
            "--stage", args.stage]
     if args.only:
         cmd.extend(["--only", args.only])
+    if args.config:
+        cmd.extend(["--config", args.config])
+    if args.output_dir:
+        cmd.extend(["--output-dir", args.output_dir])
     return _run(cmd)
 
 
@@ -87,20 +91,21 @@ def cmd_test(args: argparse.Namespace) -> int:
     return _run(cmd)
 
 
-def cmd_build_docs(_args: argparse.Namespace) -> int:
-    steps = [
-        [sys.executable, str(ROOT / "scripts" / "p7" / "build_report.py")],
-        [sys.executable, str(ROOT / "scripts" / "p7" / "build_defense_ppt.py")],
-    ]
-    for cmd in steps:
-        rc = _run(cmd)
-        if rc != 0:
-            return rc
-    return 0
+def cmd_build_docs(args: argparse.Namespace) -> int:
+    builders = {
+        "submission": ["build_official_template_report.py", "--pdf"],
+        "archive": ["build_report.py"],
+        "slides": ["build_defense_ppt.py"],
+    }
+    tasks = builders.values() if args.scope == "all" else [builders[args.scope]]
+    results = [_run([sys.executable, str(ROOT / "scripts" / "p7" / name), *flags])
+               for name, *flags in tasks]
+    return next((rc for rc in results if rc), 0)
 
 
 def cmd_audit(_args: argparse.Namespace) -> int:
     steps = [
+        [sys.executable, str(ROOT / "scripts" / "p7" / "verify_submission_report.py")],
         [sys.executable, str(ROOT / "scripts" / "p7" / "verify_report_data.py")],
         [sys.executable, str(ROOT / "scripts" / "p7" / "audit_report_pdf.py")],
         [sys.executable, str(ROOT / "scripts" / "p7" / "audit_defense_materials.py")],
@@ -133,6 +138,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_repro = sub.add_parser("reproduce", help="Run smoke, performance, or offline analysis reproduction.")
     p_repro.add_argument("--stage", choices=["smoke", "performance", "analysis", "all"], default="analysis")
     p_repro.add_argument("--only", default="", help="Optional scenario prefix filter (e.g. R, PM1).")
+    p_repro.add_argument("--config", help="Use an alternate pinned binary and workload configuration.")
+    p_repro.add_argument("--output-dir", help="Write measurements to a new directory.")
     p_repro.set_defaults(func=cmd_reproduce)
 
     p_demo = sub.add_parser("demo", help="Run offline ubatch predicate demo and experiment evidence summary.")
@@ -142,7 +149,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_test.add_argument("pytest_args", nargs="*", help="Optional extra arguments forwarded to pytest.")
     p_test.set_defaults(func=cmd_test)
 
-    p_docs = sub.add_parser("build-docs", help="Rebuild final report PDF and defense PPTX/PDF.")
+    p_docs = sub.add_parser("build-docs", help="Rebuild the submission PDF, technical archive, or slides.")
+    p_docs.add_argument("--scope", choices=["all", "submission", "archive", "slides"], default="all")
     p_docs.set_defaults(func=cmd_build_docs)
 
     p_audit = sub.add_parser("audit", help="Run all data, PDF, slides, source, and portability audits.")

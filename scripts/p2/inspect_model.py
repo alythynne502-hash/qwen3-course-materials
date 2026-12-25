@@ -10,10 +10,9 @@ from collections import Counter
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-LLAMA_ROOT = PROJECT_ROOT.parent / "llama.cpp"
-sys.path.insert(0, str(LLAMA_ROOT / "gguf-py"))
+sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "common"))
 
-import gguf  # noqa: E402
+from env_paths import get_llama_dir, get_models_dir, get_workspace_root  # noqa: E402
 
 FIELDS = {
     "architecture": "general.architecture",
@@ -135,10 +134,29 @@ def validate_source_config(config: dict, params: dict,
     return None if not mismatches else "; ".join(mismatches)
 
 
+def model_file(model: dict) -> Path:
+    local_dir = Path(model["local_dir"])
+    if local_dir.is_relative_to("models"):
+        return get_models_dir() / local_dir.relative_to("models") / model["filename"]
+    return get_workspace_root() / local_dir / model["filename"]
+
+
 def inspect_model(model: dict) -> tuple[dict, list[dict]]:
-    path = PROJECT_ROOT.parent / model["local_dir"] / model["filename"]
+    path = model_file(model)
     with open(path, "rb") as handle:
         magic = handle.read(4)
+
+    gguf_dir = get_llama_dir() / "gguf-py"
+    if gguf_dir.is_dir() and str(gguf_dir) not in sys.path:
+        sys.path.insert(0, str(gguf_dir))
+    try:
+        import gguf
+    except ModuleNotFoundError as error:
+        if error.name != "gguf":
+            raise
+        raise ModuleNotFoundError(
+            "GGUF inspection requires llama.cpp/gguf-py. Set LLAMA_CPP_DIR to its source checkout."
+        ) from error
     reader = gguf.GGUFReader(str(path))
 
     params = {key: _contents(reader, gguf_key) for key, gguf_key in FIELDS.items()}

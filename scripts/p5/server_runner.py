@@ -18,9 +18,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROJECT = ROOT.parent
-LLAMA = PROJECT / "llama.cpp"
-MODELS = PROJECT / "models"
+sys.path.insert(0, str(ROOT / "scripts" / "common"))
+from env_paths import get_llama_dir, get_models_dir, get_workspace_root  # noqa: E402
+
+PROJECT = get_workspace_root()
+LLAMA = get_llama_dir()
+MODELS = get_models_dir()
 
 sys.path.insert(0, str(ROOT / "scripts" / "p4"))
 from p4_common import ResourceSampler, make_prompt, tokenize  # noqa: E402
@@ -35,7 +38,11 @@ def load_config(name="experiment_config.json"):
 
 def resolve(path_str):
     p = Path(path_str)
-    return p if p.is_absolute() else (PROJECT / p)
+    if p.is_relative_to("llama.cpp"):
+        return LLAMA / p.relative_to("llama.cpp")
+    if p.is_relative_to("models"):
+        return MODELS / p.relative_to("models")
+    return PROJECT / p
 
 
 def build_exe(build_dir, name="llama-server.exe"):

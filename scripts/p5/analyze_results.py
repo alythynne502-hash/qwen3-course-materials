@@ -84,7 +84,7 @@ def write_csv(path, rows, fields=None):
             w.writerow(r)
 
 
-def block_from_rows(rows, group_keys, metric):
+def block_from_rows(rows, group_keys, metric, *, archived_upper_middle=False):
     """Group paired_rows by condition, then run paired statistics (OPT/ORIG)."""
     groups = {}
     for r in rows:
@@ -95,7 +95,7 @@ def block_from_rows(rows, group_keys, metric):
         ratios = [r["ratio_opt_over_orig"] for r in pairs
                   if r.get("ratio_opt_over_orig") is not None]
         st = summarize(ratios)
-        ci = bootstrap_median_ci(ratios) or [None, None]
+        ci = bootstrap_median_ci(ratios, archived_upper_middle=archived_upper_middle) or [None, None]
         diffs = [x - 1.0 for x in ratios]
         out.append({**dict(zip(group_keys, key)),
                     "orig_median": summarize([p["orig"] for p in pairs]).get("median"),
@@ -130,9 +130,10 @@ def latency_rows(main):
     return out
 
 
-def main_summary(main):
+def main_summary(main, *, archived_upper_middle=False):
     tps = paired_rows(main, ["scenario_id"])
-    blk = block_from_rows(tps, ["scenario_id"], "aggregate_output_throughput")
+    blk = block_from_rows(tps, ["scenario_id"], "aggregate_output_throughput",
+                          archived_upper_middle=archived_upper_middle)
     lat = latency_rows(main)
     for b in blk:
         for name in ("tpot", "e2e", "ttft"):

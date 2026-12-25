@@ -1,0 +1,16 @@
+{
+ "block": "PR34649_cpu_l512_np4",
+ "version": "latest",
+ "orig_commit": "237d04487aef89b40e1b564bda5843308ac71b48",
+ "opt_commit": "8c11ad2b9076d3aabd292462369905e6c68f1b74",
+ "pairs": 10,
+ "input_length": 512,
+ "generated_tokens": 128,
+ "scenario_ids": [
+  "PR34649_cpu_l512_np4"
+ ],
+ "windows_completed": 20,
+ "failures": [],
+ "elapsed_s": 773.8,
+ "finished": "2026-12-25T12:43:52+0800"
+}
