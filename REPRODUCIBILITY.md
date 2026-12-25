@@ -1,6 +1,6 @@
 # 完整可复现性手册
 
-本手册面向外部复现者与评审教师，完整说明软件依赖、路径配置、核心源码版本、数据溯源、文档重建与边界限制。所有脚本均通过 [scripts/common/env_paths.py](scripts/common/env_paths.py) 解析路径，不含任何本机绝对路径硬编码。
+从 [三级复现指南](QUICK_START.md) 选择所需验证范围。历史实验留存原始日志与原始路径。统一入口的 GGUF 元数据读取和 P5/P6 压测可用文中的环境变量调整配套源码、模型与工作区位置。
 
 ---
 
@@ -16,6 +16,7 @@
 | 架构基线源码 | `llama.cpp` `b12855`（`9a278b02b83d476d7c9758c8c91e32392f896e66`） |
 | 候选修复源码 | 课程优化分支 `course/qwen3-inference-optimization`（`8326f614d1b0c48e64872dface44e1c115128d3a`） |
 | 最终语义补丁 | 基线 `51b2562cd0db941d14dd58b39ccdd84c3ecd1086` → 补丁提交 `8f85082d29315553268693c570473cdf52484570` |
+| 当前 PR | 基线 `237d04487aef89b40e1b564bda5843308ac71b48` → 补丁提交 `8c11ad2b9076d3aabd292462369905e6c68f1b74` |
 
 ---
 
@@ -50,29 +51,30 @@
 # 安装 Python 依赖
 python -m pip install -r requirements.txt
 
-# 1. 全仓单元测试（含路径便携性守卫，236 passed）
+# 1. 资料库单独运行测试，预期 227 通过、9 个模型相关用例跳过
+# 同时提供源码 gguf-py 和模型时，预期 236 通过
 python run.py test
 
 # 2. 离线谓词演示与核心数据摘要
 python run.py demo
 
-# 3. 重建 64 页报告 PDF 与 20 页答辩 PPT/PDF
-python run.py build-docs
+# 3. 重建正式提交的 Word、PDF 和答题框稿（Windows + Microsoft Word）
+python run.py build-docs --scope submission
 
-# 4. 全链路自动化审计（报告数据 25/25、PDF 版面 16/16、PPT 41/41、来源 0 错 0 警、路径守卫）
+# 4. 审计正式附件与扩展技术档案
 python run.py audit
 
-# 5. 端到端推理构建与复现（需下载模型权重）
-python scripts\p1\download_models.py
-python run.py build --backend all --parallel 1
-python run.py reproduce --stage all
+# 5. 离线复算已归档的 P5 主条件
+python run.py reproduce --stage analysis
 ```
+
+端到端阶段 `smoke`、`performance` 需要按 [快速开始](QUICK_START.md#level-3端到端推理与性能复现需要准备模型权重约-2060-分钟) 的版本表准备成对二进制和模型。新测量进入独立运行目录。若只重建扩展报告，使用 `--scope archive`，需要安装 Edge 或 Chrome。PowerPoint 仅用于 `--scope slides`。
 
 ---
 
 ## 4. 模型工件双轨与数据溯源
 
-本项目所有外部来源均登记于 [docs/data_sources.csv](docs/data_sources.csv)（24 条资产，0 错 0 警）。需特别注意模型工件存在两条独立来源链：
+外部来源登记于 [docs/data_sources.csv](docs/data_sources.csv)，资产的署名及许可见 [第三方声明](THIRD_PARTY_NOTICES.md)。24 条台账通过格式与文件存在性检查。模型工件存在两条来源链。
 
 | 工件链 | 使用范围 | Qwen3-1.7B revision | Qwen3-0.6B revision |
 |---|---|---|---|
@@ -83,9 +85,9 @@ python run.py reproduce --stage all
 
 ---
 
-## 5. 上游 Rebase 与 PR 提交复现
+## 5. 上游 PR 验证
 
-如需基于最新 `ggml-org/llama.cpp` `master` 复现纯净补丁并提交上游 PR，可使用一键脚本：
+若要验证已提交的版本，检出固定的 `8c11ad2b9`，按照 [Level 2](QUICK_START.md) 的静态编译步骤执行 `test-batch-alloc`，该版本已记录 64 个用例、486 条断言、0 失败。需要试验后续 `upstream/master` 时，可单独用历史 Rebase 脚本建立新工作树。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\p6\prepare_upstream_pr.ps1

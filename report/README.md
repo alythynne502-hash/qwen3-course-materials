@@ -1,14 +1,17 @@
 # 课程报告构建说明
 
-本目录保存 P7-C 的正式课程报告源文件与可复现构建产物。
+学习通使用课程模板 PDF 和答题框文本。扩展技术报告保存完整实验表、图与附录。
 
 ## 文件
 
 | 文件 | 说明 |
 | --- | --- |
-| `report.md` | 报告正文源文件（封面、摘要、目录占位、9章、参考文献、附录） |
+| `course_project_report.pdf` | 学习通的正式 PDF 附件，按课程模板包含六节 |
+| `course_project_report.docx` | 模板报告的可编辑 Word 版本 |
+| `chaoxing_submission.md` | 学习通答题框文本 |
+| `report.md` | 扩展技术报告正文源文件（封面、摘要、目录占位、9章、参考文献、附录） |
 | `report.css` | A4 学术排版样式（宋体正文、黑体标题、页边距、图表分页规则） |
-| `report.pdf` | 最终 PDF（64页：封面1 + 目录2 + 正文61） |
+| `report.pdf` | 扩展技术报告 PDF |
 | `report.html` | 未分页预览版，便于全文检索 |
 | `figures/` | 27张正文图表的 PDF 用 300 dpi PNG 与矢量 SVG 源 |
 | `references.bib` | 23条参考文献的 BibTeX 记录（GB/T 7714 风格） |
@@ -30,8 +33,10 @@ PDF 不依赖 pandoc、LaTeX 或 wkhtmltopdf。目录页码由脚本扫描已渲
 在仓库根目录执行：
 
 ```bash
+python run.py build-docs --scope submission  # Microsoft Word 导出正式附件，同时生成 DOCX 和答题框稿
+python scripts/p7/verify_submission_report.py  # 直接核对 DOCX、PDF 和答题框，读取原始配对数据
 python scripts/p7/build_report_assets.py   # 复制/重绘图表，生成 report_figure_mapping.csv
-python scripts/p7/build_report.py          # 生成 report/report.pdf 与 report/report.html
+python run.py build-docs --scope archive   # 生成 report/report.pdf 与 report/report.html
 python scripts/p7/audit_report_pdf.py      # 版面程序化审计，输出 reports/p7/pdf_layout_checks.csv
 python scripts/p7/verify_report_data.py    # 正文数值与数据源核对，输出 reports/p7/report_data_verification.csv
 ```

@@ -1,12 +1,12 @@
 check,result,detail
-pdf_pages,PASS,65 pages (cover 1 + TOC 2 + body 62)
+pdf_pages,PASS,66 pages (cover 1 + TOC 2 + body 63)
 a4_page_size,PASS,"page sizes=[(595.9, 842.9)] (A4 tolerance 2pt)"
-body_page_count,PASS,body=62
-embedded_fonts,PASS,"fonts={'AAAAAA+SimHei': 15, '': 743, 'CAAAAA+TimesNewRomanPSMT': 63, 'DAAAAA+SimSun': 1, 'BAAAAA+TimesNewRomanPS-BoldMT': 2, 'CAAAAA+SimSun': 2, 'DAAAAA+TimesNewRomanPSMT': 2, 'BAAAAA+SimSun': 59, 'DAAAAA+Consolas': 40, 'EAAAAA+SimSun': 24, 'FAAAAA+TimesNewRomanPS-BoldMT': 22, 'GAAAAA+SimHei': 34, 'HAAAAA+TimesNewRomanPS-ItalicMT': 3, 'IAAAAA+Consolas-Bold': 2}"
+body_page_count,PASS,body=63
+embedded_fonts,PASS,"fonts={'AAAAAA+SimHei': 15, '': 751, 'CAAAAA+TimesNewRomanPSMT': 64, 'DAAAAA+SimSun': 1, 'BAAAAA+TimesNewRomanPS-BoldMT': 2, 'CAAAAA+SimSun': 2, 'DAAAAA+TimesNewRomanPSMT': 2, 'BAAAAA+SimSun': 60, 'DAAAAA+Consolas': 40, 'EAAAAA+SimSun': 24, 'FAAAAA+TimesNewRomanPS-BoldMT': 22, 'GAAAAA+SimHei': 35, 'HAAAAA+TimesNewRomanPS-ItalicMT': 3, 'IAAAAA+Consolas-Bold': 2}"
 embedded_images,PASS,27 embedded image objects
 images_inside_page,PASS,all image rectangles inside page
 text_inside_page,PASS,all text blocks inside page
-body_footer_numbers,PASS,body pages 1..62 numbered
+body_footer_numbers,PASS,body pages 1..63 numbered
 toc_entry_count,PASS,87 TOC entries (87 headings)
 toc_targets,PASS,all TOC titles have bookmarks
 toc_page_numbers,PASS,TOC numbers equal bookmark body pages

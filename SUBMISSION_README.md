@@ -11,20 +11,23 @@
 | 完成日期 | 2026年12月 |
 | 仓库许可 | MIT（见根目录 `LICENSE`，第三方资产见 `THIRD_PARTY_NOTICES.md`） |
 
-## 2. 双仓库交付与可见性策略
+## 2. 仓库交付与可见性策略
 
 按课程要求，全部代码、文档、讨论记录与实验日志均通过 Git 管理（不以 ZIP 或邮件替代正式 Git 提交）：
 
 | 仓库 | 地址 | 关键分支 / 提交 | 可见性策略 |
 |---|---|---|---|
-| 核心源码 Fork | `https://github.com/alythynne502-hash/llama.cpp` | `course/qwen3-inference-optimization`（`8326f614d`）；`fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`） | **Public**（无学号，满足上游 PR 要求） |
-| 课程资料主仓库 | `https://github.com/alythynne502-hash/qwen3-course-materials` | `main`（已同步远端 `origin/main`） | **Public**（评分期间公开，评分结束后方可转私有） |
+| 上游原始仓库 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | 版本见报告实验设置 | **Public** |
+| 核心源码 Fork | [alythynne502-hash/llama.cpp](https://github.com/alythynne502-hash/llama.cpp) | [课程实验分支 `8326f614d`](https://github.com/alythynne502-hash/llama.cpp/tree/course/qwen3-inference-optimization)，当前 PR 为 `8c11ad2b9` | **Public** |
+| 课程资料主仓库 | [qwen3-course-materials](https://github.com/alythynne502-hash/qwen3-course-materials) | `main` | **Public**（评分期间公开，评分结束后方可转私有） |
 
 ## 3. 核心交付物清单
 
 | 类别 | 路径 |
 |---|---|
-| 最终课程报告 | `report/report.pdf`（64 页）、源文件 `report/report.md`、`report/references.bib` |
+| 学习通答题框 | [答题框文本](report/chaoxing_submission.md) |
+| 学习通 PDF 附件 | [官方模板 PDF](report/course_project_report.pdf)，含 [可编辑 Word](report/course_project_report.docx) |
+| 扩展技术报告 | [扩展技术报告 PDF](report/report.pdf)、源文件 `report/report.md`、`report/references.bib` |
 | 报告结构化索引与审计 | `report/meta/`（8 个 CSV/JSON：汇总表、图索引、主张证据、数据/版面/答辩核验） |
 | 答辩幻灯片与讲稿 | `slides/defense_slides.pptx`、`slides/defense_slides.pdf`、`slides/defense_script.md`、`slides/defense_QA.md` |
 | 自主源码补丁 | `source/patches/P6_final.patch`、`source/patches/P6_patch_summary.md` |
@@ -53,7 +56,7 @@ python run.py demo
 ## 6. 上游贡献真实状态
 
 ```text
-个人 Fork 补丁分支：已推送（fix/multi-sequence-decode-threadpool-upstream @ aaa19def6，基于 0f8f3d7b9）
+当前 PR 补丁分支：fix/multi-sequence-decode-threadpool-upstream @ 8c11ad2b9，基于 237d04487
 上游可复现 Issue：https://github.com/ggml-org/llama.cpp/issues/34648 (#34648, open)
 上游 Pull Request：https://github.com/ggml-org/llama.cpp/pull/34649 (#34649, open, Fixes #34648)
 上游合并状态：待审阅（未合并），当前不申报 +10% 加分

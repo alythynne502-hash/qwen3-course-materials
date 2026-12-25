@@ -684,31 +684,40 @@ def build():
 
 def export_pdf_and_previews():
     """Export defense_slides.pdf via PowerPoint COM (Windows) and render slide previews."""
+    import os
     import subprocess
-    ps = (
-        f"$ppt = New-Object -ComObject PowerPoint.Application; "
-        f"$pres = $ppt.Presentations.Open('{OUT}', $true, $false, $false); "
-        f"$pres.SaveAs('{OUT_PDF}', 32); "
-        f"$pres.Close(); $ppt.Quit()"
-    )
-    proc = subprocess.run(
-        ["powershell", "-NoProfile", "-Command", ps],
-        capture_output=True, text=True, check=False,
-    )
-    if proc.returncode == 0 and OUT_PDF.exists():
-        print("exported", OUT_PDF)
-        try:
-            import fitz
+    from tempfile import TemporaryDirectory
+
+    import pymupdf
+
+    ps = """
+$ErrorActionPreference = 'Stop'
+$ppt = New-Object -ComObject PowerPoint.Application
+try {
+    $pres = $ppt.Presentations.Open($env:QWEN3_PPTX, $true, $false, $false)
+    try {
+        $pres.SaveAs($env:QWEN3_SLIDE_PDF, 32)
+    } finally {
+        $pres.Close()
+    }
+} finally {
+    $ppt.Quit()
+}
+"""
+    with TemporaryDirectory(dir=OUT_PDF.parent) as directory:
+        staged = Path(directory) / OUT_PDF.name
+        env = dict(os.environ, QWEN3_PPTX=str(OUT), QWEN3_SLIDE_PDF=str(staged))
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps],
+                       env=env, check=True, timeout=90)
+        with pymupdf.open(staged) as doc:
+            if not doc.page_count:
+                raise RuntimeError("PowerPoint exported an empty PDF")
             PREVIEW.mkdir(parents=True, exist_ok=True)
-            doc = fitz.open(str(OUT_PDF))
             for i, page in enumerate(doc, 1):
-                pix = page.get_pixmap(dpi=150)
-                pix.save(str(PREVIEW / f"slide_{i:02d}.png"))
+                page.get_pixmap(dpi=150).save(PREVIEW / f"slide_{i:02d}.png")
             print("rendered previews", doc.page_count)
-        except Exception as exc:
-            print("preview render skipped:", exc)
-    else:
-        print("PDF export via PowerPoint COM failed:", proc.stderr.strip())
+        staged.replace(OUT_PDF)
+    print("exported", OUT_PDF)
 
 
 if __name__ == "__main__":

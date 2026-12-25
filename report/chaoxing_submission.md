@@ -1,45 +1,51 @@
-# 课程项目最终提交（学习通答题框直接复制填写版）
+# 课程项目最终提交
 
-> 使用说明：将下方虚线内的内容直接复制到学习通「课程项目报告提交（project）」答题框，并将 `report/course_project_report.pdf` 作为必交附件上传。
-> 请在提交前确认题号 `#04` 与课程选题表一致，并确认三个仓库均已设为 **Public**。
+复制分隔线后的内容到学习通答题框，附件选用 `report/course_project_report.pdf`。
 
 ---
 
 【一、队员信息】
+
 题目编号与名称：#04（Qwen / Gemma（基于 CPU-GPU 异构架构的 Qwen3 推理性能分析与优化））
 组长：安玲玉（2024141530124）
 组员 1：熊可昕（2024141530097）
 组员 2：无
 
-【二、仓库信息】（三仓库一律 public，评分结束后方可转私有）
+【二、仓库信息】
+
 上游原始仓库（fork 来源）：https://github.com/ggml-org/llama.cpp
 核心仓库（代码 + commit 历史）：https://github.com/alythynne502-hash/llama.cpp
+课程实验分支：https://github.com/alythynne502-hash/llama.cpp/tree/course/qwen3-inference-optimization
 资料仓库（文档 / 资料 / 日志）：https://github.com/alythynne502-hash/qwen3-course-materials
-向上游 PR：https://github.com/ggml-org/llama.cpp/pull/34649（关联可复现 Issue：https://github.com/ggml-org/llama.cpp/issues/34648，当前 open，待维护者审阅）
+向上游 PR：https://github.com/ggml-org/llama.cpp/pull/34649。关联 Issue：https://github.com/ggml-org/llama.cpp/issues/34648。截至 2026-12-25，PR 开放，已请求代码所有者审阅。
 
-【三、报告正文】（排版版 PDF 已作为附件提交：`course_project_report.pdf`）
+【三、报告正文】
 
 1. 背景与选题
-单机异构平台（CPU 大小核 + 8 GiB 消费级 GPU）上运行小参数大语言模型（Qwen3-0.6B/1.7B）同时受限于核间异构、显存容量、PCIe 带宽与运行时线程池调度，且 Prefill（计算密集）与 Decode（访存带宽密集）特征截然不同。本项目选用阿里开源 Qwen3 与多后端推理引擎 llama.cpp：
-- 基础版范围：完成 Windows 原生 CPU/CUDA 构建与 Qwen3-0.6B/1.7B 部署、线程/P-E 核/offload/上下文画像、自研 C++/CUDA 带宽微基准与 Roofline/KV 建模，以及 7 档权重量化（F16→Q2_K）和 4 组 KV Cache 精度与 WikiText-2 PPL 质量权衡。
-- 进阶版范围：审计 llama.cpp 并发解码源码，定位并修复 `llama_context::process_ubatch` 的线程池选择缺陷（三阶段谓词演进覆盖共享 Token 反例，5 文件 +136/−6），补充 42 条原生 C++ 测试断言，完成 10 对交替窗口配对统计验证（Bootstrap 95% CI + 精确 Wilcoxon），并在最新 `upstream/master`（`0f8f3d7b9`）重测并正式提交上游 Issue #34648 与 PR #34649。
+
+   本项目研究单台 CPU/GPU 异构笔记本怎样运行 Qwen3 本地推理，并兼顾并发吞吐、延迟、占用和模型质量。基础版测量 llama.cpp 的 CPU/CUDA 后端、线程、卸载层数、上下文、权重量化和 KV 量化。进阶版定位多序列 Decode 的线程池选择问题，补充反例和原生测试，并提交上游 PR。
 
 2. 方法与系统结构
-- 基线与运行方式：使用 `llama-bench`（微基准）、`llama-perplexity`（WikiText-2 质量）与自研流式 HTTP 压测引擎驱动 `llama-server` 精确采集 TTFT/TPOT/E2E；仓库提供零硬编码路径适配层 `env_paths.py` 与统一入口 `python run.py`。
-- 三层优化思路：（1）异构并行与 GPU 全量/部分 offload 调优；（2）复用上游 GGML 权重量化与 KV Cache 量化缓解带宽与显存压力；（3）自主源码修复：原 `process_ubatch` 用 `ubatch.n_tokens > 1` 选池，将多序列纯 Decode（如 4 并发各 1 Token）误送入 `-tb` batch 池；候选版（`8326f614d`）改为 `n_tokens > n_seqs_unq`，进一步针对共享行 `(0, 1) + 0` 漏判反例，最终补丁（`8f85082d2` / Rebase `aaa19def6`）引入 `n_seq_tokens_total = Σ n_seq_id[i]` 及 `needs_batch_threads() = (n_seq_tokens_total > n_seqs_unq)`，由抽屉原理保证语义完备（系统结构图与调用链图详见 PDF 附件图 1–图 3）。
+
+   使用 `llama-bench` 测 Prefill 与 Decode，使用 `llama-perplexity` 测 WikiText-2 PPL，用流式 HTTP 窗口测 `llama-server` 并发。权重和 KV 量化复用上游 GGML。源码修改位于 `process_ubatch`：旧判据 `n_tokens > 1` 会把每序列只有一行的并发解码送入 batch 池。经共享行 `{0,1} + {0}` 反例验证后，最终判据比较序列与 token 的归属总数和唯一序列数，保留每序列多行时的 batch 行为。系统图及调用路径见附件图 1–3。
 
 3. 实验设置
-- 软硬件环境：Intel Core i7-13620H（6P+4E / 16T）、15.65 GiB RAM、NVIDIA RTX 4060 Laptop（8,188 MiB, CC 8.9）、Windows 11 10.0.26300、驱动 610.91、CUDA 13.2、MSVC 19.51、CMake 4.3.3，Release 构建（CPU `/arch:AVX2`，CUDA `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89`，原生测试 `-DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=ON`）。
-- 数据与版本许可：llama.cpp（MIT，架构基线 `9a278b02b` / 候选 `8326f614d` / 最终补丁 `51b2562cd→8f85082d2` / 上游 Rebase `0f8f3d7b9→aaa19def6`）；Qwen3-1.7B/0.6B（Apache-2.0，严格区分官方自量化链与预构建 GGUF 链，不合并统计）；WikiText-2 raw test（CC BY-SA 3.0）；资料仓库 MIT（根目录 `LICENSE`，24 条来源登记于 `docs/data_sources.csv`，0 错 0 警）。
-- 测法口径：固定贪心解码（`temperature=0`）、`seed=42`；微基准 3–5 轮中位数；源码优化采用预热 32 Token + 交替配对窗口（主条件 10 对），对配对比值做 10,000 次 Bootstrap 95% CI 与精确双侧 Wilcoxon 检验。
 
-4. 结果与分析（完整数据表与 11 张精选图详见 PDF 附件）
-- 异构架构与 Roofline 对照：1.7B `Q4_K_M` 全量 GPU offload 相对 CPU，Prefill `134.2 → 8058.4 t/s`（60.0×，计算密集），Decode `18.3 → 150.9 t/s`（8.3×，带宽密集）；CPU Decode 在 8 线程见顶 `19.60 t/s`，16 线程回落至 `15.02 t/s`（E 核拖尾、内存带宽饱和与同步开销），与自研带宽微基准及 Roofline 模型一致。
-- 量化权衡：权重 `F16 → Q4_K_M` 体积减少 68.5%（`3881 → 1223 MiB`），CPU Decode `8.13 → 21.60 t/s`（2.66×），CUDA Decode `49.45 → 120.65 t/s`（2.44×），PPL `+11.35%`（`14.81 → 16.49`）；`Q2_K` PPL `+725%` 不可用；KV `Q8/Q4` 在 `c4096` 省显存 59.4% 且质量中性（CPU Decode `+18.9%`），`Q4/Q4` 容量 −71.9% 但 PPL `+30.9%`。
-- 自主源码优化与边界：候选版（`8326f614d`）在 CPU `l512 np4`（`-t 8 -tb 16`）下吞吐中位数由 `23.09` 升至 `23.93 t/s`，配对比值 `1.0417`（`+4.17%`，95% CI `[1.0118, 1.0741]`，10/10 全正，`p=0.001953`），TPOT `−7.2%`，E2E `−4.0%`；CUDA 全部 12 条件中性（符合预期）；泛化中 `Q5_K_M`（0.953）、`Q3_K_M`（0.926）负向结果原样保留。最终补丁（`8f85082d2` / `aaa19def6`）在最新 `master` 原生 `test-batch-alloc` 全通过（63 用例 / 456 断言 / 0 失败，含 42 条新增谓词断言），独立小样本复现 PM1 比值 `1.0120`（CI `[0.9763, 1.0435]`, `n=3`，跨 1，不与候选版合并）。
+   Windows 11，Intel i7-13620H（6P+4E / 16T），15.65 GiB RAM，RTX 4060 Laptop（8,188 MiB）。使用 MSVC 19.51、CMake 4.3.3、CUDA 13.2，Release 构建。CUDA 使用 `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89`，原生测试使用 `-DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=ON`。模型为 Qwen3-1.7B/0.6B（Apache-2.0），质量语料为经 ModelScope 获取的 WikiText-2 raw test（CC BY-SA 3.0），PPL 使用前 32 个分块。
+
+   架构和量化微基准报告 3–5 轮中位数。候选服务实验按窗口交替，每窗用不同提示预热 32 个输出 token。候选主矩阵 CPU 与 CUDA 各 6 个条件，先各做 5 对，对 CPU l512 np4 再追加 5 对。该条件每侧 40 个有效请求，两侧合计 80 个。统计单位为窗口对。窗口聚合输出吞吐包含 Prefill 与服务时间，配对比值使用 Bootstrap 95% 区间和精确双侧 Wilcoxon 检验。
+
+4. 结果与分析
+
+   - 1.7B Q4_K_M 全量 GPU 卸载后，Prefill 从 134.2 到 8058.4 t/s（60.0×），Decode 从 18.3 到 150.9 t/s（8.3×）。估算的 PP512 与单步 Decode 算术强度分别为约 1270 与 3.07 FLOP/B。带宽微基准用于量级对照，报告给出有效带宽与推理估算偏离的原因。
+   - 权重从 F16 改为 Q4_K_M，文件体积减少 68.5%，CPU/CUDA Decode 分别达到基线的 2.66×/2.44×，PPL 增加 11.35%。Q8/Q4 将 c4096 的 GPU KV 缓冲区从 448 降到 182 MiB（−59.4%），容量实验记录的 GPU 峰值显存从 4814 降到 4552 MiB（约 −5.4%）。CUDA PPL 为 15.2961→15.2678，CPU Decode 增加 18.9%。
+   - 候选版 `8326f614d` 的 CPU l512 np4 窗口聚合输出吞吐中位数为 23.09→23.93 t/s，配对比值中位数 1.0417（+4.17%，校正后 CI [1.0118, 1.0660]，10/10 正，p=0.001953）。TPOT、E2E 的配对变化中位数为 −7.2% 和 −4.0%，TTFT 约 +0.6%。独立消融 H2 的 5 对结果区间跨 1，CUDA 共 6 个主条件也未检出明确差异。Q5_K_M 与 Q3_K_M 的负向泛化结果保留。
+   - 历史最终补丁 `8f85082d2` 的预构建 GGUF PM1 为 1.0120（CI [0.9763, 1.0435]，n=3）。当前 PR `237d04487→8c11ad2b9` 的 Windows 原生测试为 64 用例、486 断言、0 失败。同源 GGUF 的当前 PR 复测为 10 对，窗口聚合吞吐配对比值 1.0456（+4.56%，CI [0.9998, 1.0560]，p=0.083984）。7 对为正、3 对为负。区间跨 1，当前样本未确认收益。原版与补丁版窗口起始背景 CPU 中位数为 67.5%、49.3%。各版本的证据见附件表 7。
 
 5. 结论
-项目完成了基础版全部目标与进阶版源码修复、配对验证、自动化复现与上游 PR 提交流程。未达成与不足之处：（1）上游 PR #34649 处于 `open` 待审状态（已分配 `ggerganov` 审阅），尚未合并，不申报 +10% 加分；（2）最终语义补丁仅在预构建 GGUF 上完成 3 对小样本复现，未在同源工件上补齐 10 对实验；（3）受 Windows 笔记本缺少硬件性能计数器权限限制，调度同步机制与每轮约 +280 MB RSS 增长尚未做硬件级归因，且未做多机/跨框架扩展。下一步将跟进 PR #34649 审阅意见并在 Linux 多核平台补充硬件计数器分析。
+
+   项目完成单机基线测量、量化权衡和并发线程池判据修复。候选版性能收益限于实测条件，历史最终补丁的小样本尚不足以确认幅度。当前 PR #34649 开放，合并加分为 0。后台负载、调度机制、跨框架及多机效度仍有验证空间。
 
 6. AI 使用说明
-本项目在资料调研与源码调用链梳理、实验与图表脚本辅助、环境调试及文档/英文 PR 排版润色环节使用了 AI 编程助手（Qoder / Antigravity，并在上游 PR #34649 中如实披露）。对 AI 辅助产出的独立验证方式包括：（1）本地 MSVC Release 静态编译并实跑原生 C++ 测试 `test-batch-alloc.exe`（63/456/0 PASS），逐一复核全仓 4 处 `llama_ubatch` 构造点；（2）运行 `python run.py test` 通过 236 个 Python 单元测试与路径泄露守卫，并运行 `verify_report_data.py`（25/25 PASS）核对全部原始实测 CSV 与正文数值一致；（3）人工复核全部 Git diff、24 项数据来源许可及最终 PDF 版面。
+
+   研发记录列出的工具包括 Codex、Qoder、Antigravity，用于源码与资料梳理、辅助测试和实验脚本、排查 Windows 构建问题及整理文档。提交前也使用 Codex 核对数据、修复复现入口并修订报告。验证包括早期判据的单序列 Prefill 反例和共享行反例、重跑本地 C++ 与 Python 测试、从原始窗口及请求数据复算关键结论，并核对 Word、PDF 与学习通摘要。

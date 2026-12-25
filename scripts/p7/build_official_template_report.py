@@ -9,19 +9,27 @@ Outputs:
 """
 from __future__ import annotations
 
+import argparse
+import os
+import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
+
+from submission_paired_evidence import P5, PM1, P8, SCENARIO, build_interval_figure, paired_summary
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "report" / "templates" / "项目报告模板.docx"
 FIGURES = ROOT / "report" / "figures"
 OUT_DOCX = ROOT / "report" / "course_project_report.docx"
+OUT_PDF = OUT_DOCX.with_suffix(".pdf")
 OUT_CHAOXING = ROOT / "report" / "chaoxing_submission.md"
 
 TOPIC_ID = "#04"
@@ -34,9 +42,11 @@ MEMBER1_ID = "2024141530097"
 
 UPSTREAM_URL = "https://github.com/ggml-org/llama.cpp"
 CORE_URL = "https://github.com/alythynne502-hash/llama.cpp"
+COURSE_BRANCH_URL = CORE_URL + "/tree/course/qwen3-inference-optimization"
 MATERIALS_URL = "https://github.com/alythynne502-hash/qwen3-course-materials"
 PR_URL = "https://github.com/ggml-org/llama.cpp/pull/34649"
 ISSUE_URL = "https://github.com/ggml-org/llama.cpp/issues/34648"
+EVIDENCE_URL = MATERIALS_URL + "/tree/main"
 
 
 def _set_run_font(run, font_name: str = "宋体", size_pt: float = 11.0,
@@ -77,10 +87,22 @@ def _insert_p_before(anchor_p, text: str = "", bold: bool = False,
 
 
 def _insert_subhead_before(anchor_p, title: str):
-    return _insert_p_before(
+    p = _insert_p_before(
         anchor_p, title, bold=True, size_pt=12.5, font_name="黑体",
-        space_before=8.0, space_after=4.0, color=(0x12, 0x35, 0x5B),
+        space_before=8.0, space_after=4.0, color=(0x00, 0x00, 0x00),
     )
+    p.paragraph_format.keep_with_next = True
+    return p
+
+
+def _add_link(paragraph, label: str, url: str, size_pt: float = 9.5) -> None:
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    run = paragraph.add_run(label)
+    _set_run_font(run, size_pt=size_pt, color=(0x12, 0x35, 0x5B))
+    run.underline = True
+    link.append(run._r)
+    paragraph._p.append(link)
 
 
 def _insert_bullet_before(anchor_p, lead: str, body: str):
@@ -133,10 +155,11 @@ def _set_table_borders(table) -> None:
 def _insert_table_before(doc: Document, anchor_p, caption: str,
                          headers: list[str], rows: list[list[str]],
                          font_size: float = 9.0):
-    _insert_p_before(
+    caption_p = _insert_p_before(
         anchor_p, caption, bold=True, size_pt=10.0, font_name="黑体",
         space_before=6.0, space_after=3.0, align=WD_ALIGN_PARAGRAPH.CENTER,
     )
+    caption_p.paragraph_format.keep_with_next = True
     table = doc.add_table(rows=1 + len(rows), cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     _set_table_borders(table)
@@ -197,7 +220,20 @@ def _find_paragraph(doc: Document, prefix: str):
     raise RuntimeError(f"Template paragraph not found: {prefix!r}")
 
 
-def build_docx() -> None:
+def pr_performance_sentence(pr_run: dict) -> str:
+    lo, hi = pr_run["ci"]
+    change = (pr_run["ratio"] - 1) * 100
+    inference = "区间跨 1，当前样本未确认收益。" if lo <= 1 <= hi else ""
+    original_load, patched_load = pr_run["background_cpu_pct"]
+    return (
+        f"同源 GGUF 的当前 PR 复测为 {pr_run['n']} 对，窗口聚合吞吐配对比值 {pr_run['ratio']:.4f}"
+        f"（{change:+.2f}%，CI [{lo:.4f}, {hi:.4f}]，p={pr_run['p']:.6f}）。"
+        f"{pr_run['positive']} 对为正、{pr_run['negative']} 对为负。{inference}"
+        f"原版与补丁版窗口起始背景 CPU 中位数为 {original_load:.1f}%、{patched_load:.1f}%。"
+    )
+
+
+def build_docx(pr_run: dict | None = None) -> None:
     doc = Document(str(TEMPLATE))
 
     # 1. Fill topic line
@@ -217,10 +253,19 @@ def build_docx() -> None:
 
     # 3. Fill Table 1 (Repo info)
     t_repo = doc.tables[1]
-    _style_cell(t_repo.rows[1].cells[1], UPSTREAM_URL, size_pt=9.5)
-    _style_cell(t_repo.rows[2].cells[1], CORE_URL, size_pt=9.5)
-    _style_cell(t_repo.rows[3].cells[1], MATERIALS_URL, size_pt=9.5)
-    _style_cell(t_repo.rows[4].cells[1], f"{PR_URL}（关联 Issue：{ISSUE_URL}）", size_pt=9.5)
+    for row, links in enumerate([
+        [("ggml-org/llama.cpp", UPSTREAM_URL)],
+        [("llama.cpp Fork", CORE_URL), ("课程实验分支 8326f614d", COURSE_BRANCH_URL)],
+        [("qwen3-course-materials", MATERIALS_URL)],
+        [("PR #34649", PR_URL), ("Issue #34648", ISSUE_URL)],
+    ], 1):
+        cell = t_repo.rows[row].cells[1]
+        _style_cell(cell, "", size_pt=9.5)
+        paragraph = cell.paragraphs[0]
+        for index, (label, url) in enumerate(links):
+            if index:
+                paragraph.add_run("   ")
+            _add_link(paragraph, label, url)
 
     # 4. Fill Table 2 (Overview results table inside Section 4)
     t_res = doc.tables[2]
@@ -228,13 +273,14 @@ def build_docx() -> None:
         ["基线（CPU 1.7B F16 / Q4_K_M 单请求）", "F16 Dec 8.13 t/s；Q4 PP 134.2 / Dec 18.3 t/s", "1.0×", "非配对基线 n=5"],
         ["优化 1（GPU 全量 Offload，ngl=99）", "1.7B Q4 PP 8058.4 / Dec 150.9 t/s", "PP 60.0× / Dec 8.3×", "RTX 4060 8 GiB，不同算子路径"],
         ["优化 2（权重量化 F16 → Q4_K_M）", "体积 3881→1223 MiB；CPU Dec 8.13→21.60 t/s", "CPU Dec 2.66×", "体积 −68.5%，PPL +11.35%"],
-        ["优化 3（KV Cache Q8/Q4，c4096）", "容量 448→182 MiB；CPU Dec 8.58→10.20 t/s", "CPU Dec 1.19×", "容量 −59.4%，PPL 中性（Q4/Q4 +30.9%）"],
-        ["优化 4（自主源码修复，候选版 8326f614d）", "CPU l512 np4：23.09→23.93 t/s；TPOT −7.2%", "1.042×（+4.17%）", "10/10 正，CI [1.012,1.074]，p=0.002"],
-        ["优化 5（最终语义补丁 8f85082d2 / aaa19def6）", "PM1 CPU np4 比值 1.0120；原生测试 63/456/0", "1.012×（n=3）", "CI [0.976,1.043] 跨 1；已提上游 PR #34649"],
+        ["优化 3（KV Cache Q8/Q4，c4096）", "GPU KV 缓冲区 448→182 MiB\nCPU Dec 8.58→10.20 t/s", "CPU Dec 1.19×", "KV 缓冲区 −59.4%，PPL 15.2961→15.2678"],
+        ["优化 4（候选版 8326f614d）", "CPU l512 np4 窗口聚合输出吞吐 23.09→23.93 t/s", "1.042×（+4.17%）", "10/10 正，CI [1.012, 1.066]，p=0.002"],
+        ["历史最终补丁 8f85082d2", "PM1 CPU np4，预构建 GGUF", "1.012×（n=3）", "CI [0.976, 1.043] 跨 1"],
     ]
     # Resize template Table 2 to fit all 6 summary rows cleanly
     while len(t_res.rows) < 1 + len(overview_rows):
         t_res.add_row()
+    t_res.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     for ci, htext in enumerate(["配置与优化层次", "实测吞吐 / 延迟 / 容量", "相对基线加速比", "统计口径与边界备注"]):
         _style_cell(t_res.rows[0].cells[ci], htext, bold=True, size_pt=9.0,
                     bg_hex="12355B", align=WD_ALIGN_PARAGRAPH.CENTER, text_color=(0xFF, 0xFF, 0xFF))
@@ -266,6 +312,7 @@ def build_docx() -> None:
     r_cap = p_res_cap.add_run("表 3 多层次优化核心结果总览（按严格统计口径分开报告，不合并不同工件）")
     _set_run_font(r_cap, font_name="黑体", size_pt=10.0, bold=True)
     p_res_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_res_cap.paragraph_format.keep_with_next = True
 
     # =========================================================================
     # SECTION 1: 一、背景与选题 (insert before h2)
@@ -284,7 +331,7 @@ def build_docx() -> None:
         h2,
         "本项目选择课程题目 #04（Qwen / Gemma），以阿里开源的 Qwen3-1.7B（主模型）与 Qwen3-0.6B（泛化对照）为负载对象，"
         "选取广泛部署且支持 CPU/CUDA 多后端与 GGUF 量化的开源 C/C++ 推理引擎 llama.cpp 作为研究平台。"
-        "该组合既适合单机复现，又便于深入计算图构建与线程调度源码，把“硬件瓶颈建模—配置层权衡—自主源码优化”贯穿为完整闭环。",
+        "实际场景是单机运行本地助手，同时处理多个请求。实验用固定长度的合成提示控制工作量，主要比较同一引擎的 CPU/CUDA 后端。",
         first_line_indent=0.30,
     )
     _insert_subhead_before(h2, "1.1 基础版与进阶版范围界定")
@@ -297,10 +344,10 @@ def build_docx() -> None:
     )
     _insert_bullet_before(
         h2,
-        "进阶版范围（源码级缺陷修复、严格配对验证与上游 PR 贡献）：",
+        "进阶版范围（源码修复、配对验证和上游 PR）：",
         "针对多并发解码（llama-server -np 4）深入审计 llama.cpp 源码，定位并修复 llama_context::process_ubatch 线程池选择谓词缺陷；"
-        "补充 42 条原生 C++ 单元测试断言覆盖共享 Token 边界；构建交替配对窗口统计引擎（10,000 次 Bootstrap 95% CI 与精确 Wilcoxon 检验）"
-        "完成主实验、消融、泛化与稳定性验证；在最新上游 master 上 Rebase 重测并正式提交可复现 Issue #34648 与 Pull Request #34649。",
+        "补充原生测试覆盖共享 Token 边界，通过窗口配对、消融和泛化试验比较运行表现。"
+        "向上游提交了可复现 Issue #34648 与 PR #34649，并对当前 PR 固定版本补测。",
     )
 
     # =========================================================================
@@ -311,8 +358,8 @@ def build_docx() -> None:
         h3,
         "实验基线采用 llama.cpp Release 原生构建，分别通过 llama-bench 采集固定提示/生成长度的微基准吞吐（PP/TG），"
         "通过 llama-perplexity 在固定 WikiText-2 语料上计算困惑度（PPL），通过自研流式 HTTP 压测引擎（scripts/p5/server_runner.py）"
-        "驱动 llama-server 在客户端精确采集 TTFT、TPOT、E2E 与并发吞吐。同时仓库提供零硬编码路径适配层（scripts/common/env_paths.py）"
-        "和统一 CLI 门面（python run.py check-env / test / demo / build-docs / audit），支持跨机器一键复现。",
+        "驱动 llama-server，在客户端记录 TTFT、TPOT、E2E 和窗口吞吐。仓库的 python run.py 提供分级复现入口，"
+        "离线核对可直接使用已有数据，新测量需要对应版本的二进制与模型。",
         first_line_indent=0.30,
     )
     _insert_figure_before(
@@ -322,7 +369,7 @@ def build_docx() -> None:
         width_in=5.6,
     )
 
-    _insert_subhead_before(h3, "2.2 三层次优化思路（严格区分上游功能与自主源码贡献）")
+    _insert_subhead_before(h3, "2.2 后端配置、量化与线程池修复")
     _insert_bullet_before(
         h3,
         "层次一：异构并行与 GPU Offload 调优（配置层）：",
@@ -331,8 +378,8 @@ def build_docx() -> None:
     _insert_bullet_before(
         h3,
         "层次二：权重量化与 KV Cache 量化（复用上游 GGML 算法）：",
-        "使用 llama-quantize 从同一官方 F16 权重转换 7 档量化模型，结合 GGML 块存储布局（如 Q8_0 每 32 元素 34 B、Q4_0 18 B）"
-        "与 4 组 KV 精度组合（F16/F16、Q8/Q8、Q8/Q4、Q4/Q4），建立体积—带宽—PPL 帕累托权衡。本项目不将上游量化算法冒充为原创。",
+        "使用同一官方 F16 权重和 llama-quantize，比较 F16 参考与六种权重量化档位，再独立比较四种 KV 精度组合"
+        "（F16/F16、Q8/Q8、Q8/Q4、Q4/Q4）的容量、吞吐和 PPL。",
     )
     _insert_bullet_before(
         h3,
@@ -342,7 +389,7 @@ def build_docx() -> None:
         "导致 4 路并发各解码 1 个 Token（n_tokens=4）时被误判为 batch 而错送入 -tb 池。本项目经三阶段迭代完成修复："
         "（1）候选版（commit 8326f614d）改为 ubatch.n_tokens > ubatch.n_seqs_unq，在普通多序列 Decode 上验证了收益；"
         "（2）源码深度审计构造出共享 Token 行反例（行 A 属序列 {0,1}、行 B 属序列 {0}：n_tokens=2, n_seqs_unq=2，但序列 0 实际持有 2 个 Token，候选判据产生假阴性）；"
-        "（3）最终补丁（commit 8f85082d2 / Rebase 至最新 master aaa19def6，5 文件 +136/−6）在 llama_ubatch 新增衍生字段 "
+        "（3）最终补丁（历史版本 8f85082d2，当前 PR 版本 8c11ad2b9）在 llama_ubatch 新增衍生字段 "
         "n_seq_tokens_total = Σ n_seq_id[i] 及辅助函数 needs_batch_threads() { return n_seq_tokens_total > n_seqs_unq; }，"
         "由抽屉原理保证当且仅当至少一条序列拥有多于 1 个 Token 时才启用 batch 线程池，并在 tests/test-batch-alloc.cpp 补充 42 条原生单元测试断言。",
     )
@@ -355,7 +402,7 @@ def build_docx() -> None:
     _insert_figure_before(
         h3,
         "Mech05_p6_call_path.png",
-        "图 3 最终 5 文件语义补丁在 llama.cpp 中的完整源码调用链路",
+        "图 3 最终判据在 llama.cpp 中的调用路径（历史补丁示意）",
         width_in=5.6,
     )
 
@@ -372,34 +419,40 @@ def build_docx() -> None:
             ["GPU 加速卡", "NVIDIA GeForce RTX 4060 Laptop（8,188 MiB）", "Ada Lovelace，CC 8.9，3072 CUDA Core"],
             ["OS 与驱动", "Windows 11 x64（10.0.26300）", "NVIDIA Driver 610.91，CUDA Toolkit 13.2"],
             ["编译器与构建", "MSVC 19.51（VS 18 2026），CMake 4.3.3", "Release，CPU：-DGGML_CUDA=OFF（/arch:AVX2）；CUDA：-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89；测试：-DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=ON"],
-            ["源码版本链", "llama.cpp 多基线受控对照", "架构基线 9a278b02b（b12855）；候选修复 8326f614d；最终补丁 51b2562cd→8f85082d2；上游 PR 基线 0f8f3d7b9→aaa19def6"],
+            ["源码版本链", "llama.cpp 多基线受控对照", "架构及候选 9a278b02b→8326f614d\n历史最终补丁 51b2562cd→8f85082d2\n当前上游 PR 237d04487→8c11ad2b9"],
         ],
         font_size=8.8,
     )
 
     _insert_subhead_before(h4, "3.2 输入、数据来源、版本与许可")
     _insert_table_before(
-        doc, h4, "表 2 模型、数据集与代码来源、版本及许可证清单（详见仓库 docs/data_sources.csv，24 项 0 错）",
+        doc, h4, "表 2 实验用模型、数据集与代码的版本和许可",
         ["资产名称", "出处与版本（Revision / Commit）", "许可证", "用途与分发边界"],
         [
             ["llama.cpp 推理引擎", "github.com/ggml-org/llama.cpp（见表 1 各 Commit）", "MIT", "Fork 开发与上游 PR，保留原版权"],
             ["Qwen3-1.7B / 0.6B 官方权重", "ModelScope（1.7B: 980712f… / 0.6B: d033240…）", "Apache-2.0", "用于同源 F16 转换、7 档量化与正式配对验证；权重不入库"],
             ["预构建 Q4_K_M GGUF", "lmstudio-community（1.7B: 6dbdb2e3… / 0.6B: c9563381…）", "基础模型 Apache-2.0", "用于架构基线与最终补丁独立复现；与自量化链分开统计"],
-            ["WikiText-2 raw test", "Hugging Face（rev 49eb824fa…）", "CC BY-SA 3.0", "固定困惑度（PPL）质量评估语料，保留署名与来源说明"],
+            ["WikiText-2 raw test", "Salesforce/wikitext，经 ModelScope 获取（rev 49eb824fa…）", "CC BY-SA 3.0", "原始 parquet 转为保留标题、移除空行的文本，保留第三方署名"],
             ["本资料仓库代码与文档", "alythynne502-hash/qwen3-course-materials", "MIT", "覆盖原创脚本、配置、测试与文档（根目录 LICENSE）"],
         ],
         font_size=8.8,
     )
+    sources = _insert_p_before(h4, "数据与许可记录  ", size_pt=9.5)
+    _add_link(sources, "数据来源表", EVIDENCE_URL + "/docs/data_sources.csv")
+    sources.add_run("   ")
+    _add_link(sources, "第三方许可", EVIDENCE_URL + "/THIRD_PARTY_NOTICES.md")
 
     _insert_subhead_before(h4, "3.3 测量口径与统计协议")
     _insert_p_before(
         h4,
-        "所有生成实验均固定贪心解码（temperature=0）、随机种子 seed=42，确保基线与优化版工作量一致。"
-        "关键指标定义为：Prefill 吞吐 = 输入 Token / Prefill 秒；Decode 吞吐 = 生成 Token / Decode 秒；"
-        "TTFT 为请求发出至首个流式 Token 到达时间；TPOT 为除去首 Token 后的平均逐词生成间隔；E2E 为单请求总耗时。"
-        "架构与量化微基准采用预热后 3–5 轮重复测量并报告中位数；源码优化的正式验证采用交替配对窗口协议"
-        "（每对窗口内先预热 32 Token，再交替运行原版与优化版，主条件 10 对共 80 有效请求/侧），先在配对内部计算吞吐比值，"
-        "再以 10,000 次 Bootstrap 重采样构造 95% 置信区间，辅以精确双侧 Wilcoxon 符号秩检验。所有负向与中性结果均原样保留。",
+        "架构与量化微基准分别测 pp512 与 tg128，采用 3–5 轮中位数。PPL 取 WikiText-2 raw test 固定的前 32 个分块，"
+        "在 CUDA 上测量，权重量化用 c512，表 6 的 KV 量化用 c4096。"
+        "候选版服务实验以 temperature=0、seed=42 贪心解码，关闭 prompt 缓存并忽略 EOS。每个窗口使用新服务进程，"
+        "以不同提示预热 32 个输出 token，再按每请求 512 输入、128 输出 token 测主条件。窗口内 4 个并发请求，每侧 40 个有效请求，两侧合计 80 个。"
+        "CPU、CUDA 各 6 个主条件，先各做 5 对，之后对 CPU l512 np4 追加 5 对。以窗口为单位交替原版和候选版，"
+        "聚合输出吞吐为窗口生成 token 总数除以整窗墙钟时间，包含 Prefill 和服务开销。TTFT 计至首个流式片段，TPOT 由首片后的平均间隔估算，E2E 计至请求结束。"
+        "先求每对窗口的 OPT/ORIG 比值，再取比值的中位数，使用 10,000 次 Bootstrap 构造 95% 区间，并给出精确双侧 Wilcoxon p 值。"
+        "提交版复核修正了旧脚本在偶数样本中误取上中位数的问题，候选版区间上界由 1.0741 改为 1.0660。",
         first_line_indent=0.30,
     )
 
@@ -413,24 +466,27 @@ def build_docx() -> None:
         doc, h5, "表 4 Qwen3-1.7B（Q4_K_M）CPU/CUDA 与线程扩展及本机带宽微基准实测",
         ["实验维度", "关键配置", "实测指标", "与 Roofline / 硬件特征对照"],
         [
-            ["CPU vs CUDA（pp512 / tg128）", "CPU ngl=0 vs CUDA ngl=99", "PP: 134.2→8058.4 t/s（60.0×）\nTG: 18.3→150.9 t/s（8.3×）", "Prefill 算术强度高受算力支配；Decode 受权重搬运带宽支配"],
-            ["CPU 线程扩展（1.7B Decode）", "1 / 4 / 6 / 8 / 10 / 16 线程", "8 线程峰值 19.60 t/s\n16 线程回落至 15.02 t/s", "6P+4E 异构核：超物理大核后内存带宽饱和且跨核同步开销上升"],
-            ["带宽微基准（自研 C++/CUDA）", "OpenMP STREAM 风格 + CUDA 拷贝", "实测主存/显存/PCIe 有效带宽", "Decode 实测带宽利用率逼近主存/显存上限，验证访存受限假设"],
+            ["CPU / CUDA", "CPU ngl=0 与 CUDA ngl=99", "PP: 134.2→8058.4 t/s（60.0×）\nTG: 18.3→150.9 t/s（8.3×）", "估计算术强度 PP512 1270 FLOP/B，TG1@C512 3.07 FLOP/B"],
+            ["CPU 线程扩展（1.7B Decode）", "1 / 4 / 6 / 8 / 10 / 16 线程", "8 线程峰值 19.60 t/s\n16 线程回落至 15.02 t/s", "线程扩展到 16 后，吞吐较 8 线程低 23.4%"],
+            ["带宽微基准", "OpenMP 与 CUDA triad、CUDA PCIe 拷贝", "CPU 4 线程 triad 20.089 GB/s\nGPU triad 93.19 GB/s\nPCIe pinned 约 12 GB/s", "有效带宽参照，取决于测试负载的访存模式"],
         ],
         font_size=8.8,
     )
-    _insert_figure_before(h5, "Fig01_cpu_cuda_prefill_decode.png", "图 4 CPU 与 CUDA 后端在 Prefill 与 Decode 阶段的吞吐对比", width_in=5.5)
+    _insert_figure_before(h5, "Fig01_cpu_cuda_prefill_decode.png", "图 4 CPU 与不同 GPU 卸载层数的 Prefill、Decode 吞吐", width_in=5.5)
     _insert_figure_before(h5, "Fig02_cpu_thread_scaling.png", "图 5 CPU 线程扩展曲线（1.7B Decode 在 8 线程见顶，16 线程显著回落）", width_in=5.5)
-    _insert_figure_before(h5, "Fig06_memory_pcie_bandwidth.png", "图 6 自研微基准实测的 CPU 内存、GPU 显存与 PCIe 带宽上界", width_in=5.5)
+    _insert_figure_before(h5, "Fig06_memory_pcie_bandwidth.png", "图 6 自研微基准实测的 CPU 内存、GPU 显存和 PCIe 有效带宽", width_in=5.5)
     _insert_p_before(
         h5,
-        "原因分析：根据 Roofline 模型 P = min(P_peak, B × AI)，Prefill 阶段一次性处理 512 个输入 Token，矩阵-矩阵乘（GEMM）"
-        "权重复用度高、算术强度大，因此 GPU 相对 CPU 获得约 60 倍加速；Decode 阶段每步仅生成 1 个 Token，退化为矩阵-向量乘（GEMV），"
-        "每次前向需读取全量权重与 KV Cache，算术强度低而受限于有效带宽，故 GPU 加速比收窄至 8.3 倍。"
-        "在 Intel i7-13620H（6P+4E）上，CPU Decode 于 8 线程达到带宽与并行的最佳平衡（19.60 t/s），继续拉高至 16 线程反而因 E 核拖尾、"
-        "带宽争用与线程同步开销跌至 15.02 t/s——这直接解释了为何多并发 Decode 必须避开 -tb 16 大线程池。",
+        "按 Roofline 模型 P = min(P_peak, B × AI)，批处理提示词提高了权重复用率，Decode 单步估计的算术强度低得多。"
+        "若粗略假设每个输出 token 读取 1.116 GB 模型权重，实测 GPU Decode 150.9 t/s 对应约 168 GB/s，"
+        "超过 GPU triad 的 93.19 GB/s。访问模式、缓存与权重流量估计都可能造成偏离，故这里只比较量级。"
+        "8→16 线程时 CPU Decode 回落。带宽争用、E 核拖尾和同步等待可以解释这类趋势，仍需性能计数器验证各自贡献。",
         first_line_indent=0.30,
     )
+    roofline = _insert_p_before(h5, "模型与估算  ", size_pt=9.5)
+    _add_link(roofline, "Roofline 原论文", "https://doi.org/10.1145/1498765.1498785")
+    roofline.add_run("   ")
+    _add_link(roofline, "本机算术强度与带宽表", EVIDENCE_URL + "/results/p2/theory/roofline_estimates.csv")
 
     _insert_subhead_before(h5, "4.2 权重与 KV Cache 量化权衡分析")
     _insert_table_before(
@@ -449,7 +505,7 @@ def build_docx() -> None:
     )
     _insert_table_before(
         doc, h5, "表 6 Qwen3-1.7B（Q4_K_M，c4096）四组 KV Cache 量化容量、质量与 CPU Decode 吞吐",
-        ["KV 精度组合", "实测 KV 容量（MiB）", "容量变化", "WikiText-2 PPL（c4096）", "ΔPPL", "CPU Dec（t/s, n=3）"],
+        ["KV 精度组合", "GPU KV 缓冲区（MiB）", "容量变化", "CUDA PPL（c4096）", "ΔPPL", "CPU Dec（t/s, n=3）"],
         [
             ["F16 / F16", "448", "—", "15.2961", "—", "8.58"],
             ["Q8_0 / Q8_0", "238", "−46.9%", "15.3004", "+0.03%", "10.01"],
@@ -459,14 +515,14 @@ def build_docx() -> None:
         font_size=8.6,
     )
     _insert_figure_before(h5, "Fig12_quantization_tradeoff.png", "图 7 权重量化在存储体积、Decode 吞吐与 PPL 质量之间的综合权衡", width_in=5.5)
-    _insert_figure_before(h5, "Fig10_kv_capacity.png", "图 8 不同上下文深度与精度组合下的 KV Cache 显存占用对比", width_in=5.5)
+    _insert_figure_before(h5, "Fig10_kv_capacity.png", "图 8 不同上下文深度和精度组合的 KV 缓冲区容量", width_in=5.5)
     _insert_p_before(
         h5,
-        "原因分析：权重量化通过减少 Decode 阶段每步从主存/显存搬运的字节数直接缓解带宽瓶颈。Q4_K_M 将体积压缩 68.5%，"
-        "使 CPU Decode 提升 2.66×、CUDA Decode 提升 2.44×，PPL 上升 11.35%，是单机 8 GiB 显存下的最佳性价比折中；"
-        "但更低比特并非单调更优（Q3_K_M 在 CUDA 上反量化开销上升导致吞吐回落，Q2_K 困惑度飙升 725% 已失去可用性）。"
-        "KV Cache 量化首要价值在于扩展长上下文显存容量（Q8/Q4 省 59.4% 且质量中性，CPU Decode 提升 18.9%），而 Q4/Q4 会引发 +30.9% 质量退化，"
-        "且在 CPU Prefill 阶段因反量化开销反而变慢，说明 KV 量化必须按场景审慎选用。",
+        "Q4_K_M 把权重文件缩小 68.5%，CPU 与 CUDA Decode 分别达到 F16 的 2.66 和 2.44 倍，代价是 PPL 增加 11.35%。"
+        "Q5_K_M 的 PPL 只增加 0.73%，适用于设定 1% PPL 预算的比较。更低比特的 Q3_K_M 在 CUDA 上吞吐反而回落，"
+        "Q2_K 的实测 PPL 为 122.23。Q8/Q4 将 GPU KV 缓冲区从 448 降到 182 MiB（−59.4%），"
+        "同一容量测量记录中 GPU 峰值显存为 4814→4552 MiB（约 −5.4%）。CUDA PPL 15.2961→15.2678，CPU Decode 提升 18.9%。"
+        "Q4/Q4 的 CUDA PPL 上升 30.9%，该变化不能用缓冲区容量单独反映。",
         first_line_indent=0.30,
     )
 
@@ -475,27 +531,50 @@ def build_docx() -> None:
         doc, h5, "表 7 线程池谓词源码优化的配对实验、泛化负向边界与最终补丁独立复现汇总",
         ["实验分组", "条件（模型 / 后端 / 并发 / 样本）", "配对吞吐比值", "95% Bootstrap CI", "方向与检验 / 归属"],
         [
-            ["主条件（候选版 8326f614d）", "1.7B Q4 / CPU / l512 / np4 / n=10", "1.0417（+4.17%）", "[1.0118, 1.0741]", "10/10 正，p=0.001953；TPOT −7.2%，E2E −4.0%"],
+            ["主条件（候选版 8326f614d）", "1.7B Q4 / CPU / l512 / np4 / n=10", "1.0417（+4.17%）", "[1.0118, 1.0660]", "10/10 正，p=0.001953；TPOT −7.2%，E2E −4.0%"],
             ["次并发（候选版）", "1.7B Q4 / CPU / l512 / np2 / n=5", "1.0571（+5.71%）", "[1.0040, 1.0982]", "5/5 正，p=0.0625（方向正、未达 0.05 显著）"],
-            ["单请求与 CUDA 回归（候选版）", "CPU np1；CUDA 全 12 条件", "CPU np1: 0.992\nCUDA: 0.999–1.062", "全部 CI 跨 1", "符合预期：修复针对 CPU 多序列线程池，无回归"],
-            ["泛化负向结果（候选版）", "CPU np4：Q5_K_M / Q3_K_M / KV Q8/Q4", "0.953 / 0.926 / 0.981", "均 < 1（保留负结果）", "收益依赖具体量化核计算/访存比，并非普遍加速"],
+            ["单请求与 CUDA 对照（候选版）", "CPU l512 np1；CUDA 共 6 个主条件", "CPU np1: 0.992\nCUDA: 0.999–1.062", "所列 CI 均跨 1", "当前样本未检出明确差异"],
+            ["泛化点估计为负（候选版）", "CPU np4：Q5_K_M / Q3_K_M / KV Q8/Q4", "0.953 / 0.926 / 0.981", "见图 10 各自区间", "同一修改在不同量化配置下结果有差异"],
             ["最终补丁复现（8f85082d2）", "PM1 CPU l512 np4 / 预构建 GGUF / n=3", "1.0120", "[0.9763, 1.0435]", "2 正 1 负，CI 跨 1；与候选版工件不同，不合并"],
-            ["上游 Rebase 语义测试（aaa19def6）", "test-batch-alloc（最新 master 0f8f3d7b9）", "63 用例 / 456 断言", "0 失败 / 0 跳过", "新增 42 条谓词断言全通过；已提上游 PR #34649"],
-        ],
+            ["当前上游 PR 原生测试（8c11ad2b9）", "基于 237d04487，Windows Release 静态构建", "64 用例 / 486 断言", "0 失败 / 0 跳过", "指向当前 PR #34649 的测试工件"],
+        ] + ([
+            ["当前 PR 同源复测（8c11ad2b9）", f"CPU l512 np4 / 自量化 GGUF / n={pr_run['n']}",
+             f"{pr_run['ratio']:.4f}", f"[{pr_run['ci'][0]:.4f}, {pr_run['ci'][1]:.4f}]",
+             f"{pr_run['positive']} 正 {pr_run['negative']} 负，p={pr_run['p']:.6f}"],
+        ] if pr_run else []),
         font_size=8.5,
     )
-    _insert_figure_before(h5, "Fig14_p5_cpu_throughput.png", "图 9 候选修复版在 CPU 4 并发（l512, n=10）下的配对吞吐提升", width_in=5.4)
+    _insert_figure_before(h5, "Fig14_p5_cpu_throughput.png", "图 9 候选版 CPU 在 512、4096 输入及 1、2、4 并发下的窗口聚合输出吞吐（l512 np4 为 10 对，其余各 5 对）", width_in=5.4)
     _insert_figure_before(h5, "Fig18_p5_generalization_negative.png", "图 10 跨模型、跨量化档位与 KV 组合的泛化及负向/中性结果", width_in=5.5)
-    _insert_figure_before(h5, "Fig21_p5_p6_evidence_comparison.png", "图 11 候选修复版（n=10）与最终语义补丁独立复现（n=3）置信区间并列对比", width_in=5.5)
+    comparisons = [("Candidate 8326f614d (n=10)", paired_summary(P5, SCENARIO)),
+                   ("Historical PM1 8f85082d (n=3)", paired_summary(PM1, PM1.parent.name))]
+    if pr_run:
+        comparisons.append((f"Current PR 8c11ad2b9 (n={pr_run['n']})", pr_run))
+    figure_path = FIGURES / "submission_paired_intervals.png"
+    build_interval_figure(figure_path, comparisons)
+    _insert_figure_before(h5, figure_path.name, "图 11 各版本配对比值与 95% 区间，分别使用其对应基线", width_in=5.65)
     _insert_p_before(
         h5,
-        "原因分析：在 CPU l512 np4（-t 8 -tb 16）主条件下，候选修复版让 4 路纯解码回归 8 线程 decode 池，避免了 16 线程在带宽受限阶段"
-        "的额外同步与 E 核拖尾，稳定实现 10/10 正向提升（中位比值 1.0417，p=0.002，TPOT −7.2%）；CUDA 全卸载时算子在 GPU 执行，"
-        "不受 CPU 线程池主导，故呈中性。同时我们严格保留了 Q5_K_M（−4.7%）、Q3_K_M（−7.4%）负向泛化结果，并明确区分："
-        "最终补丁（n_seq_tokens_total > n_seqs_unq）以 42 条原生测试严格证明了共享 Token 语义正确性，但 PM1 仅 3 对且更换了预构建 GGUF，"
-        "置信区间跨 1，因此绝不将候选版的 +4.17% 混同归因给最终补丁。",
+        "在 CPU l512 np4（-t 8 -tb 16）下，候选版让每序列一行的解码批次使用 8 线程池。10 对窗口的配对吞吐比值中位数为 1.0417，"
+        "TTFT、TPOT、E2E 的对内变化中位数分别为 +0.6%、−7.2%、−4.0%。原版和候选版窗口起始背景 CPU 使用率中位数为 64.0% 和 52.3%，"
+        "可能影响估计。近似同配置独立消融 H2 得到 0.972 [0.791, 1.132]（5 对）。加测主条件与小样本均影响推断，"
+        "现有结果支持该配置的候选版收益，尚无法量化 E 核或同步的贡献。CUDA 的六个主条件均未检出明确差异。"
+        "PM1 属于历史最终补丁和另一项模型工件，三对的区间跨 1。"
+        + (pr_performance_sentence(pr_run) if pr_run else ""),
         first_line_indent=0.30,
     )
+    evidence = _insert_p_before(h5, "实验记录  ", size_pt=9.5)
+    evidence_links = [
+        ("候选版窗口", "results/p5/main/window_metrics.csv"),
+        ("主条件与消融汇总", "results/p5/analysis"),
+        ("历史 PM1", "results/p6/reproduction/performance/PM1_cpu_1.7b_l512_np4"),
+    ]
+    if pr_run:
+        evidence_links.append(("当前 PR 复测", P8.parent.relative_to(ROOT).as_posix()))
+    for index, (label, path) in enumerate(evidence_links):
+        if index:
+            evidence.add_run("   ")
+        _add_link(evidence, label, EVIDENCE_URL + "/" + path)
 
     # =========================================================================
     # SECTION 5: 五、结论 (insert before h6)
@@ -503,30 +582,27 @@ def build_docx() -> None:
     _insert_subhead_before(h6, "5.1 主要结论与进阶版完成情况")
     _insert_p_before(
         h6,
-        "本项目完成了从单机异构硬件测量、Roofline 建模、权重/KV 量化权衡到 llama.cpp 运行时源码修复的完整工程闭环。"
-        "基础版任务全部达标；进阶版完成了多序列并发 Decode 线程池缺陷定位、三阶段谓词修正（含共享 Token 反例）、"
-        "42 条原生 C++ 单元测试（总计 63/456/0 PASS）、236 个 Python 自动化单元测试与跨机器便携性守卫（python run.py 统一入口），"
-        "并已在 2026-12-14 最新上游 master（0f8f3d7b9）上静态编译验证，正式向 ggml-org/llama.cpp 提交可复现 Issue #34648 与关联 Pull Request #34649。",
+        "单机实验量化了设备卸载、权重精度和 KV 容量对两阶段推理的影响。进阶版修复了多序列解码的线程池选择，覆盖共享行反例。"
+        "候选版的性能证据来自 8326f614d，PM1 来自历史最终补丁 8f85082d2，当前 PR 版本为 8c11ad2b9（5 文件 +135/−6）。"
+        "三种版本的测试和性能记录分别归档。",
         first_line_indent=0.30,
     )
     _insert_subhead_before(h6, "5.2 不足、未达成目标的原因与下一步计划")
     _insert_bullet_before(
         h6,
-        "上游 PR 尚未合并（不申报 +10% 加分）：",
-        "PR #34649 目前处于 open 状态（已自动分配核心维护者 ggerganov 审阅并标记 testing），因上游首次贡献者 PR 需维护者审批 CI 与 2 位核心维护者批准，"
-        "截至提交前尚未完成合并。",
+        "上游审阅。",
+        "截至 2026-12-25，PR #34649 仍开放，已请求代码所有者审阅。合并加分当前为 0。",
     )
     _insert_bullet_before(
         h6,
-        "最终补丁独立复现样本有限且工件不同：",
-        "最终补丁（8f85082d2）仅在预构建 GGUF 上完成 3 对复现（PM1 CI 跨 1），尚未在与候选版相同的自量化工件上补齐 10 对配对实验，"
-        "受限于时间与单机共享负载波动，该项留作下一步首要工作。",
+        "最终补丁的性能证据。",
+        "PM1 采用预构建 GGUF，样本仅三对，估计尚不稳定。与候选结果比较时需保留构建基线和模型工件的区别。"
+        + ("当前 PR 的复测与候选版使用相同自量化工件，仍有新旧基线与共享机负载差异。" if pr_run else ""),
     )
     _insert_bullet_before(
         h6,
-        "硬件底层归因与平台覆盖局限：",
-        "受限于 Windows 笔记本缺少硬件性能计数器（perf / Nsight）权限，线程池同步开销下降与长测中每轮约 +280 MB RSS 增长尚未定位至硬件/分配器级根因；"
-        "此外未扩展至多机集群或 Transformers 跨框架对比。后续将持续跟进 PR #34649 审阅反馈，并在 Linux 多核平台上补充大样本与硬件计数器剖析。",
+        "归因与适用范围。",
+        "实验覆盖 Windows 单机与 llama.cpp 的 CPU/CUDA 后端。长测中的 RSS 增长和调度开销仍需计数器或分配器跟踪，Transformers 对照和多机扩展尚未完成。",
     )
 
     # =========================================================================
@@ -561,78 +637,119 @@ def build_docx() -> None:
         return p
 
     _add_end_p(
-        "本项目在部分研发与整理环节使用了 AI 编程助手（Qoder、Antigravity，并在上游 PR #34649 中按社区规范如实披露），"
-        "所有 AI 辅助产出均经本地实机编译、测试与人工复核验证，具体使用环节与核验方式如下：",
+        "研发记录列出的 AI 助手包括 Codex、Qoder 和 Antigravity，用于源码梳理、脚本和测试辅助、Windows 构建排查及文档整理。"
+        "上游 PR 单独披露了测试起草与文字编辑中的 AI 辅助。提交前的实验口径复核、构建入口修订与报告校对也使用了 Codex。",
         first_line_indent=0.30,
     )
     _add_end_p("6.1 AI 辅助环节与用途", bold=True, size_pt=12.5, font_name="黑体",
-               space_before=8.0, space_after=4.0, color=(0x12, 0x35, 0x5B))
+               space_before=8.0, space_after=4.0, color=(0x00, 0x00, 0x00))
     _add_end_bullet("资料调研与源码梳理：", "辅助查阅 llama.cpp 调用链与 GGML 量化存储细节，提升定位问题的效率。")
     _add_end_bullet("测试与图表脚本辅助：", "辅助编写部分实验调度、可视化绘图及单元测试模板脚本，辅助排查 Windows 构建与环境配置报错。")
     _add_end_bullet("文档与文案润色：", "辅助整理英文上游 Issue/PR 表述，并按课程官方 Word 模板完成排版整理。")
 
     _add_end_p("6.2 对 AI 产出的独立验证方式", bold=True, size_pt=12.5, font_name="黑体",
-               space_before=8.0, space_after=4.0, color=(0x12, 0x35, 0x5B))
-    _add_end_bullet("本地编译与原生单测验证：", "全部 C++ 补丁均在本地 MSVC 19.51 Release 静态编译并实跑 test-batch-alloc.exe（63 用例 / 456 断言 / 0 失败），逐一复核 src/ 下全部 4 处 llama_ubatch 构造点。")
-    _add_end_bullet("全仓自动化测试与数据一致性核对：", "运行 python run.py test 通过 236 个 Python 单元测试，运行 verify_report_data.py（25/25 PASS）交叉核对正文数值与原始实测 CSV 一致性，所有正/负向原始数据均原样保留。")
-    _add_end_bullet("人工代码与版面复核：", "人工审查全部 Git diff、上游 PR #34649 改动、24 项数据来源许可及最终 PDF 版面，确保实验结论与边界表述准确无误。")
+               space_before=8.0, space_after=4.0, color=(0x00, 0x00, 0x00))
+    _add_end_bullet("用失败反例检查代码。", "早期 n_seq_tokens 判据把单序列 Prefill 误送入 decode 池。候选版纠正这一点后，共享行 {0,1} + {0} 又暴露了行数判据漏判。最终原生测试把这个反例纳入覆盖。")
+    _add_end_bullet("从原始窗口和请求复核结果。", "用 CSV 的生成 token 数与窗口时长复算候选版的对内比值，并核对实际请求数和后端数。原生测试结果按提交版本记录，附录中的失败与负向实验保留。")
+    _add_end_bullet("检查模板附件。", "核对 PDF、Word 和学习通摘要中的请求数、后端数、KV 缓冲区与当前 PR，复核图 9 图注和跨页表头。")
 
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT_DOCX))
     print(f"Saved official template DOCX: {OUT_DOCX}")
 
 
-def build_chaoxing_md() -> None:
-    content = f"""# 课程项目最终提交（学习通答题框直接复制填写版）
+def build_chaoxing_md(pr_run: dict | None = None) -> None:
+    pr_performance = pr_performance_sentence(pr_run) if pr_run else ""
+    content = f"""# 课程项目最终提交
 
-> 使用说明：将下方虚线内的内容直接复制到学习通「课程项目报告提交（project）」答题框，并将 `report/course_project_report.pdf` 作为必交附件上传。
-> 请在提交前确认题号 `{TOPIC_ID}` 与课程选题表一致，并确认三个仓库均已设为 **Public**。
+复制分隔线后的内容到学习通答题框，附件选用 `report/course_project_report.pdf`。
 
 ---
 
 【一、队员信息】
+
 题目编号与名称：{TOPIC_ID}（{TOPIC_NAME}）
 组长：{LEADER_NAME}（{LEADER_ID}）
 组员 1：{MEMBER1_NAME}（{MEMBER1_ID}）
 组员 2：无
 
-【二、仓库信息】（三仓库一律 public，评分结束后方可转私有）
+【二、仓库信息】
+
 上游原始仓库（fork 来源）：{UPSTREAM_URL}
 核心仓库（代码 + commit 历史）：{CORE_URL}
+课程实验分支：{COURSE_BRANCH_URL}
 资料仓库（文档 / 资料 / 日志）：{MATERIALS_URL}
-向上游 PR：{PR_URL}（关联可复现 Issue：{ISSUE_URL}，当前 open，待维护者审阅）
+向上游 PR：{PR_URL}。关联 Issue：{ISSUE_URL}。截至 2026-12-25，PR 开放，已请求代码所有者审阅。
 
-【三、报告正文】（排版版 PDF 已作为附件提交：`course_project_report.pdf`）
+【三、报告正文】
 
 1. 背景与选题
-单机异构平台（CPU 大小核 + 8 GiB 消费级 GPU）上运行小参数大语言模型（Qwen3-0.6B/1.7B）同时受限于核间异构、显存容量、PCIe 带宽与运行时线程池调度，且 Prefill（计算密集）与 Decode（访存带宽密集）特征截然不同。本项目选用阿里开源 Qwen3 与多后端推理引擎 llama.cpp：
-- 基础版范围：完成 Windows 原生 CPU/CUDA 构建与 Qwen3-0.6B/1.7B 部署、线程/P-E 核/offload/上下文画像、自研 C++/CUDA 带宽微基准与 Roofline/KV 建模，以及 7 档权重量化（F16→Q2_K）和 4 组 KV Cache 精度与 WikiText-2 PPL 质量权衡。
-- 进阶版范围：审计 llama.cpp 并发解码源码，定位并修复 `llama_context::process_ubatch` 的线程池选择缺陷（三阶段谓词演进覆盖共享 Token 反例，5 文件 +136/−6），补充 42 条原生 C++ 测试断言，完成 10 对交替窗口配对统计验证（Bootstrap 95% CI + 精确 Wilcoxon），并在最新 `upstream/master`（`0f8f3d7b9`）重测并正式提交上游 Issue #34648 与 PR #34649。
+
+   本项目研究单台 CPU/GPU 异构笔记本怎样运行 Qwen3 本地推理，并兼顾并发吞吐、延迟、占用和模型质量。基础版测量 llama.cpp 的 CPU/CUDA 后端、线程、卸载层数、上下文、权重量化和 KV 量化。进阶版定位多序列 Decode 的线程池选择问题，补充反例和原生测试，并提交上游 PR。
 
 2. 方法与系统结构
-- 基线与运行方式：使用 `llama-bench`（微基准）、`llama-perplexity`（WikiText-2 质量）与自研流式 HTTP 压测引擎驱动 `llama-server` 精确采集 TTFT/TPOT/E2E；仓库提供零硬编码路径适配层 `env_paths.py` 与统一入口 `python run.py`。
-- 三层优化思路：（1）异构并行与 GPU 全量/部分 offload 调优；（2）复用上游 GGML 权重量化与 KV Cache 量化缓解带宽与显存压力；（3）自主源码修复：原 `process_ubatch` 用 `ubatch.n_tokens > 1` 选池，将多序列纯 Decode（如 4 并发各 1 Token）误送入 `-tb` batch 池；候选版（`8326f614d`）改为 `n_tokens > n_seqs_unq`，进一步针对共享行 `{0,1} + {0}` 漏判反例，最终补丁（`8f85082d2` / Rebase `aaa19def6`）引入 `n_seq_tokens_total = Σ n_seq_id[i]` 及 `needs_batch_threads() = (n_seq_tokens_total > n_seqs_unq)`，由抽屉原理保证语义完备（系统结构图与调用链图详见 PDF 附件图 1–图 3）。
+
+   使用 `llama-bench` 测 Prefill 与 Decode，使用 `llama-perplexity` 测 WikiText-2 PPL，用流式 HTTP 窗口测 `llama-server` 并发。权重和 KV 量化复用上游 GGML。源码修改位于 `process_ubatch`：旧判据 `n_tokens > 1` 会把每序列只有一行的并发解码送入 batch 池。经共享行 `{{0,1}} + {{0}}` 反例验证后，最终判据比较序列与 token 的归属总数和唯一序列数，保留每序列多行时的 batch 行为。系统图及调用路径见附件图 1–3。
 
 3. 实验设置
-- 软硬件环境：Intel Core i7-13620H（6P+4E / 16T）、15.65 GiB RAM、NVIDIA RTX 4060 Laptop（8,188 MiB, CC 8.9）、Windows 11 10.0.26300、驱动 610.91、CUDA 13.2、MSVC 19.51、CMake 4.3.3，Release 构建（CPU `/arch:AVX2`，CUDA `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89`，原生测试 `-DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=ON`）。
-- 数据与版本许可：llama.cpp（MIT，架构基线 `9a278b02b` / 候选 `8326f614d` / 最终补丁 `51b2562cd→8f85082d2` / 上游 Rebase `0f8f3d7b9→aaa19def6`）；Qwen3-1.7B/0.6B（Apache-2.0，严格区分官方自量化链与预构建 GGUF 链，不合并统计）；WikiText-2 raw test（CC BY-SA 3.0）；资料仓库 MIT（根目录 `LICENSE`，24 条来源登记于 `docs/data_sources.csv`，0 错 0 警）。
-- 测法口径：固定贪心解码（`temperature=0`）、`seed=42`；微基准 3–5 轮中位数；源码优化采用预热 32 Token + 交替配对窗口（主条件 10 对），对配对比值做 10,000 次 Bootstrap 95% CI 与精确双侧 Wilcoxon 检验。
 
-4. 结果与分析（完整数据表与 11 张精选图详见 PDF 附件）
-- 异构架构与 Roofline 对照：1.7B `Q4_K_M` 全量 GPU offload 相对 CPU，Prefill `134.2 → 8058.4 t/s`（60.0×，计算密集），Decode `18.3 → 150.9 t/s`（8.3×，带宽密集）；CPU Decode 在 8 线程见顶 `19.60 t/s`，16 线程回落至 `15.02 t/s`（E 核拖尾、内存带宽饱和与同步开销），与自研带宽微基准及 Roofline 模型一致。
-- 量化权衡：权重 `F16 → Q4_K_M` 体积减少 68.5%（`3881 → 1223 MiB`），CPU Decode `8.13 → 21.60 t/s`（2.66×），CUDA Decode `49.45 → 120.65 t/s`（2.44×），PPL `+11.35%`（`14.81 → 16.49`）；`Q2_K` PPL `+725%` 不可用；KV `Q8/Q4` 在 `c4096` 省显存 59.4% 且质量中性（CPU Decode `+18.9%`），`Q4/Q4` 容量 −71.9% 但 PPL `+30.9%`。
-- 自主源码优化与边界：候选版（`8326f614d`）在 CPU `l512 np4`（`-t 8 -tb 16`）下吞吐中位数由 `23.09` 升至 `23.93 t/s`，配对比值 `1.0417`（`+4.17%`，95% CI `[1.0118, 1.0741]`，10/10 全正，`p=0.001953`），TPOT `−7.2%`，E2E `−4.0%`；CUDA 全部 12 条件中性（符合预期）；泛化中 `Q5_K_M`（0.953）、`Q3_K_M`（0.926）负向结果原样保留。最终补丁（`8f85082d2` / `aaa19def6`）在最新 `master` 原生 `test-batch-alloc` 全通过（63 用例 / 456 断言 / 0 失败，含 42 条新增谓词断言），独立小样本复现 PM1 比值 `1.0120`（CI `[0.9763, 1.0435]`, `n=3`，跨 1，不与候选版合并）。
+   Windows 11，Intel i7-13620H（6P+4E / 16T），15.65 GiB RAM，RTX 4060 Laptop（8,188 MiB）。使用 MSVC 19.51、CMake 4.3.3、CUDA 13.2，Release 构建。CUDA 使用 `-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89`，原生测试使用 `-DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=ON`。模型为 Qwen3-1.7B/0.6B（Apache-2.0），质量语料为经 ModelScope 获取的 WikiText-2 raw test（CC BY-SA 3.0），PPL 使用前 32 个分块。
+
+   架构和量化微基准报告 3–5 轮中位数。候选服务实验按窗口交替，每窗用不同提示预热 32 个输出 token。候选主矩阵 CPU 与 CUDA 各 6 个条件，先各做 5 对，对 CPU l512 np4 再追加 5 对。该条件每侧 40 个有效请求，两侧合计 80 个。统计单位为窗口对。窗口聚合输出吞吐包含 Prefill 与服务时间，配对比值使用 Bootstrap 95% 区间和精确双侧 Wilcoxon 检验。
+
+4. 结果与分析
+
+   - 1.7B Q4_K_M 全量 GPU 卸载后，Prefill 从 134.2 到 8058.4 t/s（60.0×），Decode 从 18.3 到 150.9 t/s（8.3×）。估算的 PP512 与单步 Decode 算术强度分别为约 1270 与 3.07 FLOP/B。带宽微基准用于量级对照，报告给出有效带宽与推理估算偏离的原因。
+   - 权重从 F16 改为 Q4_K_M，文件体积减少 68.5%，CPU/CUDA Decode 分别达到基线的 2.66×/2.44×，PPL 增加 11.35%。Q8/Q4 将 c4096 的 GPU KV 缓冲区从 448 降到 182 MiB（−59.4%），容量实验记录的 GPU 峰值显存从 4814 降到 4552 MiB（约 −5.4%）。CUDA PPL 为 15.2961→15.2678，CPU Decode 增加 18.9%。
+   - 候选版 `8326f614d` 的 CPU l512 np4 窗口聚合输出吞吐中位数为 23.09→23.93 t/s，配对比值中位数 1.0417（+4.17%，校正后 CI [1.0118, 1.0660]，10/10 正，p=0.001953）。TPOT、E2E 的配对变化中位数为 −7.2% 和 −4.0%，TTFT 约 +0.6%。独立消融 H2 的 5 对结果区间跨 1，CUDA 共 6 个主条件也未检出明确差异。Q5_K_M 与 Q3_K_M 的负向泛化结果保留。
+   - 历史最终补丁 `8f85082d2` 的预构建 GGUF PM1 为 1.0120（CI [0.9763, 1.0435]，n=3）。当前 PR `237d04487→8c11ad2b9` 的 Windows 原生测试为 64 用例、486 断言、0 失败。{pr_performance}各版本的证据见附件表 7。
 
 5. 结论
-项目完成了基础版全部目标与进阶版源码修复、配对验证、自动化复现与上游 PR 提交流程。未达成与不足之处：（1）上游 PR #34649 处于 `open` 待审状态（已分配 `ggerganov` 审阅），尚未合并，不申报 +10% 加分；（2）最终语义补丁仅在预构建 GGUF 上完成 3 对小样本复现，未在同源工件上补齐 10 对实验；（3）受 Windows 笔记本缺少硬件性能计数器权限限制，调度同步机制与每轮约 +280 MB RSS 增长尚未做硬件级归因，且未做多机/跨框架扩展。下一步将跟进 PR #34649 审阅意见并在 Linux 多核平台补充硬件计数器分析。
+
+   项目完成单机基线测量、量化权衡和并发线程池判据修复。候选版性能收益限于实测条件，历史最终补丁的小样本尚不足以确认幅度。当前 PR #34649 开放，合并加分为 0。后台负载、调度机制、跨框架及多机效度仍有验证空间。
 
 6. AI 使用说明
-本项目在资料调研与源码调用链梳理、实验与图表脚本辅助、环境调试及文档/英文 PR 排版润色环节使用了 AI 编程助手（Qoder / Antigravity，并在上游 PR #34649 中如实披露）。对 AI 辅助产出的独立验证方式包括：（1）本地 MSVC Release 静态编译并实跑原生 C++ 测试 `test-batch-alloc.exe`（63/456/0 PASS），逐一复核全仓 4 处 `llama_ubatch` 构造点；（2）运行 `python run.py test` 通过 236 个 Python 单元测试与路径泄露守卫，并运行 `verify_report_data.py`（25/25 PASS）核对全部原始实测 CSV 与正文数值一致；（3）人工复核全部 Git diff、24 项数据来源许可及最终 PDF 版面。
+
+   研发记录列出的工具包括 Codex、Qoder、Antigravity，用于源码与资料梳理、辅助测试和实验脚本、排查 Windows 构建问题及整理文档。提交前也使用 Codex 核对数据、修复复现入口并修订报告。验证包括早期判据的单序列 Prefill 反例和共享行反例、重跑本地 C++ 与 Python 测试、从原始窗口及请求数据复算关键结论，并核对 Word、PDF 与学习通摘要。
 """
     OUT_CHAOXING.write_text(content, encoding="utf-8")
     print(f"Saved Chaoxing submission Markdown: {OUT_CHAOXING}")
 
 
+def export_pdf() -> None:
+    """Export the Word layout without mistaking a previous PDF for a new export."""
+    with TemporaryDirectory(dir=OUT_PDF.parent) as directory:
+        staged = Path(directory) / OUT_PDF.name
+        env = dict(os.environ, QWEN3_REPORT_DOCX=str(OUT_DOCX), QWEN3_REPORT_PDF=str(staged))
+        script = """
+$ErrorActionPreference = 'Stop'
+$word = New-Object -ComObject Word.Application
+try {
+    $word.DisplayAlerts = 0
+    $document = $word.Documents.Open($env:QWEN3_REPORT_DOCX, $false, $true)
+    try {
+        $document.ExportAsFixedFormat($env:QWEN3_REPORT_PDF, 17)
+    } finally {
+        $document.Close($false)
+    }
+} finally {
+    $word.Quit()
+}
+"""
+        subprocess.run(["powershell", "-NoProfile", "-Command", script],
+                       env=env, check=True, timeout=90)
+        if not staged.is_file() or staged.stat().st_size == 0:
+            raise RuntimeError("Microsoft Word did not generate the course PDF")
+        staged.replace(OUT_PDF)
+    print(f"Saved official template PDF: {OUT_PDF}")
+
+
 if __name__ == "__main__":
-    build_docx()
-    build_chaoxing_md()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf", action="store_true", help="Export PDF with Microsoft Word on Windows")
+    args = parser.parse_args()
+    pr_run = paired_summary(P8, P8.parent.name) if P8.is_file() else None
+    build_docx(pr_run)
+    build_chaoxing_md(pr_run)
+    if args.pdf:
+        export_pdf()

@@ -89,7 +89,7 @@ Key readings:
 - CPU 4096 np2: +5.2% throughput but CI crosses 1; TPOT −7.9% (5/5),
   consistent with a decode-layer gain diluted by prompt time.
 - Single request: 0.992/0.993 on CPU, CI crossing 1.
-- CUDA: all 12 CIs cross 1; the largest point estimate (+6.2% at l512 np1)
+- CUDA: all 6 CIs cross 1; the largest point estimate (+6.2% at l512 np1)
   had only 3/5 positive pairs and is treated as noise.
 
 The earlier exploratory P4 E7 measured +27.9% on CPU np4 l512 in a less

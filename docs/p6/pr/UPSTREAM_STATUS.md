@@ -1,4 +1,6 @@
-# Upstream status
+# Initial PR submission record
+
+This page records the first PR snapshot on 2026-12-14. See the [current status and commit history](../../UPSTREAM_CONTRIBUTION_STATUS.md) for the submission version.
 
 ```text
 Upstream repository: ggml-org/llama.cpp (https://github.com/ggml-org/llama.cpp)

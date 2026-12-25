@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-本仓库为《计算机组成与体系结构》课程项目资料与实验工程仓库，保存统一复现入口、实验脚本、C++/CUDA 带宽微基准、单元测试、原始实验数据、最终课程报告（PDF）与答辩幻灯片。模型权重、编译产物与虚拟环境不随仓库分发。
+本仓库保存《计算机组成与体系结构》课程项目的实验脚本、测试、原始数据和报告。学习通提交使用 [答题框文本](report/chaoxing_submission.md) 和 [课程模板 PDF](report/course_project_report.pdf)。完整实验细节见 [扩展技术报告](report/report.pdf)。模型权重、编译产物与虚拟环境不随仓库分发。
 
-核心推理引擎代码位于同级目录的 `llama.cpp` Fork（`alythynne502-hash/llama.cpp`），与本仓库共同组成标准双仓库结构：
+核心源码见 [llama.cpp Fork 的课程实验分支](https://github.com/alythynne502-hash/llama.cpp/tree/course/qwen3-inference-optimization)。分级复现所需的本地目录如下。
 
 ```text
 <WORKSPACE_ROOT>/
@@ -29,7 +29,7 @@
 
 ## 二、快速开始（跨机器统一入口 `run.py`）
 
-本仓库所有脚本均通过 [scripts/common/env_paths.py](scripts/common/env_paths.py) 自动发现路径与工具链，**不含任何个人电脑盘符硬编码**。可用环境变量 `QWEN3_WORKSPACE`、`LLAMA_CPP_DIR`、`QWEN3_MODELS_DIR`、`CUDA_PATH`、`VCVARS64` 覆盖默认同级目录布局。
+离线分析和测试可以直接在资料仓库执行。真实 GGUF 测试需要本地模型与 `llama.cpp/gguf-py`，可用 `LLAMA_CPP_DIR` 和 `QWEN3_MODELS_DIR` 指定位置。运行一组历史复现实验时，按指南准备配置所列的基线和补丁版二进制。[快速开始](QUICK_START.md)
 
 ```powershell
 # 1. 安装 Python 依赖
@@ -38,17 +38,17 @@ python -m pip install -r requirements.txt
 # 2. 环境与路径自动诊断
 python run.py check-env
 
-# 3. 一次性运行全仓单元测试（含 236 个用例与路径便携性守卫）
+# 3. 运行测试（无模型时 227 通过、9 跳过，有配套模型和源码时 236 通过）
 python run.py test
 
 # 4. 运行离线演示（5 类 ubatch 谓词边界验证 + 核心实验证据汇总）
 python run.py demo
 
-# 5. 运行全链路自动化审计（报告数据 25 项、PDF 版面 16 项、PPT 41 项、来源清单、路径守卫）
+# 5. 核对正式提交版、扩展报告、文档版面及来源清单
 python run.py audit
 
-# 6. 重建最终课程报告 PDF 与答辩 PPT/PDF
-python run.py build-docs
+# 6. 在安装 Microsoft Word 的 Windows 上重建模板 PDF、DOCX 和学习通稿
+python run.py build-docs --scope submission
 
 # 7. 本地构建 llama.cpp 与运行复现实验（可选，需准备模型权重）
 python run.py build --backend cpu --parallel 1
@@ -66,8 +66,9 @@ python run.py reproduce --stage analysis
 | 异构后端对照（1.7B `Q4_K_M`） | Prefill `134.2 → 8058.4 t/s`（≈60×）；Decode `18.3 → 150.9 t/s`（≈8.3×） | 非配对基准 `n=5`，反映双后端算子与带宽差异 |
 | 权重量化权衡（1.7B） | `Q4_K_M` 体积 `−68.5%`（1223 MiB），CPU Decode `8.13 → 21.60 t/s`（2.66×），PPL `+11.35%` | `Q3_K_M` PPL `+30.6%`，`Q2_K` `+725%` 不可用 |
 | KV Cache 量化（1.7B `c4096`） | `Q4/Q4` 容量 `448 → 126 MiB`（`−72%`），但 PPL `+30.9%`；`Q8/Q8` 质量中性 | 容量下降不等于吞吐同比提升 |
-| 候选修复版正式配对（`8326f614d`） | CPU `l512 np4`（`-t 8 -tb 16`）：吞吐中位数 `23.09 → 23.93 t/s`，配对比值 `1.0417`，95% CI `[1.0118, 1.0741]`，`10/10` 同向，Wilcoxon `p=0.001953`，TPOT `−7.2%`，E2E `−4.0%` | 收益仅在特定 CPU 多并发条件成立；CUDA 全部条件中性；`Q5_K_M`/`Q3_K_M` 泛化比值 `<1`（均已保留） |
-| 最终语义补丁复现（`8f85082d2`） | 原生 C++ 测试 `63 用例 / 456 断言 / 0 失败`（新增 42 断言）；PM1 独立复现比值 `1.0120`，95% CI `[0.9763, 1.0435]`（`n=3`） | 语义正确性已验证；因样本少且 GGUF 工件不同，与候选版**不合并统计** |
+| 候选修复版配对（`8326f614d`） | CPU `l512 np4` 窗口聚合输出吞吐 `23.09 → 23.93 t/s`，配对比值 `1.0417`，校正后 95% CI `[1.0118, 1.0660]`，`10/10` 同向，`p=0.001953` | 每侧 40 个请求。候选矩阵 CPU 和 CUDA 各 6 个条件，6 个 CUDA 条件的区间均跨 1。泛化保留负向结果 |
+| 历史最终补丁（`8f85082d2`） | 原生 C++ `63 用例 / 456 断言 / 0 失败`。PM1 `1.0120`，95% CI `[0.9763, 1.0435]`，`n=3` | 采用预构建 GGUF，独立于候选数据 |
+| 当前 PR（`8c11ad2b9`） | 同源 GGUF 的 10 对复测比值 `1.0456`（+4.56%，CI `[0.9998, 1.0560]`，`p=0.083984`），原生测试 `64/486/0` | 父提交 `237d04487`。区间跨 1，7 正 3 负，单机后台负载仍有差异。[复测记录](results/p8/PR34649_cpu_l512_np4/) |
 
 ---
 
@@ -87,7 +88,8 @@ python run.py reproduce --stage analysis
 | 路径 | 说明 |
 |---|---|
 | [run.py](run.py) | 跨机器统一 CLI 入口（环境检查 / 构建 / 复现 / 演示 / 测试 / 出稿 / 审计） |
-| [report/report.pdf](report/report.pdf) | 最终课程设计报告 PDF（64 页、27 图、25 表、23 参考文献）及源文件 `report/report.md`、`report/meta/` |
+| [report/course_project_report.pdf](report/course_project_report.pdf) | 官方六节模板。附件源文件为 [Word 版](report/course_project_report.docx) |
+| [report/report.pdf](report/report.pdf) | 扩展技术报告，含原始图表、统计细节、参考文献与实验限制 |
 | [slides/defense_slides.pptx](slides/defense_slides.pptx) | 答辩幻灯片（20 页：12 主讲 + 8 备用）、[defense_slides.pdf](slides/defense_slides.pdf)、讲稿与 70 问 QA |
 | [source/patches/P6_final.patch](source/patches/P6_final.patch) | `llama.cpp` 最终 5 文件语义补丁（`+136/−6`）与说明 |
 | [docs/](docs/) | 数据来源清单（`data_sources.csv`）、许可证说明（`LICENSES.md`）、开发日志（`DEVELOPMENT_LOG.md`）、讨论记录（`DISCUSSIONS.md`）、评分证据（`COURSE_GRADING_EVIDENCE.md`）、工程规格书（`ENGINEERING_SPEC.md`）与上游 PR 材料（`docs/p6/pr/`） |
@@ -99,8 +101,8 @@ python run.py reproduce --stage analysis
 ## 六、Git 仓库同步、隐私策略与上游 PR 状态
 
 - **资料仓库（本仓库）**：已推送至 `origin/main`（`alythynne502-hash/qwen3-course-materials`）；按课程最终提交要求，**评分期间保持 Public**（评分结束后方可转私有）。
-- **核心仓库 Fork**：`alythynne502-hash/llama.cpp` 保持 **Public**，已推送课程实验分支 `course/qwen3-inference-optimization`（`8326f614d`）、归档补丁分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）以及最新 Rebase PR 分支 `fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`，基于 `0f8f3d7b9`）。
-- **上游 `ggml-org/llama.cpp` PR 状态**：已正式提交可复现 Issue [#34648](https://github.com/ggml-org/llama.cpp/issues/34648) 与关联 Pull Request [#34649](https://github.com/ggml-org/llama.cpp/pull/34649)（`open`，等待上游维护者审批 CI 与审阅）；当前**尚未合并，不申报 `+10%` 合并加分**。
+- **核心仓库 Fork**：`alythynne502-hash/llama.cpp` 保持 **Public**，含课程实验分支 `8326f614d`、历史最终补丁分支 `8f85082d2` 和当前 PR 分支 `8c11ad2b9`。
+- **上游状态（2026-12-25）**：Issue [#34648](https://github.com/ggml-org/llama.cpp/issues/34648) 和 PR [#34649](https://github.com/ggml-org/llama.cpp/pull/34649) 都开放，代码所有者已收到审阅请求，合并加分为 0。版本沿革见 [上游贡献状态](docs/UPSTREAM_CONTRIBUTION_STATUS.md)。
 
 ---
 
