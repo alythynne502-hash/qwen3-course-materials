@@ -9,8 +9,7 @@
   - 纯净贡献分支 `fix/multi-sequence-decode-threadpool-upstream`（`aaa19def6`，基于 `0f8f3d7b9`，5 文件 `+136/−6`）与归档分支 `fix/multi-sequence-decode-threadpool`（`8f85082d2`）：均已推送并同步 `origin`。
 - [x] **资料主仓库（Public，评分结束后方可转私有）**：`https://github.com/alythynne502-hash/qwen3-course-materials`
   - 分支 `main`：包含全部重构与去过程化交付物，支持统一入口 `run.py`。
-- [x] **团队分工归属表**：已在 `README.md`、`SUBMISSION_README.md` 与 `report/report.md` 附录 D 写明安玲玉/熊可昕 50/50 均衡分工。
-- [ ] **第二成员真实审阅 Commit**：由熊可昕按 `docs/ENGINEERING_SPEC.md` 指南用本人 GitHub 账号拉取并提交一次真实文档审阅与分工确认 commit。
+- [x] **团队成员信息与贡献核定规范**：已在 `README.md`、`SUBMISSION_README.md`、`report/course_project_report.pdf` 与 `report/report.md` 附录 D 登记队员信息，严格遵从课程要求**不自报贡献份额**（由教师侧 AI 分析三仓库 commit / PR 历史核定）。
 
 ## 2. 工程代码、测试与跨机器可复现
 

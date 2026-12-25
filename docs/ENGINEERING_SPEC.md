@@ -109,31 +109,33 @@ flowchart TB
 
 ---
 
-## 6. 团队分工与双人 Git 协同留痕指南
+## 6. 团队成员信息与 Git 协作规范
 
-| 成员 | 学号 | 主要负责模块 | 贡献份额 |
-|---|---|---|---|
-| 安玲玉 | 2024141530124 | 环境搭建与原生构建、异构架构性能建模与微基准、`llama.cpp` 源码审计与三阶段谓词补丁、原生测试与上游 PR 准备 | 50% |
-| 熊可昕 | 2024141530097 | 权重与 KV Cache 量化实验、WikiText-2 困惑度评估、并发配对统计分析、课程报告撰写与答辩 PPT 制作 | 50% |
+> 按课程最终提交规范，**各成员贡献份额不自报**，将由教师侧 AI 分析三仓库 commit / PR 历史自动核定。
 
-### 第二成员（熊可昕）提交真实审阅 Commit 的 3 步操作
+| 角色 | 姓名 | 学号 |
+|---|---|---|
+| 组长 | 安玲玉 | 2024141530124 |
+| 组员 1 | 熊可昕 | 2024141530097 |
 
-为满足课程按两仓库 commit 历史核定参与度的要求，建议由熊可昕在完成对最终报告与答辩讲稿的真实审阅后，使用其本人 GitHub 账号执行一次真实的校对/确认提交：
+### 多人 Git 协作提交流程（供团队成员使用本人账号提交 PR）
+
+若成员需补充跨机复现验证、自动化测试或文档校对，须使用本人 GitHub 账号通过分支与 Pull Request 规范提交（严禁伪造 `--author`）：
 
 ```bash
 # 1. 使用本人 Git 身份克隆资料仓库（先由仓库所有者邀请为 Collaborator）
 git clone https://github.com/alythynne502-hash/qwen3-course-materials.git
 cd qwen3-course-materials
-git config user.name "<熊可昕 GitHub 用户名>"
-git config user.email "<熊可昕 GitHub 绑定邮箱>"
+git config user.name "<成员 GitHub 用户名>"
+git config user.email "<成员 GitHub 绑定邮箱>"
 
-# 2. 真实核对 report/report.md 附录 D 分工、slides/defense_script.md 讲稿或 docs/DISCUSSIONS.md 讨论记录并补充审阅意见
-# （例如在 docs/DISCUSSIONS.md 末尾记录最终答辩分工与交叉复核确认）
+# 2. 切出独立分支并完成真实测试、复现验证或文档修订
+git checkout -b feat/<topic>
 
-# 3. 提交并推送至 main
-git add docs/DISCUSSIONS.md
-git commit -m "docs: confirm team review and defense division"
-git push origin main
+# 3. 跑通自动化验证后推送分支并向 main 发起 Pull Request
+python run.py test
+python run.py audit
+git push -u origin feat/<topic>
 ```
 
 ---

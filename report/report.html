@@ -376,7 +376,7 @@ body {
 <div class="toc-line lvl1"><span class="toc-text">附录A 补充图表</span><span class="toc-dots"></span><span class="toc-page-no">59</span></div>
 <div class="toc-line lvl1"><span class="toc-text">附录B 复现命令与文件清单</span><span class="toc-dots"></span><span class="toc-page-no">60</span></div>
 <div class="toc-line lvl1"><span class="toc-text">附录C 15条论文主张核对摘要</span><span class="toc-dots"></span><span class="toc-page-no">61</span></div>
-<div class="toc-line lvl1"><span class="toc-text">附录D 团队成员分工与贡献说明</span><span class="toc-dots"></span><span class="toc-page-no">62</span></div>
+<div class="toc-line lvl1"><span class="toc-text">附录D 团队成员信息与贡献核定说明</span><span class="toc-dots"></span><span class="toc-page-no">62</span></div>
 </div><div style="page-break-after:always"></div><div class="body-content"><h1>摘要</h1>
 <p>大语言模型在个人计算机上的推理性能，受限于CPU核间异构、GPU显存容量、PCIe带宽与运行时线程调度等多重因素。本文以Qwen3-0.6B与Qwen3-1.7B为对象，在Intel i7-13620H与NVIDIA GeForce RTX 4060 Laptop组成的单机异构平台上，围绕“架构性能分析—配置优化—源码级优化”三个层次开展可复现实验。架构层面测量CPU/CUDA后端、线程数、P核/E核亲和性、GPU offload层数与上下文深度的交互，并用内存与PCIe微基准解释吞吐边界；配置层面系统评估7档权重量化与4种KV Cache组合在体积、困惑度、容量和吞吐上的权衡；源码层面从llama.cpp的ubatch线程池选择出发，定位原始判据<code>n_tokens &gt; 1</code>把多序列纯解码误判为batch的缺陷，先以候选判据<code>n_tokens &gt; n_seqs_unq</code>开展正式配对实验，再针对共享token反例改为<code>n_seq_tokens_total &gt; n_seqs_unq</code>，形成5文件、+136/−6行的最小补丁。正式配对实验（候选修复版本）表明，在CPU、512输入、4并发条件下，优化版吞吐中位数由23.09提升至23.93 tokens/s，比值1.042，10,000次bootstrap 95%置信区间[1.012, 1.074]，10/10对同向，精确Wilcoxon p=0.002，TPOT下降7.2%，E2E下降4.0%；CUDA条件未检测到明确差异。最终语义补丁的独立复现方向为正，但样本仅3对（PM1比值1.012，95% CI [0.976, 1.043]），且使用不同的预构建GGUF工件，未确认候选配对实验同量级收益。本文同时保留Q5/Q3权重量化负向结果、KV Q4质量损失与上游未合并等边界，强调结论的条件性与证据等级。</p>
 <p><strong>关键词：</strong> 大语言模型推理；CPU-GPU异构；Qwen3；量化；KV Cache；线程池；llama.cpp；性能可复现性</p>
@@ -2327,30 +2327,27 @@ body {
 </tr>
 </tbody>
 </table>
-<h1>附录D 团队成员分工与贡献说明</h1>
-<p>本课程项目由两名同学协作完成，按约 50% / 50% 的均衡分工组织实施，具体模块归属如下（详细协作与审阅规范见仓库 <code>docs/ENGINEERING_SPEC.md</code>）：</p>
+<h1>附录D 团队成员信息与贡献核定说明</h1>
+<p>按《计算机组成与体系结构》课程项目最终提交规范，各成员贡献份额无需自行填写，将由教师侧 AI 分析三仓库 commit / PR 历史客观核定。本小组成员基本信息如下：</p>
 <table>
 <thead>
 <tr>
-<th>成员</th>
+<th>角色</th>
+<th>姓名</th>
 <th>学号</th>
-<th>主要负责模块与工作内容</th>
-<th>贡献份额</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>组长</td>
 <td>安玲玉</td>
 <td>2024141530124</td>
-<td>实验环境搭建与原生 CPU/CUDA 构建、异构架构性能建模与带宽微基准、<code>llama.cpp</code> 源码审计与三阶段谓词补丁实现、原生单元测试及上游 PR 准备</td>
-<td>50%</td>
 </tr>
 <tr>
+<td>组员 1</td>
 <td>熊可昕</td>
 <td>2024141530097</td>
-<td>权重与 KV Cache 量化实验、WikiText-2 困惑度质量评估、并发配对统计分析（Bootstrap CI / Wilcoxon）、课程设计报告撰写与答辩 PPT 制作</td>
-<td>50%</td>
 </tr>
 </tbody>
 </table>
-<p>说明：最终报告、答辩幻灯片、跨机器可复现脚本及自动化审计结果均经双方交叉复核确认；代码仓库采用双仓库管理（核心 <code>llama.cpp</code> Fork 公开以支持上游 PR，资料仓库设为 Private 并向任课教师开放协作权限）。</p></div></body></html>
+<p>说明：代码仓库采用双仓库管理（核心 <code>llama.cpp</code> Fork 与资料仓库在课程评分期间均保持 Public，评分结束后再按需转私有），完整提交与 PR 历史均保留在公开仓库中供评阅核查。</p></div></body></html>
